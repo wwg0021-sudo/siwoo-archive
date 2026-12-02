@@ -978,7 +978,8 @@
     var p = platformOf(e.platform);
     var t = thumbsOf(e);
     if (!t.length){
-      return '<div class="simg ph first"' + shotAttr(shotKeyOf(e, "ph"), e.title + " 상세 보기") + '>' +
+      return '<div class="simg ph first" style="color:' + esc(p.c || "#6D28D9") + '"' +
+        shotAttr(shotKeyOf(e, "ph"), e.title + " 상세 보기") + '>' +
         platIcon(p.id) + picoHTML(p) + '</div>';
     }
     return t.map(function(src, i){

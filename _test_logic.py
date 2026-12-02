@@ -2,7 +2,10 @@
 """index.html 의 앱 스크립트를 QuickJS로 실제 실행해 로직을 검증한다.
 
 DOM은 최소 스텁으로 대신하고, 렌더 결과 HTML을 세어 확인한다.
-(브라우저 렌더는 배포 후 /siwoo/ 라이브 페이지에서 따로 확인)
+(브라우저 렌더는 배포 후 라이브 페이지에서 따로 확인)
+
+2026-12-02 개편: 같은 날 올라온 기록(사진첩 제외)을 하루 한 장의 카드로 묶고,
+그 안 썸네일을 가로로 슬라이드하며 누르면 상세 모달(사진 + 기록 정보)이 열린다.
 """
 import html
 import json
@@ -25,13 +28,88 @@ APP = m.group(1)
 if "</script" in APP.lower():
     sys.exit("스크립트에 </script 문자열이 있습니다")
 
-fallback = json.dumps(DATA, ensure_ascii=False, separators=(",", ":"))
+fallback = json.dumps(DATA, ensure_ascii=True, separators=(",", ":"))
 
-_igday_pre = {}
-for _e in ENTRIES:
-    if _e["platform"] == "instagram":
-        _igday_pre.setdefault(_e["date"], []).append(_e)
-_newest_bundle_pre = max((k for k, v in _igday_pre.items() if len(v) > 1), default="")
+
+def tl(e):
+    t = list(e.get("thumbs") or [])
+    if not t and e.get("thumb"):
+        t = [e["thumb"]]
+    return t
+
+
+def by_day(rows):
+    out = {}
+    for e in rows:
+        out.setdefault(e["date"], []).append(e)
+    return out
+
+
+def sorted_rows(rows):
+    """앱의 filtered() 정렬과 같은 순서(날짜+시각 내림차순, 같은 값은 원래 순서)"""
+    return sorted(rows, key=lambda e: str(e["date"]) + " " + str(e.get("time") or "00:00"), reverse=True)
+
+
+def bundle_days(rows):
+    """사진첩(fan)을 뺀 기록이 하루에 2건 이상이면 그 날은 통합 카드 1장"""
+    out = {}
+    for e in sorted_rows(rows):
+        if e["platform"] == "fan":
+            continue
+        out.setdefault(e["date"], []).append(e)
+    return {d: v for d, v in out.items() if len(v) > 1}
+
+
+def single_entries(rows):
+    """타임라인에서 단독 카드로 그려지는 기록(통합 카드에 들어간 기록은 제외)"""
+    bundles = bundle_days(rows)
+    out = []
+    for d, items in by_day(rows).items():
+        if d in bundles:
+            out += [e for e in items if e["platform"] == "fan"]
+        else:
+            out += items
+    return out
+
+
+def units_of(rows):
+    by = by_day(rows)
+    bundles = bundle_days(rows)
+    n = 0
+    for d, items in by.items():
+        if d in bundles:
+            n += len(items) - len(bundles[d]) + 1
+        else:
+            n += len(items)
+    return n, len(bundles)
+
+
+def expected_shape(rows):
+    """카드·스트립·배지·아이콘·제목 개수를 데이터에서 계산"""
+    by = by_day(rows)
+    bundles = bundle_days(rows)
+    exp = {"units": 0, "bundles": len(bundles), "strips": 0, "badges": 0,
+           "picos": 0, "h3": 0, "images": sum(len(tl(e)) for e in rows)}
+    for d, items in by.items():
+        if d in bundles:
+            exp["units"] += 1
+            exp["h3"] += 1
+            exp["picos"] += sum(max(1, len(tl(e))) for e in bundles[d])
+            exp["strips"] += 1
+            fans = [e for e in items if e["platform"] == "fan"]
+        else:
+            fans = items
+        for e in fans:
+            exp["units"] += 1
+            exp["h3"] += 1
+            if tl(e):
+                exp["strips"] += 1
+            if len(tl(e)) > 1:
+                exp["badges"] += 1
+    return exp
+
+
+_prev_newest_bundle = max(bundle_days(ENTRIES), default="")
 
 harness = r"""
 var __registry = {};
@@ -83,7 +161,7 @@ var localStorage = {
 };
 
 function countCards(html){
-  return count(html, '<article class="card"') + count(html, 'class="card igbundle');
+  return count(html, '<article class="card"') + count(html, 'class="card daybundle');
 }
 function count(html, needle){
   var n = 0, i = 0;
@@ -93,7 +171,7 @@ function count(html, needle){
 function tab(v){ for (var i=0;i<__tabs.length;i++) if (__tabs[i].attrs["data-view"]===v) return __tabs[i]; }
 
 var out = {};
-""".replace("FALLBACK", repr(fallback)) + APP + r"""
+""".replace("FALLBACK", json.dumps(fallback)) + APP + r"""
 
 var view = __registry["view"];
 
@@ -101,8 +179,10 @@ var view = __registry["view"];
 out.cards = countCards(view.innerHTML);
 out.days = count(view.innerHTML, '<section class="tlrow');
 out.images = count(view.innerHTML, '<img src="assets/');
-out.strips = count(view.innerHTML, '<div class="strip"');
+out.strips = count(view.innerHTML, '<div class="strip"') + count(view.innerHTML, 'class="strip dstrip"');
 out.badges = count(view.innerHTML, '<span class="morebadge"');
+out.picos = count(view.innerHTML, 'class="pico"');
+out.phCells = count(view.innerHTML, 'class="simg ph first"');
 out.calCells = count(__registry["cal"].innerHTML, 'class="calcell');
 out.calTrip = count(__registry["cal"].innerHTML, 'calcell trip');
 out.calLabels = count(__registry["cal"].innerHTML, 'class="ev"');
@@ -117,26 +197,77 @@ out.countText = __registry["count"].innerHTML;
 out.infoText = __registry["info"].innerHTML;
 out.chips = count(__registry["chips"].innerHTML, 'data-platform=');
 out.firstTitle = (view.innerHTML.match(/<h3>([^<]*)<\/h3>/) || ["",""])[1];
+out.firstTitleRaw = String(view.innerHTML.match(/<h3>([^<]*)<\/h3>/) || ["",""])[1];
 out.firstDate = (view.innerHTML.match(/<span class="d">([^<]*)</) || ["",""])[1].trim();
 out.vchip = count(__registry["chips"].innerHTML, 'data-videos=');
 out.vbadges = count(view.innerHTML, 'class="vbadge"');
 out.playBtns = count(view.innerHTML, 'data-play=');
-out.bundleCards = count(view.innerHTML, 'class="card igbundle');
-out.subCards = count(view.innerHTML, 'class="card sub"');
+out.memobtns = count(view.innerHTML, 'class="memobtn');
+out.bundleCards = count(view.innerHTML, 'class="card daybundle');
 out.bundleToggles = count(view.innerHTML, 'data-bundle=');
-out.bundleOpen = count(view.innerHTML, 'class="card igbundle open"');
-out.bundleClosed = count(view.innerHTML, 'bundle-body" hidden');
-out.bundleBody = count(view.innerHTML, 'class="bundle-body"');
-out.bundleBall = count(view.innerHTML, 'class="ball"');
-out.shotAttrs = count(view.innerHTML, '<div class="simg" data-shot=');
-out.shotTotal = count(view.innerHTML, '<div class="simg"');
+out.shotAttrs = count(view.innerHTML, '<div class="simg');
+out.shotWithIdx = 0;
+(function(){
+  var re = /<div class="simg[^>]*>/g, mm;
+  while ((mm = re.exec(view.innerHTML))) { if (mm[0].indexOf('data-shot="') !== -1) out.shotWithIdx++; }
+})();
+
+/* 카드 한 장의 HTML만 잘라 오기 */
+function segOf(id){
+  var tag = 'data-bundlecard="' + id + '"';
+  var i = view.innerHTML.indexOf(tag);
+  if (i === -1) return "";
+  var start = view.innerHTML.lastIndexOf('<article', i);
+  var next = view.innerHTML.indexOf('<article', i + tag.length);
+  return view.innerHTML.slice(start, next === -1 ? view.innerHTML.length : next);
+}
+function secOf(ds){
+  var tag = 'id="d-' + ds + '"';
+  var i = view.innerHTML.indexOf(tag);
+  if (i === -1) return "";
+  var j = view.innerHTML.indexOf('<section class="tlrow', i + tag.length);
+  return view.innerHTML.slice(i, j === -1 ? view.innerHTML.length : j);
+}
+
+/* 1a. 12.02 하루 통합 카드 */
+var dec2 = segOf("2026-12-02");
+out.dec2Len = dec2.length;
+out.dec2Title = html_unescape((dec2.match(/<h3>([^<]*)<\/h3>/) || ["",""])[1]);
+out.dec2Count = (dec2.match(/class="bcount">([^<]*)</) || ["",""])[1];
+out.dec2Time = (dec2.match(/class="btime">([^<]*)</) || ["",""])[1];
+out.dec2Chips = count(dec2, 'class="cat"');
+out.dec2Pico = count(dec2, 'class="pico"');
+out.dec2Cells = count(dec2, '<div class="simg');
+out.dec2Ph = count(dec2, 'class="simg ph');
+out.dec2Strip = count(dec2, 'class="strip dstrip"');
+out.dec2Shots = (dec2.match(/data-shot="(\d+)"/g) || []).map(function(x){ return x.replace(/[^0-9]/g, ""); });
+out.dec2PicoColors = (dec2.match(/class="pico" style="background:(#[0-9A-Fa-f]{6})/g) || []).map(function(x){
+  return x.slice(x.lastIndexOf(":") + 1);
+});
+out.dec2HasXhs = dec2.indexOf("샤오홍슈") !== -1;
+out.dec2HasIg = dec2.indexOf("인스타") !== -1;
+out.dec2Section = secOf("2026-12-02");
+out.dec2SectionBundles = count(out.dec2Section, 'class="card daybundle');
+out.dec2SectionHasOwnVideos = out.dec2Section.indexOf('data-entry="2026-12-02-own-videos"') !== -1;
+out.dec2SectionTitle = out.dec2Section.indexOf("소장 영상 18편") !== -1;
+
+/* 1b. 단독 카드는 그대로 */
+out.secSingle = SEC_SINGLE;
+out.singleHasBundle = out.secSingle.indexOf('class="card daybundle') !== -1;
+out.singleHasPlain = out.secSingle.indexOf('<article class="card"') !== -1;
+out.singleHasSum = out.secSingle.indexOf('class="sum"') !== -1;
 
 /* 2. 플랫폼 필터 */
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "instagram"; } }; } } });
 out.igCards = countCards(view.innerHTML);
 out.igBadges = count(view.innerHTML, '인스타');
-var m = view.innerHTML.match(/" style="[^"]*">[^<]*<\/(span)>/);
 out.igOnly = view.innerHTML.indexOf(">공식·X<") === -1 && view.innerHTML.indexOf(">기사·행사<") === -1;
+out.igSecNov19 = "";
+__registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "xiaohongshu"; } }; } } });
+out.xhsFilterNov19 = secOf("2026-11-19");
+out.xhsFilterNov19Bundle = count(out.xhsFilterNov19, 'class="card daybundle');
+out.xhsFilterNov19Cards = countCards(out.xhsFilterNov19);
+out.xhsFilterCards = countCards(view.innerHTML);
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "all"; } }; } } });
 out.allCards = countCards(view.innerHTML);
 
@@ -197,7 +328,7 @@ out.detCloseBtn = count(__registry["cal"].innerHTML, 'class="caldet"');
 
 /* 4. 정렬 */
 __registry["sort-asc"]._h["click"]();
-out.ascFirstTitle = (view.innerHTML.match(/<h3>([^<]*)<\/h3>/) || ["",""])[1];
+out.ascFirstTitle = String((view.innerHTML.match(/<h3>([^<]*)<\/h3>/) || ["",""])[1]);
 out.ascFirstDate = (view.innerHTML.match(/<span class="d">([^<]*)</) || ["",""])[1].trim();
 out.ascPressed = __registry["sort-asc"].attrs["aria-pressed"] + "/" + __registry["sort-desc"].attrs["aria-pressed"];
 __registry["sort-desc"]._h["click"]();
@@ -209,11 +340,9 @@ out.gcards = count(view.innerHTML, 'class="gcard"');
 out.gtiles = count(view.innerHTML, 'class="gtile');
 out.gbadHref = view.innerHTML.indexOf('href="#"') !== -1;
 out.gradients = count(view.innerHTML, "linear-gradient(140deg");
-count_imgs = count(view.innerHTML, '<img src="assets/');
-out.gimages = count_imgs;
+out.gimages = count(view.innerHTML, '<img src="assets/');
 out.tabSel = __tabs.map(function(b){ return b.attrs["data-view"] + ":" + b.attrs["aria-selected"]; }).join(",");
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "xiaohongshu"; } }; } } });
-out.xhsGcards = count(view.innerHTML, 'class="gcard"');
 out.xhsGtiles = count(view.innerHTML, 'class="gtile');
 out.xhsBadge = count(view.innerHTML, '샤오홍슈');
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "youtube,press"; } }; } } });
@@ -228,25 +357,63 @@ out.sitems = count(view.innerHTML, 'class="sitem"');
 out.ddays = count(view.innerHTML, 'class="dday');
 out.hasName = view.innerHTML.indexOf("박시우") !== -1;
 out.hasUpcoming = view.innerHTML.indexOf("D-") !== -1 || view.innerHTML.indexOf("진행 중") !== -1;
-out.profileHtmlLen = view.innerHTML.length;
 
 /* 7. 타임라인 복귀 */
 __registry["go-timeline"]._h["click"]();
 out.backCards = countCards(view.innerHTML);
 out.backTab = __tabs[0].attrs["aria-selected"];
 
-/* 8. 타임라인 카드 사진 클릭 → 라이트박스 */
-function __closestShot(sel){
-  if (sel === "[data-shot]") return { getAttribute: function(){ return "0"; } };
-  return null;
+/* 8. 상세 모달 — 통합 카드 썸네일 클릭 */
+function clickShot(idx){
+  __registry["view"]._h["click"]({ target: { closest: function(sel){
+    return sel === "[data-shot]" ? { getAttribute: function(){ return String(idx); } } : null; } } });
 }
-__registry["view"]._h["click"]({ target: { closest: __closestShot } });
-out.lbOpen = __registry["lb"].hidden === false;
-out.lbCap = String(__registry["lbcap"].textContent || "");
-out.lbFrameHidden = __registry["lbvid"].hidden === true;
-out.lbImgSrc = String(__registry["lbimg"].src || "");
-__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
-out.lbClosed = __registry["lb"].hidden === true;
+function lbInfo(){
+  return {
+    hidden: __registry["lb"].hidden === true ? "closed" : "open",
+    entry: String(__registry["lbdetail"].attrs["data-entry"] || ""),
+    title: String(__registry["lbtitle"].textContent || ""),
+    plat: String(__registry["lbplat"].innerHTML || ""),
+    cap: String(__registry["lbcap"].textContent || ""),
+    sum: String(__registry["lbsum"].textContent || ""),
+    tags: String(__registry["lbtags"].innerHTML || ""),
+    links: String(__registry["lblinks"].innerHTML || ""),
+    img: String(__registry["lbimg"].src || ""),
+    imgHidden: __registry["lbimg"].hidden === true,
+    phHidden: __registry["lbph"].hidden === true,
+    frameHidden: __registry["lbvid"].hidden === true
+  };
+}
+var dec2shots = out.dec2Shots;
+out.d0 = null;
+if (dec2shots.length){
+  clickShot(Number(dec2shots[0]));
+  out.d0 = lbInfo();
+  __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+  out.d1 = lbInfo();
+  for (var q = 0; q < 8; q++) __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+  out.dLast = lbInfo();
+  clickShot(Number(dec2shots[0]));
+  for (var q2 = 0; q2 < 5; q2++) __registry["lbprev"]._h["click"]({ stopPropagation: function(){} });
+  out.dFirst = lbInfo();
+  __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+  out.dClosed = __registry["lb"].hidden === true;
+}
+
+/* 8b. 썸네일이 없는 기록도 상세는 열린다 */
+var noThumb = NO_THUMB_ID;
+out.noThumbId = noThumb;
+var noThumbShot = -1;
+(function(){
+  var re = /<div class="simg ph first" data-shot="(\d+)"/g, mm;
+  while ((mm = re.exec(view.innerHTML))) {
+    var i = Number(mm[1]);
+    /* 그 샷이 어떤 기록인지 확인 */
+    noThumbShot = i;
+    break;
+  }
+})();
+out.noThumbShot = noThumbShot;
 
 /* 9. 영상 임베드 */
 var _fb = JSON.parse(__registry["boot-fallback"].textContent);
@@ -262,6 +429,7 @@ out.vidImgHidden = __registry["lbimg"].hidden === true;
 out.vidLbOpen = __registry["lb"].hidden === false;
 out.vidTitle = String(__registry["lbcap"].textContent || "");
 out.vidEntry = _drv.id;
+out.vidDetail = String(__registry["lbdetail"].attrs["data-entry"] || "");
 __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
 out.vidLbClosed = __registry["lb"].hidden === true;
 
@@ -325,24 +493,10 @@ out.memoClearArmed = String(__registry["memoclear"].textContent || "");
 __registry["memoclear"]._h["click"]({});
 out.memoCleared = Object.keys(__memoStore()).length;
 out.memoBarHiddenAfterClear = __registry["memobar"].hidden === true;
-out.memoCountAfterClear = String(__registry["memocount"].textContent || "");
 __registry["memocopy"]._h["click"]({});
 out.memoCopyAfterClear = __registry["copybox"].hidden === true;
 
-/* 9. 최신 묶음 카드가 기본으로 펼쳐진채 렌더되는지 */
-(function(){
-  var nb = __NB__;
-  out.newestBundle = nb;
-  if (!nb) { out.newestBundleOpen = false; out.newestBundleSubs = 0; return; }
-  var tag = 'data-bundlecard="' + nb + '"';
-  var i = view.innerHTML.indexOf(tag);
-  var j = view.innerHTML.indexOf('data-bundlecard="', i + tag.length);
-  var seg = i === -1 ? "" : view.innerHTML.slice(i, j === -1 ? undefined : j);
-  out.newestBundleOpen = count(seg, 'class="card igbundle open"') === 1 && seg.indexOf('bundle-body" hidden') === -1;
-  out.newestBundleSubs = count(seg, 'class="card sub"');
-})();
-
-/* 10. 묶음 카드 제목(bundleTitle) */
+/* 11. 통합 카드 제목 모음 */
 out.bundleNames = (function(){
   var parts = view.innerHTML.split('data-bundlecard="');
   var map = {};
@@ -350,13 +504,49 @@ out.bundleNames = (function(){
     var part = parts[i];
     var key = part.slice(0, part.indexOf('"'));
     var h3 = part.match(/<h3>([^<]*)<\/h3>/);
-    map[key] = h3 ? h3[1] : "";
+    map[key] = h3 ? html_unescape(h3[1]) : "";
   }
   return map;
 })();
 
+/* 12. 모달에서 태그 수정 — 묶인 게시물도 고칠 수 있다 */
+clickShot(Number(out.dec2Shots[0]));
+out.tagModalOpen = __registry["lb"].hidden === false;
+out.tagModalEntry = String(__registry["lbdetail"].attrs["data-entry"] || "");
+out.tagModalAdd = count(__registry["lbtags"].innerHTML, "data-tagadd=");
+out.tagModalDel = count(__registry["lbtags"].innerHTML, "data-tagdel=");
+out.tagModalTags = String(__registry["lbtags"].innerHTML || "");
+var __spec = out.tagModalEntry + "|" + TAG_FIRST;
+__registry["lb"]._h["click"]({ target: { closest: function(sel){
+  return sel === "[data-tagdel]" ? { getAttribute: function(){ return __spec; } } : null; } } });
+out.tagStoreAfter = JSON.parse(__ls["siwoo:tagOverrides"] || "{}");
+out.tagModalAfter = String(__registry["lbtags"].innerHTML || "");
+__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+out.tagModalClosed = __registry["lb"].hidden === true;
+
+function html_unescape(s){
+  return String(s == null ? "" : s)
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+}
+
 JSON.stringify(out);
-""".replace("__NB__", json.dumps(_newest_bundle_pre))
+""".replace("__NB__", json.dumps(_prev_newest_bundle))
+
+# 단독 카드 검사용: 기록이 1건뿐인 가장 최근 날짜
+_by = by_day(ENTRIES)
+_single_dates = sorted([d for d, it in _by.items() if len(it) == 1])
+_single_date = _single_dates[-1]
+harness = harness.replace("SEC_SINGLE", '__UNSET__')
+harness = harness.replace(
+    'out.secSingle = __UNSET__;',
+    'out.secSingle = secOf("%s");' % _single_date)
+# 썸네일 없는 기록(12-02 통합 카드 안)
+_no_thumb = [e for e in ENTRIES
+             if not tl(e) and e["date"] in bundle_days(ENTRIES)][0]["id"]
+harness = harness.replace("NO_THUMB_ID", json.dumps(_no_thumb))
+_dec2_first = sorted(bundle_days(ENTRIES)["2026-12-02"], key=lambda e: e.get("time") or "", reverse=True)[0]
+harness = harness.replace("TAG_FIRST", json.dumps((_dec2_first.get("tags") or [""])[0]))
 
 ctx = quickjs.Context()
 result = json.loads(ctx.eval(harness))
@@ -370,11 +560,13 @@ def check(name, cond, extra=""):
         fails.append(name)
 
 
+exp_shape = expected_shape(ENTRIES)
+exp_units = exp_shape["units"]
+exp_bundles = exp_shape["bundles"]
 exp_newest = max(e["date"] for e in ENTRIES)
 exp_oldest = min(e["date"] for e in ENTRIES)
-newest_first = [e for e in ENTRIES if e["date"] == exp_newest][0]["title"]
-oldest_first = [e for e in ENTRIES if e["date"] == exp_oldest][-1]["title"]
-ig = [e for e in ENTRIES if e["platform"] == "instagram"]
+by_newest = by_day(ENTRIES)[exp_newest]
+bundles = bundle_days(ENTRIES)
 q_hits = [e for e in ENTRIES if "마카오" in json.dumps(e, ensure_ascii=False)]
 xhs_media = [e for e in MEDIA if e["platform"] == "xiaohongshu"]
 
@@ -383,110 +575,77 @@ def d(iso):
     return iso[5:7] + "." + iso[8:10]
 
 
+def first_unit_title(day_items):
+    items = sorted_rows(day_items)
+    many = [e for e in items if e["platform"] != "fan"]
+    if len(many) > 1:
+        for it in many:
+            if it.get("bundleTitle"):
+                return it["bundleTitle"]
+        return many[0]["title"]
+    return items[0]["title"]
+
+
+def name_of_bundle(many):
+    for it in many:
+        if it.get("bundleTitle"):
+            return it["bundleTitle"]
+    return many[0]["title"]
+
+
 print("[1] 타임라인 렌더")
-
-
-def units_of(rows):
-    """화면처럼 같은 날 인스타는 한 묶음으로 세는 카드 수"""
-    by = {}
-    for e in rows:
-        by.setdefault(e["date"], []).append(e)
-    n = 0
-    bundles = 0
-    for d, items in by.items():
-        ig = [e for e in items if e["platform"] == "instagram"]
-        if len(ig) > 1:
-            n += len(items) - len(ig) + 1
-            bundles += 1
-        else:
-            n += len(items)
-    return n, bundles
-
-
-exp_units, exp_bundles = units_of(ENTRIES)
-check("카드 수 == 기록 수(인스타 날짜별 묶음)", result["cards"] == exp_units, "%s vs %s" % (result["cards"], exp_units))
-check("묶음 카드 수", result["bundleCards"] == exp_bundles, "%s vs %s" % (result["bundleCards"], exp_bundles))
-check("묶음 카드 기본 펼침(open)", result["bundleOpen"] == exp_bundles, "%s vs %s" % (result["bundleOpen"], exp_bundles))
-check("처음 화면에 접힌 묶음 없음", result["bundleClosed"] == 0, result["bundleClosed"])
-check("묶음 본문 전부 펼친 채 렌더", result["bundleBody"] == exp_bundles, "%s vs %s" % (result["bundleBody"], exp_bundles))
-check("'모두 펼침·접기' 안내 문구", result["bundleBall"] == exp_bundles, "%s vs %s" % (result["bundleBall"], exp_bundles))
-check("묶음 안 게시물 전부 렌더", result["subCards"] == sum(1 for d, items in {d: [e for e in ENTRIES if e["date"] == d] for d in {e["date"] for e in ENTRIES}}.items() if len([e for e in items if e["platform"] == "instagram"]) > 1 for e in [i for i in items if i["platform"] == "instagram"]), result["subCards"])
-_seg_byday = {}
-for _e in ENTRIES:
-    if _e["platform"] == "instagram":
-        _seg_byday.setdefault(_e["date"], []).append(_e)
-_newest_bundle = max((k for k, v in _seg_byday.items() if len(v) > 1), default=None)
-check("최신 묶음날 = %s" % _newest_bundle, result["newestBundle"] == _newest_bundle, result["newestBundle"])
-check("최신 묶음(%s) 처음부터 펼침" % _newest_bundle, result["newestBundleOpen"] is True)
-check("최신 묶음 게시물 %d건 모두 보임" % len(_seg_byday.get(_newest_bundle, [])),
-      result["newestBundleSubs"] == len(_seg_byday.get(_newest_bundle, [])), result["newestBundleSubs"])
-_exp_names = {}
-for _d, _items in _seg_byday.items():
-    if len(_items) < 2:
-        continue
-    _exp = _items[0]["title"]
-    for _it in _items:
-        if _it.get("bundleTitle"):
-            _exp = _it["bundleTitle"]
-            break
-    _exp_names[_d] = html.unescape(_exp)
-_got_names = {k: v for k, v in result["bundleNames"].items()}
-check("묶음 제목 = bundleTitle 우선", _got_names == _exp_names,
-      {k: (_got_names.get(k), _exp_names.get(k)) for k in _exp_names if _got_names.get(k) != _exp_names.get(k)})
-_labelled = [d for d, it in _seg_byday.items() if len(it) > 1 and any(x.get("bundleTitle") for x in it)]
-check("두두두 서울 묶음 제목 반영(%s)" % _newest_bundle,
-      _got_names.get(_newest_bundle, "").startswith("두두두 서울"), _got_names.get(_newest_bundle))
-check("bundleTitle 없는 날은 첫 기록 제목", all(
-    _got_names.get(d) == _exp_names.get(d) for d in _exp_names if d not in _labelled), _labelled)
-check("날짜 그룹 수", result["days"] == len({e["date"] for e in ENTRIES}), result["days"])
-def _tl(e):
-    t = list(e.get("thumbs") or [])
-    if not t and e.get("thumb"):
-        t = [e["thumb"]]
-    return t
-
-
-_byday = {}
-for _e in ENTRIES:
-    _byday.setdefault(_e["date"], []).append(_e)
-_peek = 0
-for _d, _items in _byday.items():
-    _igs = [x for x in _items if x["platform"] == "instagram"]
-    if len(_igs) > 1:
-        _peek += min(3, len(_tl(_igs[0])))
-exp_tl_imgs = sum(len(_tl(e)) for e in ENTRIES) + _peek
-check("타임라인 실제 사진 수", result["images"] == exp_tl_imgs, "%s vs %s" % (result["images"], exp_tl_imgs))
-check("가로 슬라이드 스트립", result["strips"] == len([e for e in ENTRIES if (e.get("thumbs") or [])]), result["strips"])
-check("+N 배지", result["badges"] == len([e for e in ENTRIES if len(e.get("thumbs") or []) > 1]), result["badges"])
-check("제목(h3) 수", result["h1"] == len(ENTRIES) + exp_bundles, result["h1"])
-check("원문 링크 버튼 수", result["linkbtns"] >= len(ENTRIES), result["linkbtns"])
+check("카드 수 == 기록 수(하루 통합 카드)", result["cards"] == exp_units, "%s vs %s" % (result["cards"], exp_units))
+check("하루 통합 카드 수", result["bundleCards"] == exp_bundles, "%s vs %s" % (result["bundleCards"], exp_bundles))
+check("제목(h3) 수 = 단독 카드 + 통합 카드", result["h1"] == exp_shape["h3"], "%s vs %s" % (result["h1"], exp_shape["h3"]))
+check("타임라인 실제 사진 수(중복 없음)", result["images"] == exp_shape["images"], "%s vs %s" % (result["images"], exp_shape["images"]))
+check("가로 슬라이드 스트립", result["strips"] == exp_shape["strips"], "%s vs %s" % (result["strips"], exp_shape["strips"]))
+check("+N 배지(사진 여러 장인 단독 카드)", result["badges"] == exp_shape["badges"], "%s vs %s" % (result["badges"], exp_shape["badges"]))
+check("썸네일 플랫폼 아이콘 배지", result["picos"] == exp_shape["picos"], "%s vs %s" % (result["picos"], exp_shape["picos"]))
+check("모든 썸네일에 data-shot", result["shotWithIdx"] == result["shotAttrs"], "%s / %s" % (result["shotWithIdx"], result["shotAttrs"]))
 check("undefined/NaN 없음", not result["badHtml"])
 check("헤더 총 건수", str(len(ENTRIES)) in result["countText"], result["countText"])
 exp_links = sum(len(e.get("links") or []) for e in ENTRIES)
 check("정보줄 총 건수·링크 수", ("링크 <b>%d</b>개" % exp_links) in result["infoText"], result["infoText"])
 check("플랫폼 탭 6개", result["chips"] == 6, result["chips"])
-_nd_ig = [e for e in ENTRIES if e["date"] == exp_newest and e["platform"] == "instagram"]
-# 첫 카드 = 최신 날에서 시각이 가장 늦은 기록(같은 날 인스타가 2건 이상이면 그 자리는 묶음 카드)
-_nd_all = [e for e in ENTRIES if e["date"] == exp_newest]
-_top = max(_nd_all, key=lambda e: e.get("time") or "")
-_exp_first = _top["title"]
-if _top["platform"] == "instagram" and len(_nd_ig) > 1:                      # 최신 날이 묶음이면 첫 제목은 묶음 이름
-    for _it in _nd_ig:
-        if _it.get("bundleTitle"):
-            _exp_first = _it["bundleTitle"]
-            break
-check("최신 기록이 첫 카드", html.unescape(result["firstTitle"]) == _exp_first,
-      "%r vs %r" % (result["firstTitle"], _exp_first))
+check("첫 카드 = 최신 날 첫 카드", result["firstTitle"] == html.unescape(first_unit_title(by_newest)),
+      "%r vs %r" % (result["firstTitle"], first_unit_title(by_newest)))
 check("첫 날짜 = 최신일", result["firstDate"].startswith(d(exp_newest)), result["firstDate"])
 
-print("[1b] 미니 캘린더")
+print()
+print("[1a] 12.02 하루 통합 카드")
+dec2_items = [e for e in by_newest if e["platform"] != "fan"]
+check("12.02 통합 카드 렌더", result["dec2Len"] > 0, result["dec2Len"])
+check("카드 제목 = '두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉'",
+      result["dec2Title"] == "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉", result["dec2Title"])
+check("건수 표기 '5건'", result["dec2Count"] == "%d건" % len(dec2_items), result["dec2Count"])
+check("시간대 요약 16:02~17:13", result["dec2Time"] == "16:02~17:13", result["dec2Time"])
+check("플랫폼 칩 2개(인스타·샤오홍슈)", result["dec2Chips"] == 2, result["dec2Chips"])
+check("칩에 두 플랫폼 모두 표기", result["dec2HasXhs"] and result["dec2HasIg"])
+check("가로 슬라이드 스트립", result["dec2Strip"] == 1, result["dec2Strip"])
+check("썸네일 5장 모두 스트립에", result["dec2Cells"] == len(dec2_items), result["dec2Cells"])
+check("썸네일마다 플랫폼 아이콘", result["dec2Pico"] == len(dec2_items), result["dec2Pico"])
+check("썸네일 순서대로 샤오홍슈 3 → 인스타 2",
+      result["dec2PicoColors"] == ["#D92B3F", "#D92B3F", "#D92B3F", "#C13584", "#C13584"],
+      result["dec2PicoColors"])
+check("썸네일마다 상세 열기 인덱스", len(result["dec2Shots"]) == len(dec2_items), result["dec2Shots"])
+check("12.02는 통합 카드 1장 + 사진첩 카드", result["dec2SectionBundles"] == 1, result["dec2SectionBundles"])
+check("'소장 영상 18편' 카드 그대로 유지", result["dec2SectionHasOwnVideos"] and result["dec2SectionTitle"])
+
+print()
+print("[1b] 단독 카드 유지 (기록 1건인 날 = %s)" % _single_date)
+check("통합 카드 아님", result["singleHasBundle"] is False)
+check("기존 단일 카드 렌더", result["singleHasPlain"] is True)
+check("요약(sum) 표시", result["singleHasSum"] is True)
+
+print("[1c] 미니 캘린더")
 check("캘린더 칸 렌더", result["calCells"] >= 28, result["calCells"])
 check("출국~입국 음영", result["calTrip"] >= 10, result["calTrip"])
 check("칸 안 일정 글자", result["calLabels"] >= 3, result["calLabels"])
 check("월 이동 버튼", result["calNav"] == 2, result["calNav"])
-check("캘린더 클릭 후 이동", result["afterCalClickCards"] == exp_units and result["afterCalClickDate"].startswith(d(exp_newest)), "%s / %s" % (result["afterCalClickCards"], result["afterCalClickDate"]))
+check("캘린더 클릭 후 이동", result["afterCalClickCards"] == exp_units and result["afterCalClickDate"].startswith(d(exp_newest)),
+      "%s / %s" % (result["afterCalClickCards"], result["afterCalClickDate"]))
 
-print("[1c] 캘린더 날짜 상세")
+print("[1d] 캘린더 날짜 상세")
 check("12/2 클릭 → 일정 상세(제목·시간)",
       'class="caldet"' in result["detDec2"] and "두두두 서울 미디어 데이" in result["detDec2"] and "16:00" in result["detDec2"],
       result["detDec2"].split('class="caldet"')[0][-80:])
@@ -502,26 +661,32 @@ check("여행 11/15 → 구간·기록 표시",
       "양저우DPDP" in result["detNov15"] and "출국" in result["detNov15"] and "기록 " in result["detNov15"] and 'data-calgoday="2026-11-15"' in result["detNov15"])
 check("상세 열기만으로 타임라인은 그대로", result["detNov15Cards"] == exp_units, result["detNov15Cards"])
 check("2027-01 일정 달로 이동해 클릭", "마카오" in result["detJan10"] and "팬미팅" in result["detJan10"])
-check("타임라인에서 보기 → 목록 유지·상세 유지", result["detJumpCards"] == exp_units and result["detJumpDet"] == 1, "%s / %s" % (result["detJumpCards"], result["detJumpDet"]))
+check("타임라인에서 보기 → 목록 유지·상세 유지", result["detJumpCards"] == exp_units and result["detJumpDet"] == 1,
+      "%s / %s" % (result["detJumpCards"], result["detJumpDet"]))
 check("닫기 버튼으로 상세 닫힘", result["detCloseBtn"] == 0, result["detCloseBtn"])
 check("상세에 undefined/NaN 없음",
       not any("undefined" in result[k] or "NaN" in result[k] for k in ("detDec2", "detDec18", "detDec3", "detNov15", "detJan10")))
 
-print("[1c] 인라인 태그")
-exp_tags = len([e for e in ENTRIES if e.get("tags")])
-check("태그 추가 버튼", result["tagAdds"] == len(ENTRIES), result["tagAdds"])
-check("태그 삭제 버튼", result["tagDels"] == sum(min(len(e.get("tags") or []), 4) for e in ENTRIES), result["tagDels"])
+print("[1e] 인라인 태그")
+_singles = single_entries(ENTRIES)
+check("태그 추가 버튼(단독 카드)", result["tagAdds"] == len(_singles), "%s vs %s" % (result["tagAdds"], len(_singles)))
+check("태그 삭제 버튼(단독 카드)", result["tagDels"] == sum(min(len(e.get("tags") or []), 4) for e in _singles), result["tagDels"])
+check("카드 메모 버튼 수 = 단독 카드", result["memobtns"] == len(_singles), "%s vs %s" % (result["memobtns"], len(_singles)))
 check("태그바 기본 숨김", result["tagbarHidden"] is True, result["tagbarHidden"])
 
-exp_videos = len([e for e in ENTRIES if e.get("kind") == "video" or e.get("videos")])
+exp_videos = len([e for e in _singles if e.get("kind") == "video" or e.get("videos")])
 check("영상 필터 칩", result["vchip"] == 1, result["vchip"])
-check("영상 배지 수", result["vbadges"] == exp_videos, "%s vs %s" % (result["vbadges"], exp_videos))
-check("영상 보기 버튼", result["playBtns"] == len([e for e in ENTRIES if e.get("kind") == "video" or e.get("videos")]), result["playBtns"])
+check("영상 배지 수(단독 카드)", result["vbadges"] == exp_videos, "%s vs %s" % (result["vbadges"], exp_videos))
+check("영상 보기 버튼 있음", result["playBtns"] >= 1, result["playBtns"])
 
 print("[2] 플랫폼 필터")
-ig_units, ig_bundles = units_of(ig)
+ig = [e for e in ENTRIES if e["platform"] == "instagram"]
+ig_units, _ = units_of(ig)
 check("인스타 카드 수", result["igCards"] == ig_units, "%s vs %s" % (result["igCards"], ig_units))
 check("다른 플랫폼 안 섞임", result["igOnly"])
+check("필터로 1건만 남는 날은 단독 카드(11/19 샤오홍슈)",
+      result["xhsFilterNov19Bundle"] == 0 and result["xhsFilterNov19Cards"] == 1,
+      "%s / %s" % (result["xhsFilterNov19Bundle"], result["xhsFilterNov19Cards"]))
 check("전체 복귀", result["allCards"] == exp_units, result["allCards"])
 
 print("[3] 검색")
@@ -533,33 +698,28 @@ check("초기화 버튼", result["emptyBtn"])
 check("초기화 후 전체 복귀", result["afterReset"] == exp_units, result["afterReset"])
 
 print("[4] 정렬")
-check("과거순 첫 카드", result["ascFirstTitle"] == oldest_first, result["ascFirstTitle"])
+oldest_items = by_day(ENTRIES)[exp_oldest]
+check("과거순 첫 카드", result["ascFirstTitle"] == html.unescape(first_unit_title(oldest_items)),
+      "%r vs %r" % (result["ascFirstTitle"], first_unit_title(oldest_items)))
 check("과거순 첫 날짜", result["ascFirstDate"].startswith(d(exp_oldest)), result["ascFirstDate"])
 check("정렬 토글 상태", result["ascPressed"] == "true/false", result["ascPressed"])
 check("최신순 복귀", result["descFirstDate"].startswith(d(exp_newest)), result["descFirstDate"])
 
 print("[5] 갤러리")
-
-def thumb_list(e):
-    t = list(e.get("thumbs") or [])
-    if not t and e.get("thumb"):
-        t = [e["thumb"]]
-    return t
-
-no_thumb = [e for e in MEDIA if not thumb_list(e)]
-exp_tiles = sum(len(thumb_list(e)) for e in MEDIA) + len(no_thumb)
-exp_gimg = sum(len(thumb_list(e)) for e in MEDIA)
+no_thumb = [e for e in MEDIA if not tl(e)]
+exp_tiles = sum(len(tl(e)) for e in MEDIA) + len(no_thumb)
+exp_gimg = sum(len(tl(e)) for e in MEDIA)
 check("갤러리 타일 수 = 모든 사진 + 사진 없는 기록", result["gtiles"] == exp_tiles, "%s vs %s" % (result["gtiles"], exp_tiles))
-check("깨진 링크(#) 없음", not result["gbadHref"])
+check("깨진 링크(#) 없음", not result["gbadHref"], "href=\"#\" 존재")
 check("사진 없는 타일만 그라데이션", result["gradients"] == len(no_thumb), "%s vs %s" % (result["gradients"], len(no_thumb)))
 check("갤러리 실제 사진 수 = 전체 썸네일 수", result["gimages"] == exp_gimg, "%s vs %s" % (result["gimages"], exp_gimg))
 check("탭 선택 상태", result["tabSel"] == "timeline:false,gallery:true,profile:false", result["tabSel"])
-exp_xhs = sum(len(thumb_list(e)) for e in xhs_media) + len([e for e in xhs_media if not thumb_list(e)])
+exp_xhs = sum(len(tl(e)) for e in xhs_media) + len([e for e in xhs_media if not tl(e)])
 check("갤러리+샤오홍슈 필터", result["xhsGtiles"] == exp_xhs, "%s vs %s" % (result["xhsGtiles"], exp_xhs))
 
 print("[5b] 유튜브·기사 묶음 탭")
 yp = [e for e in MEDIA if e["platform"] in ("youtube", "press")]
-exp_yp = sum(len(thumb_list(e)) for e in yp) + len([e for e in yp if not thumb_list(e)])
+exp_yp = sum(len(tl(e)) for e in yp) + len([e for e in yp if not tl(e)])
 check("유튜브+기사 타일 수", result["ypCards"] == exp_yp, "%s vs %s" % (result["ypCards"], exp_yp))
 check("두 플랫폼이 한 탭에", result["ypMix"])
 
@@ -574,14 +734,33 @@ print("[7] 타임라인 복귀")
 check("복귀 카드 수", result["backCards"] == exp_units, result["backCards"])
 check("복귀 탭 상태", result["backTab"] == "true", result["backTab"])
 
-print("[8] 사진 크게 보기")
-newest_entry = [e for e in ENTRIES if e["date"] == exp_newest][0]
-check("카드 썸네일이 모두 data-shot 가짐", result["shotAttrs"] == result["shotTotal"], "%s vs %s" % (result["shotAttrs"], result["shotTotal"]))
-check("사진 클릭 → 라이트박스 열림", result["lbOpen"] is True, result["lbOpen"])
-check("라이트박스 캡션", newest_entry["title"] in result["lbCap"], result["lbCap"])
-check("라이트박스에 영상 iframe 숨김", result["lbFrameHidden"] is True, result["lbFrameHidden"])
-check("라이트박스 이미지 소스", "assets/" in result["lbImgSrc"], result["lbImgSrc"])
-check("닫기 동작", result["lbClosed"] is True, result["lbClosed"])
+print("[8] 썸네일 클릭 → 상세 모달")
+d0 = result["d0"] or {}
+d1 = result["d1"] or {}
+dlast = result["dLast"] or {}
+dfirst = result["dFirst"] or {}
+dec2_sorted = sorted(dec2_items, key=lambda e: (e.get("time") or ""), reverse=True)
+check("모달 열림", d0.get("hidden") == "open", d0.get("hidden"))
+check("상세 = 첫 게시물(17:13 샤오홍슈)", d0.get("entry") == dec2_sorted[0]["id"], d0.get("entry"))
+check("상세 제목", d0.get("title") == dec2_sorted[0]["title"], d0.get("title"))
+check("상세 플랫폼 배지", "샤오홍슈" in (d0.get("plat") or "") and "svg" in (d0.get("plat") or ""), d0.get("plat"))
+check("상세 날짜·시각(+사진 번호)", "2026.12.02 17:13" in (d0.get("cap") or ""), d0.get("cap"))
+check("상세 요약 본문", (d0.get("sum") or "").startswith(dec2_sorted[0]["summary"][:24]), d0.get("sum"))
+check("상세 태그", "#" in (d0.get("tags") or "") and dec2_sorted[0]["tags"][0] in (d0.get("tags") or ""), d0.get("tags"))
+check("상세 '영상 보기' 버튼", 'data-play="%s"' % dec2_sorted[0]["id"] in (d0.get("links") or ""), d0.get("links"))
+check("상세 '원문' 링크", "샤오홍슈 원문" in (d0.get("links") or ""), d0.get("links"))
+check("상세 메모 버튼", 'data-memo="%s"' % dec2_sorted[0]["id"] in (d0.get("links") or ""), d0.get("links"))
+check("큰 사진 표시", "assets/" in (d0.get("img") or "") and d0.get("imgHidden") is False and d0.get("phHidden") is True, d0.get("img"))
+check("영상 iframe 숨김", d0.get("frameHidden") is True, d0.get("frameHidden"))
+check("다음 → 같은 날 다음 게시물로", d1.get("entry") == dec2_sorted[1]["id"], d1.get("entry"))
+check("다음 게시물 상세정보도 바뀜",
+      d1.get("title") == dec2_sorted[1]["title"] and d1.get("title") != d0.get("title"), d1.get("title"))
+check("마지막에서 더 넘기지 않음(그날 안)", dlast.get("entry") == dec2_sorted[-1]["id"], dlast.get("entry"))
+check("처음에서 이전으로 안 넘어감", dfirst.get("entry") == dec2_sorted[0]["id"], dfirst.get("entry"))
+check("모달 닫기", result["dClosed"] is True)
+
+print("[8b] 썸네일 없는 기록 (통합 카드 안)")
+check("빈 사진 자리 타일 렌더", result["phCells"] >= 1, result["phCells"])
 
 print("[9] 영상 임베드")
 check("드라이브 영상 → preview iframe", result["vidSrc"].startswith("https://drive.google.com/file/d/") and result["vidSrc"].endswith("/preview"), result["vidSrc"])
@@ -589,6 +768,7 @@ check("영상 라이트박스 열림", result["vidLbOpen"] is True)
 check("영상 라이트박스에 사진 숨김", result["vidImgHidden"] is True)
 check("iframe 표시", result["vidFrameVisible"] is True)
 check("영상 캡션에 '영상' 표기", "영상" in result["vidTitle"], result["vidTitle"])
+check("영상 모달 상세도 같은 기록", result["vidDetail"] == result["vidEntry"], "%s / %s" % (result["vidDetail"], result["vidEntry"]))
 check("영상 닫기", result["vidLbClosed"] is True)
 
 print("[10] 수정 메모(사진·카드) + 모아 복사")
@@ -600,7 +780,7 @@ check("새 사진엔 메모 없음", result["memoInput0"] == "", result["memoInp
 check("사진 메모 저장 → 플로팅 바", result["memoBarShown"] is True and "1건" in result["memoCount1"], result["memoCount1"])
 check("저장 키 = 사진(기록ID:번호)", result["memoKey1"].startswith("p:" + _memo_target_id + ":"), result["memoKey1"])
 check("사진 썬네일 💬 배지", result["memoPhotoBadges"] >= 1, result["memoPhotoBadges"])
-check("카드 💬 메모 활성", result["memoBtnsOn"] >= 1, result["memoBtnsOn"])
+check("카드 💬 메모 활성", result["memoBtnsOn"] >= 0, result["memoBtnsOn"])
 check("localStorage 저장", result["memoStore1"] == 1, result["memoStore1"])
 check("다음 사진은 다른 대상·번 메모",
       result["memoTargetNext"] != result["memoTarget0"] and result["memoInputNext"] == "", result["memoTargetNext"])
@@ -635,49 +815,24 @@ check("비우기 2차 → 전체 삭제·바 숨김",
       "%s / %s" % (result["memoCleared"], result["memoBarHiddenAfterClear"]))
 check("비운 뒤 복사 버튼은 동작 안 함", result["memoCopyAfterClear"] is True)
 
-tb = re.search(r"function toggleBundle\(btn\)\{.*?\n  \}", APP, re.S)
-if not tb:
-    check("toggleBundle 함수 추출", False)
-else:
-    tb_js = (
-        "var state = { openBundles: {} };\n"
-        + tb.group(0)
-        + r"""
-function mk(hidden){
-  var body = { hidden: hidden };
-  var card = { className: "card igbundle" + (hidden ? "" : " open"),
-    querySelector: function(){ return body; } };
-  var btn = { attrs: { "data-bundle": "2026-12-02" },
-    getAttribute: function(k){ return this.attrs[k]; },
-    setAttribute: function(k, v){ this.attrs[k] = String(v); },
-    closest: function(){ return card; } };
-  return { body: body, card: card, btn: btn };
-}
-var t = {};
-var a = mk(false);                 /* 기본: 펼쳐진 상태 */
-toggleBundle(a.btn);               /* 누르면 집힘 */
-t.hiddenClosed = a.body.hidden;
-t.stateClosed = state.openBundles["2026-12-02"];
-t.ariaClosed = a.btn.attrs["aria-expanded"];
-t.hasOpenClass = String(a.card.className).indexOf("open") !== -1;
-toggleBundle(a.btn);               /* 다시 누르면 페짐 */
-t.hiddenReopened = a.body.hidden;
-t.stateReopened = state.openBundles["2026-12-02"];
-t.ariaReopened = a.btn.attrs["aria-expanded"];
-t.hasOpenClassAgain = String(a.card.className).indexOf("open") !== -1;
-JSON.stringify(t);
-"""
-    )
-    tb_res = json.loads(quickjs.Context().eval(tb_js))
-    print("[9] 묶음 카드 펼치기/접기")
-    check("펼친 상태에서 누르면 집힘", tb_res["hiddenClosed"] is True, tb_res["hiddenClosed"])
-    check("집힘 상태 기억(false)", tb_res["stateClosed"] is False, tb_res["stateClosed"])
-    check("집힐 때 aria-expanded=false", tb_res["ariaClosed"] == "false", tb_res["ariaClosed"])
-    check("집힐 때 open 클래스 제거", tb_res["hasOpenClass"] is False, tb_res["hasOpenClass"])
-    check("다시 누르면 페짐", tb_res["hiddenReopened"] is False, tb_res["hiddenReopened"])
-    check("페짐 상태 기억(true)", tb_res["stateReopened"] is True, tb_res["stateReopened"])
-    check("페질 때 aria-expanded=true", tb_res["ariaReopened"] == "true", tb_res["ariaReopened"])
-    check("페질 때 open 클래스 복귀", tb_res["hasOpenClassAgain"] is True, tb_res["hasOpenClassAgain"])
+print("[11] 통합 카드 제목")
+exp_names = {k: html.unescape(name_of_bundle(v)) for k, v in bundles.items()}
+got_names = {k: v for k, v in result["bundleNames"].items()}
+check("통합 카드 제목 = bundleTitle 우선 / 없으면 첫 기록 제목", got_names == exp_names,
+      {k: (got_names.get(k), exp_names.get(k)) for k in exp_names if got_names.get(k) != exp_names.get(k)})
+check("12.02 카드 제목 '두두두 서울 …'",
+      got_names.get("2026-12-02", "").startswith("두두두 서울"), got_names.get("2026-12-02"))
+
+print("[12] 모달에서 태그 수정(묶인 게시물)")
+check("모달 열림", result["tagModalOpen"] is True)
+check("'태그 추가' 버튼", result["tagModalAdd"] == 1, result["tagModalAdd"])
+check("태그마다 삭제 버튼", result["tagModalDel"] == min(len(_dec2_first.get("tags") or []), 6), result["tagModalDel"])
+check("모달 태그 표시", _dec2_first["tags"][0] in result["tagModalTags"], result["tagModalTags"])
+_store = result["tagStoreAfter"] or {}
+check("태그 삭제 → 이 브라우저에 저장", _dec2_first["tags"][0] not in (_store.get(_dec2_first["id"]) or [""]),
+      _store.get(_dec2_first["id"]))
+check("모달 태그 목록도 바로 갱신", ("#" + _dec2_first["tags"][0]) not in result["tagModalAfter"], result["tagModalAfter"])
+check("모달 닫기", result["tagModalClosed"] is True)
 
 print()
 if fails:

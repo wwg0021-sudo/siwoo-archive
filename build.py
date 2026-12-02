@@ -60,6 +60,8 @@ def load():
             fail("날짜 형식 오류(%s): %r" % (e["id"], e["date"]))
         if "bundleTitle" in e and (not isinstance(e["bundleTitle"], str) or not e["bundleTitle"].strip()):
             fail("bundleTitle 이 비었습니다: %s" % e["id"])
+        if "noCal" in e and not isinstance(e["noCal"], bool):
+            fail("noCal 은 true/false 만: %s" % e["id"])
         if e["platform"] not in pids:
             fail("알 수 없는 platform(%s): %s" % (e["id"], e["platform"]))
         if e.get("time") and not re.match(r"^\d{2}:\d{2}$", e["time"]):
@@ -81,6 +83,11 @@ def load():
             fail("schedule 날짜 형식 오류: %r" % s["date"])
         if s.get("endDate") and not DATE.match(s["endDate"]):
             fail("schedule endDate 형식 오류: %r" % s["endDate"])
+        if "calLabel" in s:
+            if not isinstance(s["calLabel"], str) or not s["calLabel"].strip():
+                fail("schedule calLabel 이 비었습니다: %r" % s.get("date"))
+            if len(s["calLabel"]) > 6:
+                fail("schedule calLabel 은 6자 이내(%s): %r" % (s["date"], s["calLabel"]))
 
     return data
 

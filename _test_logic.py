@@ -209,6 +209,7 @@ out.memobtns = count(view.innerHTML, 'class="memobtn');
 out.bundleCards = count(view.innerHTML, 'class="card daybundle');
 out.bundleToggles = count(view.innerHTML, 'data-bundle=');
 out.shotAttrs = count(view.innerHTML, '<div class="simg');
+out.pairBadges = count(view.innerHTML, '\u{1F465} \uCEE4\uD50C');
 out.shotWithIdx = 0;
 (function(){
   var re = /<div class="simg[^>]*>/g, mm;
@@ -557,7 +558,7 @@ out.ysCount = __registry["count"].innerHTML;
 out.ysInfo = __registry["info"].innerHTML;
 out.ysCards = countCards(view.innerHTML);
 out.ysFirstDate = (view.innerHTML.match(/<span class="d">([^<]*)</) || ["",""])[1].trim();
-out.ysImages = count(view.innerHTML, '<img src="assets/ys-');
+out.ysImages = count(view.innerHTML, '<img src="assets/');
 out.ysChips = count(__registry["chips"].innerHTML, 'data-platform=');
 out.ysCal = __registry["cal"].innerHTML;
 out.ysCalLabels = count(__registry["cal"].innerHTML, 'class="ev');
@@ -690,10 +691,14 @@ check("카드 제목 = '두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉'",
       result["dec2Title"] == "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉", result["dec2Title"])
 _dec2_times = sorted(e["time"] for e in dec2_items if e.get("time"))
 _exp_dec2_time = (_dec2_times[0] + "~" + _dec2_times[-1]) if len(_dec2_times) > 1 else _dec2_times[0]
+_dec2_miss = len([e for e in dec2_items if not e.get("time")])
+if _dec2_miss and _dec2_times:
+    _exp_dec2_time += " · 시각 미상 %d" % _dec2_miss
 _exp_dec2_chips = len({e["platform"] for e in dec2_items})
 _pcolor = {p["id"]: p["c"] for p in DATA["platforms"]}
 _dec2_rows = sorted(dec2_items, key=lambda e: (str(e["date"]) + " " + str(e.get("time") or "00:00")), reverse=True)
-_exp_dec2_colors = [_pcolor[e["platform"]] for e in _dec2_rows]
+_exp_dec2_colors = [_pcolor[e["platform"]] for e in _dec2_rows for _ in tl(e)]
+_exp_dec2_cells = sum(len(tl(e)) for e in dec2_items)
 check("건수 표기 '%d건'" % len(dec2_items), result["dec2Count"] == "%d건" % len(dec2_items), result["dec2Count"])
 check("시간대 요약 %s" % _exp_dec2_time, result["dec2Time"] == _exp_dec2_time, result["dec2Time"])
 check("플랫폼 칩 %d개" % _exp_dec2_chips, result["dec2Chips"] == _exp_dec2_chips, result["dec2Chips"])
@@ -704,13 +709,14 @@ if any(e["platform"] == "instagram" for e in dec2_items):
     _chip_ok = _chip_ok and result["dec2HasIg"]
 check("칩에 모든 플랫폼 표기", _chip_ok, "%s / %s" % (result["dec2HasXhs"], result["dec2HasIg"]))
 check("가로 슬라이드 스트립", result["dec2Strip"] == 1, result["dec2Strip"])
-check("썸네일 %d장 모두 스트립에" % len(dec2_items), result["dec2Cells"] == len(dec2_items), result["dec2Cells"])
-check("썸네일마다 플랫폼 아이콘", result["dec2Pico"] == len(dec2_items), result["dec2Pico"])
+check("썸네일 %d장 모두 스트립에" % _exp_dec2_cells, result["dec2Cells"] == _exp_dec2_cells, result["dec2Cells"])
+check("썸네일마다 플랫폼 아이콘", result["dec2Pico"] == _exp_dec2_cells, result["dec2Pico"])
 check("썸네일 순서대로(최신 시각 → 과거)",
       result["dec2PicoColors"] == _exp_dec2_colors,
       result["dec2PicoColors"])
-check("썸네일마다 상세 열기 인덱스", len(result["dec2Shots"]) == len(dec2_items), result["dec2Shots"])
+check("썸네일마다 상세 열기 인덱스", len(result["dec2Shots"]) == _exp_dec2_cells, result["dec2Shots"])
 check("12.02는 통합 카드 1장 + 사진첩 카드", result["dec2SectionBundles"] == 1, result["dec2SectionBundles"])
+check("11.21 카드에 👥 커플 배지", result["pairBadges"] >= 21, result["pairBadges"])
 check("'소장 영상 18편' 카드 그대로 유지", result["dec2SectionHasOwnVideos"] and result["dec2SectionTitle"])
 
 print()

@@ -392,7 +392,7 @@ if (dec2shots.length){
   out.d0 = lbInfo();
   __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
   out.d1 = lbInfo();
-  for (var q = 0; q < 8; q++) __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+  for (var q = 0; q < dec2shots.length + 2; q++) __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
   out.dLast = lbInfo();
   clickShot(Number(dec2shots[0]));
   for (var q2 = 0; q2 < 5; q2++) __registry["lbprev"]._h["click"]({ stopPropagation: function(){} });

@@ -142,6 +142,41 @@ __registry["cal"]._h["click"]({ target: { closest: function(sel){ return sel ===
 out.calTrip = count(__registry["cal"].innerHTML, 'calcell trip');
 out.calLabels = count(__registry["cal"].innerHTML, 'class="ev"');
 
+/* 3c. 캘린더 날짜 클릭 → 날짜 상세(일정·여행·기록) */
+function calNav(n){
+  __registry["cal"]._h["click"]({ target: { closest: function(sel){ return sel === "[data-calnav]" ? { getAttribute: function(){ return String(n); } } : null; } } });
+}
+function calCell(ds){
+  __registry["cal"]._h["click"]({ target: { closest: function(sel){ return sel === "[data-caldate]" ? { getAttribute: function(){ return ds; } } : null; } } });
+}
+function calBtn(sel){
+  __registry["cal"]._h["click"]({ target: { closest: function(s){ return s === sel ? { getAttribute: function(){ return "1"; } } : null; } } });
+}
+calNav(1);                       /* 12월로 복귀 */
+calCell("2026-12-02");
+out.detDec2 = __registry["cal"].innerHTML;
+out.detSelPressed = count(__registry["cal"].innerHTML, 'aria-pressed="true"');
+out.detViewCards = countCards(view.innerHTML);
+calCell("2026-12-02");            /* 같은 날짜 다시 → 닫힘 */
+out.detClosed = count(__registry["cal"].innerHTML, 'class="caldet"');
+calCell("2026-12-18");            /* 미래 일정, 기록 없음 */
+out.detDec18 = __registry["cal"].innerHTML;
+calCell("2026-12-03");            /* 기간 일정 두 건 */
+out.detDec3 = __registry["cal"].innerHTML;
+calCell("2026-12-25");            /* 아무 일정도 없는 날 */
+out.detEmptyDay = __registry["cal"].innerHTML;
+calCell("2026-11-15");            /* 여행 구간 + 기록 있는 날 */
+out.detNov15 = __registry["cal"].innerHTML;
+out.detNov15Cards = countCards(view.innerHTML);
+calNav(1);                        /* 1월(투어 일정)까지 이동 */
+calCell("2027-01-10");
+out.detJan10 = __registry["cal"].innerHTML;
+calBtn("[data-calgoday]");        /* 타임라인으로 이동 */
+out.detJumpDet = count(__registry["cal"].innerHTML, 'class="caldet"');
+out.detJumpCards = countCards(view.innerHTML);
+calBtn("[data-calclose]");        /* 닫기 버튼 */
+out.detCloseBtn = count(__registry["cal"].innerHTML, 'class="caldet"');
+
 /* 4. 정렬 */
 __registry["sort-asc"]._h["click"]();
 out.ascFirstTitle = (view.innerHTML.match(/<h3>([^<]*)<\/h3>/) || ["",""])[1];
@@ -300,6 +335,27 @@ check("출국~입국 음영", result["calTrip"] >= 10, result["calTrip"])
 check("칸 안 일정 글자", result["calLabels"] >= 3, result["calLabels"])
 check("월 이동 버튼", result["calNav"] == 2, result["calNav"])
 check("캘린더 클릭 후 이동", result["afterCalClickCards"] == exp_units and result["afterCalClickDate"].startswith(d(exp_newest)), "%s / %s" % (result["afterCalClickCards"], result["afterCalClickDate"]))
+
+print("[1c] 캘린더 날짜 상세")
+check("12/2 클릭 → 일정 상세(제목·시간)",
+      'class="caldet"' in result["detDec2"] and "두두두 서울 미디어 데이" in result["detDec2"] and "16:00" in result["detDec2"],
+      result["detDec2"].split('class="caldet"')[0][-80:])
+check("선택한 날짜 칸만 강조", result["detSelPressed"] == 1, result["detSelPressed"])
+check("상세를 열어도 타임라인 목록 유지", result["detViewCards"] == exp_units, result["detViewCards"])
+check("같은 날짜 다시 클릭 → 상세 닫힘", result["detClosed"] == 0, result["detClosed"])
+check("미래 일정 12/18 → 일정 표시",
+      "훠궈 식사 이벤트" in result["detDec18"] and "17:00" in result["detDec18"] and "타임라인 기록이 아직 없어요" in result["detDec18"])
+check("기간 일정 12/3 → 사진전·쇼룸 두 건 + 기간 표기",
+      "사진전" in result["detDec3"] and "쇼룸" in result["detDec3"] and "12.03~12.06" in result["detDec3"])
+check("일정 없는 날 → 안내 문구", "등록된 일정이 없어요" in result["detEmptyDay"])
+check("여행 11/15 → 구간·기록 표시",
+      "양저우DPDP" in result["detNov15"] and "출국" in result["detNov15"] and "기록 " in result["detNov15"] and 'data-calgoday="2026-11-15"' in result["detNov15"])
+check("상세 열기만으로 타임라인은 그대로", result["detNov15Cards"] == exp_units, result["detNov15Cards"])
+check("2027-01 일정 달로 이동해 클릭", "마카오" in result["detJan10"] and "팬미팅" in result["detJan10"])
+check("타임라인에서 보기 → 목록 유지·상세 유지", result["detJumpCards"] == exp_units and result["detJumpDet"] == 1, "%s / %s" % (result["detJumpCards"], result["detJumpDet"]))
+check("닫기 버튼으로 상세 닫힘", result["detCloseBtn"] == 0, result["detCloseBtn"])
+check("상세에 undefined/NaN 없음",
+      not any("undefined" in result[k] or "NaN" in result[k] for k in ("detDec2", "detDec18", "detDec3", "detNov15", "detJan10")))
 
 print("[1c] 인라인 태그")
 exp_tags = len([e for e in ENTRIES if e.get("tags")])

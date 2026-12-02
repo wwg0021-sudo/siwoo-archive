@@ -195,6 +195,23 @@ out.lbImgSrc = String(__registry["lbimg"].src || "");
 __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
 out.lbClosed = __registry["lb"].hidden === true;
 
+/* 9. 영상 임베드 */
+var _fb = JSON.parse(__registry["boot-fallback"].textContent);
+var _drv = _fb.entries.filter(function(e){ return e.embed && /drive\.google\.com/.test(e.embed); })[0];
+function __closestPlay(sel){
+  if (sel === "[data-play]") return { getAttribute: function(){ return _drv.id; } };
+  return null;
+}
+__registry["view"]._h["click"]({ target: { closest: __closestPlay } });
+out.vidSrc = String(__registry["lbvid"].attrs["src"] || "");
+out.vidFrameVisible = __registry["lbvid"].hidden === false;
+out.vidImgHidden = __registry["lbimg"].hidden === true;
+out.vidLbOpen = __registry["lb"].hidden === false;
+out.vidTitle = String(__registry["lbcap"].textContent || "");
+out.vidEntry = _drv.id;
+__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+out.vidLbClosed = __registry["lb"].hidden === true;
+
 JSON.stringify(out);
 """
 
@@ -359,6 +376,14 @@ check("라이트박스 캡션", newest_entry["title"] in result["lbCap"], result
 check("라이트박스에 영상 iframe 숨김", result["lbFrameHidden"] is True, result["lbFrameHidden"])
 check("라이트박스 이미지 소스", "assets/" in result["lbImgSrc"], result["lbImgSrc"])
 check("닫기 동작", result["lbClosed"] is True, result["lbClosed"])
+
+print("[9] 영상 임베드")
+check("드라이브 영상 → preview iframe", result["vidSrc"].startswith("https://drive.google.com/file/d/") and result["vidSrc"].endswith("/preview"), result["vidSrc"])
+check("영상 라이트박스 열림", result["vidLbOpen"] is True)
+check("영상 라이트박스에 사진 숨김", result["vidImgHidden"] is True)
+check("iframe 표시", result["vidFrameVisible"] is True)
+check("영상 캡션에 '영상' 표기", "영상" in result["vidTitle"], result["vidTitle"])
+check("영상 닫기", result["vidLbClosed"] is True)
 
 print()
 if fails:

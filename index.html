@@ -941,17 +941,41 @@
     lb.hidden = false;
     if (document.body) document.body.className = String(document.body.className || "") + " lb-open";
   }
+  function embedUrlOf(e){
+    if (!e) return "";
+    var v = firstVideo(e);
+    var raw = e.embed || (v && v.embed) || "";
+    if (!raw){
+      var src = e.videoUrl || (v && v.videoUrl) || "";
+      raw = src;
+    }
+    if (!raw) return "";
+    var u = safeUrl(raw);
+    if (u === "#") return "";
+    var m = /(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/.exec(u);
+    if (m) return "https://www.youtube.com/embed/" + m[1];
+    m = /drive\.google\.com\/file\/d\/([\w-]+)\//.exec(u);
+    if (m) return "https://drive.google.com/file/d/" + m[1] + "/preview";
+    return u;
+  }
   function openVideo(e){
     if (!e) return;
     var lb = $("lb");
     var frame = $("lbvid");
     var img = $("lbimg");
     if (!lb || !frame) return;
-    var url = videoOpenUrl(e);
+    var url = embedUrlOf(e);
+    if (!url || /instagram\.com|xiaohongshu|rednote|x\.com\/|twitter\.com/i.test(url)){
+      // 임베드가 막히는 사이트(인스타·X·샤오홍슈 등)는 새 창으로 연다
+      var open = videoOpenUrl(e);
+      if (open && open !== "#" && typeof window !== "undefined" && window.open) window.open(open, "_blank", "noopener");
+      return;
+    }
     state.lb = null;
     if (img) { img.hidden = true; img.removeAttribute("src"); }
     frame.hidden = false;
     frame.setAttribute("src", url);
+    frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
     $("lbcap").textContent = e.title + " · " + String(e.date).replace(/-/g, ".") + " · 영상";
     lb.hidden = false;
     if (document.body) document.body.className = String(document.body.className || "") + " lb-open";

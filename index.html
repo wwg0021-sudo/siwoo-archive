@@ -1907,7 +1907,7 @@
     sched.forEach(function(s){
       var multi = s.endDate && s.endDate !== s.date;
       var note = (s.tag ? '<span class="cdtag">' + esc(s.tag) + '</span>' : '') +
-        (multi ? '<b class="cdrange">' + esc(shortDate(s.date)) + '~' + esc(shortDate(s.endDate)) + '</b>' : '') +
+        (multi ? '<b class="cdrange">' + esc(shortDate(s.date)) + '~' + esc(shortDate(s.endDate)) + '</b> ' : '') +
         esc(s.note || "");
       rows.push('<div class="cdev"><span class="cdtime">' + (s.time ? esc(s.time) : "종일") + '</span><span class="cdbody">' +
         '<span class="cdtitle">' + esc(s.title) + '</span>' +

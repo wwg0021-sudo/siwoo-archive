@@ -504,6 +504,10 @@
     display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;transition:.16s}
   .igbundle.open .bchev{transform:rotate(180deg)}
   .igbundle.open .bpeek{display:none}
+  /* 기본은 펼침 — 열려 있으면 '다른 N건 더' 대신 'N건 모두 펼침 · 접기' */
+  .igbundle .ball{display:none}
+  .igbundle.open .bmore{display:none}
+  .igbundle.open .ball{display:inline}
   .bpeek{display:flex;gap:4px;margin-top:6px}
   .bpeek span{width:46px;height:46px;border-radius:8px;overflow:hidden;background:var(--lilac-soft);flex:none}
   .bpeek img{width:100%;height:100%;object-fit:cover;display:block}
@@ -897,7 +901,8 @@
     var times = items.map(function(e){ return e.time; }).filter(Boolean);
     var photos = items.reduce(function(n, e){ return n + thumbsOf(e).length; }, 0);
     var memos = items.reduce(function(n, e){ return n + memoCountFor(e); }, 0);
-    var isOpen = !!(state.openBundles && state.openBundles[key]);
+    /* 기본 상태는 펼침 — 접은 묶음만 state.openBundles[key] = false 로 기억한다 */
+    var isOpen = !(state.openBundles && state.openBundles[key] === false);
     var peek = thumbsOf(first).slice(0, 3).map(function(src){
       return '<span><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>';
     }).join("");
@@ -909,9 +914,11 @@
         (memos ? '<span class="bbadge">💬 ' + memos + '</span>' : '') +
       '</div>';
     var toggle =
-      '<button type="button" class="bopen" data-bundle="' + esc(key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(first.title) + ' \uBAA9\uB85D \uD3BC\uCE58\uAE30">' +
+      '<button type="button" class="bopen" data-bundle="' + esc(key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(first.title) + ' 묶음 펼치기·접기">' +
         '<span class="bt"><h3>' + esc(first.title) + '</h3>' +
-          '<span class="btimes">' + (times.length ? esc(times.join(' \u00B7 ')) + ' \u00B7 ' : '') + '\uB2E4\uB978 ' + (items.length - 1) + '\uAC74 \uB354</span>' +
+          '<span class="btimes">' + (times.length ? esc(times.join(' · ')) + ' · ' : '') +
+            '<span class="bmore">다른 ' + (items.length - 1) + '건 더</span>' +
+            '<span class="ball">' + items.length + '건 모두 펼침 · 접기</span></span>' +
           (peek ? '<span class="bpeek" aria-hidden="true">' + peek + '</span>' : '') + '</span>' +
         '<span class="bchev" aria-hidden="true">\u25BE</span>' +
       '</button>';
@@ -1122,8 +1129,7 @@
     var willOpen = !!body.hidden;
     body.hidden = !willOpen;
     state.openBundles = state.openBundles || {};
-    if (willOpen) state.openBundles[key] = true;
-    else delete state.openBundles[key];
+    state.openBundles[key] = willOpen;
     var cls = String(card.className || "");
     if (willOpen) { if (cls.indexOf("open") === -1) card.className = cls + " open"; }
     else card.className = cls.replace(/\s*open\b/, "");

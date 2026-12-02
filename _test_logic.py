@@ -26,6 +26,12 @@ if "</script" in APP.lower():
 
 fallback = json.dumps(DATA, ensure_ascii=False, separators=(",", ":"))
 
+_igday_pre = {}
+for _e in ENTRIES:
+    if _e["platform"] == "instagram":
+        _igday_pre.setdefault(_e["date"], []).append(_e)
+_newest_bundle_pre = max((k for k, v in _igday_pre.items() if len(v) > 1), default="")
+
 harness = r"""
 var __registry = {};
 function El(id){
@@ -117,6 +123,10 @@ out.playBtns = count(view.innerHTML, 'data-play=');
 out.bundleCards = count(view.innerHTML, 'class="card igbundle');
 out.subCards = count(view.innerHTML, 'class="card sub"');
 out.bundleToggles = count(view.innerHTML, 'data-bundle=');
+out.bundleOpen = count(view.innerHTML, 'class="card igbundle open"');
+out.bundleClosed = count(view.innerHTML, 'bundle-body" hidden');
+out.bundleBody = count(view.innerHTML, 'class="bundle-body"');
+out.bundleBall = count(view.innerHTML, 'class="ball"');
 out.shotAttrs = count(view.innerHTML, '<div class="simg" data-shot=');
 out.shotTotal = count(view.innerHTML, '<div class="simg"');
 
@@ -318,8 +328,21 @@ out.memoCountAfterClear = String(__registry["memocount"].textContent || "");
 __registry["memocopy"]._h["click"]({});
 out.memoCopyAfterClear = __registry["copybox"].hidden === true;
 
+/* 9. 최신 묶음 카드가 기본으로 펼쳐진채 렌더되는지 */
+(function(){
+  var nb = __NB__;
+  out.newestBundle = nb;
+  if (!nb) { out.newestBundleOpen = false; out.newestBundleSubs = 0; return; }
+  var tag = 'data-bundlecard="' + nb + '"';
+  var i = view.innerHTML.indexOf(tag);
+  var j = view.innerHTML.indexOf('data-bundlecard="', i + tag.length);
+  var seg = i === -1 ? "" : view.innerHTML.slice(i, j === -1 ? undefined : j);
+  out.newestBundleOpen = count(seg, 'class="card igbundle open"') === 1 && seg.indexOf('bundle-body" hidden') === -1;
+  out.newestBundleSubs = count(seg, 'class="card sub"');
+})();
+
 JSON.stringify(out);
-"""
+""".replace("__NB__", json.dumps(_newest_bundle_pre))
 
 ctx = quickjs.Context()
 result = json.loads(ctx.eval(harness))
@@ -369,7 +392,20 @@ def units_of(rows):
 exp_units, exp_bundles = units_of(ENTRIES)
 check("카드 수 == 기록 수(인스타 날짜별 묶음)", result["cards"] == exp_units, "%s vs %s" % (result["cards"], exp_units))
 check("묶음 카드 수", result["bundleCards"] == exp_bundles, "%s vs %s" % (result["bundleCards"], exp_bundles))
+check("묶음 카드 기본 펼침(open)", result["bundleOpen"] == exp_bundles, "%s vs %s" % (result["bundleOpen"], exp_bundles))
+check("처음 화면에 접힌 묶음 없음", result["bundleClosed"] == 0, result["bundleClosed"])
+check("묶음 본문 전부 펼친 채 렌더", result["bundleBody"] == exp_bundles, "%s vs %s" % (result["bundleBody"], exp_bundles))
+check("'모두 펼침·접기' 안내 문구", result["bundleBall"] == exp_bundles, "%s vs %s" % (result["bundleBall"], exp_bundles))
 check("묶음 안 게시물 전부 렌더", result["subCards"] == sum(1 for d, items in {d: [e for e in ENTRIES if e["date"] == d] for d in {e["date"] for e in ENTRIES}}.items() if len([e for e in items if e["platform"] == "instagram"]) > 1 for e in [i for i in items if i["platform"] == "instagram"]), result["subCards"])
+_seg_byday = {}
+for _e in ENTRIES:
+    if _e["platform"] == "instagram":
+        _seg_byday.setdefault(_e["date"], []).append(_e)
+_newest_bundle = max((k for k, v in _seg_byday.items() if len(v) > 1), default=None)
+check("최신 묶음날 = %s" % _newest_bundle, result["newestBundle"] == _newest_bundle, result["newestBundle"])
+check("최신 묶음(%s) 처음부터 펼침" % _newest_bundle, result["newestBundleOpen"] is True)
+check("최신 묶음 게시물 %d건 모두 보임" % len(_seg_byday.get(_newest_bundle, [])),
+      result["newestBundleSubs"] == len(_seg_byday.get(_newest_bundle, [])), result["newestBundleSubs"])
 check("날짜 그룹 수", result["days"] == len({e["date"] for e in ENTRIES}), result["days"])
 def _tl(e):
     t = list(e.get("thumbs") or [])
@@ -555,6 +591,50 @@ check("비우기 2차 → 전체 삭제·바 숨김",
       result["memoCleared"] == 0 and result["memoBarHiddenAfterClear"] is True,
       "%s / %s" % (result["memoCleared"], result["memoBarHiddenAfterClear"]))
 check("비운 뒤 복사 버튼은 동작 안 함", result["memoCopyAfterClear"] is True)
+
+tb = re.search(r"function toggleBundle\(btn\)\{.*?\n  \}", APP, re.S)
+if not tb:
+    check("toggleBundle 함수 추출", False)
+else:
+    tb_js = (
+        "var state = { openBundles: {} };\n"
+        + tb.group(0)
+        + r"""
+function mk(hidden){
+  var body = { hidden: hidden };
+  var card = { className: "card igbundle" + (hidden ? "" : " open"),
+    querySelector: function(){ return body; } };
+  var btn = { attrs: { "data-bundle": "2026-12-02" },
+    getAttribute: function(k){ return this.attrs[k]; },
+    setAttribute: function(k, v){ this.attrs[k] = String(v); },
+    closest: function(){ return card; } };
+  return { body: body, card: card, btn: btn };
+}
+var t = {};
+var a = mk(false);                 /* 기본: 펼쳐진 상태 */
+toggleBundle(a.btn);               /* 누르면 집힘 */
+t.hiddenClosed = a.body.hidden;
+t.stateClosed = state.openBundles["2026-12-02"];
+t.ariaClosed = a.btn.attrs["aria-expanded"];
+t.hasOpenClass = String(a.card.className).indexOf("open") !== -1;
+toggleBundle(a.btn);               /* 다시 누르면 페짐 */
+t.hiddenReopened = a.body.hidden;
+t.stateReopened = state.openBundles["2026-12-02"];
+t.ariaReopened = a.btn.attrs["aria-expanded"];
+t.hasOpenClassAgain = String(a.card.className).indexOf("open") !== -1;
+JSON.stringify(t);
+"""
+    )
+    tb_res = json.loads(quickjs.Context().eval(tb_js))
+    print("[9] 묶음 카드 펼치기/접기")
+    check("펼친 상태에서 누르면 집힘", tb_res["hiddenClosed"] is True, tb_res["hiddenClosed"])
+    check("집힘 상태 기억(false)", tb_res["stateClosed"] is False, tb_res["stateClosed"])
+    check("집힐 때 aria-expanded=false", tb_res["ariaClosed"] == "false", tb_res["ariaClosed"])
+    check("집힐 때 open 클래스 제거", tb_res["hasOpenClass"] is False, tb_res["hasOpenClass"])
+    check("다시 누르면 페짐", tb_res["hiddenReopened"] is False, tb_res["hiddenReopened"])
+    check("페짐 상태 기억(true)", tb_res["stateReopened"] is True, tb_res["stateReopened"])
+    check("페질 때 aria-expanded=true", tb_res["ariaReopened"] == "true", tb_res["ariaReopened"])
+    check("페질 때 open 클래스 복귀", tb_res["hasOpenClassAgain"] is True, tb_res["hasOpenClassAgain"])
 
 print()
 if fails:

@@ -185,7 +185,8 @@ out.picos = count(view.innerHTML, 'class="pico"');
 out.phCells = count(view.innerHTML, 'class="simg ph first"');
 out.calCells = count(__registry["cal"].innerHTML, 'class="calcell');
 out.calTrip = count(__registry["cal"].innerHTML, 'calcell trip');
-out.calLabels = count(__registry["cal"].innerHTML, 'class="ev"');
+out.calLabels = count(__registry["cal"].innerHTML, 'class="ev');
+out.calAll = __registry["cal"].innerHTML;
 out.calNav = count(__registry["cal"].innerHTML, 'data-calnav');
 out.tagAdds = count(view.innerHTML, 'data-tagadd=');
 out.tagDels = count(view.innerHTML, 'data-tagdel=');
@@ -289,7 +290,7 @@ out.afterCalClickCards = countCards(view.innerHTML);
 out.afterCalClickDate = (view.innerHTML.match(/<span class="d">([^<]*)</) || ["",""])[1].trim();
 __registry["cal"]._h["click"]({ target: { closest: function(sel){ return sel === "[data-calnav]" ? { getAttribute: function(){ return "-1"; } } : null; } } });
 out.calTrip = count(__registry["cal"].innerHTML, 'calcell trip');
-out.calLabels = count(__registry["cal"].innerHTML, 'class="ev"');
+out.calLabels = count(__registry["cal"].innerHTML, 'class="ev');
 
 /* 3c. 캘린더 날짜 클릭 → 날짜 상세(일정·여행·기록) */
 function calNav(n){
@@ -642,6 +643,26 @@ check("캘린더 칸 렌더", result["calCells"] >= 28, result["calCells"])
 check("출국~입국 음영", result["calTrip"] >= 10, result["calTrip"])
 check("칸 안 일정 글자", result["calLabels"] >= 3, result["calLabels"])
 check("월 이동 버튼", result["calNav"] == 2, result["calNav"])
+
+
+def cal_cell_label(ds):
+    m = re.search(r'data-caldate="%s"[^>]*>(.*?)</button>' % ds, result["calAll"], re.S)
+    if not m:
+        return None
+    lab = re.search(r'<span class="ev[^"]*">([^<]*)</span>', m.group(1))
+    return html.unescape(lab.group(1)) if lab else ""
+
+
+for _ds, _want in (("2026-12-01", "쇼룸"), ("2026-12-08", "홍콩팬미예매"),
+                   ("2026-12-09", "포토액자발표"), ("2026-12-15", "투표마감"),
+                   ("2026-12-18", "훠궈식사"), ("2026-12-26", "홍콩팬미")):
+    check("12월 %s일 칸 라벨 = %s" % (_ds[-2:].lstrip("0"), _want),
+          cal_cell_label(_ds) == _want, cal_cell_label(_ds))
+check("12/1에 '팬미' 표시 없음", "팬미" not in (cal_cell_label("2026-12-01") or ""), cal_cell_label("2026-12-01"))
+check("일정마다 달력 라벨(calLabel)", all(s.get("calLabel") for s in DATA["schedule"]),
+      [s["date"] for s in DATA["schedule"] if not s.get("calLabel")])
+check("달력 라벨은 6자 이내", all(len(s.get("calLabel") or "") <= 6 for s in DATA["schedule"]),
+      [s["calLabel"] for s in DATA["schedule"] if len(s.get("calLabel") or "") > 6])
 check("캘린더 클릭 후 이동", result["afterCalClickCards"] == exp_units and result["afterCalClickDate"].startswith(d(exp_newest)),
       "%s / %s" % (result["afterCalClickCards"], result["afterCalClickDate"]))
 

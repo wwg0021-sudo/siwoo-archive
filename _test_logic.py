@@ -68,6 +68,13 @@ var fetch = function(){
 __registry["boot-fallback"] = new El("boot-fallback");
 __registry["boot-fallback"].textContent = FALLBACK;
 
+var __ls = {};
+var localStorage = {
+  getItem: function(k){ return Object.prototype.hasOwnProperty.call(__ls, k) ? __ls[k] : null; },
+  setItem: function(k, v){ __ls[k] = String(v); },
+  removeItem: function(k){ delete __ls[k]; }
+};
+
 function countCards(html){
   return count(html, '<article class="card"') + count(html, 'class="card igbundle');
 }
@@ -246,6 +253,70 @@ out.vidTitle = String(__registry["lbcap"].textContent || "");
 out.vidEntry = _drv.id;
 __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
 out.vidLbClosed = __registry["lb"].hidden === true;
+
+/* 10. 수정 메모(사진·카드) + 모아 복사 */
+function __shot0(sel){ return sel === "[data-shot]" ? { getAttribute: function(){ return "0"; } } : null; }
+function __memoStore(){ return JSON.parse(__ls["siwoo:memos"] || "{}"); }
+__registry["view"]._h["click"]({ target: { closest: __shot0 } });
+out.memoPanelOpen = __registry["lbmemo"].hidden === false;
+out.memoTarget0 = String(__registry["lbmtarget"].textContent || "");
+out.memoInput0 = String(__registry["lbmtext"].value || "");
+__registry["lbmtext"].value = "10/19 MLB로 이동";
+__registry["lbmsave"]._h["click"]({ stopPropagation: function(){} });
+out.memoBarShown = __registry["memobar"].hidden === false;
+out.memoCount1 = String(__registry["memocount"].textContent || "");
+out.memoPhotoBadges = count(view.innerHTML, 'class="pmemo"');
+out.memoBtnsOn = count(view.innerHTML, 'class="memobtn on"');
+out.memoStore1 = Object.keys(__memoStore()).length;
+out.memoKey1 = Object.keys(__memoStore())[0] || "";
+__registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+out.memoTargetNext = String(__registry["lbmtarget"].textContent || "");
+out.memoInputNext = String(__registry["lbmtext"].value || "");
+__registry["lbmtext"].value = "삭제";
+__registry["lbmsave"]._h["click"]({ stopPropagation: function(){} });
+__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+out.memoPanelClosed = __registry["lbmemo"].hidden === true;
+out.memoStore2 = Object.keys(__memoStore()).length;
+
+var firstId = (view.innerHTML.match(/data-entry="([^"]+)"/) || ["", ""])[1];
+function __memoBtn(sel){ return sel === "[data-memo]" ? { getAttribute: function(){ return firstId; } } : null; }
+__registry["view"]._h["click"]({ target: { closest: __memoBtn } });
+out.memoModalOpen = __registry["memobox"].hidden === false;
+out.memoModalTitle = String(__registry["memotitle"].textContent || "");
+__registry["memotext"].value = "날짜 2026-09-24";
+__registry["memosave"]._h["click"]({});
+out.memoModalClosed = __registry["memobox"].hidden === true;
+out.memoStore3 = Object.keys(__memoStore()).length;
+out.memoFirstId = firstId;
+
+__registry["memocopy"]._h["click"]({});
+out.memoCopyShown = __registry["copybox"].hidden === false;
+out.memoCopyText = String(__registry["copytext"].value || "");
+out.memoCopyLines = out.memoCopyText.split("\n").filter(function(x){ return x.indexOf("- [") === 0; }).length;
+__registry["copyclose"]._h["click"]({});
+out.memoCopyClosed = __registry["copybox"].hidden === true;
+
+/* 사진 메모 수정·삭제 */
+__registry["view"]._h["click"]({ target: { closest: __shot0 } });
+out.memoReopenInput = String(__registry["lbmtext"].value || "");
+__registry["lbmtext"].value = "10/19 MLB로 이동 (확인)";
+__registry["lbmsave"]._h["click"]({ stopPropagation: function(){} });
+out.memoStoreEdit = Object.keys(__memoStore()).length;
+out.memoEditedText = String(__memoStore()[out.memoKey1] && __memoStore()[out.memoKey1].text || "");
+__registry["lbmdel"]._h["click"]({ stopPropagation: function(){} });
+out.memoAfterDel = Object.keys(__memoStore()).length;
+out.memoBadgeAfterDel = count(view.innerHTML, 'class="pmemo"');
+__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+
+/* 전체 비우기(2단계) */
+__registry["memoclear"]._h["click"]({});
+out.memoClearArmed = String(__registry["memoclear"].textContent || "");
+__registry["memoclear"]._h["click"]({});
+out.memoCleared = Object.keys(__memoStore()).length;
+out.memoBarHiddenAfterClear = __registry["memobar"].hidden === true;
+out.memoCountAfterClear = String(__registry["memocount"].textContent || "");
+__registry["memocopy"]._h["click"]({});
+out.memoCopyAfterClear = __registry["copybox"].hidden === true;
 
 JSON.stringify(out);
 """
@@ -440,6 +511,50 @@ check("영상 라이트박스에 사진 숨김", result["vidImgHidden"] is True)
 check("iframe 표시", result["vidFrameVisible"] is True)
 check("영상 캡션에 '영상' 표기", "영상" in result["vidTitle"], result["vidTitle"])
 check("영상 닫기", result["vidLbClosed"] is True)
+
+print("[10] 수정 메모(사진·카드) + 모아 복사")
+check("라이트박스에 사진 메모 입력란", result["memoPanelOpen"] is True)
+_memo_target_id = result["memoTarget0"].split(" · ")[0]
+check("메모 대상 = 기록ID·날짜·파일명",
+      bool(_memo_target_id) and "2026." in result["memoTarget0"] and ".jpg" in result["memoTarget0"], result["memoTarget0"])
+check("새 사진엔 메모 없음", result["memoInput0"] == "", result["memoInput0"])
+check("사진 메모 저장 → 플로팅 바", result["memoBarShown"] is True and "1건" in result["memoCount1"], result["memoCount1"])
+check("저장 키 = 사진(기록ID:번호)", result["memoKey1"].startswith("p:" + _memo_target_id + ":"), result["memoKey1"])
+check("사진 썬네일 💬 배지", result["memoPhotoBadges"] >= 1, result["memoPhotoBadges"])
+check("카드 💬 메모 활성", result["memoBtnsOn"] >= 1, result["memoBtnsOn"])
+check("localStorage 저장", result["memoStore1"] == 1, result["memoStore1"])
+check("다음 사진은 다른 대상·번 메모",
+      result["memoTargetNext"] != result["memoTarget0"] and result["memoInputNext"] == "", result["memoTargetNext"])
+check("두 번째 사진 메모 저장", result["memoStore2"] == 2, result["memoStore2"])
+check("라이트박스 닫으면 메모 패널도 닫힘", result["memoPanelClosed"] is True)
+check("카드 💬 메모 모달 열림", result["memoModalOpen"] is True and "2026" in result["memoModalTitle"], result["memoModalTitle"])
+check("카드 메모 저장·모달 닫힘",
+      result["memoModalClosed"] is True and result["memoStore3"] == 3,
+      "%s / %s" % (result["memoModalClosed"], result["memoStore3"]))
+check("복사 버튼 → 텍스트 박스 3줄",
+      result["memoCopyShown"] is True and result["memoCopyLines"] == 3,
+      "%s / %s" % (result["memoCopyShown"], result["memoCopyLines"]))
+_memo_lines = result["memoCopyText"].split("\n")
+check("복사 포맷 [기록ID | 날짜 | 파일명(있으면)]",
+      all(re.match(r"^- \[[^\]|]+ \| \d{4}-\d{2}-\d{2}( \| [^\]]+)?\] .+", l) for l in _memo_lines),
+      _memo_lines[:1])
+check("카드 메모 줄엔 파일명 없음",
+      any(re.match(r"^- \[" + re.escape(result["memoFirstId"]) + r" \| \d{4}-\d{2}-\d{2}\] 날짜 2026-09-24$", l) for l in _memo_lines),
+      _memo_lines)
+check("사진 메모 줄엔 파일명 있음", any(".jpg] 10/19 MLB로 이동" in l for l in _memo_lines), _memo_lines)
+check("복사 박스 닫기", result["memoCopyClosed"] is True)
+check("메모 다시 열면 기존 내용 유지", result["memoReopenInput"] == "10/19 MLB로 이동", result["memoReopenInput"])
+check("수정 저장(건수 유지)",
+      result["memoStoreEdit"] == 3 and result["memoEditedText"] == "10/19 MLB로 이동 (확인)",
+      "%s / %s" % (result["memoStoreEdit"], result["memoEditedText"]))
+check("사진 메모 삭제",
+      result["memoAfterDel"] == 2 and result["memoBadgeAfterDel"] == 1,
+      "%s / %s" % (result["memoAfterDel"], result["memoBadgeAfterDel"]))
+check("비우기 1차 → 확인 문구", "정말 비울까요" in result["memoClearArmed"], result["memoClearArmed"])
+check("비우기 2차 → 전체 삭제·바 숨김",
+      result["memoCleared"] == 0 and result["memoBarHiddenAfterClear"] is True,
+      "%s / %s" % (result["memoCleared"], result["memoBarHiddenAfterClear"]))
+check("비운 뒤 복사 버튼은 동작 안 함", result["memoCopyAfterClear"] is True)
 
 print()
 if fails:

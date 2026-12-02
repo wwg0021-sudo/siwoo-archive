@@ -136,6 +136,8 @@ var __tabs = [];
 
 var document = {
   readyState: "complete",
+  title: "",
+  body: new El("body"),
   getElementById: function(id){
     if (!__registry[id]) __registry[id] = new El(id);
     return __registry[id];
@@ -392,7 +394,7 @@ if (dec2shots.length){
   out.d0 = lbInfo();
   __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
   out.d1 = lbInfo();
-  for (var q = 0; q < dec2shots.length + 2; q++) __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+  for (var q = 0; q < 40; q++) __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
   out.dLast = lbInfo();
   clickShot(Number(dec2shots[0]));
   for (var q2 = 0; q2 < 5; q2++) __registry["lbprev"]._h["click"]({ stopPropagation: function(){} });
@@ -530,6 +532,74 @@ function html_unescape(s){
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'").replace(/&amp;/g, "&");
 }
+
+/* 13. 두 배우 전환 — 김윤식 카드 탭 */
+var deck = __registry["herodeck"];
+function clickWho(w){
+  deck._h["click"]({ target: { closest: function(sel){
+    if (sel === "[data-who]") return { getAttribute: function(){ return w; } };
+    return null;
+  } } });
+}
+function frontWho(){
+  var m = deck.innerHTML.match(/class="hcard front [a-z]+" data-who="([a-z]+)"/);
+  return m ? m[1] : "";
+}
+out.deckCards = count(deck.innerHTML, 'class="hcard');
+out.deckPeek = count(deck.innerHTML, 'class="hpeek"');
+out.deckFront0 = frontWho();
+out.bodyWho0 = document.body.attrs["data-who"];
+clickWho("yunsik");
+out.deckFront1 = frontWho();
+out.bodyWho1 = document.body.attrs["data-who"];
+out.title1 = String(document.title || "");
+out.ysCount = __registry["count"].innerHTML;
+out.ysInfo = __registry["info"].innerHTML;
+out.ysCards = countCards(view.innerHTML);
+out.ysFirstDate = (view.innerHTML.match(/<span class="d">([^<]*)</) || ["",""])[1].trim();
+out.ysImages = count(view.innerHTML, '<img src="assets/ys-');
+out.ysChips = count(__registry["chips"].innerHTML, 'data-platform=');
+out.ysCal = __registry["cal"].innerHTML;
+out.ysCalLabels = count(__registry["cal"].innerHTML, 'class="ev');
+out.ysCalTrip = count(__registry["cal"].innerHTML, 'calcell trip');
+__registry["cal"]._h["click"]({ target: { closest: function(sel){
+  return sel === "[data-calnav]" ? { getAttribute: function(){ return "-1"; } } : null; } } });
+out.ysCalNov = __registry["cal"].innerHTML;
+out.ysCalNovLabels = count(__registry["cal"].innerHTML, 'class="ev');
+out.ysCalNovTrip = count(__registry["cal"].innerHTML, 'calcell trip');
+__registry["cal"]._h["click"]({ target: { closest: function(sel){
+  return sel === "[data-calnav]" ? { getAttribute: function(){ return "1"; } } : null; } } });
+out.ysProfilePhoto = "";
+
+/* 김윤식 모드에서 상세 모달 */
+out.ysShot = -1;
+(function(){
+  var re = /data-shot="(\d+)"/, mm = re.exec(view.innerHTML);
+  if (mm) out.ysShot = Number(mm[1]);
+})();
+if (out.ysShot >= 0){
+  clickShot(out.ysShot);
+  out.ysLbEntry = String(__registry["lbdetail"].attrs["data-entry"] || "");
+  out.ysLbImg = String(__registry["lbimg"].src || "");
+  __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+}
+
+/* 김윤식 프로필 탭 */
+tab("profile")._h["click"]();
+out.ysOlinks = count(view.innerHTML, 'class="olink"');
+out.ysSitems = count(view.innerHTML, 'class="sitem"');
+out.ysHasName = view.innerHTML.indexOf("김윤식") !== -1;
+out.ysHasIdol = view.innerHTML.indexOf("50일의 썸") !== -1;
+out.ysSchedFirst = (view.innerHTML.match(/class="sdate"><b>([^<]*)</) || ["",""])[1];
+tab("timeline")._h["click"]();
+
+/* 다시 박시우 */
+clickWho("siwoo");
+out.deckFront2 = frontWho();
+out.bodyWho2 = document.body.attrs["data-who"];
+out.backCards = countCards(view.innerHTML);
+out.backCount = __registry["count"].innerHTML;
+out.backCalLabel = count(__registry["cal"].innerHTML, 'class="ev');
 
 JSON.stringify(out);
 """.replace("__NB__", json.dumps(_prev_newest_bundle))
@@ -868,6 +938,42 @@ check("태그 삭제 → 이 브라우저에 저장", _dec2_first["tags"][0] not
       _store.get(_dec2_first["id"]))
 check("모달 태그 목록도 바로 갱신", ("#" + _dec2_first["tags"][0]) not in result["tagModalAfter"], result["tagModalAfter"])
 check("모달 닫기", result["tagModalClosed"] is True)
+
+print()
+print("[13] 두 배우 전환 (김윤식 ↔ 박시우)")
+YS = DATA.get("yunsik") or {}
+YENT = YS.get("entries") or []
+ys_units, ys_bundles = units_of(YENT)
+ys_newest = max(e["date"] for e in YENT)
+ys_images = sum(len(tl(e)) for e in YENT)
+check("카드 스위처 2장 + 겹침(peek) 카드", result["deckCards"] == 2 and result["deckPeek"] == 2,
+      "%s / %s" % (result["deckCards"], result["deckPeek"]))
+check("기본 상태 = 시우 카드가 앞", result["deckFront0"] == "siwoo" and result["bodyWho0"] == "siwoo",
+      "%s / %s" % (result["deckFront0"], result["bodyWho0"]))
+check("윤식 카드 탭 → 윤식 카드가 앞", result["deckFront1"] == "yunsik", result["deckFront1"])
+check("테마도 하늘색(김윤식)으로 전환", result["bodyWho1"] == "yunsik", result["bodyWho1"])
+check("문서 제목도 김윤식", "김윤식" in result["title1"], result["title1"])
+check("카운터 = 김윤식 기록 수", str(len(YENT)) in result["ysCount"], result["ysCount"])
+check("정보줄 = 김윤식 사진·링크 수",
+      ("링크 <b>%d</b>개" % sum(len(e.get("links") or []) for e in YENT)) in result["ysInfo"], result["ysInfo"])
+check("타임라인 카드 수 = 김윤식 기록", result["ysCards"] == ys_units, "%s vs %s" % (result["ysCards"], ys_units))
+check("첫 날짜 = 김윤식 최신일", result["ysFirstDate"].startswith(d(ys_newest)), result["ysFirstDate"])
+check("김윤식 썸네일 로드", result["ysImages"] == ys_images, "%s vs %s" % (result["ysImages"], ys_images))
+check("플랫폼 칩 6개 유지", result["ysChips"] == 6, result["ysChips"])
+check("김윤식 12월 캘린더 라벨", result["ysCalLabels"] >= 5 and "데이즈드" in result["ysCal"],
+      result["ysCalLabels"])
+check("김윤식 11월 캘린더 라벨", result["ysCalNovLabels"] >= 8, result["ysCalNovLabels"])
+check("김윤식 11월 여행 음영(마카오·호찌민)", result["ysCalNovTrip"] >= 8 and "마카오피날레" in result["ysCalNov"],
+      result["ysCalNovTrip"])
+check("김윤식 모달 = 김윤식 기록", (result["ysLbEntry"] or "") in [e["id"] for e in YENT], result["ysLbEntry"])
+check("김윤식 모달 사진", "assets/ys-" in (result["ysLbImg"] or ""), result["ysLbImg"])
+check("김윤식 프로필 공식 링크", result["ysOlinks"] == len(YS.get("official") or []), result["ysOlinks"])
+check("김윤식 프로필 일정 전체", result["ysSitems"] == len(YS.get("schedule") or []), result["ysSitems"])
+check("김윤식 프로필 이름·차기작", result["ysHasName"] and result["ysHasIdol"])
+check("시우 카드 다시 탭 → 원래 화면", result["deckFront2"] == "siwoo" and result["bodyWho2"] == "siwoo",
+      "%s / %s" % (result["deckFront2"], result["bodyWho2"]))
+check("시우 기록 수 그대로", result["backCards"] == exp_units and str(len(ENTRIES)) in result["backCount"],
+      "%s / %s" % (result["backCards"], result["backCount"]))
 
 print()
 if fails:

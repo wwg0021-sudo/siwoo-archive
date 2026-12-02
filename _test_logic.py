@@ -111,7 +111,7 @@ out.bundleCards = count(view.innerHTML, 'class="card igbundle');
 out.subCards = count(view.innerHTML, 'class="card sub"');
 out.bundleToggles = count(view.innerHTML, 'data-bundle=');
 out.shotAttrs = count(view.innerHTML, '<div class="simg" data-shot=');
-out.shotTotal = out.images;
+out.shotTotal = count(view.innerHTML, '<div class="simg"');
 
 /* 2. 플랫폼 필터 */
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "instagram"; } }; } } });
@@ -248,7 +248,22 @@ check("카드 수 == 기록 수(인스타 날짜별 묶음)", result["cards"] ==
 check("묶음 카드 수", result["bundleCards"] == exp_bundles, "%s vs %s" % (result["bundleCards"], exp_bundles))
 check("묶음 안 게시물 전부 렌더", result["subCards"] == sum(1 for d, items in {d: [e for e in ENTRIES if e["date"] == d] for d in {e["date"] for e in ENTRIES}}.items() if len([e for e in items if e["platform"] == "instagram"]) > 1 for e in [i for i in items if i["platform"] == "instagram"]), result["subCards"])
 check("날짜 그룹 수", result["days"] == len({e["date"] for e in ENTRIES}), result["days"])
-exp_tl_imgs = sum(len(e.get("thumbs", []) or ([e["thumb"]] if e.get("thumb") else [])) for e in ENTRIES)
+def _tl(e):
+    t = list(e.get("thumbs") or [])
+    if not t and e.get("thumb"):
+        t = [e["thumb"]]
+    return t
+
+
+_byday = {}
+for _e in ENTRIES:
+    _byday.setdefault(_e["date"], []).append(_e)
+_peek = 0
+for _d, _items in _byday.items():
+    _igs = [x for x in _items if x["platform"] == "instagram"]
+    if len(_igs) > 1:
+        _peek += min(3, len(_tl(_igs[0])))
+exp_tl_imgs = sum(len(_tl(e)) for e in ENTRIES) + _peek
 check("타임라인 실제 사진 수", result["images"] == exp_tl_imgs, "%s vs %s" % (result["images"], exp_tl_imgs))
 check("가로 슬라이드 스트립", result["strips"] == len([e for e in ENTRIES if (e.get("thumbs") or [])]), result["strips"])
 check("+N 배지", result["badges"] == len([e for e in ENTRIES if len(e.get("thumbs") or []) > 1]), result["badges"])

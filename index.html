@@ -447,6 +447,10 @@
   .igbundle .bchev{flex:none;width:22px;height:22px;border-radius:999px;background:#F3ECFE;color:#7C3AED;
     display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;transition:.16s}
   .igbundle.open .bchev{transform:rotate(180deg)}
+  .igbundle.open .bpeek{display:none}
+  .bpeek{display:flex;gap:4px;margin-top:6px}
+  .bpeek span{width:46px;height:46px;border-radius:8px;overflow:hidden;background:var(--lilac-soft);flex:none}
+  .bpeek img{width:100%;height:100%;object-fit:cover;display:block}
   .bundle-body{border-top:1px dashed #E7D9FC;padding:2px 0 5px;background:#FCFAFF}
   .bundle-body[hidden]{display:none}
   .card.sub{background:#fff;border:1px solid #F0E8FE;box-shadow:none;margin:7px 8px 0;
@@ -777,6 +781,9 @@
     var times = items.map(function(e){ return e.time; }).filter(Boolean);
     var photos = items.reduce(function(n, e){ return n + thumbsOf(e).length; }, 0);
     var isOpen = !!(state.openBundles && state.openBundles[key]);
+    var peek = thumbsOf(first).slice(0, 3).map(function(src){
+      return '<span><img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></span>';
+    }).join("");
     var head =
       '<div class="cardtop bhead">' +
         '<span class="cat" style="background:#FCE9F3;color:#C13584;"><span aria-hidden="true">\uD83D\uDCF8</span>인스타</span>' +
@@ -786,7 +793,8 @@
     var toggle =
       '<button type="button" class="bopen" data-bundle="' + esc(key) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-label="' + esc(first.title) + ' \uBAA9\uB85D \uD3BC\uCE58\uAE30">' +
         '<span class="bt"><h3>' + esc(first.title) + '</h3>' +
-          '<span class="btimes">' + (times.length ? esc(times.join(' \u00B7 ')) + ' \u00B7 ' : '') + '\uB2E4\uB978 ' + (items.length - 1) + '\uAC74 \uB354</span></span>' +
+          '<span class="btimes">' + (times.length ? esc(times.join(' \u00B7 ')) + ' \u00B7 ' : '') + '\uB2E4\uB978 ' + (items.length - 1) + '\uAC74 \uB354</span>' +
+          (peek ? '<span class="bpeek" aria-hidden="true">' + peek + '</span>' : '') + '</span>' +
         '<span class="bchev" aria-hidden="true">\u25BE</span>' +
       '</button>';
     var body = '<div class="bundle-body"' + (isOpen ? '' : ' hidden') + '>' +

@@ -618,15 +618,26 @@ dec2_items = [e for e in by_newest if e["platform"] != "fan"]
 check("12.02 통합 카드 렌더", result["dec2Len"] > 0, result["dec2Len"])
 check("카드 제목 = '두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉'",
       result["dec2Title"] == "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉", result["dec2Title"])
-check("건수 표기 '5건'", result["dec2Count"] == "%d건" % len(dec2_items), result["dec2Count"])
-check("시간대 요약 16:02~17:13", result["dec2Time"] == "16:02~17:13", result["dec2Time"])
-check("플랫폼 칩 2개(인스타·샤오홍슈)", result["dec2Chips"] == 2, result["dec2Chips"])
-check("칩에 두 플랫폼 모두 표기", result["dec2HasXhs"] and result["dec2HasIg"])
+_dec2_times = sorted(e["time"] for e in dec2_items if e.get("time"))
+_exp_dec2_time = (_dec2_times[0] + "~" + _dec2_times[-1]) if len(_dec2_times) > 1 else _dec2_times[0]
+_exp_dec2_chips = len({e["platform"] for e in dec2_items})
+_pcolor = {p["id"]: p["c"] for p in DATA["platforms"]}
+_dec2_rows = sorted(dec2_items, key=lambda e: (str(e["date"]) + " " + str(e.get("time") or "00:00")), reverse=True)
+_exp_dec2_colors = [_pcolor[e["platform"]] for e in _dec2_rows]
+check("건수 표기 '%d건'" % len(dec2_items), result["dec2Count"] == "%d건" % len(dec2_items), result["dec2Count"])
+check("시간대 요약 %s" % _exp_dec2_time, result["dec2Time"] == _exp_dec2_time, result["dec2Time"])
+check("플랫폼 칩 %d개" % _exp_dec2_chips, result["dec2Chips"] == _exp_dec2_chips, result["dec2Chips"])
+_chip_ok = True
+if any(e["platform"] == "xiaohongshu" for e in dec2_items):
+    _chip_ok = _chip_ok and result["dec2HasXhs"]
+if any(e["platform"] == "instagram" for e in dec2_items):
+    _chip_ok = _chip_ok and result["dec2HasIg"]
+check("칩에 모든 플랫폼 표기", _chip_ok, "%s / %s" % (result["dec2HasXhs"], result["dec2HasIg"]))
 check("가로 슬라이드 스트립", result["dec2Strip"] == 1, result["dec2Strip"])
-check("썸네일 5장 모두 스트립에", result["dec2Cells"] == len(dec2_items), result["dec2Cells"])
+check("썸네일 %d장 모두 스트립에" % len(dec2_items), result["dec2Cells"] == len(dec2_items), result["dec2Cells"])
 check("썸네일마다 플랫폼 아이콘", result["dec2Pico"] == len(dec2_items), result["dec2Pico"])
-check("썸네일 순서대로 샤오홍슈 3 → 인스타 2",
-      result["dec2PicoColors"] == ["#D92B3F", "#D92B3F", "#D92B3F", "#C13584", "#C13584"],
+check("썸네일 순서대로(최신 시각 → 과거)",
+      result["dec2PicoColors"] == _exp_dec2_colors,
       result["dec2PicoColors"])
 check("썸네일마다 상세 열기 인덱스", len(result["dec2Shots"]) == len(dec2_items), result["dec2Shots"])
 check("12.02는 통합 카드 1장 + 사진첩 카드", result["dec2SectionBundles"] == 1, result["dec2SectionBundles"])
@@ -762,14 +773,17 @@ dlast = result["dLast"] or {}
 dfirst = result["dFirst"] or {}
 dec2_sorted = sorted(dec2_items, key=lambda e: (e.get("time") or ""), reverse=True)
 check("모달 열림", d0.get("hidden") == "open", d0.get("hidden"))
-check("상세 = 첫 게시물(17:13 샤오홍슈)", d0.get("entry") == dec2_sorted[0]["id"], d0.get("entry"))
+check("상세 = 그날 첫 게시물(%s %s)" % (dec2_sorted[0].get("time"), dec2_sorted[0]["platform"]),
+      d0.get("entry") == dec2_sorted[0]["id"], d0.get("entry"))
 check("상세 제목", d0.get("title") == dec2_sorted[0]["title"], d0.get("title"))
-check("상세 플랫폼 배지", "샤오홍슈" in (d0.get("plat") or "") and "svg" in (d0.get("plat") or ""), d0.get("plat"))
-check("상세 날짜·시각(+사진 번호)", "2026.12.02 17:13" in (d0.get("cap") or ""), d0.get("cap"))
+_d0_plat_label = {p["id"]: p["label"] for p in DATA["platforms"]}[dec2_sorted[0]["platform"]]
+check("상세 플랫폼 배지", _d0_plat_label in (d0.get("plat") or "") and "svg" in (d0.get("plat") or ""), d0.get("plat"))
+check("상세 날짜·시각(+사진 번호)", ("2026.12.02 " + str(dec2_sorted[0].get("time"))) in (d0.get("cap") or ""), d0.get("cap"))
 check("상세 요약 본문", (d0.get("sum") or "").startswith(dec2_sorted[0]["summary"][:24]), d0.get("sum"))
 check("상세 태그", "#" in (d0.get("tags") or "") and dec2_sorted[0]["tags"][0] in (d0.get("tags") or ""), d0.get("tags"))
 check("상세 '영상 보기' 버튼", 'data-play="%s"' % dec2_sorted[0]["id"] in (d0.get("links") or ""), d0.get("links"))
-check("상세 '원문' 링크", "샤오홍슈 원문" in (d0.get("links") or ""), d0.get("links"))
+_d0_link_label = dec2_sorted[0]["links"][0]["label"]
+check("상세 '원문' 링크", _d0_link_label in (d0.get("links") or ""), d0.get("links"))
 check("상세 메모 버튼", 'data-memo="%s"' % dec2_sorted[0]["id"] in (d0.get("links") or ""), d0.get("links"))
 check("큰 사진 표시", "assets/" in (d0.get("img") or "") and d0.get("imgHidden") is False and d0.get("phHidden") is True, d0.get("img"))
 check("영상 iframe 숨김", d0.get("frameHidden") is True, d0.get("frameHidden"))

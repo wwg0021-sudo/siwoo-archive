@@ -58,6 +58,8 @@ def load():
                 fail("entries 항목에 %s 없음: %r" % (k, e.get("id")))
         if not DATE.match(e["date"]):
             fail("날짜 형식 오류(%s): %r" % (e["id"], e["date"]))
+        if "bundleTitle" in e and (not isinstance(e["bundleTitle"], str) or not e["bundleTitle"].strip()):
+            fail("bundleTitle 이 비었습니다: %s" % e["id"])
         if e["platform"] not in pids:
             fail("알 수 없는 platform(%s): %s" % (e["id"], e["platform"]))
         if e.get("time") and not re.match(r"^\d{2}:\d{2}$", e["time"]):

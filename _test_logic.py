@@ -4,6 +4,7 @@
 DOM은 최소 스텁으로 대신하고, 렌더 결과 HTML을 세어 확인한다.
 (브라우저 렌더는 배포 후 /siwoo/ 라이브 페이지에서 따로 확인)
 """
+import html
 import json
 import pathlib
 import re
@@ -341,6 +342,19 @@ out.memoCopyAfterClear = __registry["copybox"].hidden === true;
   out.newestBundleSubs = count(seg, 'class="card sub"');
 })();
 
+/* 10. 묶음 카드 제목(bundleTitle) */
+out.bundleNames = (function(){
+  var parts = view.innerHTML.split('data-bundlecard="');
+  var map = {};
+  for (var i = 1; i < parts.length; i++) {
+    var part = parts[i];
+    var key = part.slice(0, part.indexOf('"'));
+    var h3 = part.match(/<h3>([^<]*)<\/h3>/);
+    map[key] = h3 ? h3[1] : "";
+  }
+  return map;
+})();
+
 JSON.stringify(out);
 """.replace("__NB__", json.dumps(_newest_bundle_pre))
 
@@ -406,6 +420,24 @@ check("최신 묶음날 = %s" % _newest_bundle, result["newestBundle"] == _newes
 check("최신 묶음(%s) 처음부터 펼침" % _newest_bundle, result["newestBundleOpen"] is True)
 check("최신 묶음 게시물 %d건 모두 보임" % len(_seg_byday.get(_newest_bundle, [])),
       result["newestBundleSubs"] == len(_seg_byday.get(_newest_bundle, [])), result["newestBundleSubs"])
+_exp_names = {}
+for _d, _items in _seg_byday.items():
+    if len(_items) < 2:
+        continue
+    _exp = _items[0]["title"]
+    for _it in _items:
+        if _it.get("bundleTitle"):
+            _exp = _it["bundleTitle"]
+            break
+    _exp_names[_d] = html.unescape(_exp)
+_got_names = {k: v for k, v in result["bundleNames"].items()}
+check("묶음 제목 = bundleTitle 우선", _got_names == _exp_names,
+      {k: (_got_names.get(k), _exp_names.get(k)) for k in _exp_names if _got_names.get(k) != _exp_names.get(k)})
+_labelled = [d for d, it in _seg_byday.items() if len(it) > 1 and any(x.get("bundleTitle") for x in it)]
+check("두두두 서울 묶음 제목 반영(%s)" % _newest_bundle,
+      _got_names.get(_newest_bundle, "").startswith("두두두 서울"), _got_names.get(_newest_bundle))
+check("bundleTitle 없는 날은 첫 기록 제목", all(
+    _got_names.get(d) == _exp_names.get(d) for d in _exp_names if d not in _labelled), _labelled)
 check("날짜 그룹 수", result["days"] == len({e["date"] for e in ENTRIES}), result["days"])
 def _tl(e):
     t = list(e.get("thumbs") or [])
@@ -433,7 +465,15 @@ check("헤더 총 건수", str(len(ENTRIES)) in result["countText"], result["cou
 exp_links = sum(len(e.get("links") or []) for e in ENTRIES)
 check("정보줄 총 건수·링크 수", ("링크 <b>%d</b>개" % exp_links) in result["infoText"], result["infoText"])
 check("플랫폼 탭 6개", result["chips"] == 6, result["chips"])
-check("최신 기록이 첫 카드", result["firstTitle"] == newest_first, result["firstTitle"])
+_nd_ig = [e for e in ENTRIES if e["date"] == exp_newest and e["platform"] == "instagram"]
+_exp_first = newest_first
+if len(_nd_ig) > 1:                      # 최신 날이 묶음이면 첫 제목은 묶음 이름
+    for _it in _nd_ig:
+        if _it.get("bundleTitle"):
+            _exp_first = _it["bundleTitle"]
+            break
+check("최신 기록이 첫 카드", html.unescape(result["firstTitle"]) == _exp_first,
+      "%r vs %r" % (result["firstTitle"], _exp_first))
 check("첫 날짜 = 최신일", result["firstDate"].startswith(d(exp_newest)), result["firstDate"])
 
 print("[1b] 미니 캘린더")

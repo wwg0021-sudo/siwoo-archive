@@ -557,6 +557,7 @@
   .taginput{border:1px solid var(--lilac);border-radius:7px;font-size:11px;
     padding:2px 6px;width:104px;outline:none;font-family:inherit}
   .tagbar{display:flex;align-items:center;gap:8px;margin:6px 0 2px}
+  .tagbar[hidden]{display:none}
   .tagbar button{border:1px solid var(--lilac-line);background:#fff;color:var(--lilac-dd);
     font-size:10.5px;font-weight:700;border-radius:9px;padding:4px 8px}
   .tagbar span{font-size:10px;color:var(--ink-3)}
@@ -568,7 +569,7 @@
   .calmonth{font-size:12px;font-weight:800;color:var(--lilac-d);letter-spacing:-.2px}
   .calnav{display:flex;gap:4px}
   .calnav button{border:1px solid var(--lilac-line);background:#fff;border-radius:8px;
-    width:22px;height:22px;font-size:11px;line-height:1;color:var(--lilac-dd);padding:0}
+    min-width:22px;width:auto;height:22px;font-size:11px;line-height:1;color:var(--lilac-dd);padding:0 6px}
   .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
   .calwd{font-size:9px;color:var(--ink-3);text-align:center;font-weight:700;padding:1px 0}
   .calcell{position:relative;min-height:33px;border-radius:7px;padding:2px 2px 1px;

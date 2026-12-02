@@ -34,6 +34,7 @@ function El(id){
 }
 El.prototype.setAttribute = function(k, v){ this.attrs[k] = String(v); };
 El.prototype.getAttribute = function(k){ return this.attrs[k]; };
+El.prototype.removeAttribute = function(k){ delete this.attrs[k]; };
 El.prototype.addEventListener = function(t, f){ this._h[t] = f; };
 El.prototype.focus = function(){};
 El.prototype.closest = function(){ return null; };
@@ -67,6 +68,9 @@ var fetch = function(){
 __registry["boot-fallback"] = new El("boot-fallback");
 __registry["boot-fallback"].textContent = FALLBACK;
 
+function countCards(html){
+  return count(html, '<article class="card"') + count(html, 'class="card igbundle');
+}
 function count(html, needle){
   var n = 0, i = 0;
   while ((i = html.indexOf(needle, i)) !== -1) { n++; i += needle.length; }
@@ -80,7 +84,7 @@ var out = {};
 var view = __registry["view"];
 
 /* 1. 타임라인 */
-out.cards = count(view.innerHTML, '<article class="card');
+out.cards = countCards(view.innerHTML);
 out.days = count(view.innerHTML, '<section class="tlrow');
 out.images = count(view.innerHTML, '<img src="assets/');
 out.strips = count(view.innerHTML, '<div class="strip"');
@@ -103,31 +107,36 @@ out.firstDate = (view.innerHTML.match(/<span class="d">([^<]*)</) || ["",""])[1]
 out.vchip = count(__registry["chips"].innerHTML, 'data-videos=');
 out.vbadges = count(view.innerHTML, 'class="vbadge"');
 out.playBtns = count(view.innerHTML, 'data-play=');
+out.bundleCards = count(view.innerHTML, 'class="card igbundle');
+out.subCards = count(view.innerHTML, 'class="card sub"');
+out.bundleToggles = count(view.innerHTML, 'data-bundle=');
+out.shotAttrs = count(view.innerHTML, '<div class="simg" data-shot=');
+out.shotTotal = out.images;
 
 /* 2. 플랫폼 필터 */
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "instagram"; } }; } } });
-out.igCards = count(view.innerHTML, '<article class="card');
+out.igCards = countCards(view.innerHTML);
 out.igBadges = count(view.innerHTML, '인스타');
 var m = view.innerHTML.match(/" style="[^"]*">[^<]*<\/(span)>/);
 out.igOnly = view.innerHTML.indexOf(">공식·X<") === -1 && view.innerHTML.indexOf(">기사·행사<") === -1;
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "all"; } }; } } });
-out.allCards = count(view.innerHTML, '<article class="card');
+out.allCards = countCards(view.innerHTML);
 
 /* 3. 검색 */
 __registry["q"].value = "마카오";
 __registry["q"]._h["input"]();
-out.searchCards = count(view.innerHTML, '<article class="card');
+out.searchCards = countCards(view.innerHTML);
 out.searchInfo = __registry["info"].innerHTML;
 __registry["q"].value = "없는키워드zzz";
 __registry["q"]._h["input"]();
 out.emptyShown = view.innerHTML.indexOf("조건에 맞는 기록이 없어요") !== -1;
 out.emptyBtn = view.innerHTML.indexOf("filter 초기화") !== -1 || view.innerHTML.indexOf("reset-filters") !== -1;
 __registry["reset-filters"]._h["click"]();
-out.afterReset = count(view.innerHTML, '<article class="card');
+out.afterReset = countCards(view.innerHTML);
 
 /* 3b. 캘린더 셀 클릭 → 타임라인 이동 */
 __registry["cal"]._h["click"]({ target: { closest: function(sel){ return sel === "[data-caldate]" ? { getAttribute: function(){ return "2026-11-15"; } } : null; } } });
-out.afterCalClickCards = count(view.innerHTML, '<article class="card');
+out.afterCalClickCards = countCards(view.innerHTML);
 out.afterCalClickDate = (view.innerHTML.match(/<span class="d">([^<]*)</) || ["",""])[1].trim();
 __registry["cal"]._h["click"]({ target: { closest: function(sel){ return sel === "[data-calnav]" ? { getAttribute: function(){ return "-1"; } } : null; } } });
 out.calTrip = count(__registry["cal"].innerHTML, 'calcell trip');
@@ -170,8 +179,21 @@ out.profileHtmlLen = view.innerHTML.length;
 
 /* 7. 타임라인 복귀 */
 __registry["go-timeline"]._h["click"]();
-out.backCards = count(view.innerHTML, '<article class="card');
+out.backCards = countCards(view.innerHTML);
 out.backTab = __tabs[0].attrs["aria-selected"];
+
+/* 8. 타임라인 카드 사진 클릭 → 라이트박스 */
+function __closestShot(sel){
+  if (sel === "[data-shot]") return { getAttribute: function(){ return "0"; } };
+  return null;
+}
+__registry["view"]._h["click"]({ target: { closest: __closestShot } });
+out.lbOpen = __registry["lb"].hidden === false;
+out.lbCap = String(__registry["lbcap"].textContent || "");
+out.lbFrameHidden = __registry["lbvid"].hidden === true;
+out.lbImgSrc = String(__registry["lbimg"].src || "");
+__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+out.lbClosed = __registry["lb"].hidden === true;
 
 JSON.stringify(out);
 """
@@ -202,13 +224,35 @@ def d(iso):
 
 
 print("[1] 타임라인 렌더")
-check("카드 수 == 기록 수", result["cards"] == len(ENTRIES), result["cards"])
+
+
+def units_of(rows):
+    """화면처럼 같은 날 인스타는 한 묶음으로 세는 카드 수"""
+    by = {}
+    for e in rows:
+        by.setdefault(e["date"], []).append(e)
+    n = 0
+    bundles = 0
+    for d, items in by.items():
+        ig = [e for e in items if e["platform"] == "instagram"]
+        if len(ig) > 1:
+            n += len(items) - len(ig) + 1
+            bundles += 1
+        else:
+            n += len(items)
+    return n, bundles
+
+
+exp_units, exp_bundles = units_of(ENTRIES)
+check("카드 수 == 기록 수(인스타 날짜별 묶음)", result["cards"] == exp_units, "%s vs %s" % (result["cards"], exp_units))
+check("묶음 카드 수", result["bundleCards"] == exp_bundles, "%s vs %s" % (result["bundleCards"], exp_bundles))
+check("묶음 안 게시물 전부 렌더", result["subCards"] == sum(1 for d, items in {d: [e for e in ENTRIES if e["date"] == d] for d in {e["date"] for e in ENTRIES}}.items() if len([e for e in items if e["platform"] == "instagram"]) > 1 for e in [i for i in items if i["platform"] == "instagram"]), result["subCards"])
 check("날짜 그룹 수", result["days"] == len({e["date"] for e in ENTRIES}), result["days"])
 exp_tl_imgs = sum(len(e.get("thumbs", []) or ([e["thumb"]] if e.get("thumb") else [])) for e in ENTRIES)
 check("타임라인 실제 사진 수", result["images"] == exp_tl_imgs, "%s vs %s" % (result["images"], exp_tl_imgs))
 check("가로 슬라이드 스트립", result["strips"] == len([e for e in ENTRIES if (e.get("thumbs") or [])]), result["strips"])
 check("+N 배지", result["badges"] == len([e for e in ENTRIES if len(e.get("thumbs") or []) > 1]), result["badges"])
-check("제목(h3) 수", result["h1"] == len(ENTRIES), result["h1"])
+check("제목(h3) 수", result["h1"] == len(ENTRIES) + exp_bundles, result["h1"])
 check("원문 링크 버튼 수", result["linkbtns"] >= len(ENTRIES), result["linkbtns"])
 check("undefined/NaN 없음", not result["badHtml"])
 check("헤더 총 건수", str(len(ENTRIES)) in result["countText"], result["countText"])
@@ -223,7 +267,7 @@ check("캘린더 칸 렌더", result["calCells"] >= 28, result["calCells"])
 check("출국~입국 음영", result["calTrip"] >= 10, result["calTrip"])
 check("칸 안 일정 글자", result["calLabels"] >= 3, result["calLabels"])
 check("월 이동 버튼", result["calNav"] == 2, result["calNav"])
-check("캘린더 클릭 후 이동", result["afterCalClickCards"] == len(ENTRIES) and result["afterCalClickDate"].startswith(d(exp_newest)), "%s / %s" % (result["afterCalClickCards"], result["afterCalClickDate"]))
+check("캘린더 클릭 후 이동", result["afterCalClickCards"] == exp_units and result["afterCalClickDate"].startswith(d(exp_newest)), "%s / %s" % (result["afterCalClickCards"], result["afterCalClickDate"]))
 
 print("[1c] 인라인 태그")
 exp_tags = len([e for e in ENTRIES if e.get("tags")])
@@ -237,16 +281,18 @@ check("영상 배지 수", result["vbadges"] == exp_videos, "%s vs %s" % (result
 check("영상 보기 버튼", result["playBtns"] == len([e for e in ENTRIES if e.get("kind") == "video" or e.get("videos")]), result["playBtns"])
 
 print("[2] 플랫폼 필터")
-check("인스타 카드 수", result["igCards"] == len(ig), "%s vs %s" % (result["igCards"], len(ig)))
+ig_units, ig_bundles = units_of(ig)
+check("인스타 카드 수", result["igCards"] == ig_units, "%s vs %s" % (result["igCards"], ig_units))
 check("다른 플랫폼 안 섞임", result["igOnly"])
-check("전체 복귀", result["allCards"] == len(ENTRIES), result["allCards"])
+check("전체 복귀", result["allCards"] == exp_units, result["allCards"])
 
 print("[3] 검색")
-check("'마카오' 결과 수", result["searchCards"] == len(q_hits), "%s vs %s" % (result["searchCards"], len(q_hits)))
+q_units, _ = units_of(q_hits)
+check("'마카오' 결과 수", result["searchCards"] == q_units, "%s vs %s" % (result["searchCards"], q_units))
 check("검색 정보줄", "찾음" in result["searchInfo"], result["searchInfo"])
 check("빈 결과 안내", result["emptyShown"])
 check("초기화 버튼", result["emptyBtn"])
-check("초기화 후 전체 복귀", result["afterReset"] == len(ENTRIES), result["afterReset"])
+check("초기화 후 전체 복귀", result["afterReset"] == exp_units, result["afterReset"])
 
 print("[4] 정렬")
 check("과거순 첫 카드", result["ascFirstTitle"] == oldest_first, result["ascFirstTitle"])
@@ -287,8 +333,17 @@ check("프로필 이름", result["hasName"])
 check("다가오는 일정 표기", result["hasUpcoming"])
 
 print("[7] 타임라인 복귀")
-check("복귀 카드 수", result["backCards"] == len(ENTRIES), result["backCards"])
+check("복귀 카드 수", result["backCards"] == exp_units, result["backCards"])
 check("복귀 탭 상태", result["backTab"] == "true", result["backTab"])
+
+print("[8] 사진 크게 보기")
+newest_entry = [e for e in ENTRIES if e["date"] == exp_newest][0]
+check("카드 썸네일이 모두 data-shot 가짐", result["shotAttrs"] == result["shotTotal"], "%s vs %s" % (result["shotAttrs"], result["shotTotal"]))
+check("사진 클릭 → 라이트박스 열림", result["lbOpen"] is True, result["lbOpen"])
+check("라이트박스 캡션", newest_entry["title"] in result["lbCap"], result["lbCap"])
+check("라이트박스에 영상 iframe 숨김", result["lbFrameHidden"] is True, result["lbFrameHidden"])
+check("라이트박스 이미지 소스", "assets/" in result["lbImgSrc"], result["lbImgSrc"])
+check("닫기 동작", result["lbClosed"] is True, result["lbClosed"])
 
 print()
 if fails:

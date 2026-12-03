@@ -631,14 +631,21 @@ def d(iso):
 
 
 def first_unit_title(day_items):
+    """앱 dayUnits() 와 같은 순서 — 사진첩(fan)은 제자리에 단독 카드,
+    사진첩이 아닌 기록들은 첫 번째 위치에 통합 카드 한 장으로 모인다.
+    (2026-12-03 웨이보 영상 14:04 처럼 사진첩 기록이 그날 가장 늦은 시각이면
+     맨 위 카드는 통합 카드가 아니라 그 단독 카드다.)"""
     items = sorted_rows(day_items)
     many = [e for e in items if e["platform"] != "fan"]
+    if not many:
+        return items[0]["title"]
+    if items[0]["platform"] == "fan":
+        return items[0]["title"]
     if len(many) > 1:
         for it in many:
             if it.get("bundleTitle"):
                 return it["bundleTitle"]
-        return many[0]["title"]
-    return items[0]["title"]
+    return many[0]["title"]
 
 
 def name_of_bundle(many):

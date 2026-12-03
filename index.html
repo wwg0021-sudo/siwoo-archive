@@ -1272,6 +1272,13 @@
     var hay = String((v && (v.sourceUrl || v.videoUrl || v.embed || v.name)) || "") +
       " " + String((e && (e.sourceUrl || "")) || "");
     if (/\/shorts?\//i.test(hay) || /\/reels?\//i.test(hay) || /shorts?[-_]/i.test(hay)) return "short";
+    /* 유튜브는 썸네일 파일명이 영상 ID — 그 ID가 /shorts/ 링크에 있으면 쇼츠 */
+    var vid = String((v && v.name) || "");
+    if (vid && e && e.links) {
+      for (var li = 0; li < e.links.length; li++) {
+        if (String(e.links[li].url || "").indexOf("/shorts/" + vid) !== -1) return "short";
+      }
+    }
     return "long";
   }
   function mediaGroupsOf(list){

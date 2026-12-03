@@ -682,7 +682,7 @@ def thumb_video(e, i):
         return None
     m = re.search(r"/youtube/([\w-]{6,})\.(?:jpe?g|png|webp)$", src, re.I)
     if m:
-        return {"embed": "https://www.youtube.com/embed/" + m.group(1)}
+        return {"name": m.group(1), "embed": "https://www.youtube.com/embed/" + m.group(1)}
     return None
 
 
@@ -724,7 +724,7 @@ def video_of_thumb(e, i):
         return None
     m = re.search(r"/youtube/([\w-]{6,})\.(?:jpe?g|png|webp)$", src, re.I)
     if m:
-        return {"embed": "https://www.youtube.com/embed/" + m.group(1)}
+        return {"name": m.group(1), "embed": "https://www.youtube.com/embed/" + m.group(1)}
     return None
 
 
@@ -792,6 +792,11 @@ def video_form(e, v):
         + " " + str(e.get("sourceUrl") or "")
     if re.search(r"/shorts?/|/reels?/|shorts?[-_]", hay, re.I):
         return "short"
+    vid = str(v.get("name") or "")
+    if vid:
+        for l in (e.get("links") or []):
+            if "/shorts/" + vid in str(l.get("url") or ""):
+                return "short"
     return "long"
 
 

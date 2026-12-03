@@ -235,6 +235,13 @@
       "calLabel": "포토액자발표"
     },
     {
+      "date": "2026-12-12",
+      "title": "OKSY × 박시우 한정 콜라보 발매",
+      "tag": "발매",
+      "calLabel": "OKSY발매",
+      "note": "OK Sleepy 한정 콜라보 세트 (2026-12-03 공식 발표)"
+    },
+    {
       "date": "2026-12-15",
       "time": "23:59",
       "title": "2026 다날 에이판 스타 어워즈 본선 투표 마감",
@@ -307,6 +314,33 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-02-youtube-imbc-4k-rebirth",
+      "date": "2026-12-02",
+      "platform": "youtube",
+      "bundleTitle": "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉",
+      "kind": "video",
+      "media": true,
+      "title": "iMBC연예 — 사진전 현장 4K 영상 '간직하고 싶은 비주얼'",
+      "summary": "iMBC연예(@imbcenews) 유튜브 채널이 12-02 두두두 서울 미디어데이 현장을 4K로 찍어 올렸다. 제목은 '[4K] 박시우, 간직하고 싶은 비주얼✨데뷔 첫 단독 사진전 'RE:BIRTH THE ATTITUDE' 현장📸'. 영상 설명에는 #박시우 #PARKSIWOO #사진전 #iMBC연예뉴스 해시태그와 iMBC연예뉴스 채널(@imbc_news)·홈페이지(enews.imbc.com) 안내가 붙어 있다. 확인 시점 조회 596회. 유튜브 maxresdefault 썸네일(1280×720)을 800px JPEG로 줄여 저장했고, 원본 mp4는 유튜브 봇 차단으로 내려받지 못해 원문 링크로 재생한다.",
+      "tags": [
+        "4K",
+        "iMBC연예",
+        "사진전",
+        "영상"
+      ],
+      "links": [
+        {
+          "label": "유튜브 원문",
+          "url": "https://youtu.be/xVG9_hBIAIQ"
+        }
+      ],
+      "sourceUrl": "https://youtu.be/xVG9_hBIAIQ",
+      "thumbs": [
+        "assets/2026-12-02-youtube-imbc-4k-rebirth-1.jpg"
+      ],
+      "thumb": "assets/2026-12-02-youtube-imbc-4k-rebirth-1.jpg"
+    },
     {
       "id": "2026-12-02-tripgoing-reel-dgchzyrdcw",
       "date": "2026-12-02",

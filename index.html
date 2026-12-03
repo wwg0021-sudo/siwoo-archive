@@ -1493,7 +1493,7 @@
         links.push({ url: l.url, label: l.label, date: e.date });
       });
     });
-    var cap = merged ? 14 : 10;
+    var cap = merged ? 8 : 10;   /* 모아보기에서는 출처 링크를 줄여 사진이 먼저 보이게 */
     var body = "";
     body += dgroupHTML("쇼츠", "🎬", g.short, merged);
     body += dgroupHTML("롱폼", "🎥", g.long, merged);

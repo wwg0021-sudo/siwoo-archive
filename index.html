@@ -594,9 +594,9 @@
   /* 오늘 날짜 강조 — KST 기준 */
   .calcell.today{box-shadow:inset 0 0 0 1.6px var(--lilac)}
   .calcell.today .dn{color:var(--lilac-d)}
-  .calcell.today::after{content:"오늘";position:absolute;top:1px;right:1px;font-size:6px;line-height:1.25;
-    font-weight:800;color:#fff;background:var(--lilac);border-radius:3px;padding:0 2px;
-    letter-spacing:-.2px;pointer-events:none}
+  .calcell.today .dn::after{content:"오늘";display:inline-block;margin-left:2px;font-size:6px;
+    line-height:1.2;font-weight:800;color:#fff;background:var(--lilac);border-radius:3px;
+    padding:0 2px;letter-spacing:-.2px;vertical-align:1px}
   .tlrow.flash .card{box-shadow:0 0 0 2px var(--lilac), var(--shadow)}
   @media (max-width:360px){ .simg{width:62px;height:62px} }
 

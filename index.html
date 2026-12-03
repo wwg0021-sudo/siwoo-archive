@@ -830,6 +830,28 @@
   .dentries li{display:flex;align-items:baseline;gap:6px;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
   .dentries li i{flex:none;width:5px;height:5px;border-radius:50%;margin-top:5px}
   .dnone{margin:14px 0 0;font-size:12px;color:var(--ink-3)}
+  /* ===== 같은 키워드 모아보기 + 날짜 칩 (2026-12-04) ===== */
+  .dmerge{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+  .dmbadge{font-size:10.5px;font-weight:800;color:#fff;background:var(--lilac-d);
+    border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums}
+  .dmbadge b{font-weight:800}
+  .dmchips{display:inline-flex;gap:4px}
+  .dmchip{font-family:inherit;font-size:10px;font-weight:800;color:var(--ink-3);background:#fff;
+    border:1px solid var(--lilac-line);border-radius:999px;padding:3px 8px;cursor:pointer;
+    -webkit-appearance:none;appearance:none}
+  .dmchip[aria-pressed="true"]{color:var(--lilac-dd);background:var(--lilac-soft)}
+  .dmchip:active{opacity:.7}
+  .dtile .ddate{position:absolute;left:4px;top:4px;font-size:9px;font-weight:800;color:#fff;
+    background:rgba(17,24,39,.72);border-radius:5px;padding:0 4px;pointer-events:none;
+    font-variant-numeric:tabular-nums;letter-spacing:0}
+  .dlinks .dld{font-size:9px;font-weight:800;color:#fff;background:var(--lilac-d);
+    border-radius:4px;padding:0 3px;margin-right:3px;font-variant-numeric:tabular-nums}
+  .dmore{font-size:10px;font-weight:800;color:var(--ink-3);padding:4px 2px}
+  .dlisthead{margin:14px 0 0;font-size:10.5px;font-weight:800;color:var(--ink-3);
+    letter-spacing:-.1px}
+  .dentries li em{font-style:normal;font-size:9.5px;font-weight:800;color:var(--lilac-dd);
+    background:var(--lilac-soft);border-radius:4px;padding:0 4px;flex:none;
+    font-variant-numeric:tabular-nums}
   body.detail-open{overflow:hidden}
 </style>
 </head>
@@ -978,7 +1000,7 @@
   "use strict";
 
   var DATA = null;
-  var state = { view: "timeline", platform: "all", sort: "desc", q: "", shots: [], shotIdx: {}, lb: null, lbRange: null, calMonth: null, calOpen: true, calSel: null, videosOnly: false, memoEdit: null, lbmKey: null, lbmLabel: "" };  
+  var state = { dpage: null, dstream: null, dswapped: false, dsave: null, view: "timeline", platform: "all", sort: "desc", q: "", shots: [], shotIdx: {}, lb: null, lbRange: null, calMonth: null, calOpen: true, calSel: null, videosOnly: false, memoEdit: null, lbmKey: null, lbmLabel: "" };  
   function isVideo(e){ return !!e && (e.kind === "video" || (e.videos && e.videos.length) || !!e.videoUrl); }
   function firstVideo(e){ return (e && e.videos && e.videos[0]) || null; }
   /* 썸네일 경로로 그 썸네일에 붙은 영상을 정확히 찾는다 (사진 썸네일이면 null) */
@@ -1281,13 +1303,19 @@
     }
     return "long";
   }
-  function mediaGroupsOf(list){
+  function mediaGroupsOf(list, idx){
     var g = { short: [], long: [], photo: [] };
+    var useGlobal = !!(idx && idx.global);
+    var gmap = (idx && idx.gmap) || (state.shotIdx || {});
+    var lmap = (idx && idx.idx) || {};
     list.forEach(function(e){
       thumbsOf(e).forEach(function(src, i){
         var v = videoOfThumb(e, i);
-        var k = state.shotIdx ? state.shotIdx[e.id + "|" + i] : null;
-        var item = { e: e, i: i, src: src, k: k, v: v };
+        var key = e.id + "|" + i;
+        var gk = gmap[key], lk = lmap[key];
+        var k = (useGlobal && gk !== undefined && gk !== null) ? gk : null;
+        var dk = (k === null && lk !== undefined && lk !== null) ? lk : null;
+        var item = { e: e, i: i, src: src, k: k, dk: dk, v: v };
         if (!v) g.photo.push(item);
         else g[videoFormOf(e, v)].push(item);
       });
@@ -1299,6 +1327,125 @@
     return t.length > 32 ? t.slice(0, 32) + "…" : t;
   }
   function idsOfList(list){ return list.map(function(e){ return e.id; }).join(","); }
+
+  /* ---------- 같은 키워드 모아보기 (2026-12-04) ----------
+     카드의 핵심 키워드(태그 중 플랫폼·매체 이름이 아닌 첫 값)가 같으면 다른 날 기록까지
+     한 상세 페이지에 모으고, 썸네일·출처마다 11.25 같은 MM.DD 날짜를 작게 붙인다. */
+  var KEY_STOP = { "피드":1, "릴스":1, "영상":1, "사진":1, "쇼츠":1, "소장":1, "드라이브":1,
+    "저장분":1, "스토리":1, "게시물":1, "캡처":1, "사진첩":1, "공지":1, "기사":1, "보도":1,
+    "뉴스":1, "유튜브":1, "웨이보":1, "인스타":1, "인스타그램":1, "샤오홍슈":1, "rednote":1,
+    "레드노트":1, "도우인":1, "트위터":1, "x":1, "더쿠":1, "웨이디안":1, "카톡방":1,
+    "윤식아 놀자":1, "안고독한 김윤식":1, "인스타 라이브":1, "도우인 라이브":1,
+    "프롬 라이브":1, "촬영":1, "2인":1 };
+  function kwClean(s){
+    return String(s == null ? "" : s).replace(/^[\s\[\]【】〈〉]+/, "").replace(/[\s\[\]】〉]+$/, "").trim();
+  }
+  function kwNorm(s){
+    return String(s == null ? "" : s).toLowerCase()
+      .replace(/[\s\[\]【】〈〉《》「」"'’“”·,.\-_:;#|]/g, "");
+  }
+  function keywordOf(e){
+    var tags = tagsOf(e);
+    for (var i = 0; i < tags.length; i++){
+      var t = kwClean(tags[i]);
+      if (!t) continue;
+      if (KEY_STOP[t.toLowerCase()]) continue;
+      if (t.length < 2 && !/[0-9A-Za-z]/.test(t)) continue;
+      return t;
+    }
+    return "";
+  }
+  function kwMatch(a, b){
+    var x = kwNorm(a), y = kwNorm(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    return x.length >= 2 && y.length >= 2 && (x.indexOf(y) !== -1 || y.indexOf(x) !== -1);
+  }
+  /* 클릭한 카드의 기록 + 아카이브에서 같은 키워드를 가진 다른 날 기록 (최신순) */
+  function kwMergedOf(list){
+    var key = keywordOf(list[0]);
+    var days = {}, own = [], seen = {};
+    list.forEach(function(e){ if (e && !seen[e.id]) { seen[e.id] = 1; own.push(e); } });
+    var extra = [];
+    if (key) entries().forEach(function(e){
+      if (seen[e.id]) return;
+      var tags = tagsOf(e);
+      for (var i = 0; i < tags.length; i++)
+        if (kwMatch(key, tags[i])) { seen[e.id] = 1; extra.push(e); return; }
+    });
+    var out = own.concat(extra);
+    out.sort(function(a, b){
+      var da = String(a.date) + " " + String(a.time || "00:00");
+      var db = String(b.date) + " " + String(b.time || "00:00");
+      if (da === db) return 0;
+      return da < db ? 1 : -1;
+    });
+    out.forEach(function(e){ days[String(e.date)] = 1; });
+    return { key: key, list: out, own: own, extra: extra, days: Object.keys(days).length };
+  }
+  function detailList(){
+    var d = state.dpage;
+    if (!d) return [];
+    return (d.mode === "merge" && d.mg.list.length > d.own.length && d.mg.days > 1) ? d.mg.list : d.own;
+  }
+  /* 상세 페이지 썸네일이 가리킬 위치 — 지금 화면(타임라인) 스트림에 있으면 그 번호,
+     필터·갤러리라 없으면 상세 페이지 안에서만 이어지는 스트림 번호를 쓴다. */
+  function detailIndex(list){
+    var shots = tlShotsOf(list), idx = {}, gmap = state.shotIdx || {}, all = shots.length > 0;
+    shots.forEach(function(s, k){
+      var key = s.src ? (s.e.id + "|" + s.i) : (s.e.id + "|ph");
+      idx[key] = k;
+      if (!(key in gmap)) all = false;
+    });
+    return { shots: shots, idx: idx, gmap: gmap, global: all };
+  }
+  function mergeBarHTML(mg, own, mode){
+    if (!mg || !mg.key || mg.list.length <= own.length || mg.days < 2) return "";
+    var on = mode === "merge";
+    return '<div class="dmerge">' +
+      '<span class="dmbadge">' + (on ? "이 키워드 모아보기" : "같은 키워드 다른 날") +
+        ' <b>(' + mg.days + '일 · ' + mg.list.length + '건)</b></span>' +
+      '<span class="dmchips">' +
+        '<button type="button" class="dmchip" data-dmode="merge" aria-pressed="' + (on ? "true" : "false") + '">모아보기</button>' +
+        '<button type="button" class="dmchip" data-dmode="own" aria-pressed="' + (on ? "false" : "true") + '">이 날만 보기</button>' +
+      '</span></div>';
+  }
+  function renderDetail(){
+    var d = state.dpage, wrap = $("dwrap"), page = $("dpage");
+    if (!d || !wrap || !page) return;
+    var list = detailList();
+    var idx = detailIndex(list);
+    state.dstream = idx;
+    wrap.innerHTML = detailHTML(d.own, d.mg, d.mode, idx);
+    var first = d.own[0];
+    if (first && $("dbarmeta"))
+      $("dbarmeta").textContent = sourceOf(first) + " · " + String(first.date).replace(/-/g, ".") +
+        ((d.mode === "merge" && d.mg.list.length > d.own.length && d.mg.days > 1)
+          ? " · " + d.mg.days + "일 모아보기" : "");
+  }
+  function setDetailMode(mode){
+    var d = state.dpage;
+    if (!d || (mode !== "merge" && mode !== "own") || d.mode === mode) return;
+    d.mode = mode;
+    renderDetail();
+    var page = $("dpage");
+    if (page) page.scrollTop = 0;
+  }
+  /* 상세 페이지 썸네일 → 전체화면 연속 스와이프 뷰어 (해당 위치에서 바로) */
+  function openDetailShot(el){
+    if (!el) return;
+    var k = el.getAttribute("data-shot");
+    if (k !== null && k !== undefined && k !== "" && isFinite(Number(k))) { openShot(Number(k)); return; }
+    var dk = el.getAttribute("data-dshot");
+    if (dk === null || dk === undefined || dk === "" || !isFinite(Number(dk))) return;
+    var st = state.dstream;
+    if (!st || !st.shots || !st.shots.length) return;
+    if (!state.dsave) state.dsave = { shots: state.shots, idx: state.shotIdx };
+    state.shots = st.shots;
+    state.shotIdx = st.idx;
+    state.dswapped = true;
+    openShot(Number(dk));
+  }
   function detailEntriesOf(spec){
     var ids = String(spec || "").split(",");
     var out = [];
@@ -1309,73 +1456,91 @@
     });
     return out;
   }
-  function dgroupHTML(label, emoji, items){
+  function dgroupHTML(label, emoji, items, showDate){
     if (!items.length) return "";
     return '<div class="dsect"><span class="em" aria-hidden="true">' + emoji + '</span><b>' + esc(label) +
       '</b><i>' + items.length + '</i></div>' +
       '<div class="dgrid">' + items.map(function(it){
         var v = it.v;
         var dur = (v && v.dur) ? fmtDur(v.dur) : "";
-        return '<button type="button" class="dtile' + (v ? " vid" : "") + '"' +
-          (it.k === null || it.k === undefined ? "" : ' data-shot="' + it.k + '"') +
-          ' aria-label="' + esc(it.e.title) + (v ? ' 영상' : ' 사진') + ' ' + (it.i + 1) + ' 크게 보기">' +
+        var attr = (it.k !== null && it.k !== undefined) ? ' data-shot="' + it.k + '"'
+          : ((it.dk !== null && it.dk !== undefined) ? ' data-dshot="' + it.dk + '"' : "");
+        return '<button type="button" class="dtile' + (v ? " vid" : "") + '"' + attr +
+          ' aria-label="' + esc(it.e.title) + (v ? ' 영상' : ' 사진') + ' ' + (it.i + 1) +
+          (showDate ? ' · ' + esc(shortDate(it.e.date)) : '') + ' 크게 보기">' +
           '<img src="' + esc(it.src) + '" alt="" loading="lazy">' +
+          (showDate ? '<span class="ddate">' + esc(shortDate(it.e.date)) + '</span>' : '') +
           (v ? '<span class="dplay" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : '') +
           (dur ? '<span class="ddur">' + esc(dur) + '</span>' : '') +
         '</button>';
       }).join("") + '</div>';
   }
-  function detailHTML(list){
-    if (!list.length) return "";
-    var first = list[0];
-    var many = list.length > 1;
+  function detailHTML(own, mg, mode, idx){
+    if (!own.length) return "";
+    var merged = mode === "merge" && !!mg && mg.list.length > own.length && mg.days > 1;
+    var list = merged ? mg.list : own;
+    var first = own[0];
+    var many = own.length > 1;
     var p = platformOf(first.platform);
-    var title = many ? bundleTitleOf(list) : first.title;
-    var kw = mainTagOf(first);
-    var g = mediaGroupsOf(list);
+    var title = many ? bundleTitleOf(own) : first.title;
+    var kw = (mg && mg.key) ? mg.key : mainTagOf(first);
+    var g = mediaGroupsOf(list, idx);
     var links = [], seen = {};
     list.forEach(function(e){
-      linksOf(e).forEach(function(l){ if (!seen[l.url]) { seen[l.url] = 1; links.push(l); } });
+      linksOf(e).forEach(function(l){
+        if (!l || !l.url || seen[l.url]) return;
+        seen[l.url] = 1;
+        links.push({ url: l.url, label: l.label, date: e.date });
+      });
     });
+    var cap = merged ? 14 : 10;
     var body = "";
-    body += dgroupHTML("쇼츠", "🎬", g.short);
-    body += dgroupHTML("롱폼", "🎥", g.long);
-    body += dgroupHTML("사진", "📷", g.photo);
+    body += dgroupHTML("쇼츠", "🎬", g.short, merged);
+    body += dgroupHTML("롱폼", "🎥", g.long, merged);
+    body += dgroupHTML("사진", "📷", g.photo, merged);
     if (!g.short.length && !g.long.length && !g.photo.length)
       body += '<p class="dnone">저장된 사진·영상이 없어요. 아래 출처에서 볼 수 있습니다.</p>';
     if (!many) body += '<p class="dsum">' + esc(first.summary || "") + '</p>';
-    else body += '<ul class="dentries">' + list.map(function(e){
-      var ep = platformOf(e.platform);
-      return '<li><i style="background:' + esc(ep.c || "#6D28D9") + '"></i><span>' +
-        esc(sourceOf(e)) + ' · ' + esc(shortTitleOf(e)) + '</span></li>';
-    }).join("") + '</ul>';
+    if (many || merged) body +=
+      '<p class="dlisthead">' + (merged ? "모아 둔 기록" : "이 카드의 기록") + ' ' + list.length + '건' +
+        (merged ? ' · ' + mg.days + '일' : '') + '</p>' +
+      '<ul class="dentries">' + list.map(function(e){
+        var ep = platformOf(e.platform);
+        return '<li>' + (merged ? '<em>' + esc(shortDate(e.date)) + '</em>' : '') +
+          '<i style="background:' + esc(ep.c || "#6D28D9") + '"></i><span>' +
+          esc(sourceOf(e)) + ' · ' + esc(shortTitleOf(e)) + '</span></li>';
+      }).join("") + '</ul>';
     return '<div class="dhead">' +
         '<span class="cat" style="background:' + esc(p.soft || "#EEE") + ';color:' + esc(p.c || "#333") + '">' +
           '<span aria-hidden="true">' + esc(p.emoji || "") + '</span>' + esc(p.label) + '</span>' +
         '<span class="dmeta">' + esc(String(first.date).replace(/-/g, ".")) +
           (first.time ? " " + esc(first.time) : "") +
-          (many ? " · " + list.length + "건" : "") + '</span>' +
+          (many ? " · " + own.length + "건" : "") + '</span>' +
       '</div>' +
       '<h1 class="dtitle">' + esc(title) + '</h1>' +
       (kw ? '<div class="dkw"><span>#' + esc(kw) + '</span></div>' : '') +
+      mergeBarHTML(mg, own, mode) +
       '<div class="dlinks">' +
         '<button type="button" class="linkbtn" data-memo="' + esc(first.id) + '">💬 메모</button>' +
         ((isVideo(first) && videoOpenUrl(first) !== "#")
           ? '<button type="button" class="linkbtn play" data-play="' + esc(first.id) + '">▶ 영상 보기</button>' : '') +
-        links.slice(0, 10).map(function(l){
+        links.slice(0, cap).map(function(l){
           return '<a class="linkbtn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' +
+            (merged ? '<span class="dld">' + esc(shortDate(l.date)) + '</span>' : '') +
             '<span class="ar" aria-hidden="true">↗</span>' + esc(shortLabel(l.label || "원문")) + '</a>';
-        }).join("") + '</div>' +
+        }).join("") +
+        (links.length > cap ? '<span class="dmore">+' + (links.length - cap) + '개</span>' : '') +
+      '</div>' +
       body;
   }
   function openDetail(spec){
-    var list = detailEntriesOf(spec);
+    var own = detailEntriesOf(spec);
     var wrap = $("dwrap"), page = $("dpage");
-    if (!list.length || !wrap || !page) return;
-    wrap.innerHTML = detailHTML(list);
-    var first = list[0];
-    if ($("dbarmeta"))
-      $("dbarmeta").textContent = sourceOf(first) + " · " + String(first.date).replace(/-/g, ".");
+    if (!own.length || !wrap || !page) return;
+    var mg = kwMergedOf(own);
+    state.dpage = { spec: spec, own: own, mg: mg,
+      mode: (mg.list.length > own.length && mg.days > 1) ? "merge" : "own" };
+    renderDetail();
     page.hidden = false;
     page.scrollTop = 0;
     if (document.body && String(document.body.className || "").indexOf("detail-open") === -1)
@@ -1384,6 +1549,11 @@
   function closeDetail(){
     var page = $("dpage");
     if (page) { page.hidden = true; page.scrollTop = 0; }
+    if (state.dswapped && state.dsave) { state.shots = state.dsave.shots; state.shotIdx = state.dsave.idx; }
+    state.dswapped = false;
+    state.dsave = null;
+    state.dstream = null;
+    state.dpage = null;
     if (document.body) document.body.className = String(document.body.className || "").replace(/\s*detail-open/g, "");
   }
 
@@ -2041,8 +2211,12 @@
       var el = ev.target;
       var closeB = el && el.closest ? el.closest("[data-dclose]") : null;
       if (closeB) { closeDetail(); return; }
+      var dm = el && el.closest ? el.closest("[data-dmode]") : null;
+      if (dm) { setDetailMode(dm.getAttribute("data-dmode")); return; }
       var t = el && el.closest ? el.closest("[data-shot]") : null;
-      if (t) { openShot(t.getAttribute("data-shot")); return; }
+      if (t) { openDetailShot(t); return; }
+      var t2 = el && el.closest ? el.closest("[data-dshot]") : null;
+      if (t2) { openDetailShot(t2); return; }
       var pb = el && el.closest ? el.closest("[data-play]") : null;
       if (pb) {
         var pe = entries().filter(function(x){ return x.id === pb.getAttribute("data-play"); })[0];

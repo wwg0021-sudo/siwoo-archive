@@ -84,6 +84,91 @@ def units_of(rows):
     return n, len(bundles)
 
 
+# ---------------------------------------------------------------- 같은 키워드 모아보기
+# index.html keywordOf()/kwMatch()/kwMergedOf() 와 같은 규칙 (플랫폼·매체 이름은 키워드가 아니다)
+KEY_STOP = set("""
+피드 릴스 영상 사진 쇼츠 소장 드라이브 저장분 스토리 게시물 캡처 사진첩 공지 기사 보도 뉴스
+유튜브 웨이보 인스타 인스타그램 샤오홍슈 rednote 레드노트 도우인 트위터 x 더쿠 웨이디안 카톡방
+2인 촬영
+""".split()) | {"윤식아 놀자", "안고독한 김윤식", "인스타 라이브", "도우인 라이브", "프롬 라이브"}
+
+
+def kw_clean(s):
+    s = re.sub(r"^[\s\[\]【】〈〉]+", "", str(s))
+    return re.sub(r"[\s\[\]】〉]+$", "", s).strip()
+
+
+def kw_norm(s):
+    return re.sub(r"[\s\[\]【】〈〉《》「」\"'’“”·,.\-_:;#|]", "", str(s).lower())
+
+
+def keyword_of(e):
+    for t in (e.get("tags") or []):
+        t = kw_clean(t)
+        if not t or t.lower() in KEY_STOP:
+            continue
+        if len(t) < 2 and not re.search(r"[0-9A-Za-z]", t):
+            continue
+        return t
+    return ""
+
+
+def kw_match(a, b):
+    x, y = kw_norm(a), kw_norm(b)
+    if not x or not y:
+        return False
+    if x == y:
+        return True
+    return len(x) >= 2 and len(y) >= 2 and (x in y or y in x)
+
+
+def kw_merged(own, rows):
+    key = keyword_of(own[0]) if own else ""
+    seen = {e["id"] for e in own}
+    extra = []
+    if key:
+        for e in rows:
+            if e["id"] in seen:
+                continue
+            if any(kw_match(key, t) for t in (e.get("tags") or [])):
+                extra.append(e)
+    out = list(own) + extra
+    out.sort(key=lambda e: str(e["date"]) + " " + str(e.get("time") or "00:00"), reverse=True)
+    return {"key": key, "list": out, "own": list(own),
+            "days": len({e["date"] for e in out})}
+
+
+def detail_list(own, rows):
+    """상세 페이지가 기본으로 보여 주는 목록 (같은 키워드 다른 날이 없으면 그 카드만)"""
+    mg = kw_merged(own, rows)
+    use = len(mg["list"]) > len(own) and mg["days"] > 1
+    return (mg["list"] if use else list(own)), mg, use
+
+
+def _mmdd(iso):
+    s = str(iso)
+    return s[5:7] + "." + s[8:10]
+
+
+def no_merge_spec(rows):
+    """같은 키워드 다른 날 기록이 없어 모아보기 배지가 뜨지 않아야 하는 단독 카드"""
+    by = by_day(rows)
+    bundles = bundle_days(rows)
+    singles = []
+    for day, items in by.items():
+        if day in bundles:
+            singles += [e for e in items if e["platform"] == "fan"]
+        else:
+            singles += items
+    for e in sorted(singles, key=lambda x: x["date"], reverse=True):
+        if not keyword_of(e):
+            continue
+        if kw_merged([e], rows)["days"] == 1:
+            return e["id"]
+    return ""
+
+
+
 def expected_shape(rows):
     """카드·스트립·배지·아이콘·제목 개수를 데이터에서 계산"""
     by = by_day(rows)
@@ -615,6 +700,56 @@ if (out.detailSpec){
     return sel === "[data-dclose]" ? { getAttribute: function(){ return "1"; } } : null; } } });
   out.dpageClosed = __registry["dpage"].hidden === true;
 }
+
+/* 15. 같은 키워드 모아보기 — 다른 날 자료 합치기 + 날짜 칩 */
+function openSpec(spec){
+  __registry["view"]._h["click"]({ target: { closest: function(sel){
+    return sel === "[data-detail]" ? { getAttribute: function(){ return String(spec); } } : null; } } });
+  return String(__registry["dwrap"].innerHTML || "");
+}
+function dfake(match){
+  __registry["dpage"]._h["click"]({ target: { closest: function(sel){
+    return match[sel] ? { getAttribute: function(k){ return match[sel][k]; } } : null; } } });
+}
+out.mgMerge = openSpec(out.detailSpec);
+out.mgBadge = count(out.mgMerge, "이 키워드 모아보기");
+out.mgBadgeText = String(html_unescape((out.mgMerge.match(/class="dmbadge">([\s\S]*?)<\/span>/) || ["",""])[1]).replace(/<[^>]*>/g, "")).replace(/\s+/g, " ").trim();
+out.mgChips = count(out.mgMerge, 'data-dmode=');
+out.mgMergePressed = out.mgMerge.indexOf('data-dmode="merge" aria-pressed="true"') !== -1;
+out.mgOwnOff = out.mgMerge.indexOf('data-dmode="own" aria-pressed="false"') !== -1;
+out.mgDdates = count(out.mgMerge, 'class="ddate"');
+out.mgDvals = (out.mgMerge.match(/class="ddate">[^<]*</g) || []).map(function(x){ return x.slice(x.lastIndexOf(">") + 1, -1); });
+out.mgDld = count(out.mgMerge, 'class="dld"');
+out.mgDlisthead = count(out.mgMerge, 'class="dlisthead"');
+out.mgEmDates = (out.mgMerge.match(/<em>[^<]*<\/em>/g) || []).map(function(x){ return x.slice(4, -5); });
+out.mgBadHtml = out.mgMerge.indexOf("undefined") !== -1 || out.mgMerge.indexOf("NaN") !== -1;
+var __mgShot = /data-shot="(\d+)"/.exec(out.mgMerge);
+var __mgDshot = /data-dshot="(\d+)"/.exec(out.mgMerge);
+out.mgLbOpen = null; out.mgLbEntry = ""; out.mgLbPos = "";
+if (__mgShot || __mgDshot){
+  dfake({ "[data-shot]": { "data-shot": __mgShot ? __mgShot[1] : "", "data-dshot": __mgDshot ? __mgDshot[1] : "" } });
+  out.mgLbOpen = __registry["lb"].hidden === false;
+  out.mgLbEntry = String(__registry["lbdetail"].attrs["data-entry"] || "");
+  out.mgLbPos = String(__registry["lbpos"].textContent || "");
+  __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+}
+/* 이 날만 보기 ↔ 모아보기 */
+dfake({ "[data-dmode]": { "data-dmode": "own" } });
+out.mgOwn = String(__registry["dwrap"].innerHTML || "");
+out.mgOwnDdates = count(out.mgOwn, 'class="ddate"');
+out.mgOwnPressed = out.mgOwn.indexOf('data-dmode="own" aria-pressed="true"') !== -1;
+out.mgOwnBadge = count(out.mgOwn, "같은 키워드 다른 날");
+dfake({ "[data-dmode]": { "data-dmode": "merge" } });
+out.mgBack = String(__registry["dwrap"].innerHTML || "");
+out.mgBackPressed = out.mgBack.indexOf('data-dmode="merge" aria-pressed="true"') !== -1;
+dfake({ "[data-dclose]": { "data-dclose": "1" } });
+out.mgClosed = __registry["dpage"].hidden === true;
+/* 같은 키워드 다른 날 기록이 없으면 배지 없이 그 카드만 */
+out.nomgSpec = String(NOMG_SPEC || "");
+out.nomgHtml = out.nomgSpec ? openSpec(out.nomgSpec) : "";
+out.nomgBar = count(out.nomgHtml, 'class="dmerge"');
+out.nomgDdates = count(out.nomgHtml, 'class="ddate"');
+if (out.nomgSpec) dfake({ "[data-dclose]": { "data-dclose": "1" } });
 /* 단독 카드(기록 1건인 날) 겉면 */
 var __oneSpec = ((view.innerHTML.match(/<article class="card" data-entry="([^"]+)">/) || ["",""])[1]);
 out.oneSpec = __oneSpec;
@@ -645,6 +780,11 @@ _by = by_day(ENTRIES)
 _single_dates = sorted([d for d, it in _by.items() if len(it) == 1])
 _single_date = _single_dates[-1]
 harness = harness.replace("SEC_SINGLE", '__UNSET__')
+_NOMG = json.dumps(no_merge_spec(ENTRIES))
+if "NOMG_SPEC" in harness:
+    harness = harness.replace("NOMG_SPEC", _NOMG)
+else:
+    HARNESS = HARNESS.replace("NOMG_SPEC", _NOMG)
 harness = harness.replace(
     'out.secSingle = __UNSET__;',
     'out.secSingle = secOf("%s");' % _single_date)
@@ -999,13 +1139,50 @@ check("제목·메인 키워드·메모·출처", result["dtitle"] != "" and res
       and result["detailMemo"] == 1 and result["dlinks"] >= 2,
       "title=%r kw=%s memo=%s links=%s" % (result["dtitle"], result["dkw"], result["detailMemo"], result["dlinks"]))
 _dspec = [e for e in ENTRIES if e["id"] in set((result["detailSpec"] or "").split(","))]
-_exp_g = media_groups(_dspec)
+_exp_list, _exp_mg, _exp_merged = detail_list(_dspec, ENTRIES)
+_exp_g = media_groups(_exp_list)
 check("상세 페이지 섹션 = 쇼츠/롱폼/사진(있는 것만)", dgroups(result["dwrap"]) == _exp_g,
       "%r vs %r" % (dgroups(result["dwrap"]), _exp_g))
 check("썸네일 클릭 → 전체화면 연속 스와이프", result["detailLbOpen"] is True and result["detailLbPos"] != "",
       "open=%s pos=%s" % (result["detailLbOpen"], result["detailLbPos"]))
-check("상세에서 연 썸네일이 그 기록", result["detailLbEntry"] in [e["id"] for e in _dspec], result["detailLbEntry"])
+check("상세에서 연 썸네일이 그 기록", result["detailLbEntry"] in [e["id"] for e in _exp_list], result["detailLbEntry"])
 check("목록으로 돌아가기", result["dpageClosed"] is True)
+
+print()
+print("[1g] 같은 키워드 모아보기 — 다른 날 자료 합치기 + 날짜 칩")
+_mg_list, _mg, _mg_used = detail_list(_dspec, ENTRIES)
+check("모아보기 배지 = N일 · M건", _mg_used and result["mgBadge"] == 1
+      and ("%d일 · %d건" % (_mg["days"], len(_mg_list))) in result["mgBadgeText"],
+      "used=%s badge=%s text=%r" % (_mg_used, result["mgBadge"], result["mgBadgeText"]))
+check("모아보기 / 이 날만 보기 전환 칩 2개",
+      result["mgChips"] == 2 and result["mgMergePressed"] and result["mgOwnOff"],
+      "%s pressed=%s/%s" % (result["mgChips"], result["mgMergePressed"], result["mgOwnOff"]))
+check("합친 자료 섹션 = 쇼츠/롱폼/사진", dgroups(result["mgMerge"]) == media_groups(_mg_list),
+      "%r vs %r" % (dgroups(result["mgMerge"]), media_groups(_mg_list)))
+check("썸네일마다 MM.DD 날짜 칩", result["mgDdates"] == sum(media_groups(_mg_list).values()),
+      "%s vs %s" % (result["mgDdates"], sum(media_groups(_mg_list).values())))
+check("날짜 칩 값이 실제 기록 날짜", bool(result["mgDvals"])
+      and all(v in {_mmdd(e["date"]) for e in _mg_list} for v in result["mgDvals"]),
+      sorted(set(result["mgDvals"]))[:6])
+check("다른 날 기록이 실제로 섞임", len({e["date"] for e in _mg_list}) >= 2
+      and len({v for v in result["mgDvals"]}) >= 2, sorted(set(result["mgDvals"]))[:6])
+check("출처 링크 앞 날짜", result["mgDld"] >= 2, result["mgDld"])
+check("기록 목록에 날짜", bool(result["mgEmDates"])
+      and all(v in {_mmdd(e["date"]) for e in _mg_list} for v in result["mgEmDates"]),
+      sorted(set(result["mgEmDates"]))[:5])
+check("모아보기에 undefined/NaN 없음", not result["mgBadHtml"])
+check("모아보기 썸네일 → 전체화면 연속 스와이프", result["mgLbOpen"] is True and result["mgLbPos"] != ""
+      and result["mgLbEntry"] in [e["id"] for e in _mg_list],
+      "open=%s pos=%s entry=%s" % (result["mgLbOpen"], result["mgLbPos"], result["mgLbEntry"]))
+check("이 날만 보기 = 처음 카드만", dgroups(result["mgOwn"]) == media_groups(_dspec)
+      and result["mgOwnDdates"] == 0 and result["mgOwnPressed"] and result["mgOwnBadge"] == 1,
+      "%r ddate=%s pressed=%s" % (dgroups(result["mgOwn"]), result["mgOwnDdates"], result["mgOwnPressed"]))
+check("모아보기로 다시", result["mgBackPressed"] and dgroups(result["mgBack"]) == media_groups(_mg_list),
+      dgroups(result["mgBack"]))
+check("모아보기 닫기", result["mgClosed"] is True)
+check("같은 키워드 다른 날 없으면 배지 없이 그 카드만", result["nomgSpec"] != ""
+      and result["nomgBar"] == 0 and result["nomgDdates"] == 0,
+      "spec=%r bar=%s" % (result["nomgSpec"], result["nomgBar"]))
 
 print("[2] 플랫폼 필터")
 ig = [e for e in ENTRIES if e["platform"] == "instagram"]

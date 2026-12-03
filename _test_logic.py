@@ -526,6 +526,32 @@ out.tagModalAfter = String(__registry["lbtags"].innerHTML || "");
 __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
 out.tagModalClosed = __registry["lb"].hidden === true;
 
+/* 13. 썸네일 클릭 — 영상 썸네일은 바로 재생, 사진 썸네일은 사진(회귀 방지) */
+var __mVid = /<div class="simg vid" data-shot="(\d+)"/.exec(view.innerHTML);
+var __mPh = /<div class="simg" data-shot="(\d+)"/.exec(view.innerHTML);
+out.vthumbShot = __mVid ? Number(__mVid[1]) : -1;
+out.pthumbShot = __mPh ? Number(__mPh[1]) : -1;
+out.vthumbBadges = count(view.innerHTML, 'class="vplay"');
+if (out.vthumbShot >= 0){
+  clickShot(out.vthumbShot);
+  out.vOpen = __registry["lb"].hidden === false;
+  out.vFrameSrc = String(__registry["lbvid"].attrs["src"] || "");
+  out.vFrameShown = __registry["lbvid"].hidden === false;
+  out.vImgHidden = __registry["lbimg"].hidden === true;
+  out.vEntry = String(__registry["lbdetail"].attrs["data-entry"] || "");
+  out.vCap = String(__registry["lbcap"].textContent || "");
+  __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+  out.vClosed = __registry["lb"].hidden === true;
+  out.vFrameCleared = !__registry["lbvid"].attrs["src"];
+}
+if (out.pthumbShot >= 0){
+  clickShot(out.pthumbShot);
+  out.pImg = String(__registry["lbimg"].src || "");
+  out.pFrameShown = __registry["lbvid"].hidden === false;
+  out.pImgShown = __registry["lbimg"].hidden === false;
+  __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+}
+
 function html_unescape(s){
   return String(s == null ? "" : s)
     .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
@@ -554,6 +580,33 @@ ctx = quickjs.Context()
 result = json.loads(ctx.eval(harness))
 
 fails = []
+
+
+def video_of_thumb(e, i):
+    """index.html 의 videoOfThumb 과 같은 규칙 — 썸네일 경로로 그 썸네일의 영상을 찾는다"""
+    th = tl(e)
+    if i is None or i < 0 or i >= len(th):
+        return None
+    src = th[i]
+    vs = e.get("videos") or []
+    for v in vs:
+        if v and (v.get("thumb") == src or v.get("poster") == src):
+            return v
+    if vs:
+        return None
+    m = re.search(r"/youtube/([\w-]{6,})\.(?:jpe?g|png|webp)$", src, re.I)
+    if m:
+        return {"embed": "https://www.youtube.com/embed/" + m.group(1)}
+    return None
+
+
+def embeds_inline(e, i):
+    """그 썸네일을 누르면 페이지 안에서 바로 재생되는 영상인지"""
+    v = video_of_thumb(e, i)
+    if not v:
+        return False
+    u = v.get("embed") or v.get("videoUrl") or ""
+    return bool(u) and not re.search(r"instagram\.com|xiaohongshu|rednote|x\.com/|twitter\.com", u, re.I)
 
 
 def check(name, cond, extra=""):
@@ -793,8 +846,14 @@ check("상세 '영상 보기' 버튼", 'data-play="%s"' % dec2_sorted[0]["id"] i
 _d0_link_label = dec2_sorted[0]["links"][0]["label"]
 check("상세 '원문' 링크", _d0_link_label in (d0.get("links") or ""), d0.get("links"))
 check("상세 메모 버튼", 'data-memo="%s"' % dec2_sorted[0]["id"] in (d0.get("links") or ""), d0.get("links"))
-check("큰 사진 표시", "assets/" in (d0.get("img") or "") and d0.get("imgHidden") is False and d0.get("phHidden") is True, d0.get("img"))
-check("영상 iframe 숨김", d0.get("frameHidden") is True, d0.get("frameHidden"))
+if embeds_inline(dec2_sorted[0], 0):
+    # 12-02 첫 게시물이 영상 릴스 — 썸네일을 누르면 정지 이미지 대신 바로 재생
+    check("영상 썸네일 → 큰 사진 자리에 영상 iframe",
+          d0.get("imgHidden") is True and d0.get("phHidden") is True and d0.get("frameHidden") is False,
+          "imgHidden=%s frameHidden=%s" % (d0.get("imgHidden"), d0.get("frameHidden")))
+else:
+    check("큰 사진 표시", "assets/" in (d0.get("img") or "") and d0.get("imgHidden") is False and d0.get("phHidden") is True, d0.get("img"))
+    check("영상 iframe 숨김", d0.get("frameHidden") is True, d0.get("frameHidden"))
 check("다음 → 같은 날 다음 게시물로", d1.get("entry") == dec2_sorted[1]["id"], d1.get("entry"))
 check("다음 게시물 상세정보도 바뀜",
       d1.get("title") == dec2_sorted[1]["title"] and d1.get("title") != d0.get("title"), d1.get("title"))
@@ -804,6 +863,28 @@ check("모달 닫기", result["dClosed"] is True)
 
 print("[8b] 썸네일 없는 기록 (통합 카드 안)")
 check("빈 사진 자리 타일 렌더", result["phCells"] >= 1, result["phCells"])
+
+print("[8c] 썸네일 클릭 — 영상은 바로 재생, 사진은 사진")
+check("카드에 영상 썸네일 ▶ 배지", result["vthumbBadges"] > 0, result["vthumbBadges"])
+if result["vthumbShot"] >= 0:
+    check("영상 썸네일 클릭 → 상세 열림", result["vOpen"] is True)
+    check("정지 이미지 대신 영상 프레임",
+          result["vFrameShown"] is True and result["vImgHidden"] is True,
+          "frame=%s imgHidden=%s" % (result["vFrameShown"], result["vImgHidden"]))
+    check("프레임 주소 = 재생 임베드",
+          result["vFrameSrc"].startswith("https://") and
+          ("/preview" in result["vFrameSrc"] or "/embed/" in result["vFrameSrc"]),
+          result["vFrameSrc"])
+    check("그 영상의 기록·캡션", result["vEntry"] != "" and "영상" in result["vCap"], result["vCap"])
+    check("닫으면 영상 프레임 정리", result["vClosed"] is True and result["vFrameCleared"] is True)
+else:
+    check("영상 썸네일 찾음", False, "no video thumb")
+if result["pthumbShot"] >= 0:
+    check("사진 썸네일은 그대로 큰 사진",
+          result["pImg"].startswith("assets/") and result["pImgShown"] is True and result["pFrameShown"] is False,
+          "%s / frame=%s" % (result["pImg"], result["pFrameShown"]))
+else:
+    check("사진 썸네일 찾음", False, "no photo thumb")
 
 print("[9] 영상 임베드")
 check("드라이브 영상 → preview iframe", result["vidSrc"].startswith("https://drive.google.com/file/d/") and result["vidSrc"].endswith("/preview"), result["vidSrc"])

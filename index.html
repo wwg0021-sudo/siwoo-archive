@@ -346,6 +346,10 @@
   }
   .lb .lbbtn.prev{left:6px}
   .lb .lbbtn.next{right:6px}
+  /* 영상 썸네일에서 바로 재생할 때는 플레이어가 보이게 무대를 넓힌다 */
+  .lb.lb-video .lbstage{min-height:56vh}
+  .lb.lb-video .lbdetail{max-height:34%}
+  @media (min-width:720px){ .lb.lb-video .lbcard{height:94vh} }
 
   /* ---------- 수정 메모 ---------- */
   .simg{position:relative}
@@ -1304,6 +1308,7 @@
     var img = $("lbimg"), ph = $("lbph");
     var v = videoOfThumb(s.e, s.i);
     var vurl = v ? videoEmbedOf(v) : "";
+    lb.className = (v && vurl && !embedBlocked(vurl)) ? "lb lb-video" : "lb";
     if (v && vurl && !embedBlocked(vurl)){
       /* 영상 썸네일 — 정지 이미지 대신 그 영상을 바로 재생한다 */
       if (img) { img.hidden = true; img.removeAttribute("src"); }
@@ -1381,6 +1386,7 @@
     if (!cur || cur.e !== e) state.lb = null;
     if (img) { img.hidden = true; img.removeAttribute("src"); }
     if ($("lbph")) $("lbph").hidden = true;
+    lb.className = "lb lb-video";
     frame.hidden = false;
     frame.setAttribute("src", withAutoplay(url));
     frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
@@ -1393,7 +1399,7 @@
   }
   function closeLB(){
     var lb = $("lb");
-    if (lb) lb.hidden = true;
+    if (lb) { lb.hidden = true; lb.className = "lb"; }
     var frame = $("lbvid");
     if (frame) { frame.hidden = true; frame.removeAttribute("src"); }
     var img = $("lbimg");

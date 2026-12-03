@@ -60,6 +60,22 @@
   }
   .count b{display:block;font-size:16px;color:var(--lilac-d);line-height:1.1}
   .count span{font-size:10px;color:var(--ink-3);letter-spacing:.2px}
+  /* 자매 아카이브(김윤식) 바로가기 — 헤더 우측 구석의 작은 배지 */
+  .hright{display:flex;align-items:center;gap:7px;flex:none}
+  .switch{
+    flex:none;display:inline-flex;align-items:center;gap:2px;text-decoration:none;
+    font-size:10px;font-weight:800;letter-spacing:-.2px;color:var(--lilac-d);
+    background:#fff;border:1px solid var(--lilac-line);border-radius:11px;
+    padding:4px 8px;line-height:1.25;white-space:nowrap;box-shadow:var(--shadow);
+    -webkit-tap-highlight-color:transparent;transition:border-color .2s,color .2s,transform .15s;
+  }
+  .switch .arw{font-size:9.5px;font-weight:700;opacity:.7}
+  .switch:hover,.switch:focus-visible{border-color:var(--lilac);color:var(--lilac-dd)}
+  .switch:active{transform:scale(.97)}
+  @media (max-width:400px){
+    .hright{gap:6px}
+    .switch{font-size:9.4px;padding:3.5px 7px}
+  }
 
   /* ---------- hero (profile) ---------- */
   .hero{display:flex;align-items:center;gap:14px;padding:18px 2px 16px}
@@ -686,7 +702,10 @@
         <p class="roman">PARK SI WOO · OFFICIAL LOG</p>
       </div>
     </div>
-    <div class="count" id="count"><b>—</b><span>아카이브</span></div>
+    <div class="hright">
+      <a class="switch" href="https://wwg0021-sudo.github.io/yunsik-archive/" aria-label="김윤식 아카이브로 이동">윤식 아카이브 <span class="arw" aria-hidden="true">↗</span></a>
+      <div class="count" id="count"><b>—</b><span>아카이브</span></div>
+    </div>
   </header>
 
   <section class="hero" aria-label="박시우 프로필">

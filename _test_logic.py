@@ -391,15 +391,46 @@ out.d0 = null;
 if (dec2shots.length){
   clickShot(Number(dec2shots[0]));
   out.d0 = lbInfo();
+  out.pos0 = String(__registry["lbpos"].textContent || "");
   __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
   out.d1 = lbInfo();
-  for (var q = 0; q < dec2shots.length + 2; q++) __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
-  out.dLast = lbInfo();
+  out.pos1 = String(__registry["lbpos"].textContent || "");
+  /* 카드의 마지막 사진에서 한 번 더 → 다음 카드의 사진/영상으로 이어진다 */
+  clickShot(Number(dec2shots[dec2shots.length - 1]));
+  out.cardLastPos = String(__registry["lbpos"].textContent || "");
+  __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+  out.afterCard = lbInfo();
+  out.afterCardPos = String(__registry["lbpos"].textContent || "");
+  /* 첫 사진에서 뒤로 → 앞 카드(이전 기록)의 마지막 사진 */
   clickShot(Number(dec2shots[0]));
+  __registry["lbprev"]._h["click"]({ stopPropagation: function(){} });
+  out.beforeCard = lbInfo();
+  out.beforeCardPos = String(__registry["lbpos"].textContent || "");
+  /* 스트림 처음·끝에서는 더 넘어가지 않는다 */
+  clickShot(0);
   for (var q2 = 0; q2 < 5; q2++) __registry["lbprev"]._h["click"]({ stopPropagation: function(){} });
   out.dFirst = lbInfo();
+  out.firstPos = String(__registry["lbpos"].textContent || "");
+  for (var q3 = 0; q3 < 3000; q3++) __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+  out.dLast = lbInfo();
+  out.lastPos = String(__registry["lbpos"].textContent || "");
   __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
   out.dClosed = __registry["lb"].hidden === true;
+}
+
+/* 8c. 영상 재생 중 다음으로 · 플로팅 화살표 · 상세 서랍 */
+if (VID_STEP_IDX >= 0){
+  clickShot(VID_STEP_IDX);
+  out.vStepFromSrc = String(__registry["lbvid"].attrs["src"] || "");
+  __registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+  out.vStepToSrc = String(__registry["lbvid"].attrs["src"] || "");
+  out.vStepToImg = __registry["lbimg"].hidden === false;
+  out.vStepPos = String(__registry["lbpos"].textContent || "");
+  __registry["lbprev"]._h["click"]({ stopPropagation: function(){} });
+  out.vBackSrc = String(__registry["lbvid"].attrs["src"] || "");
+  out.vArrowPrev = String(__registry["lbprev"].innerHTML || "‹");
+  out.vArrowNext = String(__registry["lbnext"].innerHTML || "›");
+  __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
 }
 
 /* 8b. 썸네일이 없는 기록도 상세는 열린다 */
@@ -575,6 +606,55 @@ _no_thumb = [e for e in ENTRIES
 harness = harness.replace("NO_THUMB_ID", json.dumps(_no_thumb))
 _dec2_first = sorted(bundle_days(ENTRIES)["2026-12-02"], key=lambda e: e.get("time") or "", reverse=True)[0]
 harness = harness.replace("TAG_FIRST", json.dumps((_dec2_first.get("tags") or [""])[0]))
+
+
+# 화면(필터·정렬) 순서 그대로의 미디어 스트림 — index.html tlShotsOf() 와 같은 규칙
+# (썸네일이 없는 기록도 사진 없는 자리 한 칸을 차지한다)
+def stream_shots(rows):
+    out = []
+    for e in sorted_rows(rows):
+        t = tl(e)
+        if not t:
+            out.append((e, 0))
+            continue
+        for i in range(len(t)):
+            out.append((e, i))
+    return out
+
+
+def thumb_video(e, i):
+    th = tl(e)
+    if i is None or i < 0 or i >= len(th):
+        return None
+    src = th[i]
+    for v in (e.get("videos") or []):
+        if v and (v.get("thumb") == src or v.get("poster") == src):
+            return v
+    if e.get("videos"):
+        return None
+    m = re.search(r"/youtube/([\w-]{6,})\.(?:jpe?g|png|webp)$", src, re.I)
+    if m:
+        return {"embed": "https://www.youtube.com/embed/" + m.group(1)}
+    return None
+
+
+def inline_embed(e, i):
+    v = thumb_video(e, i)
+    if not v:
+        return False
+    u = v.get("embed") or v.get("videoUrl") or ""
+    return bool(u) and not re.search(
+        r"instagram\.com|xiaohongshu|rednote|x\.com/|twitter\.com", u, re.I)
+
+
+STREAM = stream_shots(ENTRIES)
+_idx_of = {(e["id"], i): n for n, (e, i) in enumerate(STREAM)}
+VID_STEP = -1
+for _n in range(len(STREAM) - 1):
+    if inline_embed(*STREAM[_n]) and not inline_embed(*STREAM[_n + 1]):
+        VID_STEP = _n
+        break
+harness = harness.replace("VID_STEP_IDX", json.dumps(VID_STEP))
 
 ctx = quickjs.Context()
 result = json.loads(ctx.eval(harness))
@@ -864,8 +944,6 @@ else:
 check("다음 → 같은 날 다음 게시물로", d1.get("entry") == dec2_sorted[1]["id"], d1.get("entry"))
 check("다음 게시물 상세정보도 바뀜",
       d1.get("title") == dec2_sorted[1]["title"] and d1.get("title") != d0.get("title"), d1.get("title"))
-check("마지막에서 더 넘기지 않음(그날 안)", dlast.get("entry") == dec2_sorted[-1]["id"], dlast.get("entry"))
-check("처음에서 이전으로 안 넘어감", dfirst.get("entry") == dec2_sorted[0]["id"], dfirst.get("entry"))
 check("모달 닫기", result["dClosed"] is True)
 
 print("[8b] 썸네일 없는 기록 (통합 카드 안)")
@@ -892,6 +970,49 @@ if result["pthumbShot"] >= 0:
           "%s / frame=%s" % (result["pImg"], result["pFrameShown"]))
 else:
     check("사진 썸네일 찾음", False, "no photo thumb")
+
+print()
+print("[8d] 전체화면 연속 스와이프 — 카드 경계를 넘는다")
+_k0 = _idx_of.get((dec2_sorted[0]["id"], 0), -1)
+_k1 = _idx_of.get((dec2_sorted[1]["id"], 0), -1)
+_last_e = dec2_sorted[-1]
+_klast = _idx_of.get((_last_e["id"], len(tl(_last_e)) - 1), -1)
+_total = len(STREAM)
+_pos = lambda n: "%d / %s" % (n + 1, format(_total, ","))
+check("스트림 길이 = 전체 썸네일 칸 수", _total == sum(max(1, len(tl(e))) for e in ENTRIES), _total)
+check("전체 순번 표기 '%s'" % _pos(_k0), result["pos0"] == _pos(_k0), result["pos0"])
+check("옆으로 넘기면 순번 +1", result["pos1"] == _pos(_k0 + 1), result["pos1"])
+check("다음 = 스트림 다음 칸", d1.get("entry") == STREAM[_k0 + 1][0]["id"], d1.get("entry"))
+check("카드 마지막 사진에서 한 번 더 → 다음 카드로",
+      _klast + 1 < _total and result["afterCard"].get("entry") == STREAM[_klast + 1][0]["id"]
+      and result["afterCard"].get("entry") != _last_e["id"],
+      "%s (기대 %s)" % (result["afterCard"].get("entry"), STREAM[_klast + 1][0]["id"] if _klast + 1 < _total else "-"))
+check("카드 첫 사진에서 뒤로 → 앞 카드의 마지막 사진",
+      _k0 > 0 and result["beforeCard"].get("entry") == STREAM[_k0 - 1][0]["id"]
+      and result["beforeCard"].get("entry") != dec2_sorted[0]["id"],
+      "%s (기대 %s)" % (result["beforeCard"].get("entry"), STREAM[_k0 - 1][0]["id"] if _k0 > 0 else "-"))
+check("건너뛴 뒤에도 순번은 한 칸씩",
+      result["afterCardPos"] == _pos(_klast + 1) and result["beforeCardPos"] == _pos(_k0 - 1),
+      "%s / %s" % (result["afterCardPos"], result["beforeCardPos"]))
+check("스트림 첫 칸에서 이전으로 안 넘어감",
+      result["dFirst"].get("entry") == STREAM[0][0]["id"] and result["firstPos"] == _pos(0),
+      "%s %s" % (result["dFirst"].get("entry"), result["firstPos"]))
+check("스트림 끝에서 더 넘기지 않음",
+      result["dLast"].get("entry") == STREAM[-1][0]["id"] and result["lastPos"] == _pos(_total - 1),
+      "%s %s" % (result["dLast"].get("entry"), result["lastPos"]))
+
+print()
+print("[8e] 영상 재생 중에도 넘긴다 — iframe 정리·플로팅 화살표")
+check("영상→사진 경계를 찾음", VID_STEP >= 0, VID_STEP)
+if VID_STEP >= 0:
+    check("영상 칸에서 iframe 재생", result["vStepFromSrc"].startswith("https://"), result["vStepFromSrc"])
+    check("다음 칸으로 넘기면 iframe.src 즉시 비움",
+          result["vStepToSrc"] == "" and result["vStepToImg"] is True,
+          "src=%r imgHidden=%s" % (result["vStepToSrc"], result["vStepToImg"]))
+    check("넘긴 뒤 순번도 갱신", result["vStepPos"] == _pos(VID_STEP + 1), result["vStepPos"])
+    check("뒤로 돌아오면 그 영상이 다시 재생", result["vBackSrc"].startswith("https://"), result["vBackSrc"])
+check("좌우 화살표 버튼(‹ ›)", result["vArrowPrev"] == "‹" and result["vArrowNext"] == "›",
+      "%r / %r" % (result["vArrowPrev"], result["vArrowNext"]))
 
 print("[9] 영상 임베드")
 check("드라이브 영상 → preview iframe", result["vidSrc"].startswith("https://drive.google.com/file/d/") and result["vidSrc"].endswith("/preview"), result["vidSrc"])

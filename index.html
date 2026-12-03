@@ -285,29 +285,80 @@
   .gtile.fallback .big{width:30px;height:30px;display:flex;align-items:center;justify-content:center}
   .gtile.fallback .big svg{width:100%;height:100%;filter:drop-shadow(0 3px 10px rgba(0,0,0,.22))}
 
-  /* ---------- lightbox ---------- */
+  /* ---------- lightbox (전체화면 연속 스와이프 · 2026-12-04) ---------- */
   .lb{
-    position:fixed;inset:0;z-index:80;background:rgba(10,6,20,.94);
-    display:flex;align-items:stretch;justify-content:center;padding:0;
-    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    position:fixed;inset:0;z-index:80;background:#000;
+    display:block;padding:0;overflow:hidden;
+    width:100vw;height:100vh;height:100dvh;
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+    overscroll-behavior:contain;
   }
   .lb[hidden]{display:none}
   .lb img[hidden],.lb iframe[hidden],.lb video[hidden],.lb .lbph[hidden]{display:none!important}
-  .lbcard{position:relative;display:flex;flex-direction:column;width:100%;max-width:640px;
-    height:100%;background:#140E24;overflow:hidden}
-  @media (min-width:720px){ .lbcard{height:auto;max-height:94vh;margin:auto;border-radius:16px} }
-  .lbhead{flex:none;display:flex;align-items:center;gap:6px;
-    padding:calc(7px + env(safe-area-inset-top)) 10px 7px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .lbstage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;
-    background:#0A0714;padding:2px 4px}
-  .lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;display:block}
-  .lb iframe,.lb video{width:min(92vw,860px);height:100%;max-height:100%;border:0;border-radius:10px;background:#000;display:block}
+  .lbcard{
+    position:relative;display:block;width:100%;max-width:none;
+    height:100vh;height:100dvh;background:#000;overflow:hidden;
+  }
+  /* 무대 — 화면 전체. 사진·영상이 상·하단 바 뒤까지 채운다 */
+  .lbstage{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:#000;padding:0;
+  }
+  .lb img{
+    max-width:100%;max-height:100%;width:auto;height:auto;
+    object-fit:contain;border-radius:0;display:block;
+  }
+  .lb iframe,.lb video{
+    width:100%;height:100%;max-width:100%;max-height:100%;border:0;border-radius:0;
+    background:#000;display:block;
+  }
   .lbph{display:flex;flex-direction:column;align-items:center;gap:7px;color:#B9AED2;font-size:11.5px;font-weight:700}
   .lbph .big{width:54px;height:54px;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#fff}
   .lbph .big svg{width:24px;height:24px}
-  .lbdetail{flex:none;max-height:48%;overflow-y:auto;-webkit-overflow-scrolling:touch;
-    padding:11px 13px calc(13px + env(safe-area-inset-bottom));background:#171029;
-    border-top:1px solid rgba(255,255,255,.08);color:#fff}
+  /* 상단 얇은 바 — 닫기·플랫폼·날짜/사진번호·전체 순번 */
+  .lbhead{
+    position:absolute;left:0;right:0;top:0;z-index:9;
+    display:flex;align-items:center;gap:6px;min-height:34px;
+    padding:calc(6px + env(safe-area-inset-top)) 8px 10px;
+    background:linear-gradient(180deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.44) 64%,rgba(0,0,0,0) 100%);
+    border-bottom:0;
+  }
+  /* 하단 얇은 바 — 제목 캡션·💬 메모·원본·정보 */
+  .lbbar{
+    position:absolute;left:0;right:0;bottom:0;z-index:9;
+    display:flex;align-items:center;gap:6px;min-height:34px;
+    padding:10px 8px calc(6px + env(safe-area-inset-bottom));
+    background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.5) 64%,rgba(0,0,0,0) 100%);
+  }
+  .lbbar .lbbarcap{flex:1;min-width:0;font-size:11.5px;font-weight:800;color:#F4EFFF;
+    line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-shadow:0 1px 3px rgba(0,0,0,.65);cursor:pointer}
+  .lbbar .lbbarbtn{
+    flex:none;display:inline-flex;align-items:center;gap:3px;text-decoration:none;
+    border:1px solid rgba(255,255,255,.28);background:rgba(20,14,32,.58);color:#fff;
+    border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;line-height:1.2;
+    font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    box-shadow:0 1px 6px rgba(0,0,0,.35);
+  }
+  .lbbar .lbbarbtn:active{background:rgba(255,255,255,.24)}
+  .lbbar .lbbarbtn[hidden]{display:none}
+  .lb .lbpos{
+    flex:none;color:#E9E2FA;font-size:10.5px;font-weight:800;
+    font-variant-numeric:tabular-nums;letter-spacing:.2px;
+    background:rgba(20,14,32,.58);border:1px solid rgba(255,255,255,.2);
+    border-radius:999px;padding:2px 8px;white-space:nowrap;
+  }
+  /* 상세 서랍 — 필요할 때만 아래에서 올라온다 */
+  .lbdetail{
+    position:absolute;left:0;right:0;bottom:0;z-index:10;
+    max-height:74%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:12px 13px calc(56px + env(safe-area-inset-bottom));
+    background:#0F0C18;border-top:1px solid rgba(255,255,255,.12);color:#fff;
+    border-radius:16px 16px 0 0;
+    transform:translateY(102%);opacity:0;visibility:hidden;
+    transition:transform .22s ease,opacity .16s ease,visibility .22s linear;
+  }
+  .lb.lb-info .lbdetail{transform:none;opacity:1;visibility:visible}
   .lbdetail h3{margin:0 0 4px;font-size:14.5px;font-weight:800;line-height:1.35;letter-spacing:-.2px;color:#fff}
   .lbdetail .lbsum{margin:0;font-size:12px;line-height:1.55;color:#CFC4E4;word-break:keep-all}
   .lbtags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
@@ -336,20 +387,25 @@
   .linkbtn.play{background:#111827;border-color:#111827;color:#fff}
   .chip[data-videos]{border-style:dashed}
   .chip[aria-pressed="true"][data-videos]{border-style:solid}
-  .lb .lbcap{position:static;flex:1;min-width:0;text-align:left;color:#C9BEE0;font-size:10px;
+  .lb .lbcap{position:static;flex:1;min-width:0;text-align:left;color:#D6CCEC;font-size:10px;
     font-weight:700;line-height:1.4;opacity:1;font-variant-numeric:tabular-nums;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  /* 좌우 플로팅 화살표 — 영상 iframe 위에서도 항상 눌린다 */
   .lb .lbbtn{
-    position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
-    border:0;background:rgba(255,255,255,.18);color:#fff;font-size:17px;line-height:1;z-index:3;
+    position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;
+    border:0;background:rgba(20,14,32,.44);color:#fff;font-size:22px;line-height:1;z-index:8;
     display:flex;align-items:center;justify-content:center;cursor:pointer;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+    box-shadow:0 2px 10px rgba(0,0,0,.38);opacity:.94;
+    -webkit-tap-highlight-color:transparent;
   }
-  .lb .lbbtn.prev{left:6px}
-  .lb .lbbtn.next{right:6px}
-  /* 영상 썸네일에서 바로 재생할 때는 플레이어가 보이게 무대를 넓힌다 */
-  .lb.lb-video .lbstage{min-height:56vh}
-  .lb.lb-video .lbdetail{max-height:34%}
-  @media (min-width:720px){ .lb.lb-video .lbcard{height:94vh} }
+  .lb .lbbtn.prev{left:8px}
+  .lb .lbbtn.next{right:8px}
+  .lb .lbbtn:active{background:rgba(255,255,255,.3)}
+  /* iframe(드라이브·유튜브)이 내부 터치를 가로채므로 가장자리에 스와이프 영역을 덮어 둔다 */
+  .lb .lbedge{position:absolute;top:0;bottom:0;width:15%;z-index:7;background:transparent}
+  .lb .lbedge.left{left:0}
+  .lb .lbedge.right{right:0}
 
   /* ---------- 수정 메모 ---------- */
   .simg{position:relative}
@@ -774,17 +830,26 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="게시물 상세" hidden>
   <div class="lbcard" id="lbcard">
-    <div class="lbhead">
-      <span id="lbplat"></span>
-      <span class="lbcap" id="lbcap"></span>
-      <button class="lbclose" type="button" id="lbclose" aria-label="닫기">✕</button>
-    </div>
     <div class="lbstage">
-      <button class="lbbtn prev" type="button" id="lbprev" aria-label="이전">‹</button>
       <img id="lbimg" alt="">
       <iframe id="lbvid" title="영상" allow="autoplay; fullscreen; encrypted-media" allowfullscreen hidden></iframe>
       <div class="lbph" id="lbph" hidden><span class="big" id="lbphbig"></span><span id="lbphtx">사진 없음 · 원문에서 확인</span></div>
-      <button class="lbbtn next" type="button" id="lbnext" aria-label="다음">›</button>
+    </div>
+    <div class="lbhead">
+      <span id="lbplat"></span>
+      <span class="lbcap" id="lbcap"></span>
+      <span class="lbpos" id="lbpos"></span>
+      <button class="lbclose" type="button" id="lbclose" aria-label="닫기">✕</button>
+    </div>
+    <button class="lbbtn prev" type="button" id="lbprev" aria-label="이전">‹</button>
+    <button class="lbbtn next" type="button" id="lbnext" aria-label="다음">›</button>
+    <div class="lbedge left" id="lbedgeL" aria-hidden="true"></div>
+    <div class="lbedge right" id="lbedgeR" aria-hidden="true"></div>
+    <div class="lbbar" id="lbbar">
+      <span class="lbbarcap" id="lbbarcap"></span>
+      <button class="lbbarbtn" type="button" id="lbmemobtn" aria-label="이 사진 수정 메모">💬 메모</button>
+      <a class="lbbarbtn" id="lbopenlink" href="#" target="_blank" rel="noopener noreferrer" hidden>원본 ↗</a>
+      <button class="lbbarbtn" type="button" id="lbinfo" aria-pressed="false">정보 ▾</button>
     </div>
     <div class="lbdetail" id="lbdetail">
       <h3 id="lbtitle"></h3>
@@ -1244,16 +1309,35 @@
   }
 
   /* ---------- 상세 모달(라이트박스) ---------- */
-  /* 같은 날 카드 안에서는 그날 기록들 사이에서만 넘긴다 */
+  /* 화면(필터·탭·정렬)에 보이는 사진·영상을 카드 경계 없이 한 줄 스트림으로 넘긴다.
+     한 카드의 마지막 사진에서 옆으로 넘기면 다음 카드의 사진/영상으로 이어진다. */
   function lbRangeAt(k){
     var shots = state.shots || [];
-    var s = shots[k];
-    if (!s || state.view !== "timeline" || !s.g) return [0, shots.length - 1];
-    var g = s.g, lo = k, hi = k;
-    while (lo - 1 >= 0 && shots[lo - 1].g === g) lo--;
-    while (hi + 1 < shots.length && shots[hi + 1].g === g) hi++;
-    return [lo, hi];
+    return [0, Math.max(0, shots.length - 1)];
   }
+  function fmtNum(n){
+    return String(Math.max(0, Math.round(Number(n) || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  /* 전체 순번 — 예: 12 / 1,922 */
+  function lbPosText(k){
+    return (Math.round(Number(k) || 0) + 1) + " / " + fmtNum((state.shots || []).length);
+  }
+  function lbInfoOpen(){
+    var el = $("lb");
+    return !!el && String(el.className || "").indexOf("lb-info") !== -1;
+  }
+  function setLBInfo(on){
+    var el = $("lb");
+    if (!el) return;
+    el.className = on ? (String(el.className || "") + " lb-info")
+                      : String(el.className || "").replace(/\s*lb-info/g, "");
+    var b = $("lbinfo");
+    if (b) {
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? "정보 ▴" : "정보 ▾";
+    }
+  }
+  function toggleLBInfo(){ setLBInfo(!lbInfoOpen()); }
   function renderLBDetail(e, s){
     var p = platformOf(e.platform);
     var pl = $("lbplat");
@@ -1284,6 +1368,15 @@
     });
     if ($("lblinks")) $("lblinks").innerHTML = btns;
     if ($("lbdetail")) $("lbdetail").setAttribute("data-entry", e.id);
+    /* 하단 바 — 제목 캡션과 원본 링크 */
+    if ($("lbbarcap")) $("lbbarcap").textContent = e.title || "";
+    var first = linksOf(e)[0];
+    var openA = $("lbopenlink");
+    if (openA) {
+      var fu = first ? safeUrl(first.url) : "#";
+      if (fu !== "#") { openA.href = fu; openA.hidden = false; }
+      else { openA.hidden = true; openA.removeAttribute("href"); }
+    }
   }
   function refreshLB(){
     if (typeof state.lb !== "number") return;
@@ -1303,12 +1396,13 @@
     state.lbRange = lbRangeAt(k);
     var lb = $("lb");
     if (!lb) return;
+    if ($("lbpos")) $("lbpos").textContent = lbPosText(k);
     var frame = $("lbvid");
     if (frame) { frame.hidden = true; frame.removeAttribute("src"); }
     var img = $("lbimg"), ph = $("lbph");
     var v = videoOfThumb(s.e, s.i);
     var vurl = v ? videoEmbedOf(v) : "";
-    lb.className = (v && vurl && !embedBlocked(vurl)) ? "lb lb-video" : "lb";
+    lb.className = ((v && vurl && !embedBlocked(vurl)) ? "lb lb-video" : "lb") + (lbInfoOpen() ? " lb-info" : "");
     if (v && vurl && !embedBlocked(vurl)){
       /* 영상 썸네일 — 정지 이미지 대신 그 영상을 바로 재생한다 */
       if (img) { img.hidden = true; img.removeAttribute("src"); }
@@ -1334,7 +1428,8 @@
     state.lbmKey = null;
     state.lbmLabel = "";
     lb.hidden = false;
-    if (document.body) document.body.className = String(document.body.className || "") + " lb-open";
+    if (document.body && String(document.body.className || "").indexOf("lb-open") === -1)
+      document.body.className = String(document.body.className || "") + " lb-open";
     lbMemoSync();
   }
   /* 썸네일 클릭 — 영상 썸네일이면 바로 재생, 사진 썸네일이면 사진 크게 보기 */
@@ -1382,11 +1477,22 @@
       if (open && open !== "#" && typeof window !== "undefined" && window.open) window.open(open, "_blank", "noopener");
       return;
     }
-    var cur = (typeof state.lb === "number") ? (state.shots || [])[state.lb] : null;
-    if (!cur || cur.e !== e) state.lb = null;
+    /* 이 기록이 스트림 어디에 있는지 잡아 두면 영상에서도 ‹ ›·스와이프로 이어서 넘어간다 */
+    var shots = state.shots || [], k = -1, j;
+    for (j = 0; j < shots.length; j++) { if (shots[j].e === e && videoOfThumb(e, shots[j].i)) { k = j; break; } }
+    if (k < 0) for (j = 0; j < shots.length; j++) { if (shots[j].e === e) { k = j; break; } }
+    var cur = (typeof state.lb === "number") ? shots[state.lb] : null;
+    if (k >= 0) {
+      state.lb = k;
+      state.lbRange = [0, Math.max(0, shots.length - 1)];
+      cur = shots[k];
+      if ($("lbpos")) $("lbpos").textContent = lbPosText(k);
+    } else if (!cur || cur.e !== e) {
+      state.lb = null;
+    }
     if (img) { img.hidden = true; img.removeAttribute("src"); }
     if ($("lbph")) $("lbph").hidden = true;
-    lb.className = "lb lb-video";
+    lb.className = "lb lb-video" + (lbInfoOpen() ? " lb-info" : "");
     frame.hidden = false;
     frame.setAttribute("src", withAutoplay(url));
     frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
@@ -1394,7 +1500,8 @@
     state.lbmKey = cardKey(e.id);
     state.lbmLabel = e.id + " · " + String(e.date).replace(/-/g, ".") + " · 영상";
     lb.hidden = false;
-    if (document.body) document.body.className = String(document.body.className || "") + " lb-open";
+    if (document.body && String(document.body.className || "").indexOf("lb-open") === -1)
+      document.body.className = String(document.body.className || "") + " lb-open";
     lbMemoSync();
   }
   function closeLB(){
@@ -1711,19 +1818,31 @@
       if (tadd) { startTagInput(tadd.getAttribute("data-tagadd"), tadd); return; }
       if (ev.target === box) closeLB();
     });
-    var tX = 0, tY = 0, tOn = false;
+    /* 스와이프 — 사진·영상(iframe) 위와 상·하단 바·좌우 가장자리 어디서든 넘긴다.
+       상세 서랍(스크롤·입력) 안에서 시작한 터치는 건드리지 않는다. */
+    var tX = 0, tY = 0, tOn = false, tInDetail = false;
     box.addEventListener("touchstart", function(ev){
       if (!ev.touches || !ev.touches.length) return;
       tOn = true; tX = ev.touches[0].clientX; tY = ev.touches[0].clientY;
+      var tg = ev.target;
+      tInDetail = !!(tg && tg.closest && tg.closest(".lbdetail"));
     }, { passive: true });
     box.addEventListener("touchmove", function(ev){
-      if (!tOn || !ev.touches || !ev.touches.length) return;
+      if (!tOn || tInDetail || !ev.touches || !ev.touches.length) return;
       var dx = ev.touches[0].clientX - tX, dy = ev.touches[0].clientY - tY;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 60) { tOn = false; stepLB(dx < 0 ? 1 : -1); }
-      else if (Math.abs(dy) > 90 && Math.abs(dy) > Math.abs(dx)) { tOn = false; closeLB(); }
+      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 45) { tOn = false; stepLB(dx < 0 ? 1 : -1); }
+      else if (Math.abs(dy) > 110 && Math.abs(dy) > Math.abs(dx) * 1.4) { tOn = false; closeLB(); }
     }, { passive: true });
     box.addEventListener("touchend", function(){ tOn = false; }, { passive: true });
     $("lbclose").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); closeLB(); });
+    if ($("lbinfo")) $("lbinfo").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); toggleLBInfo(); });
+    if ($("lbbarcap")) $("lbbarcap").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); toggleLBInfo(); });
+    if ($("lbmemobtn")) $("lbmemobtn").addEventListener("click", function(ev){
+      if (ev.stopPropagation) ev.stopPropagation();
+      setLBInfo(true);
+      lbMemoSync();
+      if ($("lbmtext") && $("lbmtext").focus) $("lbmtext").focus();
+    });
     $("lbprev").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(-1); });
     $("lbnext").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(1); });
     document.addEventListener("keydown", function(ev){

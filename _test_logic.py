@@ -615,7 +615,9 @@ check("첫 날짜 = 최신일", result["firstDate"].startswith(d(exp_newest)), r
 
 print()
 print("[1a] 12.02 하루 통합 카드")
-dec2_items = [e for e in by_newest if e["platform"] != "fan"]
+# 통합 카드 검사는 기록이 가장 많은 날(2026-12-02)을 고정해서 본다. 최신 날짜가 바뀌어도 같은 카드를 검사한다.
+_BUNDLE_DATE = max(bundle_days(ENTRIES), key=lambda d: len(bundle_days(ENTRIES)[d]))
+dec2_items = bundle_days(ENTRIES)[_BUNDLE_DATE]
 check("12.02 통합 카드 렌더", result["dec2Len"] > 0, result["dec2Len"])
 check("카드 제목 = '두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉'",
       result["dec2Title"] == "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉", result["dec2Title"])

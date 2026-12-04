@@ -18,7 +18,12 @@ import quickjs
 ROOT = pathlib.Path(__file__).resolve().parent
 HTML = (ROOT / "index.html").read_text(encoding="utf-8")
 DATA = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
-ENTRIES = DATA["entries"]
+ALL_ENTRIES = DATA["entries"]
+# 구매품(goods)은 타임라인·갤러리·캘린더에 나오지 않는 전용 구역이다 —
+# 화면 계산의 기준이 되는 목록에서는 빼고, 아래 [2b]에서 따로 검사한다.
+HIDDEN_PLATFORMS = {"goods"}
+ENTRIES = [e for e in ALL_ENTRIES if e.get("platform") not in HIDDEN_PLATFORMS]
+GOODS_ENTRIES = [e for e in ALL_ENTRIES if e.get("platform") in HIDDEN_PLATFORMS]
 MEDIA = [e for e in ENTRIES if e.get("media")]
 
 m = re.search(r"<script>\s*(\(function\(\)\{.*?\}\)\(\);)\s*</script>", HTML, re.S)
@@ -358,6 +363,46 @@ out.xhsFilterCards = countCards(view.innerHTML);
 __registry["chips"]._h["click"]({ target: { closest: function(){ return { getAttribute: function(){ return "all"; } }; } } });
 out.allCards = countCards(view.innerHTML);
 
+/* 2b. 구매품 구역 — 기본 타임라인·갤러리에는 없고, 필터 줄 구석 버튼으로만 연다 */
+out.tlHasGoods = view.innerHTML.indexOf(GOODS_ID) !== -1;
+out.tlHasGoodsThumb = view.innerHTML.indexOf(GOODS_THUMB) !== -1;
+out.chipGoodsHTML = String(__registry["chipgoods"].innerHTML || "");
+out.chipGoodsPressed0 = String(__registry["chipgoods"].attrs["aria-pressed"] || "");
+out.chipGoodsCount = (out.chipGoodsHTML.match(/class="n">(\d+)</) || ["", ""])[1];
+__registry["chipgoods"]._h["click"]({});
+out.chipGoodsPressed1 = String(__registry["chipgoods"].attrs["aria-pressed"] || "");
+out.goodsHTML = view.innerHTML;
+out.goodsCards = count(view.innerHTML, 'data-goods="');
+out.goodsFigs = count(view.innerHTML, '<button type="button" class="gfig');
+out.goodsShotAttrs = count(view.innerHTML, 'data-shot="');
+out.goodsImages = count(view.innerHTML, '<img src="assets/');
+out.goodsCalHidden = __registry["cal"].hidden === true;
+out.goodsInfo = String(__registry["info"].innerHTML || "");
+out.goodsBadHtml = view.innerHTML.indexOf("undefined") !== -1 || view.innerHTML.indexOf("NaN") !== -1;
+out.goodsShot = -1; out.goodsLbOpen = null; out.goodsLbEntry = ""; out.goodsLbImg = "";
+var __gg = /class="gfig[^"]*" data-shot="(\d+)"/.exec(view.innerHTML);
+if (__gg) {
+  out.goodsShot = Number(__gg[1]);
+  __registry["view"]._h["click"]({ target: { closest: function(sel){
+    return sel === "[data-shot]" ? { getAttribute: function(){ return String(out.goodsShot); } } : null; } } });
+  out.goodsLbOpen = __registry["lb"].hidden === false;
+  out.goodsLbEntry = String(__registry["lbdetail"].attrs["data-entry"] || "");
+  out.goodsLbImg = String(__registry["lbimg"].src || "");
+  __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+}
+tab("gallery")._h["click"]();
+out.galleryGoodsTiles = count(view.innerHTML, 'class="gtile');
+out.galleryGoodsHasThumb = view.innerHTML.indexOf(GOODS_THUMB) !== -1;
+tab("timeline")._h["click"]();
+__registry["chipgoods"]._h["click"]({});
+out.chipGoodsPressed2 = String(__registry["chipgoods"].attrs["aria-pressed"] || "");
+out.goodsClosed = view.innerHTML.indexOf('class="goods view-enter"') === -1;
+out.afterGoodsCards = countCards(view.innerHTML);
+/* 닫은 뒤 갤러리(전체)에도 구매품이 없다 */
+tab("gallery")._h["click"]();
+out.galleryAllHasGoods = view.innerHTML.indexOf(GOODS_THUMB) !== -1;
+tab("timeline")._h["click"]();
+
 /* 3. 검색 */
 __registry["q"].value = "마카오";
 __registry["q"]._h["input"]();
@@ -404,6 +449,9 @@ out.detEmptyDay = __registry["cal"].innerHTML;
 calCell("2026-11-15");            /* 여행 구간 + 기록 있는 날 */
 out.detNov15 = __registry["cal"].innerHTML;
 out.detNov15Cards = countCards(view.innerHTML);
+calCell("2026-12-04");            /* 구매품만 있는 날 — 기록 수에 안 잡혀야 한다 */
+out.detDec4 = __registry["cal"].innerHTML;
+out.detDec4Cards = countCards(view.innerHTML);
 calNav(1);                        /* 1월(투어 일정)까지 이동 */
 calCell("2027-01-10");
 out.detJan10 = __registry["cal"].innerHTML;
@@ -794,6 +842,10 @@ _no_thumb = [e for e in ENTRIES
 harness = harness.replace("NO_THUMB_ID", json.dumps(_no_thumb))
 _dec2_first = sorted(bundle_days(ENTRIES)["2026-12-02"], key=lambda e: e.get("time") or "", reverse=True)[0]
 harness = harness.replace("TAG_FIRST", json.dumps((_dec2_first.get("tags") or [""])[0]))
+_goods = GOODS_ENTRIES[0] if GOODS_ENTRIES else None
+_goods_thumbs = tl(_goods) if _goods else []
+harness = harness.replace("GOODS_ID", json.dumps(_goods["id"] if _goods else ""))
+harness = harness.replace("GOODS_THUMB", json.dumps(_goods_thumbs[0] if _goods_thumbs else ""))
 
 
 # 화면(필터·정렬) 순서 그대로의 미디어 스트림 — index.html tlShotsOf() 와 같은 규칙
@@ -1105,6 +1157,11 @@ check("미래 일정 12/18 → 일정 표시",
       "훠궈 식사 이벤트" in result["detDec18"] and "17:00" in result["detDec18"] and "타임라인 기록이 아직 없어요" in result["detDec18"])
 check("기간 일정 12/3 → 사진전·쇼룸 두 건 + 기간 표기",
       "사진전" in result["detDec3"] and "쇼룸" in result["detDec3"] and "12.03~12.06" in result["detDec3"])
+_dec4_recs = len([e for e in ENTRIES if e["date"] == "2026-12-04"])
+check("12/4 일정 상세 — 기록 수에 구매품 제외",
+      ("기록 %d건" % _dec4_recs) in result["detDec4"],
+      "%d건 기대 / %s" % (_dec4_recs, result["detDec4"][-160:]))
+check("12/4 상세를 열어도 타임라인 그대로", result["detDec4Cards"] == exp_units, result["detDec4Cards"])
 check("일정 없는 날 → 안내 문구", "등록된 일정이 없어요" in result["detEmptyDay"])
 check("여행 11/15 → 구간·기록 표시",
       "양저우DPDP" in result["detNov15"] and "출국" in result["detNov15"] and "기록 " in result["detNov15"] and 'data-calgoday="2026-11-15"' in result["detNov15"])
@@ -1193,6 +1250,45 @@ check("필터로 1건만 남는 날은 단독 카드(11/19 샤오홍슈)",
       result["xhsFilterNov19Bundle"] == 0 and result["xhsFilterNov19Cards"] == 1,
       "%s / %s" % (result["xhsFilterNov19Bundle"], result["xhsFilterNov19Cards"]))
 check("전체 복귀", result["allCards"] == exp_units, result["allCards"])
+
+print("[2b] 구매품 구역 — 타임라인에 안 섬이고 필터 구석 버튼으로만")
+_goods_thumbs = tl(GOODS_ENTRIES[0]) if GOODS_ENTRIES else []
+_exp_figs = sum(len(tl(e)) for e in GOODS_ENTRIES)
+check("구매품 플랫폼·기록 있음", bool(GOODS_ENTRIES) and any(p["id"] == "goods" for p in DATA["platforms"]),
+      [p["id"] for p in DATA["platforms"]])
+check("기본 타임라인(전체)에 구매품 없음",
+      result["tlHasGoods"] is False and result["tlHasGoodsThumb"] is False,
+      "%s / %s" % (result["tlHasGoods"], result["tlHasGoodsThumb"]))
+check("필터 구석 구매품 버튼(처음엔 꺼짐)",
+      result["chipGoodsPressed0"] == "false" and "구매품" in result["chipGoodsHTML"],
+      "%s / %r" % (result["chipGoodsPressed0"], result["chipGoodsHTML"][:60]))
+check("구매품 버튼 건수", result["chipGoodsCount"] == str(len(GOODS_ENTRIES)), result["chipGoodsCount"])
+check("구매품 누르면 전용 구역 열림", result["chipGoodsPressed1"] == "true", result["chipGoodsPressed1"])
+check("구매품 카드 수", result["goodsCards"] == len(GOODS_ENTRIES), result["goodsCards"])
+check("구매품 사진 모두 카드에",
+      result["goodsFigs"] == _exp_figs == result["goodsImages"],
+      "%s / %s / %s" % (result["goodsFigs"], result["goodsImages"], _exp_figs))
+check("구매품 사진마다 전체화면 인덱스", result["goodsShotAttrs"] == _exp_figs, result["goodsShotAttrs"])
+check("구매품 구역에선 미니 캘린더 숨김", result["goodsCalHidden"] is True, result["goodsCalHidden"])
+check("구매품 정보줄", "구매품" in result["goodsInfo"], result["goodsInfo"])
+check("구매품 사진 클릭 → 전체화면 뷰어",
+      result["goodsLbOpen"] is True and result["goodsLbImg"] in _goods_thumbs,
+      "open=%s img=%r" % (result["goodsLbOpen"], result["goodsLbImg"]))
+check("뷰어가 그 구매품 기록",
+      result["goodsLbEntry"] == (GOODS_ENTRIES[0]["id"] if GOODS_ENTRIES else ""),
+      result["goodsLbEntry"])
+check("갤러리(전체)에 구매품 없음",
+      result["galleryAllHasGoods"] is False and result["galleryGoodsHasThumb"] is True,
+      "all=%s / goods=%s" % (result["galleryAllHasGoods"], result["galleryGoodsHasThumb"]))
+check("구매품 선택 + 갤러리 = 그 사진만", result["galleryGoodsTiles"] == _exp_figs, result["galleryGoodsTiles"])
+check("구매품 버튼 다시 누르면 닫힘",
+      result["chipGoodsPressed2"] == "false" and result["goodsClosed"] is True,
+      "%s / %s" % (result["chipGoodsPressed2"], result["goodsClosed"]))
+check("닫으면 타임라인 복귀", result["afterGoodsCards"] == exp_units, result["afterGoodsCards"])
+check("구매품 구역에 undefined/NaN 없음", not result["goodsBadHtml"])
+check("구매품 사진 파일 존재",
+      all((ROOT / t).exists() for e in GOODS_ENTRIES for t in tl(e)),
+      [t for e in GOODS_ENTRIES for t in tl(e) if not (ROOT / t).exists()])
 
 print("[3] 검색")
 q_units, _ = units_of(q_hits)

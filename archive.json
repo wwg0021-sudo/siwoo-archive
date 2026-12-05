@@ -4,10 +4,10 @@
     "title": "박시우 ARCHIVE",
     "roman": "PARK SI WOO",
     "handle": "@parksiwooo_",
-    "subtitle": "2025년 9월 ~ 2026년 12월 4일, 활동 기록과 모아 둔 사진",
-    "updated": "2026-12-04",
+    "subtitle": "2025년 9월 ~ 2026년 12월 5일, 활동 기록과 모아 둔 사진",
+    "updated": "2026-12-05",
     "periodStart": "2025-09-28",
-    "periodEnd": "2026-12-04",
+    "periodEnd": "2026-12-05",
     "note": "공식 계정·보도에 실제로 올라온 기록과, 휴대폰에 저장해 둔 사진을 함께 모았습니다. ‘사진첩’ 탭은 저장일 기준으로 묶은 개인 소장 사진입니다. 항목을 누르면 원문으로 갑니다. 샤오홍슈(rednote) 공식 계정은 2026-07-06 첫 게시물부터 2026-11-29까지 게시글 40편을 실제 게시일별로 나눠 담았고, 원본 사진 194장과 영상 4편(드라이브)을 함께 넣었습니다. ‘구매품’은 직접 사서 받은 소장품만 모은 별도 구역으로, 타임라인·갤러리에는 나오지 않습니다."
   },
   "platforms": [
@@ -347,6 +347,59 @@
         "assets/2026-12-04-goods-vaseline-2.jpg"
       ],
       "thumb": "assets/2026-12-04-goods-vaseline-1.jpg"
+    },
+    {
+      "id": "2026-12-05-xhs-6b13b1b4",
+      "date": "2026-12-05",
+      "time": "15:39",
+      "platform": "xiaohongshu",
+      "kind": "video",
+      "media": true,
+      "title": "‘三分钟奇迹咻咻换装🫵🏻’ 팬사인회 3분 환복 현장 (3분 3초)",
+      "summary": "샤오홍슈 팬 계정 关你peace(rednote ID 5c209d0d00000000060200c3, 표시 위치 福建)가 12-05 15:39 KST(14:39 CST)에 올린 3분 3초 세로 영상. 제목 ‘三分钟奇迹咻咻换装🫵🏻’(3분의 기적, 휙휙 갈아입기), 캡션은 ‘萌晕了🫣’(너무 귀여워서 정신이 아찔), 해시태그 #植时 #三植爸妈 #朴时宇. 12-05~12-06 두두두 서울에서 열린 화보집 발매 기념 팬사인회 첫째 날(11:00~13:00, 회차당 100명) 현장을 객석에서 찍은 영상으로, 빨간 카펫을 깐 단상에서 박시우가 세 차례 옷을 갈아입는다. ① 하늘색 카라 원피스형 교복에 노란 챙 모자와 노란 크로스백, 손에는 인형이 든 흰 바구니를 들고 브이를 하며 등장 — 댓글에서 ‘金毛母校校服이 진짜 학교 교복이냐’고 묻자 작성자가 ‘真校服哈哈哈哈’(진짜 교복이야 ㅎㅎㅎㅎ)라고 답했다. ② 등에 검은 깃털 천사 날개를 단 흰 모헤어 니트에 연청 와이드 데님 차림으로 무대에 쪼그려 앉아 턱을 괸 모습 — ‘아시아 쪼그려 앉기를 못 하냐’는 댓글에 다른 팬이 ‘뒤꿈치가 늘 들려 있다’고 답한 장면이 이 대목이다. ③ 머리에 사자(곰) 얼굴 후드 모자를 쓰고 두 끈을 양손으로 잡은 흰 니트 차림으로 정면을 본다. 사이사이 무대 옆 테이블에서 스태프가 다음 의상을 준비하는 장면이 잡히고, 화면 중앙에 팬 워터마크 ‘显示屏’가 들어가 있다. 확인 시점(12-05 19:25 KST) 좋아요 4.3천·저장(스크랩) 639·댓글 124. 원본은 720×1280 H.264(AVC)/AAC 182.99초 mp4 42,412,394바이트(40.4MB)로, 샤오홍슈 CDN 원본 주소에서 화질 저하 없이 그대로 받아 Drive ‘시우/영상’에 올리고 링크 공개(anyoneWithLink reader)로 /preview 재생까지 확인했다. 썸네일은 영상 첫 프레임(450×800 JPEG)이다.",
+      "tags": [
+        "샤오홍슈",
+        "rednote",
+        "영상",
+        "팬사인회",
+        "화보집",
+        "현장"
+      ],
+      "links": [
+        {
+          "label": "샤오홍슈 원문 (关你peace, 12-05 15:39 KST)",
+          "url": "https://www.rednote.com/discovery/item/6b13b1b4000000000f030639"
+        },
+        {
+          "label": "작성자 계정 (关你peace, rednote ID 5c209d0d00000000060200c3)",
+          "url": "https://www.rednote.com/user/profile/5c209d0d00000000060200c3"
+        },
+        {
+          "label": "Drive 영상 · 2026-12-05-xhs-6b13b1b4.mp4 (720×1280, 182.99초, 40.4MB)",
+          "url": "https://drive.google.com/file/d/130TyuOVrZbwvLyu1nrDwzO7nt1mCyk3o/view"
+        },
+        {
+          "label": "Drive 폴더 (시우/영상)",
+          "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+        }
+      ],
+      "sourceUrl": "https://www.rednote.com/discovery/item/6b13b1b4000000000f030639",
+      "thumbs": [
+        "assets/2026-12-05-xhs-6b13b1b4.jpg"
+      ],
+      "thumb": "assets/2026-12-05-xhs-6b13b1b4.jpg",
+      "videoUrl": "https://drive.google.com/file/d/130TyuOVrZbwvLyu1nrDwzO7nt1mCyk3o/view",
+      "embed": "https://drive.google.com/file/d/130TyuOVrZbwvLyu1nrDwzO7nt1mCyk3o/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-12-05-xhs-6b13b1b4.jpg",
+          "name": "2026-12-05-xhs-6b13b1b4.mp4",
+          "videoUrl": "https://drive.google.com/file/d/130TyuOVrZbwvLyu1nrDwzO7nt1mCyk3o/view",
+          "embed": "https://drive.google.com/file/d/130TyuOVrZbwvLyu1nrDwzO7nt1mCyk3o/preview",
+          "sourceUrl": "https://www.rednote.com/discovery/item/6b13b1b4000000000f030639",
+          "dur": 183.0
+        }
+      ]
     },
     {
       "id": "2026-12-04-xhs-6b12b995",

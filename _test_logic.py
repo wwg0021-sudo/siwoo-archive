@@ -258,6 +258,8 @@ function postInfo(){
     cap: String(__registry["postcap"].textContent || ""),
     capHidden: __registry["postcap"].hidden === true,
     capCls: String(__registry["postcap"].className || ""),
+    capKo: String(__registry["postcapkotext"].textContent || ""),
+    capKoHidden: __registry["postcapko"].hidden === true,
     tags: String(__registry["posttags"].innerHTML || ""),
     meta: String(__registry["postmeta"].textContent || ""),
     links: String(__registry["postlinks"].innerHTML || ""),
@@ -480,6 +482,14 @@ __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
 __registry["post"]._h["click"](fake("[data-pclose]", "1"));
 openPost(WB_PHOTO_ID);
 out.wbPhoto = postInfo();
+__registry["post"]._h["click"](fake("[data-zoom]", "0"));
+out.wbLbKo = String(__registry["lbsumko"].textContent || "");
+out.wbLbKoHidden = __registry["lbsumko"].hidden === true;
+out.wbLbSum = String(__registry["lbsum"].textContent || "");
+__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+__registry["post"]._h["click"](fake("[data-pclose]", "1"));
+openPost(NOKO_ID);
+out.nokoPost = postInfo();
 __registry["post"]._h["click"](fake("[data-pclose]", "1"));
 chip("all");
 
@@ -505,6 +515,9 @@ harness = harness.replace("LOOK_SHOTS", json.dumps([it["shot"] for it in LOOKS])
 harness = harness.replace("LOOKS", json.dumps([it["shot"] for it in LOOKS]))
 harness = harness.replace("ALL_IDS", json.dumps([e["id"] for e in ALL]))
 WB = plat_list(POSTS, "weibo")
+KO_WEIBO = [e for e in WB if (e.get("captionKo") or "").strip()]
+noko_post = [e for e in MEDIA_POSTS if (e.get("caption") or "").strip() and not (e.get("captionKo") or "").strip()][0]
+harness = harness.replace("NOKO_ID", json.dumps(noko_post["id"]))
 harness = harness.replace("WB_VIDEO_ID", json.dumps([e for e in WB if e.get("videos")][0]["id"]))
 harness = harness.replace("WB_PHOTO_ID", json.dumps(max([e for e in WB if not e.get("videos")], key=lambda e: len(tl(e)))["id"]))
 
@@ -579,6 +592,12 @@ check("웨이보 썸네일 = assets/{날짜}-weibo-...jpg (기록ID 추적 가�
 check("웨이보 캡션 = 원문 텍스트(한국어 요약 아님)",
       all(e.get("caption") for e in WB) and
       not any("원문 '" in (e.get("caption") or "") for e in WB))
+check("웨이보 30건 모두 captionKo(한국어 번역)", len(KO_WEIBO) == 30, len(KO_WEIBO))
+check("captionKo 는 한글이 들어간 다른 문장",
+      all(re.search(r"[가-힣]", e["captionKo"]) and e["captionKo"].strip() != e["caption"].strip()
+          for e in KO_WEIBO))
+check("captionKo 에 중국어 원문 요약 문구 없음",
+      not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
 check("inuffcompany에 소속사·인턴·OFFICE CRUSH만 (%d건)" % len(INUFF),
       len(INUFF) == 88 and all(e.get("author") for e in INUFF), len(INUFF))
@@ -870,6 +889,14 @@ check("웨이보 사진 게시물 점 인디케이터 %d개" % len(tl(wb_photo))
       "%s vs %s" % (wp["dots"], len(tl(wb_photo))))
 check("웨이보 사진 게시물 캡션 = 원문", wp["cap"] == wb_photo["caption"] and wp["capHidden"] is False,
       wp["cap"][:40])
+check("원문 아래 한국어 번역 = captionKo", wp["capKo"] == wb_photo["captionKo"] and wp["capKoHidden"] is False,
+      wp["capKo"][:40])
+check("라이트박스에도 원문 + 한국어 번역",
+      result["wbLbSum"] == wb_photo["caption"] and result["wbLbKo"] == wb_photo["captionKo"] and
+      result["wbLbKoHidden"] is False, result["wbLbKo"][:40])
+check("번역 없는 게시물은 번역 블록 숨김",
+      result["nokoPost"]["capKo"] == "" and result["nokoPost"]["capKoHidden"] is True,
+      repr(result["nokoPost"]["capKo"])[:40])
 check("웨이보 게시물 undefined 없음", not result["wbVid"]["name"].startswith("undefined") and
       result["wbLbSrc"] != "undefined")
 

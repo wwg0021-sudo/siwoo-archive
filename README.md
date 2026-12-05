@@ -70,17 +70,19 @@
   "bundleTitle": "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉",  // 선택: 그날 통합 카드의 제목
   "summary": "내부 기록용 메모 (화면에 나오지 않는다).",
   "caption": "게시글에 적힌 원문 글 그대로.",  // 선택: 없으면 캡션 칸을 비운다
+  "captionKo": "중국어 원문의 한국어 번역.",   // 선택: caption 바로 아래 '한국어 번역' 블록으로 보인다
   "tags": ["대표 태그 1개"],
   "thumbs": ["assets/2026-12-02-something-1.jpg"],   // 실제 사진 (없으면 그라데이션 폴백)
   "links": [{ "label": "원문", "url": "https://..." }]
 }
 ```
 
-- 화면에 보이는 글은 **원문 글(`caption`)뿐**이다. `summary`는 내부 메모로만 두고(검색에는 쓰인다) 화면에 그리지 않는다.
+- 화면에 보이는 글은 **원문 글(`caption`)**과, 있으면 그 아래 **한국어 번역(`captionKo`)**뿐이다. 원문은 지우지 않고 번역을 아래에 덧붙인다.
+  `summary`는 내부 메모로만 두고(검색에는 쓰인다) 화면에 그리지 않는다.
 - `tags`는 **게시물당 대표 태그 1개**만 둔다. 두두두 서울 전시회·도슨트·팬사인회 글은 `두두두 사진전`,
   더현대 쇼룸·팝업 글은 `두두두 팝업`으로 통일하고 `#피드`·`#인스타그램`·`#사진` 같은 장식 태그는 쓰지 않는다.
-- `build.py`가 id 중복, 날짜/시간 형식, platform 값, 링크 주소(`http(s)`), `bundleTitle` 값(비면 오류), `caption` 값(비면 오류)을 검사하고
-  문제가 있으면 이유를 알려주며 멈춘다. 통과하면 index.html 안의 오프라인 사본도 같이 갱신된다.
+- `build.py`가 id 중복, 날짜/시간 형식, platform 값, 링크 주소(`http(s)`), `bundleTitle` 값(비면 오류), `caption` 값(비면 오류), `captionKo` 값(비면 오류·원문과 같으면 오류·`caption` 없이 두면 오류)을 검사하고
+  문제가 있으면 이유를 알려주며 멈춘다. 웨이보 기록에 `captionKo`가 없어도 오류로 잡는다. 통과하면 index.html 안의 오프라인 사본도 같이 갱신된다.
 - `inuff`·`promo` 기록에는 `author`(글쓴이 계정)가 있어야 하고, `instagram`·`xiaohongshu`·`weibo` 기록에는 두면 안 된다(본인 계정만 모으는 탭).
   `build.py`가 이 규칙과 대분류 순서(`instagram → xiaohongshu → weibo → inuff → promo → live → youtube → fan → press → goods`)를 검사한다.
 - 서버에서는 `index.html`이 `archive.json`을 직접 fetch하고, 파일을 그냥 열었을 때(file://)는
@@ -186,6 +188,9 @@ python3 _test_logic.py      # QuickJS로 앱 스크립트 실행 — 전체보�
   `assets/<날짜>-weibo-<게시물 id>-<순번|cover>.jpg` 로 복사하고, `archive.json` 항목 30건을 다시 만든다(재실행 안전).
 - `caption`은 웨이보 원문 텍스트 그대로(한국어 번역·요약 금지), `tags`는 대표 태그 1개.
   제목·`summary`만 한국어로 적는다.
+- 중국어 원문 30건은 `captionKo`에 자연스러운 한국어 번역을 넣어 원문 바로 아래 '한국어 번역' 블록으로 보여 준다(원문은 그대로 유지).
+  번역 원문은 `work/siwoo_weibo/captions_ko/<날짜>_<게시물 id>.txt`에 두고, `_apply_archive.py`를 다시 돌려도 그 파일에서 다시 붙는다.
+  상세 화면·라이트박스·검색 어디서든 `caption`과 `captionKo`가 함께 쓰인다.
 - 영상 16편은 `videos[]`에 구글 드라이브 mp4 `/preview` 임베드를 넣어 라이트박스에서 바로 재생되고,
   `links`에는 `구글 드라이브 원본 영상`·`웨이보 원본`을 둔다. 사진 글은 `웨이보 원본`·`구글 드라이브 원본 사진`(첫 장).
 - 공식 링크(`official`)에 `박시우 웨이보`가 들어 있고, 핸들 표기는 `웨이보 @parksiwoo朴时宇`(`handleOf`)이다.

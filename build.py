@@ -73,6 +73,15 @@ def load():
         if "caption" in e:
             if not isinstance(e["caption"], str) or not e["caption"].strip():
                 fail("caption 은 원문 글 문자열이어야 합니다(없으면 키를 빼세요): %s" % e["id"])
+        if "captionKo" in e:
+            if not isinstance(e["captionKo"], str) or not e["captionKo"].strip():
+                fail("captionKo 는 한국어 번역 문자열이어야 합니다(없으면 키를 빼세요): %s" % e["id"])
+            if "caption" not in e:
+                fail("captionKo 는 원문 caption 과 함께 있어야 합니다: %s" % e["id"])
+            if e["captionKo"].strip() == e["caption"].strip():
+                fail("captionKo 가 원문과 같습니다: %s" % e["id"])
+        if e["platform"] == "weibo" and not (e.get("captionKo") or "").strip():
+            fail("웨이보 기록에는 captionKo(한국어 번역)가 있어야 합니다: %s" % e["id"])
         if e["platform"] not in pids:
             fail("알 수 없는 platform(%s): %s" % (e["id"], e["platform"]))
         for k in ("author", "handle"):

@@ -62,6 +62,9 @@ def load():
             fail("bundleTitle 이 비었습니다: %s" % e["id"])
         if "noCal" in e and not isinstance(e["noCal"], bool):
             fail("noCal 은 true/false 만: %s" % e["id"])
+        if "caption" in e:
+            if not isinstance(e["caption"], str) or not e["caption"].strip():
+                fail("caption 은 원문 글 문자열이어야 합니다(없으면 키를 빼세요): %s" % e["id"])
         if e["platform"] not in pids:
             fail("알 수 없는 platform(%s): %s" % (e["id"], e["platform"]))
         if e.get("time") and not re.match(r"^\d{2}:\d{2}$", e["time"]):

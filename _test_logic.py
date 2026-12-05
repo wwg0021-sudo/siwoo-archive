@@ -152,6 +152,7 @@ out.feedDates = count(view.innerHTML, 'class="igdate"');
 out.feedPress = count(view.innerHTML, 'class="pcardx"');
 out.feedCat = String((view.innerHTML.match(/data-cathead="([^"]+)"/) || ["",""])[1]);
 out.feedCatText = String(view.innerHTML.split("</div>")[0] || "");
+out.feedNoBlurb = view.innerHTML.indexOf('class="cathead"') === -1 && view.innerHTML.indexOf("시우와 소속사·공식 브랜드가 올린") === -1;
 out.hasPressIds = false;
 PRESS_IDS.forEach(function(id){ if (view.innerHTML.indexOf('data-post="' + id + '"') !== -1) out.hasPressIds = true; });
 out.hasFanIds = false;
@@ -231,6 +232,7 @@ function postInfo(){
     dotsHtml: String(__registry["postdots"].innerHTML || ""),
     pcount: String(__registry["postdots"].innerHTML || ""),
     cap: String(__registry["postcap"].textContent || ""),
+    capHidden: __registry["postcap"].hidden === true,
     capCls: String(__registry["postcap"].className || ""),
     tags: String(__registry["posttags"].innerHTML || ""),
     meta: String(__registry["postmeta"].textContent || ""),
@@ -258,6 +260,12 @@ openPost(BIG_ID);
 out.big = postInfo();
 __registry["post"]._h["click"](fake("[data-pclose]", "1"));
 
+openPost(CAP_ID);
+out.capPost = postInfo();
+__registry["post"]._h["click"](fake("[data-pclose]", "1"));
+openPost(NOCAP_ID);
+out.nocapPost = postInfo();
+__registry["post"]._h["click"](fake("[data-pclose]", "1"));
 openPost(SINGLE_ID);
 out.single = postInfo();
 __registry["post"]._h["click"](fake("[data-pclose]", "1"));
@@ -431,13 +439,18 @@ def pick(pred, key):
 multi = pick(lambda e: len(tl(e)) > 1 and len(tl(e)) <= 12, lambda e: len(tl(e)))[0]
 big = pick(lambda e: len(tl(e)) > 12, lambda e: len(tl(e)))[0]
 single = pick(lambda e: len(tl(e)) == 1, lambda e: e["date"])[0]
+cap_post = [e for e in MEDIA_POSTS if (e.get("caption") or "").strip()][0]
+nocap_post = [e for e in MEDIA_POSTS if not (e.get("caption") or "").strip()][0]
 first_feed = max(FEED, key=lambda e: (e["date"], e.get("time") or ""))
 harness = harness.replace("MULTI_ID", json.dumps(multi["id"]))
 harness = harness.replace("BIG_ID", json.dumps(big["id"]))
 harness = harness.replace("SINGLE_ID", json.dumps(single["id"]))
+harness = harness.replace("NOCAP_ID", json.dumps(nocap_post["id"]))
+harness = harness.replace("CAP_ID", json.dumps(cap_post["id"]))
 harness = harness.replace("FIRST_ID", json.dumps(first_feed["id"]))
 
 ctx = quickjs.Context()
+pathlib.Path("/workspace/work/_harness_dump.js").write_text(harness, encoding="utf-8")
 result = json.loads(ctx.eval(harness))
 
 fails = []
@@ -480,7 +493,8 @@ check("전체보기에 기사 카드 없음", result["feedPress"] == 0, result["
 check("전체보기에 기사 항목 없음", result["hasPressIds"] is False)
 check("전체보기에 팬캠 항목 없음", result["hasFanIds"] is False)
 check("전체보기에 구매품 없음", result["hasGoodsIds"] is False)
-check("요약 헤더 = 전체보기", result["feedCat"] == "all", result["feedCat"])
+check("전체보기 상단 사설 박스 없음", result["feedCat"] == "" and result["feedNoBlurb"] is True,
+      "%r / %r" % (result["feedCat"], result["feedNoBlurb"]))
 check("undefined/NaN 없음", not result["badHtml"])
 check("헤더 총 건수", str(len(POSTS)) in result["countText"], result["countText"])
 exp_photos = sum(len(tl(e)) for e in POSTS)
@@ -504,16 +518,15 @@ for key, pid in (("ig", "instagram"), ("xhs", "xiaohongshu"), ("off", "official"
         check("인스타 타일 %d개" % len(rows), got == len(rows), "%s vs %s" % (got, len(rows)))
     else:
         check("%s 타일 %d개" % (PLABEL[pid], len(rows)), got == len(rows), "%s vs %s" % (got, len(rows)))
-check("인스타 요약 헤더", result["igCat"] == "instagram", result["igCat"])
+check("인스타 상단 사설 박스 없음", result["igCat"] == "", result["igCat"])
 check("인스타 탭에 다른 플랫폼 안 섞임", result["igViolations"] == 0, result["igViolations"])
-check("샤오홍슈 요약 헤더", result["xhsCat"] == "xiaohongshu", result["xhsCat"])
+check("샤오홍슈 상단 사설 박스 없음", result["xhsCat"] == "", result["xhsCat"])
 
 print()
 print("[2b] 팬캠")
 check("팬캠 타일 %d개" % len(FAN), result["fanTiles"] == len(FAN), "%s vs %s" % (result["fanTiles"], len(FAN)))
-check("팬캠 요약 헤더", result["fanCat"] == "fan", result["fanCat"])
-check("헤더에 '팬캠' 표기", result["fanHasLabel"] is True)
-check("헤더에 '따로 저장한 사진' 설명", result["fanDesc"] is True)
+check("팬캠 상단 사설 박스 없음", result["fanCat"] == "", result["fanCat"])
+check("팬캠 설명 문구 없음", result["fanDesc"] is False)
 check("팬 계정 샤오홍슈 영상이 팬캠으로 이동", result["fanHasMoved"] is True)
 check("팬캠 탭에 다른 플랫폼 안 섞임", result["fanViolations"] == 0, result["fanViolations"])
 
@@ -521,11 +534,10 @@ print()
 print("[3] 기사 전용")
 check("기사 카드 %d개" % len(PRESS), result["pressCards"] == len(PRESS),
       "%s vs %s" % (result["pressCards"], len(PRESS)))
-check("기사 요약 헤더", result["pressCat"] == "press", result["pressCat"])
+check("기사 상단 사설 박스 없음", result["pressCat"] == "", result["pressCat"])
 check("카드마다 날짜·제목", result["pressDates"] == len(PRESS) and result["pressTitles"] == len(PRESS),
       "%s / %s" % (result["pressDates"], result["pressTitles"]))
-check("카드마다 요약", result["pressSums"] >= len([e for e in PRESS if e.get("summary")]),
-      "%s" % result["pressSums"])
+check("기사 카드에 AI 요약 없음", result["pressSums"] == 0, result["pressSums"])
 check("카드마다 원문 링크", result["pressLinks"] == len(PRESS), "%s vs %s" % (result["pressLinks"], len(PRESS)))
 check("기사 탭에 사진 격자 없음", result["pressHasTiles"] == 0, result["pressHasTiles"])
 check("첫 기사 원문 주소", result["pressFirstHref"].startswith("https://"), result["pressFirstHref"])
@@ -543,7 +555,10 @@ check("점 인디케이터 %d개 (사진 장수만큼)" % len(tl(multi)), mu["do
       "%s vs %s" % (mu["dots"], len(tl(multi))))
 check("첫 점이 활성", mu["dotsOn"] == 1, mu["dotsOn"])
 check("좌우 캐러셀 버튼", mu["prevHidden"] is False and mu["nextHidden"] is False)
-check("캡션(설명) 표시", mu["cap"][:20] == (multi.get("summary") or "")[:20], mu["cap"][:30])
+check("원문 글 있는 게시물은 캡션 그대로", result["capPost"]["cap"] == cap_post["caption"] and
+      result["capPost"]["capHidden"] is False, result["capPost"]["cap"][:40])
+check("원문 글 없는 게시물은 캡션 비움", result["nocapPost"]["cap"] == "" and
+      result["nocapPost"]["capHidden"] is True, repr(result["nocapPost"]["cap"])[:40])
 check("태그 버튼", mu["tags"].count('data-kw="') >= 1, mu["tags"][:60])
 check("플랫폼·종류 메타", mu["meta"] != "", mu["meta"])
 check("원문·크게 보기 링크", ('href="http' in mu["links"]) and ('data-zoom=' in mu["links"]), mu["links"][:80])

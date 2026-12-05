@@ -555,7 +555,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 393건", len(ALL) == 393, len(ALL))
+check("기록 389건", len(ALL) == 389, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -600,14 +600,16 @@ check("captionKo 에 중국어 원문 요약 문구 없음",
       not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
 check("inuffcompany에 소속사·인턴·OFFICE CRUSH만 (%d건)" % len(INUFF),
-      len(INUFF) == 88 and all(e.get("author") for e in INUFF), len(INUFF))
+      len(INUFF) == 85 and all(e.get("author") for e in INUFF), len(INUFF))
 check("inuffcompany에 Siwoo_goodluck 인턴 7건",
       len([e for e in INUFF if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7)
 check("inuffcompany에 OFFICE CRUSH 전용 계정 2건",
       len([e for e in INUFF if "officecrush_psw" in (e.get("handle") or "")]) == 2)
-check("inuffcompany에 OFFICE CRUSH 공식 일정·티저 2건",
+check("inuffcompany에 OFFICE CRUSH 공식 일정 + 릴스 2편(영상 2개) — X 중복 카드는 없음",
       any(e["id"] == "2026-12-01-officecrush-schedule" for e in INUFF) and
-      any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in INUFF))
+      any(e["id"] == "2026-11-30-officecrush-reels" and len(e.get("videos") or []) == 2
+          for e in INUFF) and
+      not any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
       len(PROMO) == 46 and all(e.get("author") for e in PROMO), len(PROMO))
 check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 2 · DPDP 2)",
@@ -635,8 +637,8 @@ check("라이브 3건 (시우 인스타 라이브 1 · 웨이디안 라이브방
       any(e["id"] == "2026-11-29-instagram-live" for e in LIVE) and
       len([e for e in LIVE if e["id"] in ("2026-11-07-weidian-live", "2026-09-26-weidian-live")]) == 2,
       len(LIVE))
-check("팬캠 66건 (사진첩 65 + 팬이 올린 샤오홍슈 1)",
-      len(FAN) == 66, len(FAN))
+check("팬캠 65건 (사진첩 64 + 팬이 올린 샤오홍슈 1)",
+      len(FAN) == 65, len(FAN))
 check("팬캠에 关你peace 팬사인회 영상 포함",
       any(e["id"] == "2026-12-05-xhs-6b13b1b4" for e in FAN))
 check("기사 28건", len(PRESS) == 28, len(PRESS))

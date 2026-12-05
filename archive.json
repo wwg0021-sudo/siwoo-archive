@@ -4130,56 +4130,53 @@
       "platform": "inuff",
       "kind": "video",
       "media": true,
-      "title": "OFFICE CRUSH 티저 릴스 2편",
-      "summary": "전용 계정에 인턴슈·대표슈 콘셉트 릴스 두 편이 연달아 올라왔다. 발표 직후 팬덤 화력 지원용으로 바로 공유된 링크.",
+      "title": "OFFICE CRUSH 릴스 2편",
+      "summary": "전용 계정에 인턴슈·대표슈 콘셉트 릴스 두 편이 연달아 올라왔다. 발표 직후 팬덤 화력 지원용으로 바로 공유된 링크. 두 편 모두 인스타그램 원본 영상으로 카드에서 바로 재생된다.",
       "tags": [
         "OFFICE CRUSH"
       ],
       "links": [
         {
-          "label": "릴스 1",
-          "url": "https://www.instagram.com/reel/DgW7lNmt84h"
+          "label": "릴스 1 (인턴슈)",
+          "url": "https://www.instagram.com/reel/DgW7lNmt84h/"
         },
         {
-          "label": "릴스 2",
-          "url": "https://www.instagram.com/reel/DgW7vBQhAIm"
+          "label": "릴스 2 (대표슈)",
+          "url": "https://www.instagram.com/reel/DgW7vBQhAIm/"
+        },
+        {
+          "label": "구글 드라이브 영상 폴더",
+          "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
         }
       ],
       "thumbs": [
-        "assets/2026-11-30-officecrush-reels-1.jpg"
+        "assets/2026-11-30-officecrush-reels-1.jpg",
+        "assets/2026-11-30-officecrush-reels-2.jpg"
       ],
       "thumb": "assets/2026-11-30-officecrush-reels-1.jpg",
       "author": "OFFICE CRUSH 전용 계정",
-      "handle": "인스타 @officecrush_psw"
-    },
-    {
-      "id": "2026-11-30-officecrush-comingsoon",
-      "date": "2026-11-30",
-      "time": "17:00",
-      "platform": "inuff",
-      "kind": "video",
-      "media": true,
-      "title": "〈OFFICE CRUSH〉 COMING SOON 티저",
-      "summary": "17시경 이너프컴퍼니 X에 'COMING SOON' 티저 두 건이 올라오며 투어 예고가 시작됐다.",
-      "tags": [
-        "OFFICE CRUSH"
-      ],
-      "links": [
+      "handle": "인스타 @officecrush_psw",
+      "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
+      "videos": [
         {
-          "label": "공식 X 1",
-          "url": "https://x.com/inuffcompany/status/2127323654665175288"
+          "thumb": "assets/2026-11-30-officecrush-reels-1.jpg",
+          "name": "2026-11-30-inuff-DgW7lNmt84h.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/view",
+          "embed": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/preview",
+          "sourceUrl": "https://www.instagram.com/reel/DgW7lNmt84h/",
+          "dur": 21.0
         },
         {
-          "label": "공식 X 2",
-          "url": "https://x.com/inuffcompany/status/2127323604081914124"
+          "thumb": "assets/2026-11-30-officecrush-reels-2.jpg",
+          "name": "2026-11-30-inuff-DgW7vBQhAIm.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/view",
+          "embed": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/preview",
+          "sourceUrl": "https://www.instagram.com/reel/DgW7vBQhAIm/",
+          "dur": 17.9
         }
       ],
-      "thumbs": [
-        "assets/2026-11-30-officecrush-comingsoon-1.jpg"
-      ],
-      "thumb": "assets/2026-11-30-officecrush-comingsoon-1.jpg",
-      "author": "이너프컴퍼니",
-      "handle": "X @inuffcompany"
+      "videoUrl": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/view",
+      "embed": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/preview"
     },
     {
       "id": "2026-11-30-officecrush-poster-ig",
@@ -4303,15 +4300,15 @@
       "thumb": "assets/2026-11-28-macau-finale-1.jpg"
     },
     {
-      "id": "2026-11-27-fan-macau",
+      "id": "2026-11-27-fan-mlb",
       "date": "2026-11-27",
       "platform": "fan",
       "kind": "photo",
       "media": true,
-      "title": "마카오 — 출국·피날레 팬미팅",
-      "summary": "11-27 인천→마카오 출국과 11-28 피날레 팬미팅(FINAL IN MACAU) 무대, 귀국길. 11-27~11-29 저장분. 휴대폰에 저장해 둔 사진 45장.",
+      "title": "명동 MLB 매장 행사 — 사진 45장",
+      "summary": "명동 MLB 매장에서 열린 행사에서 남긴 사진 45장. 휴대폰에 저장해 둔 사진을 11-27 날짜로 모았다.",
       "tags": [
-        "마카오"
+        "MLB"
       ],
       "links": [
         {
@@ -10852,72 +10849,6 @@
       "handle": "인스타 @inuffcompany"
     },
     {
-      "id": "2026-11-30-inuff-reel-dgw7vbqhaim",
-      "date": "2026-11-30",
-      "platform": "inuff",
-      "kind": "video",
-      "media": true,
-      "title": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOU",
-      "summary": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH 이너프컴퍼니(@inuffcompany) 릴스.",
-      "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
-      "tags": [
-        "OFFICE CRUSH"
-      ],
-      "links": [
-        {
-          "label": "릴스 원문",
-          "url": "https://www.instagram.com/reel/DgW7vBQhAIm/"
-        }
-      ],
-      "sourceUrl": "https://www.instagram.com/reel/DgW7vBQhAIm/",
-      "videoUrl": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/view",
-      "embed": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/preview",
-      "videos": [
-        {
-          "thumb": null,
-          "name": "2026-11-30-inuff-DgW7vBQhAIm.mp4",
-          "videoUrl": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/view",
-          "embed": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/preview",
-          "sourceUrl": "https://www.instagram.com/reel/DgW7vBQhAIm/"
-        }
-      ],
-      "author": "이너프컴퍼니",
-      "handle": "인스타 @inuffcompany"
-    },
-    {
-      "id": "2026-11-30-inuff-reel-dgw7lnmt84h",
-      "date": "2026-11-30",
-      "platform": "inuff",
-      "kind": "video",
-      "media": true,
-      "title": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOU",
-      "summary": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH 이너프컴퍼니(@inuffcompany) 릴스.",
-      "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
-      "tags": [
-        "OFFICE CRUSH"
-      ],
-      "links": [
-        {
-          "label": "릴스 원문",
-          "url": "https://www.instagram.com/reel/DgW7lNmt84h/"
-        }
-      ],
-      "sourceUrl": "https://www.instagram.com/reel/DgW7lNmt84h/",
-      "videoUrl": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/view",
-      "embed": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/preview",
-      "videos": [
-        {
-          "thumb": null,
-          "name": "2026-11-30-inuff-DgW7lNmt84h.mp4",
-          "videoUrl": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/view",
-          "embed": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/preview",
-          "sourceUrl": "https://www.instagram.com/reel/DgW7lNmt84h/"
-        }
-      ],
-      "author": "이너프컴퍼니",
-      "handle": "인스타 @inuffcompany"
-    },
-    {
       "id": "2026-11-25-inuff-reel-dgkkg3tsowc",
       "date": "2026-11-25",
       "platform": "inuff",
@@ -12035,10 +11966,10 @@
       "platform": "fan",
       "kind": "video",
       "media": true,
-      "title": "소장 영상 3편",
-      "summary": "휴대폰·PC에 저장해 둔 박시우 영상 3편. 원본 mp4는 구글 드라이브(시우/영상)에 있고, 카드에서 바로 열 수 있습니다.",
+      "title": "MLB KOREA 행사 영상 3편",
+      "summary": "MLB KOREA 행사에서 남긴 영상 3편. 원본 mp4는 구글 드라이브(시우/영상)에 있고, 카드에서 바로 열 수 있습니다.",
       "tags": [
-        "팬캠"
+        "MLB KOREA"
       ],
       "links": [
         {
@@ -12118,39 +12049,6 @@
       "thumb": "assets/2026-11-28-fan-video-051.jpg",
       "videoUrl": "https://drive.google.com/file/d/1r6cWPpLylaeXX_Zn2GG-jMsR5PeqI5tI/view",
       "embed": "https://drive.google.com/file/d/1r6cWPpLylaeXX_Zn2GG-jMsR5PeqI5tI/preview"
-    },
-    {
-      "id": "2026-11-30-own-videos",
-      "date": "2026-11-30",
-      "platform": "fan",
-      "kind": "video",
-      "media": true,
-      "title": "소장 영상 1편",
-      "summary": "휴대폰·PC에 저장해 둔 박시우 영상 1편. 원본 mp4는 구글 드라이브(시우/영상)에 있고, 카드에서 바로 열 수 있습니다.",
-      "tags": [
-        "팬캠"
-      ],
-      "links": [
-        {
-          "label": "드라이브 영상 폴더",
-          "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
-        }
-      ],
-      "thumbs": [
-        "assets/2026-11-30-fan-video-059.jpg"
-      ],
-      "videos": [
-        {
-          "thumb": "assets/2026-11-30-fan-video-059.jpg",
-          "name": "inuff_story_261130_2.mp4",
-          "videoUrl": "https://drive.google.com/file/d/1e2nFX4mXHj1f-_aHLPYUKjxerzS-Dj4S/view",
-          "embed": "https://drive.google.com/file/d/1e2nFX4mXHj1f-_aHLPYUKjxerzS-Dj4S/preview",
-          "dur": 17.9
-        }
-      ],
-      "thumb": "assets/2026-11-30-fan-video-059.jpg",
-      "videoUrl": "https://drive.google.com/file/d/1e2nFX4mXHj1f-_aHLPYUKjxerzS-Dj4S/view",
-      "embed": "https://drive.google.com/file/d/1e2nFX4mXHj1f-_aHLPYUKjxerzS-Dj4S/preview"
     },
     {
       "id": "2026-12-02-own-videos",

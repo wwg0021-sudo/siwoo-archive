@@ -516,7 +516,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 339건", len(ALL) == 339, len(ALL))
+check("기록 363건", len(ALL) == 363, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -552,7 +552,18 @@ check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · 
 check("홍보에 유튜브 매체 영상 5건 (MTN 3 · iMBC 2)",
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 3 and
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "iMBC연예"]) == 2)
-check("유튜브 플랫폼은 비어 있음 (공식 채널 자리)", len(plat_list(POSTS, "youtube")) == 0)
+YT = plat_list(POSTS, "youtube")
+
+def yt_id(e):
+    return re.search(r"-youtube-(.+)$", e["id"]).group(1)
+
+check("유튜브 24건 — 이너프컴퍼니 공식 채널 (롱폼 18 · 쇼츠 6)",
+      len(YT) == 24 and all(e.get("author") == "이너프컴퍼니" for e in YT) and
+      len([e for e in YT if "(쇼츠 " in e["title"]]) == 6, len(YT))
+check("유튜브마다 썸네일 assets/youtube/{영상ID}.jpg+유튜브 임베드",
+      all(tl(e) == ["assets/youtube/%s.jpg" % yt_id(e)] and
+          e.get("embed") == "https://www.youtube.com/embed/" + yt_id(e)
+          for e in YT), [e["id"] for e in YT][:1])
 check("라이브 3건 (시우 인스타 라이브 1 · 웨이디안 라이브방송 2)",
       len(LIVE) == 3 and
       any(e["id"] == "2026-11-29-instagram-live" for e in LIVE) and
@@ -619,7 +630,8 @@ check("inuffcompany 상단 사설 박스 없음", result["inuffCat"] == "", resu
 check("inuffcompany 탭에 다른 플랫폼 안 섞임", result["inuffViolations"] == 0, result["inuffViolations"])
 check("홍보 탭에 다른 플랫폼 안 섞임", result["promoViolations"] == 0, result["promoViolations"])
 check("라이브 탭에 다른 플랫폼 안 섞임", result["livViolations"] == 0, result["livViolations"])
-check("유튜브 0건 — 빈 안내 문구", result["ytEmpty"] is True)
+check("유튜브 타일 %d개" % len(YT), result["ytTiles"] == len(YT), result["ytTiles"])
+check("유튜브 빈 안내 문구 없음", result["ytEmpty"] is False)
 
 print()
 print("[2b] 팬캠")

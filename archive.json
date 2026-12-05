@@ -5,10 +5,10 @@
     "roman": "PARK SI WOO",
     "handle": "@parksiwooo_",
     "subtitle": "2025년 9월 ~ 2026년 12월 5일, 활동 기록과 모아 둔 사진",
-    "updated": "2026-12-05",
+    "updated": "2026-12-06",
     "periodStart": "2025-09-28",
     "periodEnd": "2026-12-05",
-    "note": "2025년 9월 ~ 2026년 12월 5일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·홍보 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보)와 인턴 계정(Siwoo_goodluck), OFFICE CRUSH 게시물을 모은 곳입니다. ‘홍보’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록, ‘유튜브’는 공식 유튜브 영상 자리입니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
+    "note": "2025년 9월 ~ 2026년 12월 5일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·홍보 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보)와 인턴 계정(Siwoo_goodluck), OFFICE CRUSH 게시물을 모은 곳입니다. ‘홍보’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록, ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 24편(롱폼 18·쇼츠 6)을 모은 곳입니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
   },
   "platforms": [
     {
@@ -167,6 +167,12 @@
       "handle": "ellemen.com",
       "url": "https://www.ellemen.com/",
       "kind": "magazine"
+    },
+    {
+      "label": "이너프컴퍼니 유튜브",
+      "handle": "@inuffcompany",
+      "url": "https://www.youtube.com/@inuffcompany",
+      "kind": "official"
     }
   ],
   "schedule": [
@@ -334,6 +340,773 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-11-25-youtube-oUz1ILRBbO4",
+      "date": "2026-11-25",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — PARK SIWOO Re:birth THE ATTITUDE📸 (쇼츠 12초)",
+      "summary": "이너프컴퍼니 공식 유튜브 쇼츠 12초 · 2026-11-25 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "두두두 사진전"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1LfWroySZNRab4bOQlPjzoKa47eLYjY9T/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/shorts/oUz1ILRBbO4"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/shorts/oUz1ILRBbO4",
+      "videoUrl": "https://www.youtube.com/watch?v=oUz1ILRBbO4",
+      "embed": "https://www.youtube.com/embed/oUz1ILRBbO4",
+      "thumbs": [
+        "assets/youtube/oUz1ILRBbO4.jpg"
+      ],
+      "thumb": "assets/youtube/oUz1ILRBbO4.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-11-21-youtube-hS5SCd9nvA8",
+      "date": "2026-11-21",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] MMA2026 Behind Film (롱폼 1분 27초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 27초 · 2026-11-21 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#MMA2026 #MMA #멜론뮤직어워드\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "MMA2026"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1PBqkjdGXZBOqFZpI5cC-IhiTFJ6Ien0n/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=hS5SCd9nvA8"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=hS5SCd9nvA8",
+      "videoUrl": "https://www.youtube.com/watch?v=hS5SCd9nvA8",
+      "embed": "https://www.youtube.com/embed/hS5SCd9nvA8",
+      "thumbs": [
+        "assets/youtube/hS5SCd9nvA8.jpg"
+      ],
+      "thumb": "assets/youtube/hS5SCd9nvA8.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-11-19-youtube--Y8vIaFrdtA",
+      "date": "2026-11-19",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — 어떻게 박시우 퍼컬이 파리🥖 | SIWOO Frame (롱폼 11분 6초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 11분 6초 · 2026-11-19 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#SIWOOFrame\n#PARKSIWOO #박시우\n#Paris #파리\n#VLOG  #브이로그\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "SIWOO Frame"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1KyIn2DLhW3l3gHw8rk7Skeq0JdXCsLKC/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=-Y8vIaFrdtA"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=-Y8vIaFrdtA",
+      "videoUrl": "https://www.youtube.com/watch?v=-Y8vIaFrdtA",
+      "embed": "https://www.youtube.com/embed/-Y8vIaFrdtA",
+      "thumbs": [
+        "assets/youtube/-Y8vIaFrdtA.jpg"
+      ],
+      "thumb": "assets/youtube/-Y8vIaFrdtA.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-11-16-youtube-fEdc-QobKe4",
+      "date": "2026-11-16",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] ELLEMEN新青年 Behind Film (롱폼 1분 23초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 23초 · 2026-11-16 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#ELLEMEN新青年 #ELLEMENFRESH\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "ELLEMEN新青年"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1LLpPQqxyYjSVadUf5zJMA5lvhfZ_QTF7/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=fEdc-QobKe4"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=fEdc-QobKe4",
+      "videoUrl": "https://www.youtube.com/watch?v=fEdc-QobKe4",
+      "embed": "https://www.youtube.com/embed/fEdc-QobKe4",
+      "thumbs": [
+        "assets/youtube/fEdc-QobKe4.jpg"
+      ],
+      "thumb": "assets/youtube/fEdc-QobKe4.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-11-13-youtube-3lYagIUfN4w",
+      "date": "2026-11-13",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — 박시우 밀라노 패션위크에 취뽀하겠어💥 | SIWOO Frame (롱폼 19분 11초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 19분 11초 · 2026-11-13 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#SIWOOFrame\n#PARKSIWOO #박시우\n#Milan #밀라노\n#VLOG  #브이로그\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "SIWOO Frame"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1hNxkpg_1TZL7usjoJhOPBiP2PQgpgbTw/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=3lYagIUfN4w"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=3lYagIUfN4w",
+      "videoUrl": "https://www.youtube.com/watch?v=3lYagIUfN4w",
+      "embed": "https://www.youtube.com/embed/3lYagIUfN4w",
+      "thumbs": [
+        "assets/youtube/3lYagIUfN4w.jpg"
+      ],
+      "thumb": "assets/youtube/3lYagIUfN4w.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-11-06-youtube-yvFxA8KEbnM",
+      "date": "2026-11-06",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] 2027 PARK SIWOO SEASON’S GREETINGS Behind Film (롱폼 1분 15초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 15초 · 2026-11-06 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#SEASONSGREETINGS\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "SEASONSGREETINGS"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1tg0UHswoVLwHmdo2Xjj_6RLqbcxKLmbm/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=yvFxA8KEbnM"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=yvFxA8KEbnM",
+      "videoUrl": "https://www.youtube.com/watch?v=yvFxA8KEbnM",
+      "embed": "https://www.youtube.com/embed/yvFxA8KEbnM",
+      "thumbs": [
+        "assets/youtube/yvFxA8KEbnM.jpg"
+      ],
+      "thumb": "assets/youtube/yvFxA8KEbnM.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-11-05-youtube-AubxvwsV4q4",
+      "date": "2026-11-05",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — THE SUEtrange BAKERY 🎞️ (쇼츠 17초)",
+      "summary": "이너프컴퍼니 공식 유튜브 쇼츠 17초 · 2026-11-05 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#INUFFCOMPANY #이너프컴퍼니\n#2027PARKSIWOOSEASON’SGREETINGS\n#THESUEtrangeBAKER",
+      "tags": [
+        "THESUEtrangeBAKER"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1y-ZGsJB5nWec_GYFDomg2GQs2h4Pd752/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/shorts/AubxvwsV4q4"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/shorts/AubxvwsV4q4",
+      "videoUrl": "https://www.youtube.com/watch?v=AubxvwsV4q4",
+      "embed": "https://www.youtube.com/embed/AubxvwsV4q4",
+      "thumbs": [
+        "assets/youtube/AubxvwsV4q4.jpg"
+      ],
+      "thumb": "assets/youtube/AubxvwsV4q4.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-10-26-youtube-teERReOLQBE",
+      "date": "2026-10-26",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] INTO YOU Behind Film (롱폼 1분 16초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 16초 · 2026-10-26 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#INTOYOU\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "INTOYOU"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1bmOdvAwLH4bpkBPppBoKgAhY8HWLyCkK/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=teERReOLQBE"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=teERReOLQBE",
+      "videoUrl": "https://www.youtube.com/watch?v=teERReOLQBE",
+      "embed": "https://www.youtube.com/embed/teERReOLQBE",
+      "thumbs": [
+        "assets/youtube/teERReOLQBE.jpg"
+      ],
+      "thumb": "assets/youtube/teERReOLQBE.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-10-21-youtube-Zw2lwsqe_HI",
+      "date": "2026-10-21",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] Harper's BAZAAR MEN Behind Film (롱폼 1분 17초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 17초 · 2026-10-21 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#HarpersBAZAARMEN\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "HarpersBAZAARMEN"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1VjG8vRuAt8U92iROJUaeSZ-bK-WBrnpp/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=Zw2lwsqe_HI"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=Zw2lwsqe_HI",
+      "videoUrl": "https://www.youtube.com/watch?v=Zw2lwsqe_HI",
+      "embed": "https://www.youtube.com/embed/Zw2lwsqe_HI",
+      "thumbs": [
+        "assets/youtube/Zw2lwsqe_HI.jpg"
+      ],
+      "thumb": "assets/youtube/Zw2lwsqe_HI.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-10-13-youtube-P_euNR2f8GE",
+      "date": "2026-10-13",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] Hair Rituel by Sisley Behind Film (롱폼 1분 1초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 1초 · 2026-10-13 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#SisleyParis #HairRituelbySisley\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "HairRituelbySisley"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1RF1QDHbloN0VVAv4bGXvN5EShsfty6TW/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=P_euNR2f8GE"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=P_euNR2f8GE",
+      "videoUrl": "https://www.youtube.com/watch?v=P_euNR2f8GE",
+      "embed": "https://www.youtube.com/embed/P_euNR2f8GE",
+      "thumbs": [
+        "assets/youtube/P_euNR2f8GE.jpg"
+      ],
+      "thumb": "assets/youtube/P_euNR2f8GE.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-10-07-youtube-fQ1u7sCXVaI",
+      "date": "2026-10-07",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] Marie Claire Korea Behind Film (롱폼 1분 34초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 34초 · 2026-10-07 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#MarieClaireKorea #마리끌레르\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "MarieClaireKorea"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1o57lN4o8rc2elj9ZwJzfy5CdyQyIlgTH/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=fQ1u7sCXVaI"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=fQ1u7sCXVaI",
+      "videoUrl": "https://www.youtube.com/watch?v=fQ1u7sCXVaI",
+      "embed": "https://www.youtube.com/embed/fQ1u7sCXVaI",
+      "thumbs": [
+        "assets/youtube/fQ1u7sCXVaI.jpg"
+      ],
+      "thumb": "assets/youtube/fQ1u7sCXVaI.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-10-05-youtube-fS9UKEW8iJM",
+      "date": "2026-10-05",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — Wait, here?! 👀 (쇼츠 17초)",
+      "summary": "이너프컴퍼니 공식 유튜브 쇼츠 17초 · 2026-10-05 게시",
+      "tags": [
+        "박시우"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1UA7wCHEBnnRvI2S1LwGH31WmOnHubquw/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/shorts/fS9UKEW8iJM"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/shorts/fS9UKEW8iJM",
+      "videoUrl": "https://www.youtube.com/watch?v=fS9UKEW8iJM",
+      "embed": "https://www.youtube.com/embed/fS9UKEW8iJM",
+      "thumbs": [
+        "assets/youtube/fS9UKEW8iJM.jpg"
+      ],
+      "thumb": "assets/youtube/fS9UKEW8iJM.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-09-24-youtube--mpj3jgi5Q0",
+      "date": "2026-09-24",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — 박시우가 전하는 2026년 추석 메시지 🌕 (롱폼 35초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 35초 · 2026-09-24 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n\n#PARKSIWOO #박시우\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "INFilm"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1N_3qfS9Af1-kRqUE-ICtvaq765Z73Ra1/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=-mpj3jgi5Q0"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=-mpj3jgi5Q0",
+      "videoUrl": "https://www.youtube.com/watch?v=-mpj3jgi5Q0",
+      "embed": "https://www.youtube.com/embed/-mpj3jgi5Q0",
+      "thumbs": [
+        "assets/youtube/-mpj3jgi5Q0.jpg"
+      ],
+      "thumb": "assets/youtube/-mpj3jgi5Q0.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-09-22-youtube-1ua2PqmtZVs",
+      "date": "2026-09-22",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] KINO Magazine Behind Film (롱폼 1분 37초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 37초 · 2026-09-22 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#KINOMagazine\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "KINOMagazine"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1A4EeXdTBy0ansI70uCSwiyqZNeMLr6KS/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=1ua2PqmtZVs"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=1ua2PqmtZVs",
+      "videoUrl": "https://www.youtube.com/watch?v=1ua2PqmtZVs",
+      "embed": "https://www.youtube.com/embed/1ua2PqmtZVs",
+      "thumbs": [
+        "assets/youtube/1ua2PqmtZVs.jpg"
+      ],
+      "thumb": "assets/youtube/1ua2PqmtZVs.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-09-17-youtube-Ma39laSbI54",
+      "date": "2026-09-17",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] SnackPaper Behind Film (롱폼 1분 32초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 32초 · 2026-09-17 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#SnackPaper\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "SnackPaper"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1Nc4vC6GEfHabDtXNLRo_Sfa3gtlZ3Sd2/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=Ma39laSbI54"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=Ma39laSbI54",
+      "videoUrl": "https://www.youtube.com/watch?v=Ma39laSbI54",
+      "embed": "https://www.youtube.com/embed/Ma39laSbI54",
+      "thumbs": [
+        "assets/youtube/Ma39laSbI54.jpg"
+      ],
+      "thumb": "assets/youtube/Ma39laSbI54.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-09-15-youtube-uPcL7DGh9Eg",
+      "date": "2026-09-15",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] COSMOPOLITAN Behind Film (롱폼 3분 9초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 3분 9초 · 2026-09-15 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#COSMOPOLITAN #코스모폴리탄 \n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "COSMOPOLITAN"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1ndMFUNmTQ1LQTG58vbcsV1axE4kLOvoj/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=uPcL7DGh9Eg"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=uPcL7DGh9Eg",
+      "videoUrl": "https://www.youtube.com/watch?v=uPcL7DGh9Eg",
+      "embed": "https://www.youtube.com/embed/uPcL7DGh9Eg",
+      "thumbs": [
+        "assets/youtube/uPcL7DGh9Eg.jpg"
+      ],
+      "thumb": "assets/youtube/uPcL7DGh9Eg.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-09-07-youtube-uX3aC-3Zltg",
+      "date": "2026-09-07",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] Ongredients Behind Film (롱폼 1분 39초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 1분 39초 · 2026-09-07 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#Ongredients\n#朴时宇_温丽慈中国区品牌代言人\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "Ongredients"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/18RS99f7qYvFLSxrObmlKCSdVHgj76UQU/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=uX3aC-3Zltg"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=uX3aC-3Zltg",
+      "videoUrl": "https://www.youtube.com/watch?v=uX3aC-3Zltg",
+      "embed": "https://www.youtube.com/embed/uX3aC-3Zltg",
+      "thumbs": [
+        "assets/youtube/uX3aC-3Zltg.jpg"
+      ],
+      "thumb": "assets/youtube/uX3aC-3Zltg.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-09-03-youtube-_0FGmF8Nnrs",
+      "date": "2026-09-03",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — 상하이 긴장해 박시우가 왔다🐰❤️ | SIWOO Frame (롱폼 18분 16초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 18분 16초 · 2026-09-03 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n\n#SIWOOFrame\n#PARKSIWOO #박시우\n#상하이 #브이로그\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "SIWOO Frame"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1CeIpwCyK3T-UoOGzNu5KQqUhNUGBWKQi/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=_0FGmF8Nnrs"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=_0FGmF8Nnrs",
+      "videoUrl": "https://www.youtube.com/watch?v=_0FGmF8Nnrs",
+      "embed": "https://www.youtube.com/embed/_0FGmF8Nnrs",
+      "thumbs": [
+        "assets/youtube/_0FGmF8Nnrs.jpg"
+      ],
+      "thumb": "assets/youtube/_0FGmF8Nnrs.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-08-21-youtube-_99802FIqsA",
+      "date": "2026-08-21",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] KIMTRUE Behind Film (롱폼 2분 40초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 2분 40초 · 2026-08-21 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#KIMTRUE且初\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "KIMTRUE且初"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/18mqVMT2FDooIIMzArxSElbysRAbwEhOS/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=_99802FIqsA"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=_99802FIqsA",
+      "videoUrl": "https://www.youtube.com/watch?v=_99802FIqsA",
+      "embed": "https://www.youtube.com/embed/_99802FIqsA",
+      "thumbs": [
+        "assets/youtube/_99802FIqsA.jpg"
+      ],
+      "thumb": "assets/youtube/_99802FIqsA.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-08-10-youtube-3HrHa4MDO1Y",
+      "date": "2026-08-10",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] MADAME FIGARO Magazine Behind Film (롱폼 2분 52초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 2분 52초 · 2026-08-10 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#MADAMEFIGARO\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "MADAMEFIGARO"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1-Ftbe06ZQSy23iWFWHO109t9EMUoMBym/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=3HrHa4MDO1Y"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=3HrHa4MDO1Y",
+      "videoUrl": "https://www.youtube.com/watch?v=3HrHa4MDO1Y",
+      "embed": "https://www.youtube.com/embed/3HrHa4MDO1Y",
+      "thumbs": [
+        "assets/youtube/3HrHa4MDO1Y.jpg"
+      ],
+      "thumb": "assets/youtube/3HrHa4MDO1Y.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-07-31-youtube-TurhCOMeWM8",
+      "date": "2026-07-31",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] LOADING MAGAZINE Behind Film (롱폼 3분 54초)",
+      "summary": "이너프컴퍼니 공식 유튜브 롱폼 3분 54초 · 2026-07-31 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#LOADINGMAGAZINE \n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "LOADINGMAGAZINE"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1X7HuNbT7pSRgbVPgir8W1ftsapkXBFHj/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/watch?v=TurhCOMeWM8"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/watch?v=TurhCOMeWM8",
+      "videoUrl": "https://www.youtube.com/watch?v=TurhCOMeWM8",
+      "embed": "https://www.youtube.com/embed/TurhCOMeWM8",
+      "thumbs": [
+        "assets/youtube/TurhCOMeWM8.jpg"
+      ],
+      "thumb": "assets/youtube/TurhCOMeWM8.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-06-10-youtube-ISsKmmuORgM",
+      "date": "2026-06-10",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] Profile Behind Film (쇼츠 21초)",
+      "summary": "이너프컴퍼니 공식 유튜브 쇼츠 21초 · 2026-06-10 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \n\nⓒ INUFF COMPANY. All Rights Reserved\n#PARKSIWOO #박시우\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "INFilm"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1hJYYMZhbUlX30sqdaZAyC3G4Q3aBxcrI/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/shorts/ISsKmmuORgM"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/shorts/ISsKmmuORgM",
+      "videoUrl": "https://www.youtube.com/watch?v=ISsKmmuORgM",
+      "embed": "https://www.youtube.com/embed/ISsKmmuORgM",
+      "thumbs": [
+        "assets/youtube/ISsKmmuORgM.jpg"
+      ],
+      "thumb": "assets/youtube/ISsKmmuORgM.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-06-01-youtube-Dkke2x33ksE",
+      "date": "2026-06-01",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] Profile Behind Film (쇼츠 22초)",
+      "summary": "이너프컴퍼니 공식 유튜브 쇼츠 22초 · 2026-06-01 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \n\nⓒ INUFF COMPANY. All Rights Reserved\n#PARKSIWOO #박시우\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "INFilm"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1wMC144ITvVrCmTmsEpukYAvTd3Ka7O4v/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/shorts/Dkke2x33ksE"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/shorts/Dkke2x33ksE",
+      "videoUrl": "https://www.youtube.com/watch?v=Dkke2x33ksE",
+      "embed": "https://www.youtube.com/embed/Dkke2x33ksE",
+      "thumbs": [
+        "assets/youtube/Dkke2x33ksE.jpg"
+      ],
+      "thumb": "assets/youtube/Dkke2x33ksE.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
+    {
+      "id": "2026-06-01-youtube-5Sy3Qn74npc",
+      "date": "2026-06-01",
+      "platform": "youtube",
+      "kind": "video",
+      "media": true,
+      "title": "유튜브 — [PARK SIWOO] Profile Behind Film (쇼츠 21초)",
+      "summary": "이너프컴퍼니 공식 유튜브 쇼츠 21초 · 2026-06-01 게시",
+      "caption": "[#INFilm]\n\nOfficial Youtube :    / @inuffcompany  \nOfficial Instagram :   / inuffcompany   \n\nⓒ INUFF COMPANY. All Rights Reserved\n#PARKSIWOO #박시우\n#INUFFCOMPANY #이너프컴퍼니",
+      "tags": [
+        "INFilm"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1j1ulJIREdFy5I9n-qSUeZYtrGr5TH4bP/preview"
+        },
+        {
+          "label": "유튜브 원본",
+          "url": "https://www.youtube.com/shorts/5Sy3Qn74npc"
+        }
+      ],
+      "sourceUrl": "https://www.youtube.com/shorts/5Sy3Qn74npc",
+      "videoUrl": "https://www.youtube.com/watch?v=5Sy3Qn74npc",
+      "embed": "https://www.youtube.com/embed/5Sy3Qn74npc",
+      "thumbs": [
+        "assets/youtube/5Sy3Qn74npc.jpg"
+      ],
+      "thumb": "assets/youtube/5Sy3Qn74npc.jpg",
+      "author": "이너프컴퍼니",
+      "handle": "유튜브 @inuffcompany"
+    },
     {
       "id": "2026-12-04-goods-vaseline-set",
       "date": "2026-12-04",

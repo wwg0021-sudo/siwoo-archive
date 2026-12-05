@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """index.html 의 앱 스크립트를 QuickJS로 실제 실행해 로직을 검증한다.
 
-2026-12-05 개편 기준
+2026-12-06 개편 기준
   · 타임라인 없음 — 전체보기(인스타 피드 3열 격자)가 메인
   · 전체보기에서는 기사(press)와 팬캠(fan)을 빼고, 사진·영상이 있는 게시물만
-  · 대분류 7가지: 전체보기 / 인스타 / 샤오홍슈 / 공식·X / 유튜브 / 팬캠 / 기사 (+ 달력·구매품)
+  · 대분류 9가지: 전체보기 / 인스타 / 샤오홍슈 / inuffcompany / 홍보 / 공식·X / 유튜브 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
+  · 인스타·샤오홍슈는 시우 본인 계정 게시물만, inuffcompany는 소속사·인턴·OFFICE CRUSH,
+    홍보는 매거진·브랜드·행사 계정이 올린 것 (author 필드로 저자를 적는다)
   · 게시물을 누르면 인스타 게시물 스타일 상세(프로필·날짜·좌우 캐러셀·점 인디케이터·캡션·원문 링크)
   · 기사는 기사 목록 카드
 
@@ -27,7 +29,7 @@ POSTS = [e for e in ALL if e["platform"] not in HIDDEN]
 GOODS = [e for e in ALL if e["platform"] in HIDDEN]
 LOOKS = DATA.get("looks") or []
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
-CATS = ["all", "instagram", "xiaohongshu", "official", "youtube", "fan", "press"]
+CATS = ["all", "instagram", "xiaohongshu", "inuff", "promo", "official", "youtube", "fan", "press"]
 
 m = re.search(r"<script>\s*(\(function\(\)\{.*?\}\)\(\);)\s*</script>", HTML, re.S)
 if not m:
@@ -190,6 +192,19 @@ chip("official");
 out.offTiles = count(view.innerHTML, 'class="igtile');
 chip("youtube");
 out.ytTiles = count(view.innerHTML, 'class="igtile');
+out.ytEmpty = view.innerHTML.indexOf("공식 유튜브 영상은 아직 없어요") !== -1;
+chip("inuff");
+out.inuffTiles = count(view.innerHTML, 'class="igtile');
+out.inuffCat = String((view.innerHTML.match(/data-cathead="([^"]+)"/) || ["",""])[1]);
+out.inuffViolations = 0;
+ALL_IDS.forEach(function(e){ if (e.platform !== "inuff" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.inuffViolations++; });
+chip("promo");
+out.promoTiles = count(view.innerHTML, 'class="igtile');
+out.promoViolations = 0;
+ALL_IDS.forEach(function(e){ if (e.platform !== "promo" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.promoViolations++; });
+out.xhsViolations = 0;
+chip("xiaohongshu");
+ALL_IDS.forEach(function(e){ if (e.platform !== "xiaohongshu" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.xhsViolations++; });
 
 /* 2b. 팬캠 */
 chip("fan");
@@ -501,6 +516,38 @@ print("[0] 데이터 분류")
 check("기록 339건", len(ALL) == 339, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
+check("platforms: inuff=inuffcompany / promo=홍보 / youtube=유튜브",
+      PLABEL["inuff"] == "inuffcompany" and PLABEL["promo"] == "홍보" and PLABEL["youtube"] == "유튜브",
+      (PLABEL["inuff"], PLABEL["promo"], PLABEL["youtube"]))
+IG = plat_list(POSTS, "instagram")
+XHS = plat_list(POSTS, "xiaohongshu")
+INUFF = plat_list(POSTS, "inuff")
+PROMO = plat_list(POSTS, "promo")
+check("인스타는 시우 본인 계정만 (%d건)" % len(IG),
+      all(not e.get("author") for e in IG) and len(IG) == 68, len(IG))
+check("샤오홍슈는 시우 본인 계정만 (%d건)" % len(XHS),
+      all(not e.get("author") for e in XHS) and len(XHS) == 39, len(XHS))
+check("inuffcompany에 소속사·인턴·OFFICE CRUSH만 (%d건)" % len(INUFF),
+      len(INUFF) == 88 and all(e.get("author") for e in INUFF), len(INUFF))
+check("inuffcompany에 Siwoo_goodluck 인턴 7건",
+      len([e for e in INUFF if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7)
+check("inuffcompany에 OFFICE CRUSH 전용 계정 2건",
+      len([e for e in INUFF if "officecrush_psw" in (e.get("handle") or "")]) == 2)
+check("inuffcompany에 OFFICE CRUSH 공식 일정·티저 (official 출신) 2건",
+      any(e["id"] == "2026-12-01-officecrush-schedule" for e in INUFF) and
+      any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in INUFF))
+check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
+      len(PROMO) == 48 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 2 · DPDP 2)",
+      len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
+      len([e for e in PROMO if e["author"] == "두두두 서울"]) == 3 and
+      len([e for e in PROMO if e["author"] == "OKSY"]) == 2 and
+      len([e for e in PROMO if e["author"] == "DPDP"]) == 2)
+check("홍보에 유튜브 매체 영상 5건 (MTN 3 · iMBC 2)",
+      len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 3 and
+      len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "iMBC연예"]) == 2)
+check("유튜브 플랫폼은 비어 있음 (공식 채널 자리)", len(plat_list(POSTS, "youtube")) == 0)
+check("공식·X에는 공식 공지 1건", len(plat_list(POSTS, "official")) == 1)
 check("팬캠 66건 (사진첩 65 + 팬이 올린 샤오홍슈 1)",
       len(FAN) == 66, len(FAN))
 check("팬캠에 关你peace 팬사인회 영상 포함",
@@ -538,15 +585,16 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 7개", result["chips"] == 7, result["chips"])
-check("칩 이름 = 전체보기·인스타·샤오홍슈·공식·X·유튜브·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "샤오홍슈", "공식·X", "유튜브", "팬캠", "기사"],
+check("칩 9개", result["chips"] == 9, result["chips"])
+check("칩 이름 = 전체보기·인스타·샤오홍슈·inuffcompany·홍보·공식·X·유튜브·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "샤오홍슈", "inuffcompany", "홍보", "공식·X", "유튜브", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 
 print()
 print("[2] 플랫폼별 인스타 스타일 그리드")
-for key, pid in (("ig", "instagram"), ("xhs", "xiaohongshu"), ("off", "official"), ("yt", "youtube")):
+for key, pid in (("ig", "instagram"), ("xhs", "xiaohongshu"), ("inuff", "inuff"), ("promo", "promo"),
+                 ("off", "official"), ("yt", "youtube")):
     rows = plat_list(POSTS, pid)
     got = result[key + "Tiles"]
     if key == "ig":
@@ -556,6 +604,11 @@ for key, pid in (("ig", "instagram"), ("xhs", "xiaohongshu"), ("off", "official"
 check("인스타 상단 사설 박스 없음", result["igCat"] == "", result["igCat"])
 check("인스타 탭에 다른 플랫폼 안 섞임", result["igViolations"] == 0, result["igViolations"])
 check("샤오홍슈 상단 사설 박스 없음", result["xhsCat"] == "", result["xhsCat"])
+check("샤오홍슈 탭에 다른 플랫폼 안 섞임", result["xhsViolations"] == 0, result["xhsViolations"])
+check("inuffcompany 상단 사설 박스 없음", result["inuffCat"] == "", result["inuffCat"])
+check("inuffcompany 탭에 다른 플랫폼 안 섞임", result["inuffViolations"] == 0, result["inuffViolations"])
+check("홍보 탭에 다른 플랫폼 안 섞임", result["promoViolations"] == 0, result["promoViolations"])
+check("유튜브 0건 — 빈 안내 문구", result["ytEmpty"] is True)
 
 print()
 print("[2b] 팬캠")

@@ -78,6 +78,31 @@ def load():
             if not URL.match(str(l.get("url", ""))):
                 fail("링크 주소 오류(%s): %r" % (e["id"], l.get("url")))
 
+    # 전신샷(착장 비교) 목록 — shots 은 entries 의 thumbs 안에 있어야 한다
+    if "looks" in data:
+        looks = data["looks"]
+        if not isinstance(looks, list):
+            fail("looks 는 배열이어야 합니다")
+        by_id = {e["id"]: e for e in data["entries"]}
+        seen_shots = []
+        for it in looks:
+            for k in ("shot", "id", "date"):
+                if not it.get(k):
+                    fail("looks 항목에 %s 가 없습니다: %r" % (k, it))
+            e = by_id.get(it["id"])
+            if not e:
+                fail("looks 의 id 를 찾을 수 없습니다: %s" % it["id"])
+            if it["shot"] not in (e.get("thumbs") or []):
+                fail("looks shot 이 기록 %s 의 사진이 아닙니다: %s" % (it["id"], it["shot"]))
+            if it["date"] != e["date"]:
+                fail("looks 날짜가 기록과 다릅니다(%s): %s vs %s" % (it["id"], it["date"], e["date"]))
+            if not DATE.match(it["date"]):
+                fail("looks 날짜 형식 오류: %r" % it["date"])
+            seen_shots.append(it["shot"])
+        dup = sorted({s for s in seen_shots if seen_shots.count(s) > 1})
+        if dup:
+            fail("looks 에 같은 사진이 여러 번 들어 있습니다: %r" % dup[:3])
+
     for s in data["schedule"]:
         for k in ("date", "title"):
             if not s.get(k):
@@ -117,9 +142,9 @@ def main():
     links = sum(len(e.get("links", [])) for e in data["entries"])
     dates = [e["date"] for e in data["entries"]]
     print(
-        "archive.json OK — 기록 %d건 · 링크 %d개 · 일정 %d건 · 공식링크 %d개 · 기간 %s ~ %s"
+        "archive.json OK — 기록 %d건 · 링크 %d개 · 일정 %d건 · 공식링크 %d개 · 전신샷 %d착장 · 기간 %s ~ %s"
         % (len(data["entries"]), links, len(data["schedule"]), len(data["official"]),
-           min(dates), max(dates))
+           len(data.get("looks") or []), min(dates), max(dates))
     )
 
 

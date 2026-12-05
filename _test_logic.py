@@ -25,6 +25,7 @@ ALL = DATA["entries"]
 HIDDEN = {"goods"}
 POSTS = [e for e in ALL if e["platform"] not in HIDDEN]
 GOODS = [e for e in ALL if e["platform"] in HIDDEN]
+LOOKS = DATA.get("looks") or []
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
 CATS = ["all", "instagram", "xiaohongshu", "official", "youtube", "fan", "press"]
 
@@ -382,6 +383,38 @@ __registry["chipgoods"]._h["click"]({});
 out.goodsClosed = count(view.innerHTML, 'data-goods="') === 0;
 out.afterGoodsTiles = count(view.innerHTML, 'class="igtile');
 
+/* 13. 전신샷 구역 */
+out.lookPressed0 = String(__registry["chiplook"].attrs["aria-pressed"] || "");
+out.lookChipText = String(__registry["chiplook"].innerHTML || "");
+out.lookCount = LOOKS.length;
+__registry["chiplook"]._h["click"]({});
+out.lookPressed1 = String(__registry["chiplook"].attrs["aria-pressed"] || "");
+out.lookTiles = count(view.innerHTML, 'class="looktile');
+out.lookImgs = count(view.innerHTML, '<img src="assets/');
+out.lookBadges = count(view.innerHTML, 'class="lbadge');
+out.lookCalHidden = __registry["cal"].hidden === true;
+out.lookBadHtml = view.innerHTML.indexOf("undefined") !== -1;
+out.lookInfo = String(__registry["info"].innerHTML || "");
+out.lookBadShots = 0;
+LOOK_SHOTS.forEach(function(src){ if (view.innerHTML.indexOf('src="' + src + '"') === -1) out.lookBadShots++; });
+(function(){
+  var mm = /class="looktile" data-shot="(\d+)"/.exec(view.innerHTML);
+  out.lookShot = mm ? Number(mm[1]) : -1;
+  if (mm){
+    __registry["view"]._h["click"](fake("[data-shot]", String(mm[1])));
+    out.lookLbOpen = __registry["lb"].hidden === false;
+    __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+  }
+})();
+__registry["chiplook"]._h["click"]({});
+out.lookClosed = count(view.innerHTML, 'class="looktile') === 0;
+out.afterLooksTiles = count(view.innerHTML, 'class="igtile');
+__registry["chiplook"]._h["click"]({});
+__registry["chips"]._h["click"](fake("[data-platform]", "fan"));
+out.looksOffByPlatform = String(__registry["chiplook"].attrs["aria-pressed"]) === "false";
+__registry["chips"]._h["click"](fake("[data-platform]", "all"));
+out.afterLooksReset = count(view.innerHTML, 'class="igtile');
+
 /* 12. 사진 수정 메모 — 라이트박스 */
 openPost(MULTI_ID);
 __registry["post"]._h["click"](fake("[data-zoom]", "0"));
@@ -427,6 +460,8 @@ harness = harness.replace("MOVED_ID", json.dumps("2026-12-05-xhs-6b13b1b4"))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
 harness = harness.replace("FAN_IDS", json.dumps([e["id"] for e in FAN]))
 harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
+harness = harness.replace("LOOK_SHOTS", json.dumps([it["shot"] for it in LOOKS]))
+harness = harness.replace("LOOKS", json.dumps([it["shot"] for it in LOOKS]))
 harness = harness.replace("ALL_IDS", json.dumps([e["id"] for e in ALL]))
 
 
@@ -664,6 +699,25 @@ check("복사 포맷 [기록ID | 날짜 | 파일명]",
       result["copyText"][:120])
 
 print()
+print("[13] 전신샷 구역")
+check("전신샷 버튼 처음엔 꺼짐", result["lookPressed0"] == "false", result["lookPressed0"])
+check("전신샷 버튼 착장 수", ("전신샷" in result["lookChipText"]) and (str(len(LOOKS)) in result["lookChipText"]),
+      result["lookChipText"])
+check("전신샷 누르면 열림", result["lookPressed1"] == "true", result["lookPressed1"])
+check("전신샷 타일 %d장" % len(LOOKS), result["lookTiles"] == len(LOOKS), result["lookTiles"])
+check("전신샷 사진 %d장" % len(LOOKS), result["lookImgs"] == len(LOOKS), result["lookImgs"])
+check("전신샷 = 기록의 사진 그대로", result["lookBadShots"] == 0, result["lookBadShots"])
+check("전신샷 날짜 배지", result["lookBadges"] == len(LOOKS), result["lookBadges"])
+check("전신샷 정보줄", "착장" in result["lookInfo"], result["lookInfo"])
+check("전신샷엔 달력 숨김", result["lookCalHidden"] is True)
+check("전신샷 undefined 없음", not result["lookBadHtml"])
+check("전신샷 타일 → 전체화면 뷰어", result.get("lookLbOpen") is True, result.get("lookLbOpen"))
+check("다시 누르면 닫힘", result["lookClosed"] is True)
+check("닫으면 전체보기 복귀", result["afterLooksTiles"] == len(FEED), result["afterLooksTiles"])
+check("플랫폼 누르면 전신샷 꺼짐", result["looksOffByPlatform"] is True)
+check("전신샷 후 전체보기 복귀", result["afterLooksReset"] == len(FEED), result["afterLooksReset"])
+
+print()
 print("[14] 태그 → 키워드 모아보기")
 check("게시물 태그 클릭 → 그 키워드로 검색", result["kwClosed"] is True and result["kwQ"] == result["kw"],
       "%r / %r" % (result["kwQ"], result["kw"]))
@@ -674,5 +728,5 @@ print()
 if fails:
     print("실패 %d건: %s" % (len(fails), fails))
     sys.exit(1)
-print("QuickJS 로직 검증 전부 통과 — 기록 %d건 · 전체보기 %d개 묶음 · 사진 %d장 · 팬캠 %d건 · 기사 %d건"
-      % (len(ALL), len(FEED), sum(len(tl(e)) for e in FEED), len(FAN), len(PRESS)))
+print("QuickJS 로직 검증 전부 통과 — 기록 %d건 · 전체보기 %d개 묶음 · 사진 %d장 · 팬캠 %d건 · 기사 %d건 · 전신샷 %d착장"
+      % (len(ALL), len(FEED), sum(len(tl(e)) for e in FEED), len(FAN), len(PRESS), len(LOOKS)))

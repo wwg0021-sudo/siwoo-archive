@@ -8,7 +8,7 @@
     "updated": "2026-12-05",
     "periodStart": "2025-09-28",
     "periodEnd": "2026-12-05",
-    "note": "공식 계정·보도에 실제로 올라온 기록과, 휴대폰에 따로 저장해 둔 사진을 나눠 모았습니다. ‘전체보기’는 시우·소속사·공식 브랜드가 올린 사진·영상만 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·공식·X·유튜브’는 플랫폼별 게시물을 인스타 스타일 격자로 엽니다. ‘팬캠’은 시우·공식 게시물이 아니라 팬이 찍어 올린 팬캠·직캠과 직접 저장한 사진(2026-12-05 기준 66건)만 따로 모은 곳이고, ‘기사’는 보도·행사 소식만 날짜·출처와 함께 모았습니다. ‘구매품’은 직접 사서 받은 소장품만 모은 별도 구역입니다."
+    "note": "공식 계정·보도에 실제로 올라온 기록과, 휴대폰에 따로 저장해 둔 사진을 나눠 모았습니다. ‘전체보기’는 시우·소속사·공식 브랜드가 올린 사진·영상만 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·공식·X·유튜브’는 플랫폼별 게시물을 인스타 스타일 격자로 엽니다. ‘팬캠’은 시우·공식 게시물이 아니라 팬이 찍어 올린 팬캠·직캠과 직접 저장한 사진(2026-12-05 기준 66건)만 따로 모은 곳이고, ‘기사’는 보도·행사 소식만 날짜·출처와 함께 모았습니다. ‘구매품’은 직접 사서 받은 소장품만 모은 별도 구역입니다. ‘전신샷’은 착장 비교용으로 머리부터 신발까지 서 있는 전신 컷만 한 착장에 한 장씩 골라 모은 곳입니다."
   },
   "platforms": [
     {
@@ -11491,6 +11491,303 @@
       "place": "마카오",
       "label": "마카오피날레",
       "entry": "2026-11-28-macau-finale"
+    }
+  ],
+  "looks": [
+    {
+      "shot": "assets/2025-09-28-instagram-4.jpg",
+      "id": "2025-09-28-instagram",
+      "date": "2025-09-28"
+    },
+    {
+      "shot": "assets/2026-04-22-instagram-2.jpg",
+      "id": "2026-04-22-instagram",
+      "date": "2026-04-22"
+    },
+    {
+      "shot": "assets/2026-04-30-instagram-5.jpg",
+      "id": "2026-04-30-instagram",
+      "date": "2026-04-30"
+    },
+    {
+      "shot": "assets/2026-05-04-instagram-3.jpg",
+      "id": "2026-05-04-instagram",
+      "date": "2026-05-04"
+    },
+    {
+      "shot": "assets/2026-05-07-instagram-5.jpg",
+      "id": "2026-05-07-instagram",
+      "date": "2026-05-07"
+    },
+    {
+      "shot": "assets/2026-05-14-instagram-3.jpg",
+      "id": "2026-05-14-instagram",
+      "date": "2026-05-14"
+    },
+    {
+      "shot": "assets/2026-06-06-inuff-03.jpg",
+      "id": "2026-06-06-inuff-photos",
+      "date": "2026-06-06"
+    },
+    {
+      "shot": "assets/2026-07-05-instagram-6.jpg",
+      "id": "2026-07-05-instagram",
+      "date": "2026-07-05"
+    },
+    {
+      "shot": "assets/2026-07-08-instagram-3.jpg",
+      "id": "2026-07-08-instagram",
+      "date": "2026-07-08"
+    },
+    {
+      "shot": "assets/2026-07-12-instagram-1.jpg",
+      "id": "2026-07-12-instagram",
+      "date": "2026-07-12"
+    },
+    {
+      "shot": "assets/2026-07-12-xhs-6a5332f8-04.jpg",
+      "id": "2026-07-12-xhs-6a5332f8",
+      "date": "2026-07-12"
+    },
+    {
+      "shot": "assets/2026-07-13-instagram-9.jpg",
+      "id": "2026-07-13-instagram",
+      "date": "2026-07-13"
+    },
+    {
+      "shot": "assets/2026-07-25-instagram-3.jpg",
+      "id": "2026-07-25-instagram",
+      "date": "2026-07-25"
+    },
+    {
+      "shot": "assets/2026-07-26-xhs-6a660f44-06.jpg",
+      "id": "2026-07-26-xhs-6a660f44",
+      "date": "2026-07-26"
+    },
+    {
+      "shot": "assets/2026-07-30-instagram-4.jpg",
+      "id": "2026-07-30-instagram",
+      "date": "2026-07-30"
+    },
+    {
+      "shot": "assets/2026-08-05-xhs-6a73034b-04.jpg",
+      "id": "2026-08-05-xhs-6a73034b",
+      "date": "2026-08-05"
+    },
+    {
+      "shot": "assets/2026-08-24-instagram-7.jpg",
+      "id": "2026-08-24-instagram",
+      "date": "2026-08-24"
+    },
+    {
+      "shot": "assets/2026-08-27-instagram-3.jpg",
+      "id": "2026-08-27-instagram",
+      "date": "2026-08-27"
+    },
+    {
+      "shot": "assets/2026-09-06-xhs-6a9d7cd4-01.jpg",
+      "id": "2026-09-06-xhs-6a9d7cd4",
+      "date": "2026-09-06"
+    },
+    {
+      "shot": "assets/2026-09-10-xhs-6aa2c3c7-08.jpg",
+      "id": "2026-09-10-xhs-6aa2c3c7",
+      "date": "2026-09-10"
+    },
+    {
+      "shot": "assets/2026-09-12-instagram-5.jpg",
+      "id": "2026-09-12-instagram",
+      "date": "2026-09-12"
+    },
+    {
+      "shot": "assets/2026-09-17-instagram-4.jpg",
+      "id": "2026-09-17-instagram",
+      "date": "2026-09-17"
+    },
+    {
+      "shot": "assets/2026-09-17-xhs-6aaaec8e-01.jpg",
+      "id": "2026-09-17-xhs-6aaaec8e",
+      "date": "2026-09-17"
+    },
+    {
+      "shot": "assets/2026-09-19-instagram-3.jpg",
+      "id": "2026-09-19-instagram",
+      "date": "2026-09-19"
+    },
+    {
+      "shot": "assets/2026-09-22-instagram-16.jpg",
+      "id": "2026-09-22-instagram",
+      "date": "2026-09-22"
+    },
+    {
+      "shot": "assets/2026-09-23-instagram-3.jpg",
+      "id": "2026-09-23-instagram",
+      "date": "2026-09-23"
+    },
+    {
+      "shot": "assets/2026-09-23-inuff-04-2.jpg",
+      "id": "2026-09-23-inuff-photos",
+      "date": "2026-09-23"
+    },
+    {
+      "shot": "assets/2026-09-24-inuff-01.jpg",
+      "id": "2026-09-24-inuff-photos",
+      "date": "2026-09-24"
+    },
+    {
+      "shot": "assets/milan-14.jpg",
+      "id": "fan-2026-09-24-milan",
+      "date": "2026-09-24"
+    },
+    {
+      "shot": "assets/outdoor-02.jpg",
+      "id": "fan-2026-09-24-outdoor",
+      "date": "2026-09-24"
+    },
+    {
+      "shot": "assets/uniform-03.jpg",
+      "id": "fan-2026-09-24-uniform",
+      "date": "2026-09-24"
+    },
+    {
+      "shot": "assets/2026-09-26-instagram-6.jpg",
+      "id": "2026-09-26-instagram",
+      "date": "2026-09-26"
+    },
+    {
+      "shot": "assets/2026-09-28-instagram-7.jpg",
+      "id": "2026-09-28-instagram",
+      "date": "2026-09-28"
+    },
+    {
+      "shot": "assets/2026-10-01-instagram-9.jpg",
+      "id": "2026-10-01-instagram",
+      "date": "2026-10-01"
+    },
+    {
+      "shot": "assets/2026-10-02-instagram-7.jpg",
+      "id": "2026-10-02-instagram",
+      "date": "2026-10-02"
+    },
+    {
+      "shot": "assets/2026-10-02-xhs-6abe9f46-01.jpg",
+      "id": "2026-10-02-xhs-6abe9f46",
+      "date": "2026-10-02"
+    },
+    {
+      "shot": "assets/2026-10-03-instagram-3.jpg",
+      "id": "2026-10-03-instagram",
+      "date": "2026-10-03"
+    },
+    {
+      "shot": "assets/2026-10-04-inuff-02.jpg",
+      "id": "2026-10-04-inuff-photos",
+      "date": "2026-10-04"
+    },
+    {
+      "shot": "assets/2026-10-12-fan-video-028.jpg",
+      "id": "2026-10-12-own-videos",
+      "date": "2026-10-12"
+    },
+    {
+      "shot": "assets/2026-10-14-inuff-08.jpg",
+      "id": "2026-10-14-inuffcompany",
+      "date": "2026-10-14"
+    },
+    {
+      "shot": "assets/fan-20261017-12.jpg",
+      "id": "2026-10-17-fan-departure-brown",
+      "date": "2026-10-17"
+    },
+    {
+      "shot": "assets/fan-20261019-29.jpg",
+      "id": "2026-10-19-fan-mlb-1",
+      "date": "2026-10-19"
+    },
+    {
+      "shot": "assets/fan-20261030-63.jpg",
+      "id": "2026-10-30-fan-bangkok",
+      "date": "2026-10-30"
+    },
+    {
+      "shot": "assets/fan-20261102-50.jpg",
+      "id": "2026-11-02-fan-pluginpet",
+      "date": "2026-11-02"
+    },
+    {
+      "shot": "assets/fan-20261110-10.jpg",
+      "id": "2026-11-10-fan-ellemen-milano",
+      "date": "2026-11-10"
+    },
+    {
+      "shot": "assets/fan-20261110-11.jpg",
+      "id": "2026-11-10-fan-ellemen-milano",
+      "date": "2026-11-10"
+    },
+    {
+      "shot": "assets/fan-20261110-13.jpg",
+      "id": "2026-11-10-fan-ellemen-milano",
+      "date": "2026-11-10"
+    },
+    {
+      "shot": "assets/2026-11-14-instagram-2.jpg",
+      "id": "2026-11-14-instagram",
+      "date": "2026-11-14"
+    },
+    {
+      "shot": "assets/fan-20261115-08.jpg",
+      "id": "2026-11-15-fan-shanghai-hotel",
+      "date": "2026-11-15"
+    },
+    {
+      "shot": "assets/2026-11-21-x-siwoo-07.jpg",
+      "id": "2026-11-21-x-applewood-siwoo",
+      "date": "2026-11-21"
+    },
+    {
+      "shot": "assets/2026-11-23-fan-video-046.jpg",
+      "id": "2026-11-23-own-videos",
+      "date": "2026-11-23"
+    },
+    {
+      "shot": "assets/2026-11-25-xhs-6b06e7d9-02.jpg",
+      "id": "2026-11-25-xhs-6b06e7d9",
+      "date": "2026-11-25"
+    },
+    {
+      "shot": "assets/fan-20261125-31.jpg",
+      "id": "2026-11-25-fan-mlb-2",
+      "date": "2026-11-25"
+    },
+    {
+      "shot": "assets/2026-11-26-fan-video-063.jpg",
+      "id": "2026-11-26-own-videos",
+      "date": "2026-11-26"
+    },
+    {
+      "shot": "assets/2026-11-26-instagram-4.jpg",
+      "id": "2026-11-26-instagram",
+      "date": "2026-11-26"
+    },
+    {
+      "shot": "assets/2026-12-01-inuff-reel-DgZm9WyyIpS.jpg",
+      "id": "2026-12-01-inuff-reel-dgzm9wyyips",
+      "date": "2026-12-01"
+    },
+    {
+      "shot": "assets/2026-12-02-fan-video-072.jpg",
+      "id": "2026-12-02-own-videos",
+      "date": "2026-12-02"
+    },
+    {
+      "shot": "assets/2026-12-04-xhs-6b12b995-08.jpg",
+      "id": "2026-12-04-xhs-6b12b995",
+      "date": "2026-12-04"
+    },
+    {
+      "shot": "assets/2026-12-05-xhs-6b13b1b4.jpg",
+      "id": "2026-12-05-xhs-6b13b1b4",
+      "date": "2026-12-05"
     }
   ]
 }

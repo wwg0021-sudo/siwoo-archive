@@ -26,6 +26,13 @@
       "soft": "#FDE9EC"
     },
     {
+      "id": "weibo",
+      "label": "웨이보",
+      "emoji": "💬",
+      "c": "#E6162D",
+      "soft": "#FDE8EA"
+    },
+    {
       "id": "inuff",
       "label": "inuffcompany",
       "emoji": "🏢",
@@ -125,6 +132,12 @@
       "handle": "@inuffcompany",
       "url": "https://www.instagram.com/inuffcompany/",
       "kind": "instagram"
+    },
+    {
+      "label": "박시우 웨이보",
+      "handle": "@parksiwoo朴时宇",
+      "url": "https://weibo.com/u/4067957089",
+      "kind": "official"
     },
     {
       "label": "이너프컴퍼니 X",
@@ -340,6 +353,1091 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-11-24-weibo-5368912420276626",
+      "date": "2026-11-24",
+      "time": "23:52",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "홍콩 행사에 초대받아 남긴 오늘 밤의 순간",
+      "summary": "홍콩에서 열린 행사에 초대받아 찍은 사진 7장. 원문 '荣幸受邀，定格今夜美好时刻❤️'(초대받아 오늘 밤의 아름다운 순간을 담았다). 위치표시 中国香港.",
+      "caption": "荣幸受邀，定格今夜美好时刻❤️\n 朴时宇#parksiwoo##845#",
+      "tags": [
+        "홍콩 행사"
+      ],
+      "thumbs": [
+        "assets/2026-11-24-weibo-5368912420276626-01.jpg",
+        "assets/2026-11-24-weibo-5368912420276626-02.jpg",
+        "assets/2026-11-24-weibo-5368912420276626-03.jpg",
+        "assets/2026-11-24-weibo-5368912420276626-04.jpg",
+        "assets/2026-11-24-weibo-5368912420276626-05.jpg",
+        "assets/2026-11-24-weibo-5368912420276626-06.jpg",
+        "assets/2026-11-24-weibo-5368912420276626-07.jpg"
+      ],
+      "thumb": "assets/2026-11-24-weibo-5368912420276626-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RsUJ419XI",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RsUJ419XI"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1s7c0zzTVBnyIkaG7mUiAE_DDGOTNpci8/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-02-weibo-5360760857298184",
+      "date": "2026-11-02",
+      "time": "12:00",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "PLUG-IN PET 브랜드 앰버서더 발탁 영상",
+      "summary": "PLUG-IN PET 브랜드 앰버서더가 됐다는 소식과 함께 올린 홍보 영상. 톈마오 'PLUG-IN PET旗舰店'에서 한정 굿즈를 판매한다는 안내 포함.",
+      "caption": "每一次靠近 都是陪伴发生的开始\n每一份喜欢 都值得成为生活的一部分\n\n很高兴成为PLUG-IN PET品牌大使\n和@PLUG-INPET 一起把爱，穿成日常\n上天猫搜「PLUG-IN PET旗舰店」👉🏻网页链接\nget「时」髦好物和我的限定周边！\n#PLUGINPET品牌大使朴时宇##parksiwoo##PLUGINPET##PIP# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "PLUG-IN PET"
+      ],
+      "thumbs": [
+        "assets/2026-11-02-weibo-5360760857298184-cover.jpg"
+      ],
+      "thumb": "assets/2026-11-02-weibo-5360760857298184-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RpuFnuCAE",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1z-azBpefg_Uz-hjRaXicDzpPVXyu5DCP/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RpuFnuCAE"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1z-azBpefg_Uz-hjRaXicDzpPVXyu5DCP/view",
+      "embed": "https://drive.google.com/file/d/1z-azBpefg_Uz-hjRaXicDzpPVXyu5DCP/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-11-02-weibo-5360760857298184-cover.jpg",
+          "name": "2026-11-02-5360760857298184.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1z-azBpefg_Uz-hjRaXicDzpPVXyu5DCP/view",
+          "embed": "https://drive.google.com/file/d/1z-azBpefg_Uz-hjRaXicDzpPVXyu5DCP/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-26-weibo-5358216573879153",
+      "date": "2026-10-26",
+      "time": "11:30",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "INTO YOU '玩色农场' 컬렉션 영상",
+      "summary": "INTO YOU '玩色农场' 컬렉션(토마토·감자 콘셉트 립·쿠션·팔레트) 홍보 영상. 'SECRET FARM' 농장 이야기로 시작한다.",
+      "caption": "准备好开启SECRET FARM 农场奇遇了吗？\n这次我们一起发现更多色彩惊喜！\n\n🍅INTO YOU玩色农场系列彩妆🥔\n\n好柿镜面｜冻冻唇釉\n爱薯雾面｜绒绒唇釉\n轻松拍拍｜气垫腮红二代\n一支多用｜双头遮瑕液\n玩色全能｜面综盘\n\n一起种色吧！\n\n#intoyou慕色大使朴时宇 #  #intoyou#\n#INTOYOU玩色农场联名#\n#INTOYOU联名TUNEEGOODS# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "INTO YOU"
+      ],
+      "thumbs": [
+        "assets/2026-10-26-weibo-5358216573879153-cover.jpg"
+      ],
+      "thumb": "assets/2026-10-26-weibo-5358216573879153-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RoqtHgh8Z",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1FmdmgVAFh2fCDeknslwjZMEv1lW9e4tC/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RoqtHgh8Z"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1FmdmgVAFh2fCDeknslwjZMEv1lW9e4tC/view",
+      "embed": "https://drive.google.com/file/d/1FmdmgVAFh2fCDeknslwjZMEv1lW9e4tC/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-10-26-weibo-5358216573879153-cover.jpg",
+          "name": "2026-10-26-5358216573879153.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1FmdmgVAFh2fCDeknslwjZMEv1lW9e4tC/view",
+          "embed": "https://drive.google.com/file/d/1FmdmgVAFh2fCDeknslwjZMEv1lW9e4tC/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-25-weibo-5357868306137722",
+      "date": "2026-10-25",
+      "time": "12:26",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "Bio-E 호주 브랜드 광고 영상",
+      "summary": "호주 건강 브랜드 Bio-E(@澳洲Bio-E) 광고 영상. 원문 '轻养有方，活力登场'(가볍게 잘 챙기고, 활기차게 등장).",
+      "caption": "轻养有方，活力登场。\n镜头内外，精彩始终如一。\n\n与@澳洲Bio-E  一起，\n让轻养成为日常，让活力自然发生。\n\nBio-E澳百亿，自然有「时」力。\n\n朴时宇#845##bio-e澳百亿# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "Bio-E"
+      ],
+      "thumbs": [
+        "assets/2026-10-25-weibo-5357868306137722-cover.jpg"
+      ],
+      "thumb": "assets/2026-10-25-weibo-5357868306137722-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RohpYpKHw",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1nITdbPmR0VegtlCYVVs968d8V7817XO2/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RohpYpKHw"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1nITdbPmR0VegtlCYVVs968d8V7817XO2/view",
+      "embed": "https://drive.google.com/file/d/1nITdbPmR0VegtlCYVVs968d8V7817XO2/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-10-25-weibo-5357868306137722-cover.jpg",
+          "name": "2026-10-25-5357868306137722.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1nITdbPmR0VegtlCYVVs968d8V7817XO2/view",
+          "embed": "https://drive.google.com/file/d/1nITdbPmR0VegtlCYVVs968d8V7817XO2/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-21-weibo-5356397046793315",
+      "date": "2026-10-21",
+      "time": "11:00",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "파리 도착 — 궤적 업데이트 영상",
+      "summary": "파리에 도착해 올린 짧은 영상. 원문 '轨迹更新📍巴黎'(궤적 업데이트, 파리). 위치표시 韩国(게시 위치).",
+      "caption": "轨迹更新📍巴黎\n#朴时宇#朴时宇#845# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "파리"
+      ],
+      "thumbs": [
+        "assets/2026-10-21-weibo-5356397046793315-cover.jpg"
+      ],
+      "thumb": "assets/2026-10-21-weibo-5356397046793315-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RnF8YsvfB",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1dWAqkSIvqWNk4_c860DB903kjE3l5-Xn/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RnF8YsvfB"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1dWAqkSIvqWNk4_c860DB903kjE3l5-Xn/view",
+      "embed": "https://drive.google.com/file/d/1dWAqkSIvqWNk4_c860DB903kjE3l5-Xn/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-10-21-weibo-5356397046793315-cover.jpg",
+          "name": "2026-10-21-5356397046793315.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1dWAqkSIvqWNk4_c860DB903kjE3l5-Xn/view",
+          "embed": "https://drive.google.com/file/d/1dWAqkSIvqWNk4_c860DB903kjE3l5-Xn/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-19-weibo-5355672322704470",
+      "date": "2026-10-19",
+      "time": "11:00",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "MLB 스트리트 컬렉션 — MLB 브랜드 앰버서더",
+      "summary": "MLB(@MLB品牌官微) 스트리트 라인의 'MLB潮流品牌心动大使' 발탁을 알린 사진 3장. 원문 '街头之上，载入秋冬能量'(스트리트 위에서 가을·겨울 에너지를 담다).",
+      "caption": "街头之上，载入秋冬能量\n\n很高兴成为@MLB品牌官微 MLB潮流品牌心动大使\n👋新故事，新灵感，准「时」碰面\n不止于镜头之间\n我们街头见🐰see U\n\n#MLB##MLB潮流品牌心动大使朴时宇##MLB街头之上#朴时宇",
+      "tags": [
+        "MLB"
+      ],
+      "thumbs": [
+        "assets/2026-10-19-weibo-5355672322704470-01.jpg",
+        "assets/2026-10-19-weibo-5355672322704470-02.jpg",
+        "assets/2026-10-19-weibo-5355672322704470-03.jpg"
+      ],
+      "thumb": "assets/2026-10-19-weibo-5355672322704470-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/Rnmi4blyu",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/Rnmi4blyu"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1aVc5cu2IxpkxTcB3bA4RobHa42fnW4Cy/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-15-weibo-5354275459039236",
+      "date": "2026-10-15",
+      "time": "14:30",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "'是我来啦' — 짧은 인사 영상",
+      "summary": "원문 '是我来啦😝'(나 왔어)라는 짧은 인사 영상 한 편. 해시태그 845.",
+      "caption": "是我来啦😝\n朴时宇#845# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "845"
+      ],
+      "thumbs": [
+        "assets/2026-10-15-weibo-5354275459039236-cover.jpg"
+      ],
+      "thumb": "assets/2026-10-15-weibo-5354275459039236-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RmLX3BVw8",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/14ZTDewbpLfXhKVoNNHSZmeDcFE66KUrk/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RmLX3BVw8"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/14ZTDewbpLfXhKVoNNHSZmeDcFE66KUrk/view",
+      "embed": "https://drive.google.com/file/d/14ZTDewbpLfXhKVoNNHSZmeDcFE66KUrk/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-10-15-weibo-5354275459039236-cover.jpg",
+          "name": "2026-10-15-5354275459039236.mp4",
+          "videoUrl": "https://drive.google.com/file/d/14ZTDewbpLfXhKVoNNHSZmeDcFE66KUrk/view",
+          "embed": "https://drive.google.com/file/d/14ZTDewbpLfXhKVoNNHSZmeDcFE66KUrk/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-12-weibo-5353135587459551",
+      "date": "2026-10-12",
+      "time": "11:00",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "바세린(凡士林) 청춘 앰버서더 — 스킨케어 영상",
+      "summary": "바세린(凡士林) 청춘 앰버서더 발탁 영상. '凡士林雪融霜' 등 제품과 톈마오 캠페인 안내 포함. 위치표시 上海.",
+      "caption": "很高兴成为#凡士林青春大使#\n想第一时间把我的护肤“肌”密分享给你们🤫\n\n#凡士林雪融霜# 深润不沾衣\n这个秋冬，记得要「时」时守护你的肌肤！\n\n#时时守护宇你在一起##凡士林##凡士林雪白霜##凡士林黄金精华油##凡士林唇部精华棒##天猫快消明星企划# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "바세린"
+      ],
+      "thumbs": [
+        "assets/2026-10-12-weibo-5353135587459551-cover.jpg"
+      ],
+      "thumb": "assets/2026-10-12-weibo-5353135587459551-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/Rmiiyvizl",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1uCmca4bI6M-uRJEt2IQNVYtoulu1fGIr/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/Rmiiyvizl"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1uCmca4bI6M-uRJEt2IQNVYtoulu1fGIr/view",
+      "embed": "https://drive.google.com/file/d/1uCmca4bI6M-uRJEt2IQNVYtoulu1fGIr/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-10-12-weibo-5353135587459551-cover.jpg",
+          "name": "2026-10-12-5353135587459551.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1uCmca4bI6M-uRJEt2IQNVYtoulu1fGIr/view",
+          "embed": "https://drive.google.com/file/d/1uCmca4bI6M-uRJEt2IQNVYtoulu1fGIr/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-03-weibo-5350009826448300",
+      "date": "2026-10-03",
+      "time": "20:00",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "밀라노 기억 조각 영상",
+      "summary": "밀라노에서 찍은 영상. 원문 '米兰记忆碎片加载完毕🎬'(밀라노 기억 조각 로딩 완료).",
+      "caption": "米兰记忆碎片加载完毕🎬\n\n#朴时宇##845# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "밀라노"
+      ],
+      "thumbs": [
+        "assets/2026-10-03-weibo-5350009826448300-cover.jpg"
+      ],
+      "thumb": "assets/2026-10-03-weibo-5350009826448300-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RkYZ0r3uQ",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1B6qJTuLdirh4iHaIGLV-juAL1zncSbib/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RkYZ0r3uQ"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1B6qJTuLdirh4iHaIGLV-juAL1zncSbib/view",
+      "embed": "https://drive.google.com/file/d/1B6qJTuLdirh4iHaIGLV-juAL1zncSbib/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-10-03-weibo-5350009826448300-cover.jpg",
+          "name": "2026-10-03-5350009826448300.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1B6qJTuLdirh4iHaIGLV-juAL1zncSbib/view",
+          "embed": "https://drive.google.com/file/d/1B6qJTuLdirh4iHaIGLV-juAL1zncSbib/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-25-weibo-5346959911289537",
+      "date": "2026-09-25",
+      "time": "10:00",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "845 팬들에게 보내는 추석 인사 영상",
+      "summary": "추석 인사 영상. 원문 '845们，中秋快乐🌕'(845 여러분, 중추절 축하해)에 한국어 '연휴 잘 보내세요 💌'를 덧붙였다.",
+      "caption": "845们，中秋快乐🌕\n月亮很圆，但我更想知道——你们吃月饼了吗？🐰\n연휴 잘 보내세요 💌\n\n#朴时宇##845#朴时宇 parksiwoo朴时宇的微博视频",
+      "tags": [
+        "추석 인사"
+      ],
+      "thumbs": [
+        "assets/2026-09-25-weibo-5346959911289537-cover.jpg"
+      ],
+      "thumb": "assets/2026-09-25-weibo-5346959911289537-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RjHDN5psZ",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1jXEJN5cEca3SAG-qP2y_4Eg8tL6tCFkE/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RjHDN5psZ"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1jXEJN5cEca3SAG-qP2y_4Eg8tL6tCFkE/view",
+      "embed": "https://drive.google.com/file/d/1jXEJN5cEca3SAG-qP2y_4Eg8tL6tCFkE/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-09-25-weibo-5346959911289537-cover.jpg",
+          "name": "2026-09-25-5346959911289537.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1jXEJN5cEca3SAG-qP2y_4Eg8tL6tCFkE/view",
+          "embed": "https://drive.google.com/file/d/1jXEJN5cEca3SAG-qP2y_4Eg8tL6tCFkE/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-21-weibo-5345655533080283",
+      "date": "2026-09-21",
+      "time": "19:37",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "Ongredients 중국 브랜드 앰버서더 영상",
+      "summary": "Ongredients(温丽慈) 중국 지역 브랜드 앰버서더 영상. '温丽慈水光黄油妆前乳' 제품과 함께한 캠페인.",
+      "caption": "最浪漫的陪伴\n是融入生活的每个日常\n\n时光，是见证也是答案\n很庆幸能与@Ongredients温丽慈 一起\n将这份温柔呵护，变成你的‘独家记忆’\n\n轻启瞬间，每个护肤时刻\n都是彼此间的心动奔赴\n不负时光期许，陪你解锁更好的自己~\n\n朴时宇#朴时宇温丽慈中国区品牌代言人##温丽慈ongredients##温丽慈水光黄油妆前乳##温润如初予时心动##朴时宇超话# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "Ongredients"
+      ],
+      "thumbs": [
+        "assets/2026-09-21-weibo-5345655533080283-cover.jpg"
+      ],
+      "thumb": "assets/2026-09-21-weibo-5345655533080283-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/Rj9HXcVjZ",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1_Qw5ug_k1VOPEdkB5PFbapUBz0cB9o0g/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/Rj9HXcVjZ"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1_Qw5ug_k1VOPEdkB5PFbapUBz0cB9o0g/view",
+      "embed": "https://drive.google.com/file/d/1_Qw5ug_k1VOPEdkB5PFbapUBz0cB9o0g/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-09-21-weibo-5345655533080283-cover.jpg",
+          "name": "2026-09-21-5345655533080283.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1_Qw5ug_k1VOPEdkB5PFbapUBz0cB9o0g/view",
+          "embed": "https://drive.google.com/file/d/1_Qw5ug_k1VOPEdkB5PFbapUBz0cB9o0g/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-15-weibo-5343343567700467",
+      "date": "2026-09-15",
+      "time": "10:30",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "DPDP 퓨어 앰버서더 — '纯净底气练习室' 영상",
+      "summary": "DPDP(@DPDP纯净彩妆) 브랜드 퓨어 앰버서더 영상. 'DPDP锁光气垫' 제품 소개와 연습실 콘셉트.",
+      "caption": "只有专注每一次练习，才能让每一次出发，都更从容。\n\n很高兴成为DPDP品牌纯净大使\n上镜时的从容、无瑕，底气就藏在#DPDP锁光气垫# 中——持妆清透，自然服贴，呈现清透无瑕妆感;面对汗水与忙碌，持妆依然稳定，让好状态始终在线。\n\n期待和@DPDP纯净彩妆 一起，\n以纯净底气，奔赴每一个更好的自己。\n#朴时宇DPDP品牌纯净大使##DPDP纯净底气练习室##DPDP##DPDP纯净彩妆##DPDP朴时宇#朴时宇 parksiwoo朴时宇的微博视频",
+      "tags": [
+        "DPDP"
+      ],
+      "thumbs": [
+        "assets/2026-09-15-weibo-5343343567700467-cover.jpg"
+      ],
+      "thumb": "assets/2026-09-15-weibo-5343343567700467-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RibyYwjf5",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/15z8zJ7M9laE3Gy3x4rKxDHOY6LF112U2/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RibyYwjf5"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/15z8zJ7M9laE3Gy3x4rKxDHOY6LF112U2/view",
+      "embed": "https://drive.google.com/file/d/15z8zJ7M9laE3Gy3x4rKxDHOY6LF112U2/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-09-15-weibo-5343343567700467-cover.jpg",
+          "name": "2026-09-15-5343343567700467.mp4",
+          "videoUrl": "https://drive.google.com/file/d/15z8zJ7M9laE3Gy3x4rKxDHOY6LF112U2/view",
+          "embed": "https://drive.google.com/file/d/15z8zJ7M9laE3Gy3x4rKxDHOY6LF112U2/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-12-weibo-5342325472494309",
+      "date": "2026-09-12",
+      "time": "15:05",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "Sisley 헤어케어 앰버서더 — 사진 1장",
+      "summary": "Sisley(希思黎) '睿秀' 헤어케어 브랜드 앰버서더 소식과 함께 올린 사진 1장. 원문 '护发如护肤'(머리 손질도 피부 관리처럼).",
+      "caption": "很高兴能以@Sisley法国希思黎 睿秀护发品牌大使的身份，再次和大家相见！这不仅是一场关于秀发质感的探索，更想把它作为一份温柔的礼物，送给你们——在那些奔波忙碌的日子里，也要记得停下来，从头开始好好爱自己，一起来解锁专属于我们的偏爱「时」刻吧💜~\n#护发如护肤##睿秀护发##朴时宇##845#朴时宇",
+      "tags": [
+        "Sisley"
+      ],
+      "thumbs": [
+        "assets/2026-09-12-weibo-5342325472494309-01.jpg"
+      ],
+      "thumb": "assets/2026-09-12-weibo-5342325472494309-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RhL4TasSN",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RhL4TasSN"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1xwCkdQvPT45245dhDLmTtEaJ3QtcMIgE/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-03-weibo-5339107008185637",
+      "date": "2026-09-03",
+      "time": "17:56",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "방콕 — 무대 사진 5장",
+      "summary": "방콕 공연 뒤 올린 사진 5장. 원문 '방콕, 기록 🐰 /台下喊得很大声，台上跳得很用力'(객석은 크게 외쳤고, 무대는 힘껏 춤췄다).",
+      "caption": "방콕, 기록 🐰\n台下喊得很大声，台上跳得很用力。\n——所以这些照片，就是我们共同的“证据”。\n存好，下次见面还要比今天更帅。\n#朴时宇# #845#",
+      "tags": [
+        "방콕"
+      ],
+      "thumbs": [
+        "assets/2026-09-03-weibo-5339107008185637-01.jpg",
+        "assets/2026-09-03-weibo-5339107008185637-02.jpg",
+        "assets/2026-09-03-weibo-5339107008185637-03.jpg",
+        "assets/2026-09-03-weibo-5339107008185637-04.jpg",
+        "assets/2026-09-03-weibo-5339107008185637-05.jpg"
+      ],
+      "thumb": "assets/2026-09-03-weibo-5339107008185637-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RgplOylsp",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RgplOylsp"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1Xa5bP_25m9w7UQ1drEsRAO6ZJdOc-FNE/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-09-02-weibo-5338647513271529",
+      "date": "2026-09-02",
+      "time": "11:30",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "INTO YOU 慕色 앰버서더 — 'Secret Hunt' 영상",
+      "summary": "INTO YOU(@心慕与你) 慕色 앰버서더 발탁 영상. 'Secret Hunt' 콘셉트. 위치표시 新加坡.",
+      "caption": "新身份解锁！\n非常开心能成为 INTO YOU 心慕与你慕色大使！\n\n你们准备好和我一起开启这场「Secret Hunt」了吗？\n一起用专属色彩捕捉属于我们的「时」刻吧～\n💜The hunt is on!\n\n#intoyou慕色大使朴时宇##朴时宇##845##intoyou# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "INTO YOU"
+      ],
+      "thumbs": [
+        "assets/2026-09-02-weibo-5338647513271529-cover.jpg"
+      ],
+      "thumb": "assets/2026-09-02-weibo-5338647513271529-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RgdoHdJ4B",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1ualV1dHcc1E66vNWCiCHKcArwtA9CHcp/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RgdoHdJ4B"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1ualV1dHcc1E66vNWCiCHKcArwtA9CHcp/view",
+      "embed": "https://drive.google.com/file/d/1ualV1dHcc1E66vNWCiCHKcArwtA9CHcp/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-09-02-weibo-5338647513271529-cover.jpg",
+          "name": "2026-09-02-5338647513271529.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1ualV1dHcc1E66vNWCiCHKcArwtA9CHcp/view",
+          "embed": "https://drive.google.com/file/d/1ualV1dHcc1E66vNWCiCHKcArwtA9CHcp/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-29-weibo-5337190407340827",
+      "date": "2026-08-29",
+      "time": "11:00",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "SnackPaper × 김윤식·박시우 'Summer Romance' — 사진 9장",
+      "summary": "SnackPaper와 김윤식·박시우가 함께한 'Summer Romance • Secret • Comeback' 콘셉트 협업 화보 9장(아이폰으로 촬영한 게시물).",
+      "caption": "那些改写故事的遇见，那些反复回望的瞬间，总发生在蝉鸣最响亮的季节。这个夏日的灿烂，其实并不在于热烈的阳光，而是阳光之下你朝我走来。  很高兴和 @金允植 携手老朋友@SnackPaper 推出「Summer Romance • Secret • Comeback」主题概念合作企划及系列产品，记录这份回忆的温度，存储这个属于我们的特别之「夏」。因为你，就是我想记住的夏日—— To Our Summer Romance Secret☀️🎞️  ⏰11:00，一起解锁我们的夏天！  #SnackPaperCoLab##YS品牌代言人金允植朴时宇##SnackPaper金允植朴时宇#",
+      "tags": [
+        "SnackPaper"
+      ],
+      "thumbs": [
+        "assets/2026-08-29-weibo-5337190407340827-01.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-02.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-03.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-04.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-05.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-06.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-07.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-08.jpg",
+        "assets/2026-08-29-weibo-5337190407340827-09.jpg"
+      ],
+      "thumb": "assets/2026-08-29-weibo-5337190407340827-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RfBuwuNGr",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RfBuwuNGr"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1vpf5fOPlkJc12ca_J55r54YnTT5j6bGO/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-23-weibo-5335016026674823",
+      "date": "2026-08-23",
+      "time": "11:00",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "施洛华 안경 × 김윤식·박시우 '植为宇见' 영상",
+      "summary": "안경 브랜드 施洛华와 김윤식·박시우의 '植为宇见' 캠페인 영상.",
+      "caption": "植根于此，宇宙可见\n每一次舒适的看见，都是一场注定的遇见\n「植为宇见」此刻，完整揭晓！\n施洛华X金允植X朴时宇\n舒适，从不只是看见\n#金允植朴时宇施洛华品牌代言人#施洛华舒适体感眼镜 parksiwoo朴时宇的微博视频",
+      "tags": [
+        "施洛华"
+      ],
+      "thumbs": [
+        "assets/2026-08-23-weibo-5335016026674823-cover.jpg"
+      ],
+      "thumb": "assets/2026-08-23-weibo-5335016026674823-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/ReGVss0qr",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1KN48zFL2DO3-d2UnrED5vVbhht2ZmpnH/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/ReGVss0qr"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1KN48zFL2DO3-d2UnrED5vVbhht2ZmpnH/view",
+      "embed": "https://drive.google.com/file/d/1KN48zFL2DO3-d2UnrED5vVbhht2ZmpnH/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-08-23-weibo-5335016026674823-cover.jpg",
+          "name": "2026-08-23-5335016026674823.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1KN48zFL2DO3-d2UnrED5vVbhht2ZmpnH/view",
+          "embed": "https://drive.google.com/file/d/1KN48zFL2DO3-d2UnrED5vVbhht2ZmpnH/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-23-weibo-5334872734564728",
+      "date": "2026-08-23",
+      "time": "01:30",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "서울 팬미팅 — 'Girl, where you at?' 영상",
+      "summary": "서울 팬미팅 뒤 올린 영상. 원문 'Girl, where you at? / 下次也会一直在原地陪着我吧？Ain't no doubt💓'.",
+      "caption": "Girl, where you at?\n下次也会一直在原地陪着我吧？Ain't no doubt💓\n\n朴时宇\n#朴时宇##首尔粉丝见面会# parksiwoo朴时宇的微博视频",
+      "tags": [
+        "서울 팬미팅"
+      ],
+      "thumbs": [
+        "assets/2026-08-23-weibo-5334872734564728-cover.jpg"
+      ],
+      "thumb": "assets/2026-08-23-weibo-5334872734564728-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/ReDclj9uE",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1i2PhTXKINfWlw7LB7xI86NLY0T38eyqQ/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/ReDclj9uE"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1i2PhTXKINfWlw7LB7xI86NLY0T38eyqQ/view",
+      "embed": "https://drive.google.com/file/d/1i2PhTXKINfWlw7LB7xI86NLY0T38eyqQ/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-08-23-weibo-5334872734564728-cover.jpg",
+          "name": "2026-08-23-5334872734564728.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1i2PhTXKINfWlw7LB7xI86NLY0T38eyqQ/view",
+          "embed": "https://drive.google.com/file/d/1i2PhTXKINfWlw7LB7xI86NLY0T38eyqQ/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-19-weibo-5333698830139943",
+      "date": "2026-08-19",
+      "time": "19:45",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "칠석 인사 — Ongredients 중국 앰버서더 소식",
+      "summary": "칠석(七夕) 인사와 함께 Ongredients 중국 지역 브랜드 앰버서더가 됐다는 소식을 전한 사진 1장. 한국어 '앞으로도 계속 함께할게요' 포함.",
+      "caption": "朴时宇 大家～七夕快乐💜\n这是我第一次过七夕！\n所以想和你们一起分享这份特别的心情——成为了温丽慈中国区品牌代言人\n\n像收到一份珍贵的礼物，第一时间就想告诉你们。\n\n最好的陪伴，从来不喧哗。\n纯粹、温柔、长久——就像温丽慈一样。\n앞으로도 계속 함께할게요.\n\n#朴时宇温丽慈中国区品牌代言人##温丽慈ongredients##温丽慈水光黄油妆前乳##温润如初予时心动##朴时宇超话#",
+      "tags": [
+        "Ongredients"
+      ],
+      "thumbs": [
+        "assets/2026-08-19-weibo-5333698830139943-01.jpg"
+      ],
+      "thumb": "assets/2026-08-19-weibo-5333698830139943-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/Re8EX0Ap9",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/Re8EX0Ap9"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1TixhSB-iGre8bKaSkH5uWeD0uiSuPE2j/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-16-weibo-5332480640156350",
+      "date": "2026-08-16",
+      "time": "11:05",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "KIMTRUE(且初) 칠석 '初' 영상",
+      "summary": "KIMTRUE(且初) 칠석 캠페인 영상. '且初免乳化卸妆膏' 등 클렌징 제품 소개.",
+      "caption": "七夕「初」见礼，请查收！\n爱，是可以永远做自己~希望无论什么时候，你们永远做最漂亮、真实的自己！\n很开心在这个七夕，能和 @KIMTRUE且初  一起，让每一次的卸妆时刻，都成为我们陪伴彼此的专属时光\n且初专研免乳化科技，一冲即净，呵护皮肤屏障。点击get每一个自在瞬间，我都与你同在~\n网页链接\n网页链接\n网页链接\n朴时宇#朴时宇且初卸妆大使##且初免乳化卸妆膏##且初免乳化卸妆油##kimtrue且初# KIMTRUE且初的微博视频",
+      "tags": [
+        "KIMTRUE"
+      ],
+      "thumbs": [
+        "assets/2026-08-16-weibo-5332480640156350-cover.jpg"
+      ],
+      "thumb": "assets/2026-08-16-weibo-5332480640156350-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RdCY80EFM",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1rMUiAx5dy2EFPH9HyTBBU8WisywsMoZT/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RdCY80EFM"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1rMUiAx5dy2EFPH9HyTBBU8WisywsMoZT/view",
+      "embed": "https://drive.google.com/file/d/1rMUiAx5dy2EFPH9HyTBBU8WisywsMoZT/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-08-16-weibo-5332480640156350-cover.jpg",
+          "name": "2026-08-16-5332480640156350.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1rMUiAx5dy2EFPH9HyTBBU8WisywsMoZT/view",
+          "embed": "https://drive.google.com/file/d/1rMUiAx5dy2EFPH9HyTBBU8WisywsMoZT/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-10-weibo-5330169028940988",
+      "date": "2026-08-10",
+      "time": "01:59",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "마카오 기억 — 사진 5장",
+      "summary": "마카오에서 찍은 사진 5장. 원문 '澳门的回忆🤎 / 和大家在一起的每个瞬间，都像梦一样'(마카오의 기억, 함께한 모든 순간이 꿈 같았다). 위치표시 中国澳门.",
+      "caption": "澳门的回忆🤎\n和大家在一起的每个瞬间，都像梦一样\n晚安😴\n#朴时宇##朴时宇澳门见面会##跨海超时光#",
+      "tags": [
+        "마카오"
+      ],
+      "thumbs": [
+        "assets/2026-08-10-weibo-5330169028940988-01.jpg",
+        "assets/2026-08-10-weibo-5330169028940988-02.jpg",
+        "assets/2026-08-10-weibo-5330169028940988-03.jpg",
+        "assets/2026-08-10-weibo-5330169028940988-04.jpg",
+        "assets/2026-08-10-weibo-5330169028940988-05.jpg"
+      ],
+      "thumb": "assets/2026-08-10-weibo-5330169028940988-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RcEPIBvXu",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RcEPIBvXu"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1P5GVVdEx9D1SdAMx_xRLfdD1FgxwgVwY/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-09-weibo-5330138319556348",
+      "date": "2026-08-09",
+      "time": "23:57",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "마카오 — 'Love119' 영상",
+      "summary": "마카오에서 올린 영상. 원문 '看见你们，就是我的 Love119🤍'(너희를 보는 것이 나의 Love119).",
+      "caption": "看见你们，就是我的 Love119🤍\n#朴时宇澳门见面会##朴时宇是演员也是idol##跨海超时光# 韩国·澳门 parksiwoo朴时宇的微博视频",
+      "tags": [
+        "마카오"
+      ],
+      "thumbs": [
+        "assets/2026-08-09-weibo-5330138319556348-cover.jpg"
+      ],
+      "thumb": "assets/2026-08-09-weibo-5330138319556348-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RcE2bE62E",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1gtO24IGPH-JIL0ZWOr0Gmx470H9L9tbX/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RcE2bE62E"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1gtO24IGPH-JIL0ZWOr0Gmx470H9L9tbX/view",
+      "embed": "https://drive.google.com/file/d/1gtO24IGPH-JIL0ZWOr0Gmx470H9L9tbX/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-08-09-weibo-5330138319556348-cover.jpg",
+          "name": "2026-08-09-5330138319556348.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1gtO24IGPH-JIL0ZWOr0Gmx470H9L9tbX/view",
+          "embed": "https://drive.google.com/file/d/1gtO24IGPH-JIL0ZWOr0Gmx470H9L9tbX/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-08-weibo-5329595389970464",
+      "date": "2026-08-08",
+      "time": "12:00",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "웨이뎬(微店) 자V 채널 입점 — 사진 1장",
+      "summary": "중국 커머스 웨이뎬(@微店) 자V 채널에 입점해 '星愿 파트너'가 됐다는 소식과 사진 1장.",
+      "caption": "朴时宇\n从今天开始，又多了一个见面的地方♥️\n中国的粉丝们，我入驻@微店 紫V频道啦。\n很高兴成为微店星愿合作伙伴！\n在这里我会分享更多生活中的图片、视频和活动～\n谢谢你们爱我，我也很爱你们♥️\n期待你们来微店 紫V看我的动态哦~\n\n#朴时宇##朴时宇微店星愿合作伙伴##朴时宇入驻微店##845来微店啦##845park#",
+      "tags": [
+        "微店"
+      ],
+      "thumbs": [
+        "assets/2026-08-08-weibo-5329595389970464-01.jpg"
+      ],
+      "thumb": "assets/2026-08-08-weibo-5329595389970464-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RcpUuFPLW",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RcpUuFPLW"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1ORNLFlDDKgCc8vFqhqBXxJgJgiXsQsVC/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-08-01-weibo-5327164545433965",
+      "date": "2026-08-01",
+      "time": "19:01",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "LOADING MAGAZINE 비하인드 포토 11장",
+      "summary": "LOADING MAGAZINE 화보 비하인드 사진 11장. 원문 태그 #INFrame# #INUFFCOMPANY#.",
+      "caption": "[#INFrame#]\n\nPARK SIWOO\nLOADING MAGAZINE Behind Photo\n\n#PARKSIWOO##朴时宇##LOADINGMAGAZINE##INUFFCOMPANY#",
+      "tags": [
+        "LOADING MAGAZINE"
+      ],
+      "thumbs": [
+        "assets/2026-08-01-weibo-5327164545433965-01.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-02.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-03.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-04.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-05.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-06.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-07.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-08.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-09.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-10.jpg",
+        "assets/2026-08-01-weibo-5327164545433965-11.jpg"
+      ],
+      "thumb": "assets/2026-08-01-weibo-5327164545433965-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RboFMmNCB",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RboFMmNCB"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1i4kiEiWvC6w41OpTDK3nP3XT7dfZGhBc/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-31-weibo-5326869450719760",
+      "date": "2026-07-31",
+      "time": "23:28",
+      "platform": "weibo",
+      "kind": "video",
+      "media": true,
+      "title": "LOADING MAGAZINE 비하인드 필름 영상",
+      "summary": "LOADING MAGAZINE 비하인드 필름 영상. 전문은 이너프컴퍼니 유튜브에서 볼 수 있다고 안내한다.",
+      "caption": "[#INFilm#]\n\nPARK SIWOO\nLOADING MAGAZINE Behind Film\n\n📺 Full ver ▶ INUFF COMPANY YouTube\n\n#PARKSIWOO##朴时宇#\n#LOADINGMAGAZINE#\n#INUFFCOMPANY#  parksiwoo朴时宇的微博视频",
+      "tags": [
+        "LOADING MAGAZINE"
+      ],
+      "thumbs": [
+        "assets/2026-07-31-weibo-5326869450719760-cover.jpg"
+      ],
+      "thumb": "assets/2026-07-31-weibo-5326869450719760-cover.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/RbgZP31f2",
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1d1ci8W-2jte0soCTo59cAGmqn_ZXuFiw/preview"
+        },
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/RbgZP31f2"
+        }
+      ],
+      "videoUrl": "https://drive.google.com/file/d/1d1ci8W-2jte0soCTo59cAGmqn_ZXuFiw/view",
+      "embed": "https://drive.google.com/file/d/1d1ci8W-2jte0soCTo59cAGmqn_ZXuFiw/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-07-31-weibo-5326869450719760-cover.jpg",
+          "name": "2026-07-31-5326869450719760.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1d1ci8W-2jte0soCTo59cAGmqn_ZXuFiw/view",
+          "embed": "https://drive.google.com/file/d/1d1ci8W-2jte0soCTo59cAGmqn_ZXuFiw/preview"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-31-weibo-5326836226590957",
+      "date": "2026-07-31",
+      "time": "21:16",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "LOADING MAGAZINE 2026년 7월호 커버 — 사진 9장",
+      "summary": "LOADING MAGAZINE 2026년 7월호 커버 화보 9장. 원문 'The July 2026 Cover of LOADING Magazine🤍'.",
+      "caption": "The July 2026 Cover\nof LOADING Magazine🤍\n\n#PARKSIWOO##朴时宇#\n#LOADINGMAGAZINE##INUFFCOMPANY#",
+      "tags": [
+        "LOADING MAGAZINE"
+      ],
+      "thumbs": [
+        "assets/2026-07-31-weibo-5326836226590957-01.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-02.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-03.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-04.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-05.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-06.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-07.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-08.jpg",
+        "assets/2026-07-31-weibo-5326836226590957-09.jpg"
+      ],
+      "thumb": "assets/2026-07-31-weibo-5326836226590957-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/Rbg8erEBL",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/Rbg8erEBL"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1O4x3-KNuxsxAbIRCwZm5anPenBrxP7-n/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-26-weibo-5324872441143670",
+      "date": "2026-07-26",
+      "time": "11:13",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "SnackPaper × 김윤식·박시우 'One Shot' — 사진 9장",
+      "summary": "SnackPaper 공동 창작 플랫폼 합류와 Y&S 첫 시즌 'One Shot' 발표 글에 붙인 사진 9장. 위치표시 上海.",
+      "caption": "什么才是真正的陪伴呢？我想，也许是感受到身边默默但又细腻的关心，也许是需要时总会听到的“我在”。很高兴和金允植一起加入好朋友@SnackPaper 的共创合作平台，成为#SnackPaperCoLab# #YS品牌代言人金允植朴时宇# ，首发季「One Shot」主题概念合作企划系列将在今天上午10:30正式发布。希望通过推出Y&S子品牌，记录、分享并延续我们的陪伴故事，一起走下去吧！\n\nAnd first of all, let's have  「One Shot」  of love:\n\n天猫：网页链接\n京东：网页链接\n抖音：网页链接\n小程序：网页链接\n\n#SnackPaper金允植朴时宇#",
+      "tags": [
+        "SnackPaper"
+      ],
+      "thumbs": [
+        "assets/2026-07-26-weibo-5324872441143670-01.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-02.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-03.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-04.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-05.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-06.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-07.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-08.jpg",
+        "assets/2026-07-26-weibo-5324872441143670-09.jpg"
+      ],
+      "thumb": "assets/2026-07-26-weibo-5324872441143670-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/Rar2Q4Nwi",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/Rar2Q4Nwi"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/10G6j3luSLSSpoF8Nbt-3yxSsdqt7vPnU/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-10-weibo-5319250790325035",
+      "date": "2026-07-10",
+      "time": "22:54",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "주말 인사 — 사진 3장",
+      "summary": "주말 인사와 함께 올린 사진 3장. 원문 '祝大家度过一个愉快的周末'(즐거운 주말 보내세요).",
+      "caption": "祝大家度过一个愉快的周末\n\n#parksiwoo# #朴时宇#\n#跨海超时光# #朴时宇开通微博#",
+      "tags": [
+        "주말 인사"
+      ],
+      "thumbs": [
+        "assets/2026-07-10-weibo-5319250790325035-01.jpg",
+        "assets/2026-07-10-weibo-5319250790325035-02.jpg",
+        "assets/2026-07-10-weibo-5319250790325035-03.jpg"
+      ],
+      "thumb": "assets/2026-07-10-weibo-5319250790325035-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/R84NF1myv",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/R84NF1myv"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1cCR-Z2SCfkH03c9JA18ra6GF-OOGruK0/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-08-weibo-5318518482408662",
+      "date": "2026-07-08",
+      "time": "22:24",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "수박주스 맛집 발견 — 사진 2장",
+      "summary": "수박주스 맛집을 찾았다며 올린 사진 2장. 중국에서 꼭 마셔 볼 음료 추천을 청하는 글(한국어로 씀).",
+      "caption": "수박주스 맛집 발견🍉\n중국에 가면 꼭 마셔봐야 하는 음료가 있을까요?\n추천해 주시면 저장해둘게요! 😊\n\n#parksiwoo##朴时宇#\n#跨海超时光##朴时宇开通微博#",
+      "tags": [
+        "일상"
+      ],
+      "thumbs": [
+        "assets/2026-07-08-weibo-5318518482408662-01.jpg",
+        "assets/2026-07-08-weibo-5318518482408662-02.jpg"
+      ],
+      "thumb": "assets/2026-07-08-weibo-5318518482408662-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/R7LKwa6Bo",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/R7LKwa6Bo"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1tUF1h7JhHZvvEVHOedAYt8XTuGRBRuPX/view"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-06-weibo-5317768782288497",
+      "date": "2026-07-06",
+      "time": "20:45",
+      "platform": "weibo",
+      "kind": "photo",
+      "media": true,
+      "title": "웨이보 개설 첫 게시물 — 사진 3장",
+      "summary": "웨이보에 처음 올린 게시물. '해외 선수 박시우, 서핑 자격解锁'이라는 말로 인사하며 앞으로 댓글도 직접 본다고 전했다.",
+      "caption": "海外选手朴时宇解锁冲浪资格成功踏入微博大家庭！往后我也会潜水翻看大家的评论留言，各位小伙伴以后一起在线快乐冲浪❤️\n#parksiwoo##朴时宇#",
+      "tags": [
+        "웨이보 개설"
+      ],
+      "thumbs": [
+        "assets/2026-07-06-weibo-5317768782288497-01.jpg",
+        "assets/2026-07-06-weibo-5317768782288497-02.jpg",
+        "assets/2026-07-06-weibo-5317768782288497-03.jpg"
+      ],
+      "thumb": "assets/2026-07-06-weibo-5317768782288497-01.jpg",
+      "sourceUrl": "https://weibo.com/4067957089/R7sfk9Blf",
+      "links": [
+        {
+          "label": "웨이보 원본",
+          "url": "https://weibo.com/4067957089/R7sfk9Blf"
+        },
+        {
+          "label": "구글 드라이브 원본 사진",
+          "url": "https://drive.google.com/file/d/1363M6aPmVqCyZV7Vh7eARx_d3u8jrkzG/view"
+        }
+      ]
+    },
     {
       "id": "2026-11-25-youtube-oUz1ILRBbO4",
       "date": "2026-11-25",

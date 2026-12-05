@@ -4,8 +4,8 @@
 2026-12-06 개편 기준
   · 타임라인 없음 — 전체보기(인스타 피드 3열 격자)가 메인
   · 전체보기에서는 기사(press)와 팬캠(fan)을 빼고, 사진·영상이 있는 게시물만
-  · 대분류 9가지: 전체보기 / 인스타 / 샤오홍슈 / inuffcompany / 홍보 / 라이브 / 유튜브 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
-  · 인스타·샤오홍슈는 시우 본인 계정 게시물만, inuffcompany는 소속사·인턴·OFFICE CRUSH,
+  · 대분류 10가지: 전체보기 / 인스타 / 샤오홍슈 / 웨이보 / inuffcompany / 홍보 / 라이브 / 유튜브 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
+  · 인스타·샤오홍슈·웨이보는 시우 본인 계정 게시물만, inuffcompany는 소속사·인턴·OFFICE CRUSH,
     홍보는 매거진·브랜드·행사 계정이 올린 것 (author 필드로 저자를 적는다)
   · 라이브는 시우가 생방송으로 한 기록 (인스타그램 라이브·웨이디안 라이브방송)
   · 게시물을 누르면 인스타 게시물 스타일 상세(프로필·날짜·좌우 캐러셀·점 인디케이터·캡션·원문 링크)
@@ -30,7 +30,7 @@ POSTS = [e for e in ALL if e["platform"] not in HIDDEN]
 GOODS = [e for e in ALL if e["platform"] in HIDDEN]
 LOOKS = DATA.get("looks") or []
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
-CATS = ["all", "instagram", "xiaohongshu", "inuff", "promo", "live", "youtube", "fan", "press"]
+CATS = ["all", "instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube", "fan", "press"]
 
 m = re.search(r"<script>\s*(\(function\(\)\{.*?\}\)\(\);)\s*</script>", HTML, re.S)
 if not m:
@@ -208,6 +208,11 @@ ALL_IDS.forEach(function(e){ if (e.platform !== "promo" && view.innerHTML.indexO
 out.xhsViolations = 0;
 chip("xiaohongshu");
 ALL_IDS.forEach(function(e){ if (e.platform !== "xiaohongshu" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.xhsViolations++; });
+chip("weibo");
+out.wbTiles = count(view.innerHTML, 'class="igtile');
+out.wbCat = String((view.innerHTML.match(/data-cathead="([^"]+)"/) || ["",""])[1]);
+out.wbViolations = 0;
+ALL_IDS.forEach(function(e){ if (e.platform !== "weibo" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.wbViolations++; });
 
 /* 2b. 팬캠 */
 chip("fan");
@@ -460,6 +465,24 @@ out.copyText = String(__registry["copytext"].value || "");
 __registry["copyclose"]._h["click"]({});
 __registry["post"]._h["click"](fake("[data-pclose]", "1"));
 
+/* 14b. 웨이보 상세 — 영상은 드라이브 임베드, 사진은 캐러셀 */
+chip("weibo");
+openPost(WB_VIDEO_ID);
+out.wbVid = postInfo();
+out.wbVidPlay = __registry["postplay"].hidden === false;
+out.wbVidMeta = String(__registry["postmeta"].textContent || "");
+out.wbVidLinks = String(__registry["postlinks"].innerHTML || "");
+__registry["post"]._h["click"](fake("[data-zoom]", "0"));
+out.wbLbClass = String(__registry["lb"].className || "");
+out.wbLbSrc = String(__registry["lbvid"].attrs["src"] || "");
+out.wbLbFrameHidden = __registry["lbvid"].hidden === true;
+__registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+__registry["post"]._h["click"](fake("[data-pclose]", "1"));
+openPost(WB_PHOTO_ID);
+out.wbPhoto = postInfo();
+__registry["post"]._h["click"](fake("[data-pclose]", "1"));
+chip("all");
+
 /* 14. 태그 → 키워드 검색 */
 openPost(MULTI_ID);
 var kw = String((__registry["posttags"].innerHTML.match(/data-kw="([^"]+)"/) || ["",""])[1]);
@@ -481,6 +504,9 @@ harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
 harness = harness.replace("LOOK_SHOTS", json.dumps([it["shot"] for it in LOOKS]))
 harness = harness.replace("LOOKS", json.dumps([it["shot"] for it in LOOKS]))
 harness = harness.replace("ALL_IDS", json.dumps([e["id"] for e in ALL]))
+WB = plat_list(POSTS, "weibo")
+harness = harness.replace("WB_VIDEO_ID", json.dumps([e for e in WB if e.get("videos")][0]["id"]))
+harness = harness.replace("WB_PHOTO_ID", json.dumps(max([e for e in WB if not e.get("videos")], key=lambda e: len(tl(e)))["id"]))
 
 
 def pick(pred, key):
@@ -516,7 +542,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 363건", len(ALL) == 363, len(ALL))
+check("기록 393건", len(ALL) == 393, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -533,6 +559,27 @@ check("인스타는 시우 본인 계정만 (%d건)" % len(IG),
       all(not e.get("author") for e in IG) and len(IG) == 68, len(IG))
 check("샤오홍슈는 시우 본인 계정만 (%d건)" % len(XHS),
       all(not e.get("author") for e in XHS) and len(XHS) == 39, len(XHS))
+WB = plat_list(POSTS, "weibo")
+check("웨이보는 시우 본인 계정만 (%d건)" % len(WB),
+      all(not e.get("author") for e in WB) and len(WB) == 30, len(WB))
+check("웨이보 사진 69장 + 영상 16편 = 썸네일 85장",
+      sum(len(tl(e)) for e in WB) == 85 and
+      len([e for e in WB if e["kind"] == "video"]) == 16 and
+      sum(1 for e in WB if e["kind"] == "photo" and len(tl(e)) > 0) == 14,
+      (sum(len(tl(e)) for e in WB), len([e for e in WB if e["kind"] == "video"])))
+check("웨이보 영상 16편은 구글 드라이브 /preview 임베드",
+      all(e.get("embed", "").startswith("https://drive.google.com/file/d/") and e["embed"].endswith("/preview")
+          for e in WB if e["kind"] == "video"))
+check("웨이보 기록마다 웨이보 원본 링크 + 드라이브 링크",
+      all(any(l["label"].startswith("웨이보 원본") for l in e["links"]) and
+          any("drive.google.com" in l["url"] for l in e["links"]) for e in WB))
+check("웨이보 썸네일 = assets/{날짜}-weibo-...jpg (기록ID 추적 가능)",
+      all(t.startswith("assets/") and "-weibo-" in t and e["id"].split("-weibo-")[1] in t
+          for e in WB for t in tl(e)))
+check("웨이보 캡션 = 원문 텍스트(한국어 요약 아님)",
+      all(e.get("caption") for e in WB) and
+      not any("원문 '" in (e.get("caption") or "") for e in WB))
+check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
 check("inuffcompany에 소속사·인턴·OFFICE CRUSH만 (%d건)" % len(INUFF),
       len(INUFF) == 88 and all(e.get("author") for e in INUFF), len(INUFF))
 check("inuffcompany에 Siwoo_goodluck 인턴 7건",
@@ -606,9 +653,9 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 9개", result["chips"] == 9, result["chips"])
-check("칩 이름 = 전체보기·인스타·샤오홍슈·inuffcompany·홍보·라이브·유튜브·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "샤오홍슈", "inuffcompany", "홍보", "라이브", "유튜브", "팬캠", "기사"],
+check("칩 10개", result["chips"] == 10, result["chips"])
+check("칩 이름 = 전체보기·인스타·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 
@@ -626,6 +673,9 @@ check("인스타 상단 사설 박스 없음", result["igCat"] == "", result["ig
 check("인스타 탭에 다른 플랫폼 안 섞임", result["igViolations"] == 0, result["igViolations"])
 check("샤오홍슈 상단 사설 박스 없음", result["xhsCat"] == "", result["xhsCat"])
 check("샤오홍슈 탭에 다른 플랫폼 안 섞임", result["xhsViolations"] == 0, result["xhsViolations"])
+check("웨이보 타일 %d개" % len(WB), result["wbTiles"] == len(WB), "%s vs %s" % (result["wbTiles"], len(WB)))
+check("웨이보 상단 사설 박스 없음", result["wbCat"] == "", result["wbCat"])
+check("웨이보 탭에 다른 플랫폼 안 섞임", result["wbViolations"] == 0, result["wbViolations"])
 check("inuffcompany 상단 사설 박스 없음", result["inuffCat"] == "", result["inuffCat"])
 check("inuffcompany 탭에 다른 플랫폼 안 섞임", result["inuffViolations"] == 0, result["inuffViolations"])
 check("홍보 탭에 다른 플랫폼 안 섞임", result["promoViolations"] == 0, result["promoViolations"])
@@ -799,6 +849,29 @@ check("게시물 태그 클릭 → 그 키워드로 검색", result["kwClosed"] 
       "%r / %r" % (result["kwQ"], result["kw"]))
 check("키워드 결과 있음", result["kwTiles"] > 0, result["kwTiles"])
 check("초기화 후 전체 복귀", result["kwReset"] == len(FEED), result["kwReset"])
+
+print()
+print("[15] 웨이보 상세")
+wv = result["wbVid"]
+check("웨이보 영상 게시물 열림", wv["hidden"] == "open", wv["hidden"])
+check("웨이보 프로필 이름 = 박시우", wv["name"] == "박시우", wv["name"])
+check("웨이보 핸들 = 웨이보 @parksiwoo朴时宇", wv["handle"] == "웨이보 @parksiwoo朴时宇", wv["handle"])
+check("영상 게시물에 재생 표시", result["wbVidPlay"] is True)
+check("메타 = 웨이보 · 영상", "웨이보" in result["wbVidMeta"] and "영상" in result["wbVidMeta"], result["wbVidMeta"])
+check("웨이보 원문 + 드라이브 원본 링크",
+      "weibo.com" in result["wbVidLinks"] and "drive.google.com" in result["wbVidLinks"],
+      result["wbVidLinks"][:100])
+check("영상 사진 클릭 → 라이트박스 드라이브 임베드",
+      "lb-video" in result["wbLbClass"] and result["wbLbSrc"].endswith("/preview") and
+      result["wbLbFrameHidden"] is False, (result["wbLbClass"], result["wbLbSrc"][:60]))
+wp = result["wbPhoto"]
+wb_photo = [e for e in WB if e["id"] == max([e for e in WB if not e.get("videos")], key=lambda e: len(tl(e)))["id"]][0]
+check("웨이보 사진 게시물 점 인디케이터 %d개" % len(tl(wb_photo)), wp["dots"] == len(tl(wb_photo)),
+      "%s vs %s" % (wp["dots"], len(tl(wb_photo))))
+check("웨이보 사진 게시물 캡션 = 원문", wp["cap"] == wb_photo["caption"] and wp["capHidden"] is False,
+      wp["cap"][:40])
+check("웨이보 게시물 undefined 없음", not result["wbVid"]["name"].startswith("undefined") and
+      result["wbLbSrc"] != "undefined")
 
 print()
 if fails:

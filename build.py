@@ -42,7 +42,7 @@ def load():
     pids = [p.get("id") for p in data["platforms"]]
     if len(pids) != len(set(pids)):
         fail("platforms id 중복: %r" % pids)
-    for need in ("instagram", "xiaohongshu", "inuff", "promo", "live", "youtube", "fan", "press"):
+    for need in ("instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube", "fan", "press"):
         if need not in pids:
             fail("platforms 에 %s 가 없습니다: %r" % (need, pids))
     if "official" in pids:
@@ -52,8 +52,8 @@ def load():
         for k in ("id", "label", "emoji"):
             if not p.get(k):
                 fail("platforms 항목에 %s 없음: %r" % (k, p))
-    if [p["id"] for p in data["platforms"][:5]] != ["instagram", "xiaohongshu", "inuff", "promo", "live"]:
-        fail("platforms 순서: 인스타·샤오홍슈·inuffcompany·홍보·라이브 순서로 두세요")
+    if [p["id"] for p in data["platforms"][:6]] != ["instagram", "xiaohongshu", "weibo", "inuff", "promo", "live"]:
+        fail("platforms 순서: 인스타·샤오홍슈·웨이보·inuffcompany·홍보·라이브 순서로 두세요")
 
     ids = [e.get("id") for e in data["entries"]]
     if len(ids) != len(set(ids)):
@@ -80,8 +80,8 @@ def load():
                 fail("%s 는 계정 이름 문자열이어야 합니다: %s" % (k, e["id"]))
         if e["platform"] in ("inuff", "promo") and not e.get("author"):
             fail("inuffcompany·홍보 기록에는 author(계정 이름)가 필요합니다: %s" % e["id"])
-        if e["platform"] in ("instagram", "xiaohongshu") and e.get("author"):
-            fail("인스타·샤오홍슈는 시우 본인 계정만 — author 를 두지 않습니다: %s" % e["id"])
+        if e["platform"] in ("instagram", "xiaohongshu", "weibo") and e.get("author"):
+            fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다: %s" % e["id"])
         if e.get("time") and not re.match(r"^\d{2}:\d{2}$", e["time"]):
             fail("time 형식 오류(%s): %r" % (e["id"], e["time"]))
         links = e.get("links")

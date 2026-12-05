@@ -16,15 +16,15 @@
 ## 화면 구성 (2026-12-06 개편 — 시우 본인 / 소속사 / 홍보 분리)
 
 - 상단: 동그란 프로필 사진(`assets/profile.jpg`) + 이름·인증 배지 (소개 문구 없음)
-- 그 아래 가로 스크롤 **대분류** — `전체보기` / `인스타` / `샤오홍슈` / `inuffcompany` / `홍보` / `공식·X` / `유튜브` / `팬캠` / `기사`
+- 그 아래 가로 스크롤 **대분류** — `전체보기` / `인스타` / `샤오홍슈` / `inuffcompany` / `홍보` / `라이브` / `유튜브` / `팬캠` / `기사`
   (오른쪽 정렬·달력·전신샷·구매품 버튼은 건수 줄 오른쪽에 있다)
 - **인스타·샤오홍슈 = 시우 본인 계정 게시물만.** 인스타는 `@parksiwooo_`, 샤오홍슈는 `朴时宇`가 직접 올린 글·영상만 남긴다.
   (2026-12-06 기준 인스타 68 · 샤오홍슈 39)
 - **`inuffcompany` = 소속사 이너프컴퍼니.** 인스타·X·웨이보 `@inuffcompany`, 인턴 계정 `Siwoo_goodluck`(화보집 QR 도슨트 7편),
   `OFFICE CRUSH` 전용 계정 `@officecrush_psw`·공식 X 티저·일정까지 한 탭에 모은다. (88건)
 - **`홍보` = 다른 계정이 올린 홍보·화보·행사.** 매거진(ELLEMEN 新青年·Marie Claire·할시온·싱글즈·MMM 등),
-  브랜드(OKSY·DPDP·바세린·MLB·KIMTRUE·INTO YOU·애플우드), 두두두 서울, 하이디라오, 유튜브 매체 영상(MTN STAR·iMBC연예)이 여기에 모인다. (48건)
-- **`공식·X`** 는 소속사·브랜드가 아닌 공식 공지 기록(현재 시우 인스타 라이브 1건), **`유튜브`** 는 이너프컴퍼니 공식 유튜브 영상 자리(지금은 0건 — 빈 안내 문구).
+  브랜드(OKSY·DPDP·바세린·MLB·KIMTRUE·INTO YOU·애플우드), 두두두 서울, 하이디라오, 유튜브 매체 영상(MTN STAR·iMBC연예)이 여기에 모인다. (46건)
+- **`라이브`** 는 시우가 생방송으로 한 기록(시우 인스타그램 라이브 1건 · 웨이디안 라이브방송 2건, 3건), **`유튜브`** 는 이너프컴퍼니 공식 유튜브 영상 자리(지금은 0건 — 빈 안내 문구).
 - **전체보기 = 첫 화면.** 타임라인은 없다. 시우·소속사·홍보 게시물을 **게시물(묶음) 1개 = 타일 1장**으로 3열 정사각 격자에 깐다.
   2장 이상 묶음은 우상단에 멀티포토 아이콘 + 장수(`10`), 영상은 재생 아이콘, 왼쪽 아래에 `MM.DD`.
   **`기사`(press)와 `팬캠`(fan)·`구매품`(goods)은 전체보기에서 빠진다** — 각자의 탭에서만 보인다.
@@ -60,7 +60,7 @@
   "id": "2026-12-02-something",        // 날짜-슬러그, 중복 금지
   "date": "2026-12-02",                // YYYY-MM-DD
   "time": "16:00",                     // 선택
-  "platform": "instagram",             // instagram(시우 본인) | xiaohongshu(시우 본인) | inuff(소속사) | promo(홍보) | official | youtube | press(기사) | fan(팬캠) | goods
+  "platform": "instagram",             // instagram(시우 본인) | xiaohongshu(시우 본인) | inuff(소속사) | promo(홍보) | live(라이브) | youtube | press(기사) | fan(팬캠) | goods
   "author": "할시온 매거진",            // inuff·promo 는 필수 — 상세 화면 글쓴이
   "handle": "인스타 @halcyon.magazine", // 선택 — 글쓴이 핸들 표기
   "kind": "photo",                     // photo | video | news | event
@@ -81,7 +81,7 @@
 - `build.py`가 id 중복, 날짜/시간 형식, platform 값, 링크 주소(`http(s)`), `bundleTitle` 값(비면 오류), `caption` 값(비면 오류)을 검사하고
   문제가 있으면 이유를 알려주며 멈춘다. 통과하면 index.html 안의 오프라인 사본도 같이 갱신된다.
 - `inuff`·`promo` 기록에는 `author`(글쓴이 계정)가 있어야 하고, `instagram`·`xiaohongshu` 기록에는 두면 안 된다(본인 계정만 모으는 탭).
-  `build.py`가 이 규칙과 대분류 순서(`instagram → xiaohongshu → inuff → promo → official → youtube → fan → press → goods`)를 검사한다.
+  `build.py`가 이 규칙과 대분류 순서(`instagram → xiaohongshu → inuff → promo → live → youtube → fan → press → goods`)를 검사한다.
 - 서버에서는 `index.html`이 `archive.json`을 직접 fetch하고, 파일을 그냥 열었을 때(file://)는
   심어 둔 사본을 쓴다 → 인터넷 없이도 열린다.
 - 사진은 외부 핫링크 대신 `assets/`에 직접 저장한다(깨진 이미지·핫링크 차단 방지).

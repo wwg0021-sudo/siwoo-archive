@@ -354,6 +354,52 @@
   ],
   "entries": [
     {
+      "id": "2026-12-05-inuff-story-4045399359000110690",
+      "date": "2026-12-05",
+      "time": "20:00",
+      "platform": "inuff",
+      "kind": "video",
+      "media": true,
+      "title": "이너프컴퍼니 인스타그램 스토리 — dip_magazine ‘POV: 박시우 사진전’ 댄스 영상 (29초)",
+      "summary": "이너프컴퍼니(@inuffcompany)가 12-05 20:00경(12-06 06:24 기준 ‘10시간 전’) 인스타그램 스토리로 올린 29초 세로 영상(720×1280). 스토리 화면 위에 dip_magazine 계정 태그와 @parksiwooo_ 멘션이 얹혀 있고 영상 안에도 dip_magazine 로고가 박혀 있다 — 매거진이 찍은 〈RE:BIRTH THE ATTITUDE〉 전시장 영상을 소속사가 스토리로 공유한 것. 나무 벽에 박시우 화보 사진들이 걸린 전시장에서 검은 셔츠·검정 슬랙스 차림으로 서서 ‘POV: 박시우 사진전 / 얼마나 다채로운지 춤으로 표현해 줌’ 자막과 함께 세 가지 매력의 곡에 맞춰 춤춘다. ① ‘큐티매력 가득 — 투어스 〈첫 만남은 계획대로 되지 않아〉’ ② ‘핫매력 가득 — 샤이니 〈No Doubt〉’ ③ ‘아이돌 그 시절 소환댄스 — 샤이니 〈Don’t Call Me〉’, ③ 대목은 화면이 흑백으로 바뀐다. 마지막은 카메라를 정면으로 보고 웃는 클로즈업으로 끝난다. 원본 mp4는 29.19초·7,114,156바이트(6.8MB)이고 스토리가 24시간 뒤 사라지는 인스타 영상이라 삭제에 대비해 Drive ‘시우/영상’에 그대로 올려 두었다(링크 공개). 썸네일은 광고 배너를 걷어 낸 크롭본(312×427)이다.",
+      "tags": [
+        "두두두 사진전"
+      ],
+      "links": [
+        {
+          "label": "구글 드라이브 원본 영상",
+          "url": "https://drive.google.com/file/d/1K7YPtih2LxHcT3PVfdqTHYgr7MTiixgy/preview"
+        },
+        {
+          "label": "인스타 스토리 원본 (이너프컴퍼니, 12-05 20:00경)",
+          "url": "https://www.instagram.com/stories/inuffcompany/4045399359000110690"
+        },
+        {
+          "label": "Drive 폴더 (시우/영상)",
+          "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+        }
+      ],
+      "sourceUrl": "https://www.instagram.com/stories/inuffcompany/4045399359000110690",
+      "thumbs": [
+        "assets/2026-12-05-inuff-story-4045399359000110690.jpg"
+      ],
+      "thumb": "assets/2026-12-05-inuff-story-4045399359000110690.jpg",
+      "videoUrl": "https://drive.google.com/file/d/1K7YPtih2LxHcT3PVfdqTHYgr7MTiixgy/view",
+      "embed": "https://drive.google.com/file/d/1K7YPtih2LxHcT3PVfdqTHYgr7MTiixgy/preview",
+      "videos": [
+        {
+          "thumb": "assets/2026-12-05-inuff-story-4045399359000110690.jpg",
+          "name": "2026-12-05-inuff-story-4045399359000110690.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1K7YPtih2LxHcT3PVfdqTHYgr7MTiixgy/view",
+          "embed": "https://drive.google.com/file/d/1K7YPtih2LxHcT3PVfdqTHYgr7MTiixgy/preview",
+          "sourceUrl": "https://www.instagram.com/stories/inuffcompany/4045399359000110690",
+          "dur": 29.2
+        }
+      ],
+      "author": "이너프컴퍼니",
+      "handle": "인스타 @inuffcompany"
+    },
+    {
       "id": "2026-11-24-weibo-5368912420276626",
       "date": "2026-11-24",
       "time": "23:52",

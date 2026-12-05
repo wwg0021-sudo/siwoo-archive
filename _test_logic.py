@@ -555,7 +555,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 389건", len(ALL) == 389, len(ALL))
+check("기록 390건", len(ALL) == 390, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -600,7 +600,7 @@ check("captionKo 에 중국어 원문 요약 문구 없음",
       not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
 check("inuffcompany에 소속사·인턴·OFFICE CRUSH만 (%d건)" % len(INUFF),
-      len(INUFF) == 85 and all(e.get("author") for e in INUFF), len(INUFF))
+      len(INUFF) == 86 and all(e.get("author") for e in INUFF), len(INUFF))
 check("inuffcompany에 Siwoo_goodluck 인턴 7건",
       len([e for e in INUFF if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7)
 check("inuffcompany에 OFFICE CRUSH 전용 계정 2건",

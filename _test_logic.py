@@ -555,7 +555,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 390건", len(ALL) == 390, len(ALL))
+check("기록 393건", len(ALL) == 393, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -611,14 +611,14 @@ check("inuffcompany에 OFFICE CRUSH 공식 일정 + 릴스 2편(영상 2개) —
           for e in INUFF) and
       not any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 46 and all(e.get("author") for e in PROMO), len(PROMO))
+      len(PROMO) == 47 and all(e.get("author") for e in PROMO), len(PROMO))
 check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 2 · DPDP 2)",
       len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
       len([e for e in PROMO if e["author"] == "두두두 서울"]) == 3 and
       len([e for e in PROMO if e["author"] == "OKSY"]) == 2 and
       len([e for e in PROMO if e["author"] == "DPDP"]) == 2)
-check("홍보에 유튜브 매체 영상 5건 (MTN 3 · iMBC 2)",
-      len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 3 and
+check("홍보에 유튜브 매체 영상 6건 (MTN 4 · iMBC 2)",
+      len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 4 and
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "iMBC연예"]) == 2)
 YT = plat_list(POSTS, "youtube")
 
@@ -637,8 +637,8 @@ check("라이브 3건 (시우 인스타 라이브 1 · 웨이디안 라이브방
       any(e["id"] == "2026-11-29-instagram-live" for e in LIVE) and
       len([e for e in LIVE if e["id"] in ("2026-11-07-weidian-live", "2026-09-26-weidian-live")]) == 2,
       len(LIVE))
-check("팬캠 65건 (사진첩 64 + 팬이 올린 샤오홍슈 1)",
-      len(FAN) == 65, len(FAN))
+check("팬캠 67건 (사진첩 64 + 팬이 올린 샤오홍슈 3)",
+      len(FAN) == 67, len(FAN))
 check("팬캠에 关你peace 팬사인회 영상 포함",
       any(e["id"] == "2026-12-05-xhs-6b13b1b4" for e in FAN))
 check("기사 28건", len(PRESS) == 28, len(PRESS))

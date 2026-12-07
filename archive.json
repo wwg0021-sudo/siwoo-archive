@@ -7473,13 +7473,17 @@
       "time": "21:00",
       "platform": "live",
       "kind": "video",
-      "media": false,
-      "title": "웨이디안 라이브방송 (9월)",
-      "summary": "21:00 중국 웨이디안 라이브에 출연해 한 시간 남짓 팬들과 이야기했다. 밀라노에서 돌아온 다음 날 첫 라이브였고, 방이 끝난 직후 인스타그램에 밀라노에서 찍은 사진을 올렸다.",
+      "media": true,
+      "title": "웨이디안 라이브방송 — 9/26 (1시간 0분 3초)",
+      "summary": "21:00 중국 웨이디안 라이브에 출연해 한 시간 남짓 팬들과 이야기했다. 밀라노에서 돌아온 다음 날 첫 라이브였고, 방이 끝난 직후 인스타그램에 밀라노에서 찍은 사진을 올렸다. 유튜브 PPSn(@neenadyk5992) 다시보기 · 원제 '[FULL Th-Eng] PARK SI-WOO (박시우) - WEIDIAN LIVESTREAM | 26.09.2026' · 1시간 0분 3초(3,603초).",
       "tags": [
         "웨이디안"
       ],
       "links": [
+        {
+          "label": "유튜브 다시보기 · PPSn",
+          "url": "https://www.youtube.com/watch?v=KrJ1WmjVxoo"
+        },
         {
           "label": "웨이디안",
           "url": "https://weidian.com/"
@@ -7489,8 +7493,25 @@
           "url": "https://www.instagram.com/parksiwooo_/"
         }
       ],
+      "sourceUrl": "https://www.youtube.com/watch?v=KrJ1WmjVxoo",
+      "videoUrl": "https://www.youtube.com/watch?v=KrJ1WmjVxoo",
+      "embed": "https://www.youtube.com/embed/KrJ1WmjVxoo",
+      "thumbs": [
+        "assets/youtube/KrJ1WmjVxoo.jpg"
+      ],
+      "thumb": "assets/youtube/KrJ1WmjVxoo.jpg",
       "author": "웨이디안",
-      "handle": "웨이디안 라이브"
+      "handle": "웨이디안 라이브",
+      "videos": [
+        {
+          "thumb": "assets/youtube/KrJ1WmjVxoo.jpg",
+          "name": "KrJ1WmjVxoo",
+          "videoUrl": "https://www.youtube.com/watch?v=KrJ1WmjVxoo",
+          "embed": "https://www.youtube.com/embed/KrJ1WmjVxoo",
+          "sourceUrl": "https://www.youtube.com/watch?v=KrJ1WmjVxoo",
+          "dur": 3603.0
+        }
+      ]
     },
     {
       "id": "2026-09-25-instagram",

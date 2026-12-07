@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """index.html 의 앱 스크립트를 QuickJS로 실제 실행해 로직을 검증한다.
 
-2026-12-06 개편 기준
+2026-12-07 개편 기준
   · 타임라인 없음 — 전체보기(인스타 피드 3열 격자)가 메인
-  · 전체보기에서는 기사(press)와 팬캠(fan)을 빼고, 사진·영상이 있는 게시물만
-  · 대분류 10가지: 전체보기 / 인스타 / 샤오홍슈 / 웨이보 / inuffcompany / 홍보 / 라이브 / 유튜브 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
-  · 인스타·샤오홍슈·웨이보는 시우 본인 계정 게시물만, inuffcompany는 소속사·인턴·OFFICE CRUSH,
+  · 전체보기에서는 기사(press)·팬캠(fan)·feed:false를 빼고, 사진·영상이 있는 게시물만
+  · 대분류 12가지: 전체보기 / 인스타 / 샤오홍슈 / 웨이보 / inuffcompany / 홍보 / 라이브 / 유튜브 / 잡지 / 팬미팅 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
+  · 인스타·샤오홍슈·웨이보는 시우 본인 계정 게시물만, inuffcompany는 소속사·인턴,
     홍보는 매거진·브랜드·행사 계정이 올린 것 (author 필드로 저자를 적는다)
+  · 잡지(magazine)·팬미팅(fanmeeting)은 계정이 아니라 성격으로 묶는 탭 — 홍보·기사·팬캠에서
+    매거진 화보·커버·인터뷰, 팬미팅·팬사인회 기록을 덜어 냈고, 시우 본인 계정·유튜브·inuff 탭은 그대로 둔다
+  · 웨이보 탭 아이콘은 작은 웨이보 눈 로고(인라인 SVG) — 이모지 💬 아님
   · 라이브는 시우가 생방송으로 한 기록 (인스타그램 라이브·웨이디안 라이브방송)
   · 게시물을 누르면 인스타 게시물 스타일 상세(프로필·날짜·좌우 캐러셀·점 인디케이터·캡션·원문 링크)
   · 기사는 기사 목록 카드
@@ -30,7 +33,8 @@ POSTS = [e for e in ALL if e["platform"] not in HIDDEN]
 GOODS = [e for e in ALL if e["platform"] in HIDDEN]
 LOOKS = DATA.get("looks") or []
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
-CATS = ["all", "instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube", "fan", "press"]
+CATS = ["all", "instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
+        "magazine", "fanmeeting", "fan", "press"]
 
 m = re.search(r"<script>\s*(\(function\(\)\{.*?\}\)\(\);)\s*</script>", HTML, re.S)
 if not m:
@@ -66,8 +70,8 @@ def video_of_thumb(e, i):
 
 
 def feed_list(rows):
-    """전체보기 — 기사·팬캠 제외, 사진·영상이 있는 게시물만"""
-    return [e for e in rows if e["platform"] not in ("press", "fan") and tl(e)]
+    """전체보기 — 기사·팬캠·feed:false(매체·팬 저장분에서 옮긴 기록) 제외, 사진·영상이 있는 게시물만"""
+    return [e for e in rows if e["platform"] not in ("press", "fan") and e.get("feed") is not False and tl(e)]
 
 
 def plat_list(rows, pid):
@@ -75,6 +79,7 @@ def plat_list(rows, pid):
 
 
 FEED = feed_list(POSTS)
+FEED_HIDDEN_IDS = {e["id"] for e in POSTS if e.get("feed") is False}
 MEDIA_POSTS = [e for e in POSTS if tl(e)]
 FAN = plat_list(POSTS, "fan")
 PRESS = plat_list(POSTS, "press")
@@ -187,6 +192,7 @@ out.chipLabels = (out.chipHTML.match(/<\/span>([^<]+)<span class="n">/g) || []).
   return x.replace("</span>", "").replace('<span class="n">', "");
 });
 out.chipAllPressed = out.chipHTML.indexOf('data-platform="all" aria-pressed="true"') !== -1;
+out.chipWeibo = String((out.chipHTML.match(/data-platform="weibo"[\s\S]*?<\/button>/) || [""])[0]);
 
 /* 2. 플랫폼별 인스타 스타일 */
 function chip(id){
@@ -226,6 +232,14 @@ out.wbTiles = count(view.innerHTML, 'class="igtile');
 out.wbCat = String((view.innerHTML.match(/data-cathead="([^"]+)"/) || ["",""])[1]);
 out.wbViolations = 0;
 ALL_IDS.forEach(function(e){ if (e.platform !== "weibo" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.wbViolations++; });
+chip("magazine");
+out.magTiles = count(view.innerHTML, 'class="igtile');
+out.magViolations = 0;
+ALL_IDS.forEach(function(e){ if (e.platform !== "magazine" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.magViolations++; });
+chip("fanmeeting");
+out.fmTiles = count(view.innerHTML, 'class="igtile');
+out.fmViolations = 0;
+ALL_IDS.forEach(function(e){ if (e.platform !== "fanmeeting" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.fmViolations++; });
 
 /* 2b. 팬캠 */
 chip("fan");
@@ -592,7 +606,7 @@ out.navIdleSafe = __registry["post"].hidden === true && __registry["lb"].hidden 
 JSON.stringify(out);
 """
 
-harness = harness.replace("MOVED_ID", json.dumps("2026-12-05-xhs-6b13b1b4"))
+harness = harness.replace("MOVED_ID", json.dumps("2026-10-21-fan-oct-late"))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
 harness = harness.replace("FAN_IDS", json.dumps([e["id"] for e in FAN]))
 harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
@@ -684,19 +698,15 @@ check("captionKo 는 한글이 들어간 다른 문장",
 check("captionKo 에 중국어 원문 요약 문구 없음",
       not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
-check("inuffcompany에 소속사·인턴·OFFICE CRUSH만 (%d건)" % len(INUFF),
-      len(INUFF) == 86 and all(e.get("author") for e in INUFF), len(INUFF))
+check("inuffcompany에 소속사·인턴 글만 (%d건 — OFFICE CRUSH 공식물은 팬미팅 탭)" % len(INUFF),
+      len(INUFF) == 65 and all(e.get("author") for e in INUFF), len(INUFF))
 check("inuffcompany에 Siwoo_goodluck 인턴 7건",
       len([e for e in INUFF if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7)
-check("inuffcompany에 OFFICE CRUSH 전용 계정 2건",
-      len([e for e in INUFF if "officecrush_psw" in (e.get("handle") or "")]) == 2)
-check("inuffcompany에 OFFICE CRUSH 공식 일정 + 릴스 2편(영상 2개) — X 중복 카드는 없음",
-      any(e["id"] == "2026-12-01-officecrush-schedule" for e in INUFF) and
-      any(e["id"] == "2026-11-30-officecrush-reels" and len(e.get("videos") or []) == 2
-          for e in INUFF) and
-      not any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in INUFF))
+check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미팅·잡지로 옮긴 것만 빠짐)",
+      any("Re:birth" in e["title"] for e in INUFF) and
+      any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 47 and all(e.get("author") for e in PROMO), len(PROMO))
+      len(PROMO) == 43 and all(e.get("author") for e in PROMO), len(PROMO))
 check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 2 · DPDP 2)",
       len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
       len([e for e in PROMO if e["author"] == "두두두 서울"]) == 3 and
@@ -745,15 +755,67 @@ check("외부 재생이 막힌 10건은 임베드 없이 유튜브에서 보기 
           e["videos"][0].get("thumb") == e["thumb"] and not e["videos"][0].get("embed") and
           not e["videos"][0].get("videoUrl")
           for e in IGLIVE if not e.get("embed")))
-check("팬캠 67건 (사진첩 64 + 팬이 올린 샤오홍슈 3)",
-      len(FAN) == 67, len(FAN))
-check("팬캠에 关你peace 팬사인회 영상 포함",
-      any(e["id"] == "2026-12-05-xhs-6b13b1b4" for e in FAN))
-check("기사 28건", len(PRESS) == 28, len(PRESS))
-check("전체보기 대상 = 기사·팬캠 빼고 사진·영상 있는 게시물",
-      len(FEED) == len([e for e in POSTS if e["platform"] not in ("press", "fan") and tl(e)]), len(FEED))
+check("팬캠 56건 (사진첩 53 + 팬이 올린 영상 3)",
+      len(FAN) == 56, len(FAN))
+check("팬캠에 팬사인회 영상은 없음 — 팬미팅 탭으로 옮김",
+      not any(e["id"] == "2026-12-05-xhs-6b13b1b4" for e in FAN))
+check("기사 17건 (매거진·팬미팅 보도는 각 탭으로 옮김)", len(PRESS) == 17, len(PRESS))
+check("전체보기 대상 = 기사·팬캠·feed:false 빼고 사진·영상 있는 게시물",
+      len(FEED) == len([e for e in POSTS if e["platform"] not in ("press", "fan")
+                        and e.get("feed") is not False and tl(e)]), len(FEED))
 check("전체보기에 기사·팬캠 없음",
       not any(e["platform"] in ("press", "fan") for e in FEED))
+check("전체보기에 매체·팬 저장분에서 옮긴 feed:false 기록 없음",
+      not any(e.get("feed") is False for e in FEED))
+
+print()
+print("[0b] 잡지·팬미팅 탭 분류")
+MAG = plat_list(POSTS, "magazine")
+FM = plat_list(POSTS, "fanmeeting")
+check("platforms: magazine=잡지(📖) / fanmeeting=팬미팅(🎤)",
+      PLABEL.get("magazine") == "잡지" and PLABEL.get("fanmeeting") == "팬미팅",
+      (PLABEL.get("magazine"), PLABEL.get("fanmeeting")))
+check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 팬캠 → 기사 → 구매품",
+      [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
+      [p["id"] for p in DATA["platforms"]])
+check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
+check("팬미팅 %d건" % len(FM), len(FM) == 27, len(FM))
+check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
+      all(e.get("author") for e in MAG) and
+      any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
+      any("하퍼스바자" in e["title"] or "BAZAAR" in e["title"] for e in MAG) and
+      any("SnackPaper" in e["title"] for e in MAG) and
+      any("LOADING" in e["title"] for e in MAG) and
+      any("FIGARO" in e["title"] for e in MAG) and
+      any("KINO" in e["title"] for e in MAG) and
+      any("PowerCircle" in e["title"] for e in MAG) and
+      any("IngredIents" in e["title"] or "IngredIENTS" in e["title"] for e in MAG),
+      sorted(e["title"][:24] for e in MAG))
+check("잡지에 전시 현장 취재(매거진 릴스)·브랜드 화보는 없음",
+      not any(e["id"].startswith("2026-12-0") for e in MAG) and
+      not any(e.get("tags") == ["OKSY"] or e.get("tags") == ["KIMTRUE且初"] for e in MAG))
+check("팬미팅 = 마카오·방콕·호찌민·홍콩 팬미팅 + OFFICE CRUSH + 팬사인회",
+      any("MACAU" in e["title"] for e in FM) and
+      any("BANGKOK" in e["title"] for e in FM) and
+      any("HO CHI MINH" in e["title"] for e in FM) and
+      any("HONGKONG" in e["title"] for e in FM) and
+      any("OFFICE CRUSH" in e["title"] for e in FM) and
+      any("팬사인회" in e["title"] or e.get("bundleTitle") == "화보집 발매 기념 팬사인회" for e in FM))
+check("팬미팅에 두두두 사진전·쇼룸 기록은 없음 (전시는 기존 탭 그대로)",
+      not any("사진전" in e["title"] and "팬사인회" not in e["title"] for e in FM) and
+      not any("쇼룸" in e["title"] for e in FM))
+check("팬미팅에 OFFICE CRUSH 공식 일정 + 릴스 2편(영상 2개) — X 중복 카드는 없음",
+      any(e["id"] == "2026-12-01-officecrush-schedule" for e in FM) and
+      any(e["id"] == "2026-11-30-officecrush-reels" and len(e.get("videos") or []) == 2
+          for e in FM) and
+      not any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in FM))
+check("팬미팅에 OFFICE CRUSH 전용 계정 2건",
+      len([e for e in FM if "officecrush_psw" in (e.get("handle") or "")]) == 2)
+check("시우 본인 계정 탭은 그대로 (인스타 68 · 샤오홍슈 39 · 웨이보 30)",
+      len(IG) == 68 and len(XHS) == 39 and len(WB) == 30 and
+      not any(e["platform"] in ("instagram", "xiaohongshu", "weibo") for e in MAG + FM))
+check("매체·팬 저장분에서 옮긴 기록은 feed:false (전체보기 제외)",
+      all(e.get("feed") is False for e in MAG + FM if e["id"] in FEED_HIDDEN_IDS))
 
 print()
 print("[1] 전체보기 (메인)")
@@ -782,16 +844,19 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 10개", result["chips"] == 10, result["chips"])
-check("칩 이름 = 전체보기·인스타·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "팬캠", "기사"],
+check("칩 12개", result["chips"] == 12, result["chips"])
+check("칩 이름 = 전체보기·인스타·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·잡지·팬미팅·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "잡지", "팬미팅", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
+check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
+      "<svg" in result["chipWeibo"] and "💬" not in result["chipWeibo"] and "웨이보" in result["chipWeibo"],
+      result["chipWeibo"])
 
 print()
 print("[2] 플랫폼별 인스타 스타일 그리드")
 for key, pid in (("ig", "instagram"), ("xhs", "xiaohongshu"), ("inuff", "inuff"), ("promo", "promo"),
-                 ("liv", "live"), ("yt", "youtube")):
+                 ("liv", "live"), ("yt", "youtube"), ("mag", "magazine"), ("fm", "fanmeeting")):
     rows = plat_list(POSTS, pid)
     got = result[key + "Tiles"]
     if key == "ig":
@@ -806,6 +871,8 @@ check("웨이보 타일 %d개" % len(WB), result["wbTiles"] == len(WB), "%s vs %
 check("웨이보 상단 사설 박스 없음", result["wbCat"] == "", result["wbCat"])
 check("웨이보 탭에 다른 플랫폼 안 섞임", result["wbViolations"] == 0, result["wbViolations"])
 check("inuffcompany 상단 사설 박스 없음", result["inuffCat"] == "", result["inuffCat"])
+check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0, result["magViolations"])
+check("팬미팅 탭에 다른 플랫폼 안 섞임", result["fmViolations"] == 0, result["fmViolations"])
 check("inuffcompany 탭에 다른 플랫폼 안 섞임", result["inuffViolations"] == 0, result["inuffViolations"])
 check("홍보 탭에 다른 플랫폼 안 섞임", result["promoViolations"] == 0, result["promoViolations"])
 check("라이브 탭에 다른 플랫폼 안 섞임", result["livViolations"] == 0, result["livViolations"])
@@ -817,7 +884,7 @@ print("[2b] 팬캠")
 check("팬캠 타일 %d개" % len(FAN), result["fanTiles"] == len(FAN), "%s vs %s" % (result["fanTiles"], len(FAN)))
 check("팬캠 상단 사설 박스 없음", result["fanCat"] == "", result["fanCat"])
 check("팬캠 설명 문구 없음", result["fanDesc"] is False)
-check("팬 계정 샤오홍슈 영상이 팬캠으로 이동", result["fanHasMoved"] is True)
+check("팬 저장분은 팬캠 탭에 남아 있음 (2026-10-21 야간 스냅·팬사인회 현장)", result["fanHasMoved"] is True)
 check("팬캠 탭에 다른 플랫폼 안 섞임", result["fanViolations"] == 0, result["fanViolations"])
 
 print()
@@ -1044,5 +1111,5 @@ print()
 if fails:
     print("실패 %d건: %s" % (len(fails), fails))
     sys.exit(1)
-print("QuickJS 로직 검증 전부 통과 — 기록 %d건 · 전체보기 %d개 묶음 · 사진 %d장 · 팬캠 %d건 · 기사 %d건 · 전신샷 %d착장"
-      % (len(ALL), len(FEED), sum(len(tl(e)) for e in FEED), len(FAN), len(PRESS), len(LOOKS)))
+print("QuickJS 로직 검증 전부 통과 — 기록 %d건 · 전체보기 %d개 묶음(사진 %d장) · 잡지 %d건 · 팬미팅 %d건 · 팬캠 %d건 · 기사 %d건 · 전신샷 %d착장"
+      % (len(ALL), len(FEED), sum(len(tl(e)) for e in FEED), len(MAG), len(FM), len(FAN), len(PRESS), len(LOOKS)))

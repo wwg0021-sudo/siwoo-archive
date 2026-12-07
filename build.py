@@ -42,7 +42,7 @@ def load():
     pids = [p.get("id") for p in data["platforms"]]
     if len(pids) != len(set(pids)):
         fail("platforms id 중복: %r" % pids)
-    for need in ("instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube", "fan", "press"):
+    for need in ("instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube", "magazine", "fanmeeting", "fan", "press"):
         if need not in pids:
             fail("platforms 에 %s 가 없습니다: %r" % (need, pids))
     if "official" in pids:
@@ -54,6 +54,10 @@ def load():
                 fail("platforms 항목에 %s 없음: %r" % (k, p))
     if [p["id"] for p in data["platforms"][:6]] != ["instagram", "xiaohongshu", "weibo", "inuff", "promo", "live"]:
         fail("platforms 순서: 인스타·샤오홍슈·웨이보·inuffcompany·홍보·라이브 순서로 두세요")
+    ORDER = ["instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
+             "magazine", "fanmeeting", "fan", "press", "goods"]
+    if pids != ORDER:
+        fail("platforms 순서: %r — 유튜브 뒤에 잡지·팬미팅, 그 뒤에 팬캠·기사·구매품 순서로 두세요" % (pids,))
 
     ids = [e.get("id") for e in data["entries"]]
     if len(ids) != len(set(ids)):
@@ -70,6 +74,8 @@ def load():
             fail("bundleTitle 이 비었습니다: %s" % e["id"])
         if "noCal" in e and not isinstance(e["noCal"], bool):
             fail("noCal 은 true/false 만: %s" % e["id"])
+        if "feed" in e and not isinstance(e["feed"], bool):
+            fail("feed 는 true/false 만(전체보기에 넣지 않을 기록만 false): %s" % e["id"])
         if "caption" in e:
             if not isinstance(e["caption"], str) or not e["caption"].strip():
                 fail("caption 은 원문 글 문자열이어야 합니다(없으면 키를 빼세요): %s" % e["id"])

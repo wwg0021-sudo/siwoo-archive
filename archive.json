@@ -8,7 +8,7 @@
     "updated": "2026-12-07",
     "periodStart": "2025-09-28",
     "periodEnd": "2026-12-06",
-    "note": "2025년 9월 ~ 2026년 12월 6일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·홍보 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보)와 인턴 계정(Siwoo_goodluck), OFFICE CRUSH 게시물을 모은 곳입니다. ‘홍보’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 24편(롱폼 18·쇼츠 6)을 모은 곳입니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
+    "note": "2025년 9월 ~ 2026년 12월 6일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·홍보 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보)와 인턴 계정(Siwoo_goodluck) 게시물을 모은 곳입니다. ‘홍보’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 24편(롱폼 18·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
   },
   "platforms": [
     {
@@ -59,6 +59,20 @@
       "emoji": "▶️",
       "c": "#B45309",
       "soft": "#FDEEE5"
+    },
+    {
+      "id": "magazine",
+      "label": "잡지",
+      "emoji": "📖",
+      "c": "#6D28D9",
+      "soft": "#F3E8FF"
+    },
+    {
+      "id": "fanmeeting",
+      "label": "팬미팅",
+      "emoji": "🎤",
+      "c": "#DB2777",
+      "soft": "#FCE7F3"
     },
     {
       "id": "fan",
@@ -357,7 +371,7 @@
       "id": "2026-12-06-xhs-6b151828",
       "date": "2026-12-06",
       "time": "17:09",
-      "platform": "fan",
+      "platform": "fanmeeting",
       "kind": "photo",
       "bundleTitle": "화보집 발매 기념 팬사인회",
       "media": true,
@@ -404,13 +418,16 @@
         "assets/2026-12-06-xhs-6b151828-19.jpg",
         "assets/2026-12-06-xhs-6b151828-20.jpg"
       ],
-      "thumb": "assets/2026-12-06-xhs-6b151828-01.jpg"
+      "thumb": "assets/2026-12-06-xhs-6b151828-01.jpg",
+      "author": "ZHIQING芝士备忘录",
+      "handle": "샤오홍슈 팬 계정",
+      "feed": false
     },
     {
       "id": "2026-12-06-xhs-6b150060",
       "date": "2026-12-06",
       "time": "15:27",
-      "platform": "fan",
+      "platform": "fanmeeting",
       "kind": "video",
       "bundleTitle": "화보집 발매 기념 팬사인회",
       "media": true,
@@ -458,7 +475,10 @@
           "sourceUrl": "https://www.rednote.com/discovery/item/6b15006000000000250384d2",
           "dur": 653.8
         }
-      ]
+      ],
+      "author": "斑斓椰蓉包",
+      "handle": "샤오홍슈 팬 계정",
+      "feed": false
     },
     {
       "id": "2026-12-05-youtube-mtn-shorts-ifizzipg4qe",
@@ -2872,7 +2892,7 @@
       "id": "2026-12-05-xhs-6b13b1b4",
       "date": "2026-12-05",
       "time": "15:39",
-      "platform": "fan",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "‘三分钟奇迹咻咻换装🫵🏻’ 팬사인회 3분 환복 현장 (3분 3초)",
@@ -2915,7 +2935,10 @@
           "sourceUrl": "https://www.rednote.com/discovery/item/6b13b1b4000000000f030639",
           "dur": 183.0
         }
-      ]
+      ],
+      "author": "关你peace",
+      "handle": "샤오홍슈 팬 계정",
+      "feed": false
     },
     {
       "id": "2026-12-04-xhs-6b12b995",
@@ -4653,7 +4676,7 @@
       "id": "2026-12-01-behind-macau",
       "date": "2026-12-01",
       "time": "17:03",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "noCal": true,
@@ -4679,7 +4702,7 @@
       "id": "2026-12-01-officecrush-schedule",
       "date": "2026-12-01",
       "time": "11:30",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "news",
       "media": true,
       "title": "〈INUFF COMPANY : OFFICE CRUSH〉 공식 일정·메인 포스터",
@@ -4707,7 +4730,7 @@
     {
       "id": "2026-12-01-officecrush-press",
       "date": "2026-12-01",
-      "platform": "press",
+      "platform": "fanmeeting",
       "kind": "news",
       "title": "OFFICE CRUSH 투어 보도 4건",
       "summary": "같은 날 오전 국내 매체 4곳이 투어 소식을 냈다. 싱글리스트 김민호(08:07), 톱스타뉴스 한서영(08:11), OSEN 장우영(08:33), 매일경제 한현정(10:08).",
@@ -4731,13 +4754,16 @@
           "label": "매일경제",
           "url": "https://www.mk.co.kr/news/hot-issues/12222482"
         }
-      ]
+      ],
+      "author": "현장 기록",
+      "handle": "보도·현장",
+      "feed": false
     },
     {
       "id": "2026-11-30-officecrush-reels",
       "date": "2026-11-30",
       "time": "17:00",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "OFFICE CRUSH 릴스 2편",
@@ -4791,7 +4817,7 @@
     {
       "id": "2026-11-30-officecrush-poster-ig",
       "date": "2026-11-30",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "photo",
       "media": true,
       "title": "OFFICE CRUSH 메인 포스터 (전용 계정)",
@@ -4846,7 +4872,7 @@
     {
       "id": "2026-11-29-tour-wrap",
       "date": "2026-11-29",
-      "platform": "press",
+      "platform": "fanmeeting",
       "kind": "news",
       "title": "아시아 투어 10회 성료 보도",
       "summary": "마카오 피날레를 끝으로 8월 9일 마카오(2,500석 전석 매진)에서 시작한 〈검사실의 제안〉 아시아 팬미팅 투어 10회가 마무리됐다. 서울·방콕·홍콩·마카오·베트남을 거쳐 다시 마카오. 마카오 무대에서 박시우는 '소원을 말해봐(Genie)'를, 첫 마카오에서 불렀던 'Love 119'를 다시 선보였다. 톱스타뉴스 황선용, 싱글리스트.",
@@ -4862,7 +4888,10 @@
           "label": "싱글리스트",
           "url": "https://www.slist.kr/news/articleView.html?idxno=785614"
         }
-      ]
+      ],
+      "author": "현장 기록",
+      "handle": "보도·현장",
+      "feed": false
     },
     {
       "id": "2026-11-29-instagram-live",
@@ -4901,7 +4930,7 @@
       "id": "2026-11-28-macau-finale",
       "date": "2026-11-28",
       "time": "15:00",
-      "platform": "press",
+      "platform": "fanmeeting",
       "kind": "event",
       "media": true,
       "title": "마카오 피날레 팬미팅 (FINAL IN MACAU)",
@@ -4918,7 +4947,10 @@
       "thumbs": [
         "assets/2026-11-28-macau-finale-1.jpg"
       ],
-      "thumb": "assets/2026-11-28-macau-finale-1.jpg"
+      "thumb": "assets/2026-11-28-macau-finale-1.jpg",
+      "author": "현장 기록",
+      "handle": "보도·현장",
+      "feed": false
     },
     {
       "id": "2026-11-27-fan-mlb",
@@ -5243,7 +5275,7 @@
       "id": "2026-11-21-x-applewood-siwoo",
       "date": "2026-11-21",
       "time": "20:20",
-      "platform": "promo",
+      "platform": "fanmeeting",
       "bundleTitle": "호치민 팬미팅 · 〈THE PROSECUTOR'S PROPOSAL〉",
       "kind": "photo",
       "media": true,
@@ -5279,7 +5311,7 @@
       "id": "2026-11-21-x-applewood-couple",
       "date": "2026-11-21",
       "time": "20:10",
-      "platform": "promo",
+      "platform": "fanmeeting",
       "bundleTitle": "호치민 팬미팅 · 〈THE PROSECUTOR'S PROPOSAL〉",
       "badge": "👥 커플",
       "kind": "photo",
@@ -5326,7 +5358,7 @@
       "id": "2026-11-21-hochiminh",
       "date": "2026-11-21",
       "time": "15:00",
-      "platform": "press",
+      "platform": "fanmeeting",
       "kind": "event",
       "title": "호찌민 팬미팅 — 전석 매진",
       "summary": "호아빈극장(240 Ba Thang Hai) 13:00 현지(15:00 KST) 회차가 매진으로 표기됐다. 티켓가는 1,800,000~6,500,000동. 암표·양도 글은 공식 루트가 아니므로 제외.",
@@ -5338,7 +5370,10 @@
           "label": "공연 정보 (CityGuide)",
           "url": "https://cityguide.vn/vn/ho-chi-minh/su-kien/am-nhac/hoa-nhac/fan-meeting-the-prosecutor-s-proposal-kim-yoon-sik-va-park-si-woo-984b26ad-0a4e-4120-ad94-bbb8c473f9c6"
         }
-      ]
+      ],
+      "author": "현장 기록",
+      "handle": "보도·현장",
+      "feed": false
     },
     {
       "id": "2026-11-20-mtn-airport",
@@ -5389,7 +5424,7 @@
     {
       "id": "2026-11-20-fan-hochiminh",
       "date": "2026-11-20",
-      "platform": "fan",
+      "platform": "fanmeeting",
       "kind": "photo",
       "media": true,
       "title": "호찌민 — 출국·팬미팅",
@@ -5423,7 +5458,9 @@
         "assets/fan-20261120-17.jpg",
         "assets/fan-20261120-18.jpg"
       ],
-      "thumb": "assets/fan-20261120-01.jpg"
+      "thumb": "assets/fan-20261120-01.jpg",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "2026-11-19-dpdp-reel",
@@ -5792,7 +5829,7 @@
     {
       "id": "2026-11-11-ellemen-interview",
       "date": "2026-11-11",
-      "platform": "press",
+      "platform": "magazine",
       "kind": "news",
       "title": "ELLEMEN 新青年 인터뷰 전문 공개",
       "summary": "2026 폐년호 커버 인터뷰 전문이 공개됐다. 밀라노·파리 패션위크 4개 브랜드 쇼, 온클루시브 화제성 순위에 든 유일한 한국 남자 배우, 차기작에 대한 이야기까지.",
@@ -5808,7 +5845,10 @@
           "label": "원문 (위챗)",
           "url": "https://mp.weixin.qq.com/s/Q-6youevWLv91emhtzL8IA"
         }
-      ]
+      ],
+      "author": "ELLEMEN 新青年",
+      "handle": "매거진 ELLEMEN",
+      "feed": false
     },
     {
       "id": "2026-11-11-fan-nov-mid",
@@ -5843,7 +5883,7 @@
       "id": "2026-11-10-ellemen-cover",
       "date": "2026-11-10",
       "time": "14:14",
-      "platform": "promo",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "ELLEMEN 新青年 커버 A·B·C 발매",
@@ -5876,7 +5916,7 @@
     {
       "id": "2026-11-10-fan-ellemen-milano",
       "date": "2026-11-10",
-      "platform": "fan",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "ELLEMEN 新青年 밀라노 화보",
@@ -5910,7 +5950,10 @@
         "assets/fan-20261110-17.jpg",
         "assets/fan-20261110-18.jpg"
       ],
-      "thumb": "assets/fan-20261110-01.jpg"
+      "thumb": "assets/fan-20261110-01.jpg",
+      "author": "ELLEMEN 新青年",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "2026-11-09-photobook",
@@ -6082,7 +6125,7 @@
       "id": "2026-11-06-ellemen-teaser",
       "date": "2026-11-06",
       "time": "15:05",
-      "platform": "promo",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "ELLEMEN 新青年 크리에이티브 티저",
@@ -6166,7 +6209,7 @@
       "id": "2026-11-03-ellemen-preview",
       "date": "2026-11-03",
       "time": "21:45",
-      "platform": "press",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "ELLEMEN 新青年 폐년호 룩 프리뷰",
@@ -6179,7 +6222,10 @@
           "label": "공식 웨이보",
           "url": "https://www.sina.cn/news/detail/5361270326035595.html"
         }
-      ]
+      ],
+      "author": "ELLEMEN 新青年",
+      "handle": "매거진 ELLEMEN",
+      "feed": false
     },
     {
       "id": "2026-11-03-inuffcompany",
@@ -6303,7 +6349,7 @@
       "id": "2026-10-31-bangkok",
       "date": "2026-10-31",
       "time": "13:00",
-      "platform": "press",
+      "platform": "fanmeeting",
       "kind": "event",
       "title": "방콕 팬미팅 (PHENIX GRAND BALLROOM)",
       "summary": "〈검사실의 제안〉 2인 팬미팅 방콕 2차 회차. 현지 13:00(ICT)에 열려 4개월 투어의 방콕 일정을 마무리했다. 10-30 오전 인천국제공항에서 김윤식과 함께 출국했고, 두 사람은 블랙 레더 재킷으로 드레스 코드를 맞췄다.",
@@ -6323,7 +6369,10 @@
       "thumbs": [
         "assets/2026-10-31-bangkok-1.jpg"
       ],
-      "thumb": "assets/2026-10-31-bangkok-1.jpg"
+      "thumb": "assets/2026-10-31-bangkok-1.jpg",
+      "author": "현장 기록",
+      "handle": "보도·현장",
+      "feed": false
     },
     {
       "id": "2026-10-31-instagram",
@@ -6350,7 +6399,7 @@
     {
       "id": "2026-10-30-fan-bangkok",
       "date": "2026-10-30",
-      "platform": "fan",
+      "platform": "fanmeeting",
       "kind": "photo",
       "media": true,
       "title": "방콕 — 출국·팬미팅",
@@ -6442,7 +6491,9 @@
         "assets/fan-20261030-75.jpg",
         "assets/fan-20261030-76.jpg"
       ],
-      "thumb": "assets/fan-20261030-01.jpg"
+      "thumb": "assets/fan-20261030-01.jpg",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "2026-10-30-instagram",
@@ -6542,7 +6593,7 @@
     {
       "id": "2026-10-25-fan-hotel-ingredients",
       "date": "2026-10-25",
-      "platform": "fan",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "호텔·IngredIents 화보",
@@ -6600,7 +6651,10 @@
         "assets/fan-20261025-41.jpg",
         "assets/fan-20261025-42.jpg"
       ],
-      "thumb": "assets/fan-20261025-01.jpg"
+      "thumb": "assets/fan-20261025-01.jpg",
+      "author": "IngredIENTS",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "2026-10-22-inuffcompany",
@@ -6810,7 +6864,7 @@
     {
       "id": "2026-10-18-macau-fanmeeting",
       "date": "2026-10-18",
-      "platform": "press",
+      "platform": "fanmeeting",
       "kind": "event",
       "media": false,
       "title": "마카오 팬미팅 (브로드웨이)",
@@ -6823,12 +6877,15 @@
           "label": "일정 원문",
           "url": "https://yoonsiksiwookr.github.io/index.html"
         }
-      ]
+      ],
+      "author": "현장 기록",
+      "handle": "보도·현장",
+      "feed": false
     },
     {
       "id": "2026-10-17-fan-departure-brown",
       "date": "2026-10-17",
-      "platform": "fan",
+      "platform": "fanmeeting",
       "kind": "photo",
       "media": true,
       "title": "출국길·무대 (브라운 재킷)",
@@ -6883,7 +6940,9 @@
         "assets/fan-20261017-38.jpg",
         "assets/fan-20261017-39.jpg"
       ],
-      "thumb": "assets/fan-20261017-01.jpg"
+      "thumb": "assets/fan-20261017-01.jpg",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "2026-10-15-sheilwherun-vip",
@@ -6945,7 +7004,7 @@
     {
       "id": "2026-10-11-fan-magazine-red",
       "date": "2026-10-11",
-      "platform": "fan",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "매거진 화보 — 붉은 셔츠·가든",
@@ -6982,13 +7041,16 @@
         "assets/fan-20261011-20.jpg",
         "assets/fan-20261011-21.jpg"
       ],
-      "thumb": "assets/fan-20261011-01.jpg"
+      "thumb": "assets/fan-20261011-01.jpg",
+      "author": "매거진",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "2026-10-11-bazaar-cover",
       "date": "2026-10-11",
       "time": "12:00",
-      "platform": "press",
+      "platform": "magazine",
       "kind": "news",
       "media": false,
       "title": "하퍼스바자 차이나 10월호 커버 3종 공개",
@@ -7005,7 +7067,10 @@
           "label": "박시우 인스타그램",
           "url": "https://www.instagram.com/parksiwooo_/"
         }
-      ]
+      ],
+      "author": "하퍼스바자 차이나",
+      "handle": "매거진 BAZAAR",
+      "feed": false
     },
     {
       "id": "2026-10-11-instagram",
@@ -7364,7 +7429,7 @@
     {
       "id": "2026-09-25-fan-powercircle",
       "date": "2026-09-25",
-      "platform": "fan",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "PowerCircle 스튜디오 2인 화보",
@@ -7443,7 +7508,10 @@
         "assets/fan-20260925-62.jpg",
         "assets/fan-20260925-63.jpg"
       ],
-      "thumb": "assets/fan-20260925-01.jpg"
+      "thumb": "assets/fan-20260925-01.jpg",
+      "author": "PowerCircle 世界",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "fan-2026-09-25-collage",
@@ -7937,7 +8005,7 @@
     {
       "id": "fan-2026-09-18-marieclaire",
       "date": "2026-09-18",
-      "platform": "fan",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "마리끌레르 코리아 2026년 10월호 화보",
@@ -7958,7 +8026,10 @@
         "assets/marieclaire-04.jpg",
         "assets/marieclaire-05.jpg"
       ],
-      "thumb": "assets/marieclaire-01.jpg"
+      "thumb": "assets/marieclaire-01.jpg",
+      "author": "마리끌레르 코리아",
+      "handle": "팬 저장분",
+      "feed": false
     },
     {
       "id": "fan-2026-09-17-selfie",
@@ -8016,7 +8087,7 @@
     {
       "id": "2026-09-16-magazine",
       "date": "2026-09-16",
-      "platform": "press",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "매거진 화보 · 1장",
@@ -8033,7 +8104,10 @@
       "thumbs": [
         "assets/2026-09-16-magazine-1.jpg"
       ],
-      "thumb": "assets/2026-09-16-magazine-1.jpg"
+      "thumb": "assets/2026-09-16-magazine-1.jpg",
+      "author": "매거진",
+      "handle": "매거진 화보",
+      "feed": false
     },
     {
       "id": "2026-09-13-instagram",
@@ -8174,7 +8248,7 @@
     {
       "id": "2026-09-06-magazine",
       "date": "2026-09-06",
-      "platform": "press",
+      "platform": "magazine",
       "kind": "photo",
       "media": true,
       "title": "매거진 화보 · 3장",
@@ -8193,7 +8267,10 @@
         "assets/2026-09-06-magazine-2.jpg",
         "assets/2026-09-06-magazine-3.jpg"
       ],
-      "thumb": "assets/2026-09-06-magazine-1.jpg"
+      "thumb": "assets/2026-09-06-magazine-1.jpg",
+      "author": "매거진",
+      "handle": "매거진 화보",
+      "feed": false
     },
     {
       "id": "2026-09-03-fan-drama-early",
@@ -10404,7 +10481,7 @@
     {
       "id": "2026-09-22-inuff-reel-ddlskgwr-_i",
       "date": "2026-09-22",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO KINO Magazine Behind Film",
@@ -10441,7 +10518,7 @@
     {
       "id": "2026-09-15-inuff-reel-ddtcijkstwo",
       "date": "2026-09-15",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO COSMOPOLITAN Behind Film",
@@ -10515,7 +10592,7 @@
     {
       "id": "2026-09-17-inuff-reel-ddymltrs5g2",
       "date": "2026-09-17",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO SnackPaper Behind Film",
@@ -10552,7 +10629,7 @@
     {
       "id": "2026-08-31-inuff-reel-dcs0tduyumy",
       "date": "2026-08-31",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN BANGKOK Behind Film Thank you BANGKOK see you, siwoo❤️",
@@ -10589,7 +10666,7 @@
     {
       "id": "2026-08-24-inuff-reel-dca8dlxsmzc",
       "date": "2026-08-24",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN SEOUL Behind Film Thank you SEOUL 내일 또 봐, 안녕👋",
@@ -10626,7 +10703,7 @@
     {
       "id": "2026-08-13-inuff-reel-db-lipwsseu",
       "date": "2026-08-13",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN MACAU Behind Film Thank you MACAU see you again🐰",
@@ -10700,7 +10777,7 @@
     {
       "id": "2026-08-10-inuff-reel-db23fvuybiq",
       "date": "2026-08-10",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO MADAME FIGARO Magazine Behind Film",
@@ -10737,7 +10814,7 @@
     {
       "id": "2026-07-31-inuff-reel-dbdurlhyim9",
       "date": "2026-07-31",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO LOADING MAGAZINE Behind Film",
@@ -11107,7 +11184,7 @@
     {
       "id": "2026-09-08-inuff-reel-ddbpmaasvyo",
       "date": "2026-09-08",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN HONGKONG Behind Film Thank you HONGKONG Girl where you ",
@@ -11144,7 +11221,7 @@
     {
       "id": "2026-10-21-inuff-reel-dewqibrsp3d",
       "date": "2026-10-21",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO Harper‘s BAZAAR MEN Behind Film",
@@ -11181,7 +11258,7 @@
     {
       "id": "2026-10-07-inuff-reel-demm5i5yfi2",
       "date": "2026-10-07",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO Marie Claire Korea Behind Film",
@@ -11255,7 +11332,7 @@
     {
       "id": "2026-10-22-inuff-reel-deynlirscvk",
       "date": "2026-10-22",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN MACAU Behind Film Thank you MACAU It‘s the love shot🔥",
@@ -11366,7 +11443,7 @@
     {
       "id": "2026-11-04-inuff-reel-dfums9us_0x",
       "date": "2026-11-04",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN BANGKOK Behind Film Thank you BANGKOK Who’s your Hype b",
@@ -11477,7 +11554,7 @@
     {
       "id": "2026-12-01-inuff-reel-dgzgax-sfqw",
       "date": "2026-12-01",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN MACAU Behind Film Thank you MACAU Thank you all! 💜",
@@ -11546,7 +11623,7 @@
     {
       "id": "2026-11-24-inuff-reel-dghzmqyydqm",
       "date": "2026-11-24",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "FAN MEETING IN HO CHI MINH CITY Behind Film Thank you HO CHI MINH CITY",
@@ -11620,7 +11697,7 @@
     {
       "id": "2026-11-16-inuff-reel-dfy4f4xsnp-",
       "date": "2026-11-16",
-      "platform": "inuff",
+      "platform": "magazine",
       "kind": "video",
       "media": true,
       "title": "PARK SIWOO ELLEMEN新青年 Behind Film",
@@ -11694,7 +11771,7 @@
     {
       "id": "2026-12-01-inuff-reel-dgzm9wyyips",
       "date": "2026-12-01",
-      "platform": "inuff",
+      "platform": "fanmeeting",
       "kind": "video",
       "media": true,
       "title": "THE PROSECUTOR’S PROPOSAL FAN MEETING MEMORIES",

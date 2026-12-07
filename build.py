@@ -133,6 +133,49 @@ def load():
         if dup:
             fail("looks 에 같은 사진이 여러 번 들어 있습니다: %r" % dup[:3])
 
+    # 🚌 노선도 — 정거장 번호는 1부터 빈 번호 없이 이어져야 한다
+    if "route" in data:
+        route = data["route"]
+        if not isinstance(route, dict):
+            fail("route 는 객체여야 합니다")
+        periods = route.get("periods")
+        if not isinstance(periods, list) or not periods:
+            fail("route.periods 가 비었습니다")
+        ns = []
+        for p in periods:
+            for k in ("id", "label", "from", "to"):
+                if not p.get(k):
+                    fail("route.periods 에 %s 가 없습니다: %r" % (k, p.get("id")))
+            if not DATE.match(p["from"]) or not DATE.match(p["to"]):
+                fail("route.periods 날짜 형식 오류: %r" % (p.get("id")))
+            stations = p.get("stations") or []
+            if not stations:
+                fail("route.periods %s 에 정거장이 없습니다" % p["id"])
+            for st in stations:
+                for k in ("n", "name", "date", "type"):
+                    if st.get(k) in (None, ""):
+                        fail("노선도 정거장에 %s 가 없습니다: %r" % (k, st.get("n")))
+                if not DATE.match(st["date"]):
+                    fail("노선도 정거장 날짜 형식 오류(%s): %r" % (st["n"], st["date"]))
+                rules = st.get("rules")
+                if not isinstance(rules, list) or not rules:
+                    fail("노선도 정거장 %s 에 rules 가 없습니다" % st["n"])
+                for r in rules:
+                    if not any(k in r for k in ("dates", "from", "to", "tags", "kw")):
+                        fail("노선도 정거장 %s 의 rule 이 비었습니다" % st["n"])
+                    if r.get("from") and not DATE.match(r["from"]):
+                        fail("노선도 rule from 형식 오류(%s): %r" % (st["n"], r["from"]))
+                    if r.get("to") and not DATE.match(r["to"]):
+                        fail("노선도 rule to 형식 오류(%s): %r" % (st["n"], r["to"]))
+                    if r.get("from") and r.get("to") and r["from"] > r["to"]:
+                        fail("노선도 rule 기간이 거꿔지지 않았습니다(%s): %s~%s" % (st["n"], r["from"], r["to"]))
+                    for d in r.get("dates") or []:
+                        if not DATE.match(d):
+                            fail("노선도 rule 날짜 형식 오류(%s): %r" % (st["n"], d))
+                ns.append(st["n"])
+        if ns != list(range(1, len(ns) + 1)):
+            fail("노선도 정거장 번호가 1부터 이어지지 않습니다: %r" % (ns[:5],))
+
     for s in data["schedule"]:
         for k in ("date", "title"):
             if not s.get(k):
@@ -171,10 +214,11 @@ def main():
         inject(data)
     links = sum(len(e.get("links", [])) for e in data["entries"])
     dates = [e["date"] for e in data["entries"]]
+    nstations = len([st for p in (data.get("route") or {}).get("periods", []) for st in p.get("stations", [])])
     print(
-        "archive.json OK — 기록 %d건 · 링크 %d개 · 일정 %d건 · 공식링크 %d개 · 전신샷 %d착장 · 기간 %s ~ %s"
+        "archive.json OK — 기록 %d건 · 링크 %d개 · 일정 %d건 · 공식링크 %d개 · 전신샷 %d착장 · 노선도 %d정거장 · 기간 %s ~ %s"
         % (len(data["entries"]), links, len(data["schedule"]), len(data["official"]),
-           len(data.get("looks") or []), min(dates), max(dates))
+           len(data.get("looks") or []), nstations, min(dates), max(dates))
     )
 
 

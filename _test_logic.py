@@ -32,6 +32,8 @@ HIDDEN = {"goods"}
 POSTS = [e for e in ALL if e["platform"] not in HIDDEN]
 GOODS = [e for e in ALL if e["platform"] in HIDDEN]
 LOOKS = DATA.get("looks") or []
+ROUTE = DATA.get("route") or {}
+RST = [st for p in ROUTE.get("periods") or [] for st in p.get("stations") or []]
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
 CATS = ["all", "instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
         "magazine", "fanmeeting", "fan", "press"]
@@ -78,6 +80,48 @@ def plat_list(rows, pid):
     return [e for e in rows if e["platform"] == pid]
 
 
+def route_hay(e):
+    return " ".join([e.get("title") or "", e.get("summary") or "", e.get("caption") or "",
+                     e.get("captionKo") or "", e.get("date") or "",
+                     " ".join(e.get("tags") or []), PLABEL.get(e["platform"], ""),
+                     str(e.get("author") or ""), str(e.get("handle") or ""),
+                     str(e.get("bundleTitle") or "")]).lower()
+
+
+def route_rule_hit(r, e):
+    if e["platform"] == "goods":
+        return False
+    if e["platform"] == "fan" and (e.get("title") or "").startswith("소장 영상"):
+        return False
+    if r.get("platforms") and e["platform"] not in r["platforms"]:
+        return False
+    if r.get("from") and e["date"] < r["from"]:
+        return False
+    if r.get("to") and e["date"] > r["to"]:
+        return False
+    if r.get("dates") and e["date"] not in r["dates"]:
+        return False
+    if r.get("tags") and not (set(r["tags"]) & set(e.get("tags") or [])):
+        return False
+    if r.get("kw") and not any(re.search(k, route_hay(e), re.I) for k in r["kw"]):
+        return False
+    for x in r.get("excl") or []:
+        if re.search(x, route_hay(e), re.I):
+            return False
+    return True
+
+
+def route_rows(st):
+    return sorted([e for e in ALL if any(route_rule_hit(r, e) for r in st.get("rules") or [])],
+                  key=lambda e: (e["date"], e.get("time") or ""))
+
+
+ROUTE_COUNTS = {str(st["n"]): len(route_rows(st)) for st in RST}
+ROUTE_SEEN = {e["id"] for st in RST for e in route_rows(st)}
+STATION = [st for st in RST if st["n"] == 17][0]
+STATION_ROWS = route_rows(STATION)
+
+
 FEED = feed_list(POSTS)
 FEED_HIDDEN_IDS = {e["id"] for e in POSTS if e.get("feed") is False}
 MEDIA_POSTS = [e for e in POSTS if tl(e)]
@@ -102,7 +146,7 @@ El.prototype.querySelectorAll = function(){ return []; };
 El.prototype.appendChild = function(){};
 
 var __tabs = [];
-["gallery", "profile"].forEach(function(v){
+["gallery", "route", "profile"].forEach(function(v){
   var b = new El("tab-" + v);
   b.setAttribute("data-view", v);
   b.setAttribute("aria-selected", "false");
@@ -422,6 +466,71 @@ out.goFeed = view.innerHTML.indexOf("go-feed") !== -1;
 __registry["go-feed"]._h["click"]({});
 out.afterGoFeedTiles = count(view.innerHTML, 'class="igtile');
 
+/* 10b. 🚌 노선도 */
+tab("route")._h["click"]();
+out.routeTabSel = tab("route").attrs["aria-selected"];
+out.routeGallerySel = tab("gallery").attrs["aria-selected"];
+out.routeStops = count(view.innerHTML, 'data-station="');
+out.routePeriods = count(view.innerHTML, 'class="rperiod"');
+out.routeDots = count(view.innerHTML, 'class="rdot"');
+out.routeUpcoming = count(view.innerHTML, '>예정<');
+out.routeTiles = count(view.innerHTML, 'class="igtile');
+out.routeHero = count(view.innerHTML, 'class="rhero"');
+out.routeInfo = String(__registry["info"].innerHTML || "");
+out.routeHtml = String(view.innerHTML || "");
+out.routeCounts = {};
+(function(){
+  var re = /data-station="(\d+)"[\s\S]{0,400}?기록 (\d+)건 열기/g, m;
+  while ((m = re.exec(view.innerHTML))) out.routeCounts[m[1]] = Number(m[2]);
+})();
+(function(){
+  var re = /class="rno">(\d+)</g, m, ns = [];
+  while ((m = re.exec(view.innerHTML))) ns.push(Number(m[1]));
+  out.routeNos = ns;
+})();
+
+/* 10c. 정거장 클릭 → 그 정거장 기록 목록 → 뒤로가기 */
+var routeBase = __hist.i;
+out.routeNavBase = routeBase;
+__registry["view"]._h["click"](fake("[data-station]", STATION_N));
+out.routeStationOpen = count(view.innerHTML, 'data-station="') === 0 && view.innerHTML.indexOf("노선도로") !== -1;
+out.routeStationBack = count(view.innerHTML, 'data-routback="') === 1;
+out.routeStationTiles = count(view.innerHTML, 'class="igtile');
+out.routeStationHead = count(view.innerHTML, 'class="ronehead"');
+out.routeStationTitle = String((view.innerHTML.match(/<h2>([^<]+)<\/h2>/) || ["",""])[1]);
+out.routeStationNav = __hist.i - routeBase;
+out.routeStationIds = {};
+(function(){
+  var re = /data-post="([^"]+)"/g, m;
+  while ((m = re.exec(view.innerHTML))) out.routeStationIds[m[1]] = 1;
+})();
+userBack();
+out.routeBackToList = count(view.innerHTML, 'data-station="');
+out.routeBackNav = __hist.i - routeBase;
+
+/* 10d. 정거장 기록 → 게시물 상세 → 뒤로가기 두 번 */
+__registry["view"]._h["click"](fake("[data-station]", STATION_N));
+(function(){
+  var mm = /data-post="([^"]+)"/.exec(view.innerHTML);
+  if (mm) __registry["view"]._h["click"](fake("[data-post]", mm[1]));
+})();
+out.routePostOpen = __registry["post"].hidden === false;
+out.routePostNav = __hist.i - routeBase;
+userBack();
+out.routePostBackKeepsStation = __registry["post"].hidden === true && count(view.innerHTML, 'data-station="') === 0;
+userBack();
+out.routePostBackToList = count(view.innerHTML, 'data-station="');
+out.routePostBackNav = __hist.i - routeBase;
+
+/* 10e. 정거장을 연 채 다른 탭으로 넘어가면 쌓아 둔 칸도 걷힌다 */
+__registry["view"]._h["click"](fake("[data-station]", STATION_N));
+tab("gallery")._h["click"]();
+out.routeTabSwitchNav = __hist.i - routeBase;
+out.routeTabSwitchView = count(view.innerHTML, 'class="gtile') > 0;
+tab("route")._h["click"]();
+out.routeBackListAgain = count(view.innerHTML, 'data-station="');
+tab("gallery")._h["click"]();
+
 /* 11. 구매품 구역 */
 out.goodsPressed0 = String(__registry["chipgoods"].attrs["aria-pressed"] || "");
 out.goodsChipText = String(__registry["chipgoods"].innerHTML || "");
@@ -607,6 +716,7 @@ JSON.stringify(out);
 """
 
 harness = harness.replace("MOVED_ID", json.dumps("2026-10-21-fan-oct-late"))
+harness = harness.replace("STATION_N", json.dumps(str(STATION["n"])))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
 harness = harness.replace("FAN_IDS", json.dumps([e["id"] for e in FAN]))
 harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
@@ -979,7 +1089,7 @@ check("갤러리 타일 = 모든 사진 %d장 + 사진 없는 기록 %d칸" % (e
       result["gTiles"] == exp_gtiles, "%s vs %s" % (result["gTiles"], exp_gtiles))
 check("갤러리 사진 수", result["gImgs"] == exp_g, result["gImgs"])
 check("갤러리에 구매품 없음", result["gHasGoods"] is False)
-check("탭 선택 상태", result["tabSel"] == "gallery:true,profile:false", result["tabSel"])
+check("탭 선택 상태", result["tabSel"] == "gallery:true,route:false,profile:false", result["tabSel"])
 check("갤러리 타일 → 전체화면 뷰어", result.get("gLbOpen") is True, result.get("gLbOpen"))
 
 print()
@@ -990,6 +1100,48 @@ check("D-day 칩", result["ddays"] == len(DATA["schedule"]), result["ddays"])
 check("프로필 이름", result["hasName"] is True)
 check("전체보기로 버튼", result["goFeed"] is True)
 check("프로필 → 전체보기 복귀", result["afterGoFeedTiles"] == len(FEED), result["afterGoFeedTiles"])
+
+print()
+print("[10b] 🚌 노선도")
+check("노선도 탭 선택 상태", result["routeTabSel"] == "true" and result["routeGallerySel"] == "false",
+      (result["routeTabSel"], result["routeGallerySel"]))
+check("정거장 %d개 표시" % len(RST), result["routeStops"] == len(RST), result["routeStops"])
+check("4개 시기 구분 헤더", result["routePeriods"] == 4, result["routePeriods"])
+check("정거장마다 노선 점", result["routeDots"] == len(RST), result["routeDots"])
+check("번호 01~38", result["routeNos"] == list(range(1, 39)), result["routeNos"][:6])
+check("노선도 화면에 게시물 타일 없음", result["routeTiles"] == 0, result["routeTiles"])
+check("노선도 상단 안내", result["routeHero"] == 1 and "38 정거장" in result["routeHtml"])
+check("정보줄 = 정거장·연결 기록", ("<b>38</b>개 정거장" in result["routeInfo"]) and
+      ("기록 <b>%d</b>건 연결" % len(ROUTE_SEEN)) in result["routeInfo"], result["routeInfo"])
+check("정거장별 연결 기록 수 %r" % ROUTE_COUNTS,
+      result["routeCounts"] == ROUTE_COUNTS,
+      [(k, result["routeCounts"].get(k), v) for k, v in ROUTE_COUNTS.items() if result["routeCounts"].get(k) != v][:5])
+check("기록 0건 정거장도 노선도에 남음 (홍콩 패션위크)",
+      result["routeCounts"].get("12") == 0 and "홍콩 패션위크" in result["routeHtml"])
+check("예정 정거장 4개 배지", result["routeUpcoming"] == 4, result["routeUpcoming"])
+check("정거장 이름·유형 배지", all(t in result["routeHtml"] for t in
+      ["검사실의 제안 드라마", "마담 피가로 화보", "두두두 서울 사진전", "박시우 단독 투어 팬미팅", "팬미팅", "광고"]))
+check("정거장 %d 클릭 → 그 정거장 기록 목록" % STATION["n"],
+      result["routeStationOpen"] is True and result["routeStationHead"] == 1)
+check("목록 상단에 정거장 제목·'← 노선도로'", result["routeStationTitle"] == STATION["name"] and
+      result["routeStationBack"] is True, result["routeStationTitle"])
+check("정거장 기록 %d건이 타일로" % len(STATION_ROWS),
+      result["routeStationTiles"] == len(STATION_ROWS),
+      "%s vs %s" % (result["routeStationTiles"], len(STATION_ROWS)))
+check("그 정거장 게시물만 있음", set(result["routeStationIds"]) == {e["id"] for e in STATION_ROWS},
+      list(result["routeStationIds"])[:3])
+check("정거장을 열면 히스토리 한 칸", result["routeStationNav"] == 1, result["routeStationNav"])
+check("뒤로가기 → 노선도로", result["routeBackToList"] == len(RST) and result["routeBackNav"] == 0,
+      (result["routeBackToList"], result["routeBackNav"]))
+check("정거장 목록 → 게시물 상세", result["routePostOpen"] is True and result["routePostNav"] == 2,
+      result["routePostNav"])
+check("뒤로가기 1번 → 상세만 닫히고 정거장 목록은 남음", result["routePostBackKeepsStation"] is True)
+check("뒤로가기 2번 → 노선도로", result["routePostBackToList"] == len(RST) and result["routePostBackNav"] == 0,
+      (result["routePostBackToList"], result["routePostBackNav"]))
+check("정거장을 연 채 탭을 옴겨도 히스토리 안 꼬임",
+      result["routeTabSwitchNav"] == 0 and result["routeTabSwitchView"] is True,
+      (result["routeTabSwitchNav"], result["routeTabSwitchView"]))
+check("다시 노선도 탭 → 정거장 38개", result["routeBackListAgain"] == len(RST), result["routeBackListAgain"])
 
 print()
 print("[11] 구매품 구역")

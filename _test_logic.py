@@ -555,7 +555,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 393건", len(ALL) == 393, len(ALL))
+check("기록 407건", len(ALL) == 407, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -632,11 +632,34 @@ check("유튜브마다 썸네일 assets/youtube/{영상ID}.jpg+유튜브 임베�
       all(tl(e) == ["assets/youtube/%s.jpg" % yt_id(e)] and
           e.get("embed") == "https://www.youtube.com/embed/" + yt_id(e)
           for e in YT), [e["id"] for e in YT][:1])
-check("라이브 3건 (시우 인스타 라이브 1 · 웨이디안 라이브방송 2)",
-      len(LIVE) == 3 and
-      any(e["id"] == "2026-11-29-instagram-live" for e in LIVE) and
-      len([e for e in LIVE if e["id"] in ("2026-11-07-weidian-live", "2026-09-26-weidian-live")]) == 2,
+check("라이브 17건 (인스타그램 라이브 15 · 웨이디안 라이브방송 2)",
+      len(LIVE) == 17 and
+      len([e for e in LIVE if e["id"].endswith("-weidian-live")]) == 2 and
+      len([e for e in LIVE if "-live-" in e["id"] and e["id"] != "2026-11-29-instagram-live"]) == 14,
       len(LIVE))
+IGLIVE = [e for e in LIVE if e["id"] == "2026-11-29-instagram-live" or "-live-" in e["id"]]
+check("인스타그램 라이브 15건 모두 유튜브 @yomizzing 원본으로 연결",
+      len(IGLIVE) == 15 and
+      all(e.get("kind") == "video" and
+          "youtube.com/watch?v=" in (e.get("sourceUrl") or "") and
+          len(tl(e)) == 1 and tl(e)[0] == e.get("thumb") and
+          any("@yomizzing" in l["label"] and "youtube.com/watch?v=" in l["url"] for l in e["links"])
+          for e in IGLIVE),
+      [e["id"] for e in IGLIVE][:2])
+EMBED_OK = {"O0aoNinliP4", "-DzNcDdkZ-E", "qHdremNwxA8", "i0ZoPpu55Mo", "U2TupnjK8d4"}
+IGLIVE_BY_VID = {("O0aoNinliP4" if e["id"] == "2026-11-29-instagram-live" else e["id"].split("-live-", 1)[1]): e
+                 for e in IGLIVE}
+check("임베드 되는 5건은 페이지 안에서 재생 (assets/youtube + embed)",
+      all(v in IGLIVE_BY_VID and
+          IGLIVE_BY_VID[v].get("embed") == "https://www.youtube.com/embed/" + v and
+          tl(IGLIVE_BY_VID[v]) == ["assets/youtube/%s.jpg" % v] for v in EMBED_OK),
+      EMBED_OK)
+check("외부 재생이 막힌 10건은 임베드 없이 유튜브에서 보기 (videos 스텁 · 재생 표시만)",
+      len([e for e in IGLIVE if not e.get("embed")]) == 10 and
+      all(not e.get("videoUrl") and len(e.get("videos") or []) == 1 and
+          e["videos"][0].get("thumb") == e["thumb"] and not e["videos"][0].get("embed") and
+          not e["videos"][0].get("videoUrl")
+          for e in IGLIVE if not e.get("embed")))
 check("팬캠 67건 (사진첩 64 + 팬이 올린 샤오홍슈 3)",
       len(FAN) == 67, len(FAN))
 check("팬캠에 关你peace 팬사인회 영상 포함",

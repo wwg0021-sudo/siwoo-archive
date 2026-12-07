@@ -133,7 +133,7 @@ def load():
         if dup:
             fail("looks 에 같은 사진이 여러 번 들어 있습니다: %r" % dup[:3])
 
-    # 🚌 노선도 — 정거장 번호는 1부터 빈 번호 없이 이어져야 한다
+    # 🚇 타임라인 — 정거장 번호(n)는 1부터 빈 번호 없이 이어져야 한다(화면에는 숫자를 쓰지 않는다)
     if "route" in data:
         route = data["route"]
         if not isinstance(route, dict):
@@ -156,7 +156,14 @@ def load():
                     if st.get(k) in (None, ""):
                         fail("노선도 정거장에 %s 가 없습니다: %r" % (k, st.get("n")))
                 if not DATE.match(st["date"]):
-                    fail("노선도 정거장 날짜 형식 오류(%s): %r" % (st["n"], st["date"]))
+                    fail("타임라인 정거장 날짜 형식 오류(%s): %r" % (st["n"], st["date"]))
+                if not isinstance(st.get("item"), str) or not st["item"].strip():
+                    fail("타임라인 정거장 %s 에 item(한 줄 요약·품목)이 없습니다" % st["n"])
+                if "thumb" not in st or not isinstance(st.get("thumb"), str):
+                    fail("타임라인 정거장 %s 에 thumb(사진 경로, 비어 있으면 빈 자리)가 없습니다" % st["n"])
+                thumb = (st.get("thumb") or "").strip()
+                if thumb and not URL.match(thumb) and not (ROOT / thumb).is_file():
+                    fail("타임라인 정거장 %s 의 thumb 파일이 없습니다: %r" % (st["n"], thumb))
                 rules = st.get("rules")
                 if not isinstance(rules, list) or not rules:
                     fail("노선도 정거장 %s 에 rules 가 없습니다" % st["n"])
@@ -174,7 +181,7 @@ def load():
                             fail("노선도 rule 날짜 형식 오류(%s): %r" % (st["n"], d))
                 ns.append(st["n"])
         if ns != list(range(1, len(ns) + 1)):
-            fail("노선도 정거장 번호가 1부터 이어지지 않습니다: %r" % (ns[:5],))
+            fail("타임라인 정거장 번호가 1부터 이어지지 않습니다: %r" % (ns[:5],))
 
     for s in data["schedule"]:
         for k in ("date", "title"):
@@ -216,7 +223,7 @@ def main():
     dates = [e["date"] for e in data["entries"]]
     nstations = len([st for p in (data.get("route") or {}).get("periods", []) for st in p.get("stations", [])])
     print(
-        "archive.json OK — 기록 %d건 · 링크 %d개 · 일정 %d건 · 공식링크 %d개 · 전신샷 %d착장 · 노선도 %d정거장 · 기간 %s ~ %s"
+        "archive.json OK — 기록 %d건 · 링크 %d개 · 일정 %d건 · 공식링크 %d개 · 전신샷 %d착장 · 타임라인 %d정거장 · 기간 %s ~ %s"
         % (len(data["entries"]), links, len(data["schedule"]), len(data["official"]),
            len(data.get("looks") or []), nstations, min(dates), max(dates))
     )

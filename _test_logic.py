@@ -115,7 +115,20 @@ var document = {
   querySelector: function(){ return null; },
   addEventListener: function(){}
 };
-var window = { scrollTo: function(){}, open: function(){} };
+var __winH = {};
+var window = { scrollTo: function(){}, open: function(){}, addEventListener: function(t, f){ __winH[t] = f; } };
+/* 히스토리 스텁 — pushState/back 을 브라우저처럼 흉내 낸다 (back 은 popstate 를 바로 던짐) */
+var __hist = { list: [{ state: null }], i: 0, backs: 0 };
+var history = {
+  pushState: function(st){ __hist.list = __hist.list.slice(0, __hist.i + 1); __hist.list.push({ state: st }); __hist.i++; },
+  replaceState: function(st){ __hist.list[__hist.i] = { state: st }; },
+  back: function(){ __hist.backs++; if (__hist.i > 0) { __hist.i--; __firePop(); } }
+};
+function __firePop(){
+  if (__winH.popstate) __winH.popstate({ state: __hist.list[__hist.i].state });
+}
+/* 손가락·브라우저 뒤로가기 = 그냥 back */
+function userBack(){ history.back(); }
 var setTimeout = function(fn){ return fn(); };
 var clearTimeout = function(){};
 var fetch = function(){
@@ -503,6 +516,78 @@ out.kwQ = String(__registry["q"].value || "");
 out.kwTiles = count(view.innerHTML, 'class="igtile');
 __registry["reset-filters"]._h["click"]({});
 out.kwReset = count(view.innerHTML, 'class="igtile');
+
+/* 16. 휴대폰 뒤로가기(popstate)로 상세·라이트박스 닫기 */
+function clickPost(sel, val){ __registry["post"]._h["click"](fake(sel, val)); }
+function lbCloseBtn(){ __registry["lbclose"]._h["click"]({ stopPropagation: function(){} }); }
+var navBase = __hist.i;
+out.navBase = navBase;
+out.navDepthBefore = __hist.i - navBase;
+
+/* 16a. 상세 열고 뒤로가기 → 상세 닫힘 */
+openPost(MULTI_ID);
+out.navPostDepth = __hist.i - navBase;
+userBack();
+out.navBackClosesPost = __registry["post"].hidden === true && __hist.i === navBase;
+
+/* 16b. 중첩: 상세 → 라이트박스 → 뒤로가기 두 번 (라이트박스 → 상세 순서) */
+openPost(MULTI_ID);
+clickPost("[data-zoom]", "0");
+out.navNestedDepth = __hist.i - navBase;
+out.navNestedLb = __registry["lb"].hidden === false;
+userBack();
+out.navBack1LbClosed = __registry["lb"].hidden === true;
+out.navBack1PostStays = __registry["post"].hidden === false;
+userBack();
+out.navBack2PostClosed = __registry["post"].hidden === true;
+out.navBack2Base = __hist.i === navBase;
+
+/* 16c. X 로 닫으면 쌓아 둔 칸도 걷어 낸다 — 그 뒤 뒤로가기 한 번이면 상세가 닫힌다 */
+openPost(MULTI_ID);
+clickPost("[data-zoom]", "0");
+lbCloseBtn();
+out.navXDepth = __hist.i - navBase;
+out.navXKeepsPost = __registry["post"].hidden === false;
+userBack();
+out.navAfterXClosesPost = __registry["post"].hidden === true && __hist.i === navBase;
+
+/* 16d. 라이트박스 안에서 옆 사진으로 넘겨도 칸은 하나 */
+openPost(MULTI_ID);
+clickPost("[data-zoom]", "0");
+__registry["lbnext"]._h["click"]({ stopPropagation: function(){} });
+out.navStepDepth = __hist.i - navBase;
+userBack();
+out.navStepClosesLb = __registry["lb"].hidden === true && __registry["post"].hidden === false;
+userBack();
+out.navStepClosesPost = __registry["post"].hidden === true && __hist.i === navBase;
+
+/* 16e. 메모 시트가 맨 위 — 뒤로가기는 메모만 닫는다 */
+openPost(MULTI_ID);
+clickPost("[data-memo]", MULTI_ID);
+out.navMemoOpen = __registry["memobox"].hidden === false;
+out.navMemoDepth = __hist.i - navBase;
+userBack();
+out.navMemoBackClosesMemo = __registry["memobox"].hidden === true;
+out.navMemoBackKeepsPost = __registry["post"].hidden === false;
+userBack();
+out.navMemoBackClosesPost = __registry["post"].hidden === true && __hist.i === navBase;
+
+/* 16f. 배경(빈 곳) 클릭으로 닫아도 칸이 걷힌다 */
+openPost(MULTI_ID);
+__registry["post"]._h["click"]({ target: __registry["post"] });
+out.navBackdropClosesPost = __registry["post"].hidden === true && __hist.i === navBase;
+openPost(MULTI_ID);
+clickPost("[data-zoom]", "0");
+__registry["lb"]._h["click"]({ target: __registry["lb"] });
+out.navLbBackdropClosesLb = __registry["lb"].hidden === true && __registry["post"].hidden === false;
+out.navLbBackdropDepth = __hist.i - navBase;
+userBack();
+out.navLbBackdropThenBack = __registry["post"].hidden === true && __hist.i === navBase;
+
+/* 16g. 다 닫은 뒤 뒤로가기는 화면을 건드리지 않는다 */
+userBack();
+out.navIdleSafe = __registry["post"].hidden === true && __registry["lb"].hidden === true &&
+  __registry["memobox"].hidden === true && __hist.i === navBase;
 
 JSON.stringify(out);
 """
@@ -924,6 +1009,36 @@ check("번역 없는 게시물은 번역 블록 숨김",
       repr(result["nokoPost"]["capKo"])[:40])
 check("웨이보 게시물 undefined 없음", not result["wbVid"]["name"].startswith("undefined") and
       result["wbLbSrc"] != "undefined")
+
+print()
+print("[16] 휴대폰 뒤로가기로 창 닫기")
+check("처음엔 쌓인 히스토리 없음", result["navBase"] == 0, result["navBase"])
+check("상세를 열면 히스토리 한 칸", result["navPostDepth"] == 1, result["navPostDepth"])
+check("뒤로가기 → 상세 닫힘", result["navBackClosesPost"] is True)
+check("상세 → 라이트박스 = 두 칸", result["navNestedDepth"] == 2 and result["navNestedLb"] is True,
+      (result["navNestedDepth"], result["navNestedLb"]))
+check("뒤로가기 1번 → 라이트박스만 닫히고 상세는 남음",
+      result["navBack1LbClosed"] is True and result["navBack1PostStays"] is True)
+check("뒤로가기 2번 → 상세 닫힘·원래 자리",
+      result["navBack2PostClosed"] is True and result["navBack2Base"] is True)
+check("X 로 라이트박스 닫으면 칸도 하나 줄어듦", result["navXDepth"] == 1 and result["navXKeepsPost"] is True,
+      (result["navXDepth"], result["navXKeepsPost"]))
+check("히스토리 안 꼬임 — 뒤로가기 1번에 상세가 닫힘",
+      result["navAfterXClosesPost"] is True, result["navAfterXClosesPost"])
+check("라이트박스 사진 넘기기는 칸을 더 쌓지 않음", result["navStepDepth"] == 2, result["navStepDepth"])
+check("넘긴 뒤 뒤로가기 → 라이트박스 → 상세",
+      result["navStepClosesLb"] is True and result["navStepClosesPost"] is True)
+check("메모 시트까지 열면 두 칸", result["navMemoDepth"] == 2 and result["navMemoOpen"] is True,
+      (result["navMemoDepth"], result["navMemoOpen"]))
+check("뒤로가기 → 메모만 닫히고 상세는 남음",
+      result["navMemoBackClosesMemo"] is True and result["navMemoBackKeepsPost"] is True)
+check("뒤로가기 한 번 더 → 상세 닫힘", result["navMemoBackClosesPost"] is True)
+check("상세 배경 클릭으로 닫혀도 칸이 걷힌다", result["navBackdropClosesPost"] is True)
+check("라이트박스 배경 클릭 → 라이트박스만 닫힘",
+      result["navLbBackdropClosesLb"] is True and result["navLbBackdropDepth"] == 1,
+      (result["navLbBackdropClosesLb"], result["navLbBackdropDepth"]))
+check("그 뒤 뒤로가기 → 상세 닫힘", result["navLbBackdropThenBack"] is True)
+check("다 닫은 뒤 뒤로가기는 화면을 건드리지 않음", result["navIdleSafe"] is True)
 
 print()
 if fails:

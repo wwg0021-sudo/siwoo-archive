@@ -186,6 +186,23 @@ python3 _test_logic.py      # QuickJS로 앱 스크립트 실행 — 전체보�
 `_test_logic.py`는 DOM을 최소 스텁으로 대신해 실제 렌더 HTML을 세는 방식이라, 렌더 함수를
 건드렸을 때 회귀를 바로 잡아낸다.
 
+### 휴대폰 뒤로가기로 창 닫기 (2026-12-07)
+
+- 상세(`#post`)·라이트박스(`#lb`)·카드 메모 시트(`#memobox`)를 열면 `history.pushState`로 히스토리를
+  한 칸씩 쌓고, `popstate`(휴대폰·브라우저 뒤로가기)에서 **맨 위 창 하나**를 닫는다 —
+  메모 시트 → 라이트박스 → 상세 순서다. 상세 → 라이트박스로 열었으면 뒤로가기 두 번에
+  라이트박스가 닫히고 상세가 닫힌다.
+- X·배경 클릭·`Escape`·아래로 스와이프처럼 화면에서 닫을 때는 `history.back()`으로 쌓아 둔 칸도 함께
+  걷어 낸다. 상세 → 라이트박스를 X로 닫으면 뒤로가기 한 번에 상세가 닫히고 사이트를 벗어나지 않는다.
+- 라이트박스에서 옆 사진으로 넘기거나 상세 캐러셀을 넘기는 것은 히스토리를 더 쌓지 않는다.
+- 구현은 `navPush`/`navPop`(칸 수 `navDepth`, 우리가 부른 back 수 `navSelfBack`)과 `onNavPop`.
+  열린 창은 `state.post`·`state.lbOpen`·`state.memoEdit`로 판단하고, 닫기 함수는 화면만 닫는
+  `hidePost`/`hideLB`/`hideMemoModal`과 히스토리까지 걷는 `closePost`/`closeLB`/`closeMemoModal`로 나누어 두었다.
+  앞으로가기로 되살아난 칸은 창을 되살리지 않고 다시 밀어낸다.
+- `_test_logic.py`의 `[16] 휴대폰 뒤로가기로 창 닫기`가 히스토리 스텁으로 이 순서를 검사한다.
+  실제 브라우저 확인은 `LD_LIBRARY_PATH=work/siwoo-ui/lib python3 work/siwoo_back_check.py`
+  (로컬 서버 + Playwright Chromium Pixel 7 — 상세 → 뒤로가기, 중첩 2번, X 뒤 1번, 사진 넘김 뒤 1번).
+
 ## 배포
 
 `main` 브랜치 루트를 그대로 서빙한다(빌드 단계 없음). 기록·사진을 고친 뒤 커밋해 `main`에

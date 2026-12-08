@@ -780,7 +780,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 489건", len(ALL) == 489, len(ALL))
+check("기록 476건", len(ALL) == 476, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -832,7 +832,7 @@ check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미�
       any("Re:birth" in e["title"] for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 121 and all(e.get("author") for e in PROMO), len(PROMO))
+      len(PROMO) == 108 and all(e.get("author") for e in PROMO), len(PROMO))
 check("홍보에 화보집 QR 도슨트 7편 (시우_goodluck 인턴 · 두두두 사진전 태그)",
       len([e for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7 and
       all("두두두 사진전" in (e.get("tags") or [])
@@ -840,11 +840,11 @@ check("홍보에 화보집 QR 도슨트 7편 (시우_goodluck 인턴 · 두두�
 check("홍보에 MLB 차이나(MLB品牌) 12-08 명동 방문 2건 — 시우 본인 샤오홍슈 탭은 그대로 39",
       len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 2 and len(XHS) == 39,
       len([e for e in PROMO if e.get("author") == "MLB品牌"]))
-check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 3 · Bio-E 52 · DPDP 2)",
+check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 3 · Bio-E 39 · DPDP 2)",
       len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
       len([e for e in PROMO if e["author"] == "두두두 서울"]) == 3 and
       len([e for e in PROMO if e["author"] == "OKSY"]) == 3 and
-      len([e for e in PROMO if e["author"] == "Bio-E"]) == 52 and
+      len([e for e in PROMO if e["author"] == "Bio-E"]) == 39 and
       len([e for e in PROMO if e["author"] == "DPDP"]) == 2)
 check("홍보에 유튜브 매체 영상 7건 (MTN 5 · iMBC 2)",
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 5 and
@@ -1194,7 +1194,7 @@ check("정거장별 연결 기록 수 %r" % ROUTE_COUNTS,
       [(k, result["routeCounts"].get(k), v) for k, v in ROUTE_COUNTS.items() if result["routeCounts"].get(k) != v][:5])
 check("기록 0건 정거장도 타임라인에 남음 (홍콩 패션위크)",
       result["routeCounts"].get("12") == 0 and "홍콩 패션위크" in result["routeHtml"])
-check("예정 정거장 4개 배지", result["routeUpcoming"] == 4, result["routeUpcoming"])
+check("예정 정거장 3개 배지", result["routeUpcoming"] == 3, result["routeUpcoming"])
 check("정거장 이름·품목", all(t in result["routeHtml"] for t in
       ["검사실의 제안 드라마", "마담 피가로 화보", "두두두 서울 사진전", "박시우 홍콩 팬미팅",
        html.escape("사진전 & 쇼룸"), "단독 투어 팬미팅"]))

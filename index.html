@@ -2794,23 +2794,7 @@
   body[data-view="route"] .tabsbar,
   body[data-view="route"] .searchbox,
   body[data-view="route"] .metaline{display:none}
-  .route{padding:0 0 6px}
-  .rhero{
-    border:1px solid var(--lilac-line);border-radius:var(--radius);padding:15px 16px 14px;
-    background:linear-gradient(160deg,#FBF8FF,#F0E7FF 94%);box-shadow:var(--shadow);margin:4px 0 16px;
-  }
-  .rhero .reye{
-    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--lilac-dd);
-    background:#fff;border:1px solid var(--lilac-line);border-radius:999px;padding:3px 10px;
-  }
-  .rhero .reye svg{width:13px;height:13px;display:block}
-  .rhero h2{margin:10px 0 6px;font-size:19px;font-weight:800;letter-spacing:-.6px;color:var(--ink)}
-  .rhero p{margin:0;font-size:12.2px;line-height:1.64;color:var(--ink-2);word-break:keep-all}
-  .rhero .rstat{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-  .rhero .rstat span{
-    font-size:10.5px;font-weight:800;color:var(--lilac-dd);background:#fff;border:1px solid var(--lilac-line);
-    border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums;
-  }
+  .route{padding:2px 0 6px}
   .rnote{margin:14px 2px 0;font-size:11px;line-height:1.62;color:var(--ink-3);word-break:keep-all}
 
   .rperiod{margin:0 0 6px}
@@ -2960,7 +2944,7 @@
 <nav class="tabbar" role="tablist" aria-label="보기 전환">
   <div class="tabinner">
     <button class="tab" type="button" role="tab" data-view="gallery" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l4 4 2.5-2.5 3 3"/></svg></span>사진 전체</button>
-    <button class="tab" type="button" role="tab" data-view="route" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.01 10.85A7.2 7.2 0 1 0 13.05 5.15"/><path d="M15.63 6.47 13.05 5.15 15.63 3.83"/><path d="M13.05 8.55V12.35L15.7 14.1"/></svg></span>타임라인</button>
+    <button class="tab" type="button" role="tab" data-view="route" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.96 10.85A7.2 7.2 0 1 0 12 5.15"/><path d="M14.58 6.47 12 5.15 14.58 3.83"/><path d="M12 8.55V12.35L14.65 14.1"/></svg></span>타임라인</button>
     <button class="tab" type="button" role="tab" data-view="profile" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 0 0-13 0c0 4.9 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>프로필</button>
   </div>
 </nav>
@@ -3708,17 +3692,6 @@
     return '<span class="rcnt' + (cnt ? "" : " zero") + '" aria-hidden="true">' + cnt + '<i>›</i></span>';
   }
   function routeListHTML(){
-    var stat = routeStat();
-    var head = '<section class="rhero" aria-label="박시우 활동 타임라인">' +
-      '<span class="reye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M6.01 10.85A7.2 7.2 0 1 0 13.05 5.15"/>' +
-        '<path d="M15.63 6.47 13.05 5.15 15.63 3.83"/>' +
-        '<path d="M13.05 8.55V12.35L15.7 14.1"/></svg>타임라인</span>' +
-      '<h2>박시우 활동 타임라인</h2>' +
-      '<p>' + esc((routeData() && routeData().note) || "") + '</p>' +
-      '<div class="rstat"><span>' + stat.stations + ' 정거장</span><span>' + stat.periods + ' 구간</span>' +
-        '<span>기록 ' + fmtNum(stat.records) + '건 연결</span><span>아카이브 ' + fmtNum(posts().length) + '건</span></div>' +
-    '</section>';
     var body = routePeriods().map(function(p){
       var items = (p.stations || []).map(function(s){
         var cnt = routeRows(s).length;
@@ -3740,7 +3713,7 @@
         '<div class="rphe"><b>' + esc(p.label) + '</b><span>' + esc(p.head || '') + '</span><i aria-hidden="true"></i></div>' +
         '<ol class="rstops">' + items + '</ol></section>';
     }).join("");
-    return '<div class="route view-enter">' + head + body +
+    return '<div class="route view-enter">' + body +
       '<p class="rnote">' + esc((routeData() && routeData().ruleNote) || "") + '</p></div>';
   }
   function routeStationHTML(st){

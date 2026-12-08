@@ -1114,6 +1114,12 @@ check("프로필 → 전체보기 복귀", result["afterGoFeedTiles"] == len(FEE
 
 print()
 print("[10b] 🚇 타임라인")
+m_tab = re.search(r'<button class="tab"[^>]*data-view="route"[^>]*>(.*?)</button>', HTML, re.S)
+TAB_ICON = m_tab.group(1) if m_tab else ""
+check("타임라인 탭 히스토리 시계 — 중심 cx=12 정렬",
+      "M4.96 10.85" in TAB_ICON and "12 8.55V12.35" in TAB_ICON and
+      "13.05" not in TAB_ICON and "13.05" not in HTML and "15.63" not in HTML,
+      TAB_ICON[:120])
 check("타임라인 탭 선택 상태", result["routeTabSel"] == "true" and result["routeGallerySel"] == "false",
       (result["routeTabSel"], result["routeGallerySel"]))
 check("정거장 %d개 표시" % len(RST), result["routeStops"] == len(RST), result["routeStops"])
@@ -1136,7 +1142,12 @@ check("둘째 줄 예시(드라마·잡지 화보·팬미팅 · 마카오)",
       {"드라마", "잡지 화보", "팬미팅 · 마카오"} <= route_items,
       sorted(route_items)[:6])
 check("타임라인 화면에 게시물 타일 없음", result["routeTiles"] == 0, result["routeTiles"])
-check("타임라인 상단 안내", result["routeHero"] == 1 and "38 정거장" in result["routeHtml"])
+check("타임라인 상단 안내 카드 없음", result["routeHero"] == 0 and
+      "박시우 활동 타임라인" not in result["routeHtml"] and "class=\"rstat\"" not in result["routeHtml"],
+      result["routeHero"])
+check("타임라인은 첫 구간 헤더부터 시작",
+      result["routeHtml"].startswith('<div class="route view-enter"><section class="rperiod"') and
+      "6~8월" in result["routeHtml"][:300], result["routeHtml"][:140])
 check("정보줄 = 정거장·연결 기록", ("<b>38</b>개 정거장" in result["routeInfo"]) and
       ("기록 <b>%d</b>건 연결" % len(ROUTE_SEEN)) in result["routeInfo"], result["routeInfo"])
 check("정거장별 연결 기록 수 %r" % ROUTE_COUNTS,

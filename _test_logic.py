@@ -775,7 +775,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 432건", len(ALL) == 432, len(ALL))
+check("기록 436건", len(ALL) == 436, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -819,15 +819,22 @@ check("captionKo 는 한글이 들어간 다른 문장",
 check("captionKo 에 중국어 원문 요약 문구 없음",
       not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
-check("inuffcompany에 소속사·인턴 글만 (%d건 — OFFICE CRUSH 공식물은 팬미팅 탭)" % len(INUFF),
-      len(INUFF) == 65 and all(e.get("author") for e in INUFF), len(INUFF))
-check("inuffcompany에 Siwoo_goodluck 인턴 7건",
-      len([e for e in INUFF if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7)
+check("inuffcompany에 소속사 글만 (%d건 — OFFICE CRUSH 공식물은 팬미팅 탭)" % len(INUFF),
+      len(INUFF) == 60 and all(e.get("author") for e in INUFF), len(INUFF))
+check("inuffcompany에 인턴 계정(Siwoo_goodluck) 기록 없음 — 화보집 QR 도슨트 7편은 홍보(두두두)로 옮김",
+      not any("Siwoo_goodluck" in (e.get("handle") or "") for e in INUFF))
 check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미팅·잡지로 옮긴 것만 빠짐)",
       any("Re:birth" in e["title"] for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 64 and all(e.get("author") for e in PROMO), len(PROMO))
+      len(PROMO) == 73 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보에 화보집 QR 도슨트 7편 (시우_goodluck 인턴 · 두두두 사진전 태그)",
+      len([e for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7 and
+      all("두두두 사진전" in (e.get("tags") or [])
+          for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")))
+check("홍보에 MLB 차이나(MLB品牌) 12-08 명동 방문 2건 — 시우 본인 샤오홍슈 탭은 그대로 39",
+      len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 2 and len(XHS) == 39,
+      len([e for e in PROMO if e.get("author") == "MLB品牌"]))
 check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 3 · Bio-E 4 · DPDP 2)",
       len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
       len([e for e in PROMO if e["author"] == "두두두 서울"]) == 3 and
@@ -837,6 +844,14 @@ check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · 
 check("홍보에 유튜브 매체 영상 7건 (MTN 5 · iMBC 2)",
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 5 and
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "iMBC연예"]) == 2)
+ST29 = [st for st in RST if st["n"] == 29][0]
+ST29_IDS = {e["id"] for e in route_rows(ST29)}
+check("타임라인 MLB China 2.0 정거장에 12-08 MLB品牌 샤오홍슈 2건 연결",
+      {"2026-12-08-xhs-6b1772b7", "2026-12-08-xhs-6b177458"} <= ST29_IDS, sorted(ST29_IDS)[:4])
+ST34 = [st for st in RST if st["n"] == 34][0]
+ST34_IDS = {e["id"] for e in route_rows(ST34)}
+check("타임라인 두두두 사진전 정거장에 옮긴 QR 도슨트 7편이 남아 있음",
+      len([i for i in ST34_IDS if "2026-12-03-xhs-6b11" in i]) == 7)
 YT = plat_list(POSTS, "youtube")
 
 def yt_id(e):

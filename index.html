@@ -427,6 +427,19 @@
   .lb .lbedge{position:absolute;top:0;bottom:0;width:15%;z-index:7;background:transparent}
   .lb .lbedge.left{left:0}
   .lb .lbedge.right{right:0}
+  /* 영상 모드 — 무대를 상단 바 아래 ~ 하단 바 위로 내린다.
+     드라이브 플레이어의 우상단 팝아웃(네모 화살표)·파일 이름 줄이 아카이브 ✕ 버튼 밑에 깔리지 않게.
+     사진 볼 때는 지금처럼 화면 전체(.lbstage inset:0) 그대로.
+     --lbtop/--lbbot 은 열 때 .lbhead·.lbbar 실제 높이로 JS가 채운다(안전영역·글자 크기 따라 달라짐). */
+  .lb.lb-video .lbstage{
+    top: var(--lbtop, calc(46px + env(safe-area-inset-top)));
+    bottom: var(--lbbot, calc(41px + env(safe-area-inset-bottom)));
+  }
+  /* 스와이프 가장자리는 플레이어 자체의 위 줄·아래 조작 줄을 비켜서 — 팝아웃·전체화면 버튼을 가로채지 않게 */
+  .lb.lb-video .lbedge{
+    top: max(calc(var(--lbtop, calc(46px + env(safe-area-inset-top))) + 56px), 18%);
+    bottom: max(calc(var(--lbbot, calc(41px + env(safe-area-inset-bottom))) + 48px), 18%);
+  }
 
   /* ---------- 수정 메모 ---------- */
   .simg{position:relative}
@@ -4046,6 +4059,7 @@
     state.lbmKey = null;
     state.lbmLabel = "";
     lb.hidden = false;
+    syncLBVideoBox();
     if (document.body && String(document.body.className || "").indexOf("lb-open") === -1)
       document.body.className = String(document.body.className || "") + " lb-open";
     state.lbOpen = true;
@@ -4096,6 +4110,7 @@
     state.lbmKey = cardKey(e.id);
     state.lbmLabel = e.id + " · " + dotDate(e.date) + " · 영상";
     lb.hidden = false;
+    syncLBVideoBox();
     if (document.body && String(document.body.className || "").indexOf("lb-open") === -1)
       document.body.className = String(document.body.className || "") + " lb-open";
     state.lbOpen = true;
@@ -4106,6 +4121,18 @@
     if (!state.lbOpen) return;
     hideLB();
     navPop();
+  }
+  /* 영상 모드에서 상단 바·하단 바 실제 높이를 재어 무대(--lbtop/--lbbot)에 넣는다.
+     상단 바가 드라이브 팝아웃 버튼을 덮지 않게, 하단 바가 플레이어 조작 줄을 가리지 않게. */
+  function syncLBVideoBox(){
+    var lb = $("lb");
+    if (!lb || !lb.style || typeof lb.style.setProperty !== "function") return;
+    if (String(lb.className || "").indexOf("lb-video") === -1) return;
+    if (typeof document === "undefined" || typeof document.querySelector !== "function") return;
+    var head = document.querySelector(".lbhead");
+    var bar = document.querySelector(".lbbar");
+    if (head && head.offsetHeight) lb.style.setProperty("--lbtop", head.offsetHeight + "px");
+    if (bar && bar.offsetHeight) lb.style.setProperty("--lbbot", bar.offsetHeight + "px");
   }
   function hideLB(){
     state.lbOpen = false;
@@ -4441,6 +4468,8 @@
     });
     if ($("lbprev")) $("lbprev").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(-1); });
     if ($("lbnext")) $("lbnext").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(1); });
+    if (typeof window !== "undefined" && window && typeof window.addEventListener === "function")
+      window.addEventListener("resize", function(){ if (state.lbOpen) syncLBVideoBox(); });
     document.addEventListener("keydown", function(ev){
       var tg = ev.target;
       if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA")) return;

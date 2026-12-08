@@ -1299,6 +1299,23 @@ check("그 뒤 뒤로가기 → 상세 닫힘", result["navLbBackdropThenBack"] 
 check("다 닫은 뒤 뒤로가기는 화면을 건드리지 않음", result["navIdleSafe"] is True)
 
 print()
+print("[17] 영상 라이트박스 — 닫기 버튼이 드라이브 팝아웃·상단 줄을 덮지 않는다")
+check("영상 모드에서 무대를 상단 바 아래 ~ 하단 바 위로 내림 (.lb.lb-video .lbstage)",
+      ".lb.lb-video .lbstage{" in HTML and
+      "--lbtop, calc(46px + env(safe-area-inset-top))" in HTML and
+      "--lbbot, calc(41px + env(safe-area-inset-bottom))" in HTML)
+check("사진 볼 때는 예전처럼 화면 전체 무대 (.lbstage inset:0 그대로)",
+      ".lbstage{\n    position:absolute;inset:0;" in HTML.replace("\r", ""))
+check("영상 모드 스와이프 가장자리는 플레이어 위·아래 조작 줄을 피함 (.lb.lb-video .lbedge)",
+      ".lb.lb-video .lbedge{" in HTML and "+ 56px), 18%)" in HTML and "+ 48px), 18%)" in HTML)
+check("상단 바·하단 바 실제 높이를 재어 --lbtop/--lbbot 에 넣는다 (syncLBVideoBox)",
+      "function syncLBVideoBox()" in HTML and 'setProperty("--lbtop"' in HTML and
+      'setProperty("--lbbot"' in HTML)
+check("영상 열 때 두 곳 + 화면 크기 바뀔 때 다시 잰다",
+      HTML.count("syncLBVideoBox();") >= 3 and
+      'addEventListener("resize", function(){ if (state.lbOpen) syncLBVideoBox(); })' in HTML)
+
+print()
 if fails:
     print("실패 %d건: %s" % (len(fails), fails))
     sys.exit(1)

@@ -1157,7 +1157,7 @@ check("기록 0건 정거장도 타임라인에 남음 (홍콩 패션위크)",
       result["routeCounts"].get("12") == 0 and "홍콩 패션위크" in result["routeHtml"])
 check("예정 정거장 4개 배지", result["routeUpcoming"] == 4, result["routeUpcoming"])
 check("정거장 이름·품목", all(t in result["routeHtml"] for t in
-      ["검사실의 제안 드라마", "마담 피가로 화보", "두두두 서울 사진전", "박시우 단독 투어 팬미팅",
+      ["검사실의 제안 드라마", "마담 피가로 화보", "두두두 서울 사진전", "박시우 홍콩 팬미팅",
        html.escape("사진전 & 쇼룸"), "단독 투어 팬미팅"]))
 check("정거장 %d 클릭 → 그 정거장 기록 목록" % STATION["n"],
       result["routeStationOpen"] is True and result["routeStationHead"] == 1)

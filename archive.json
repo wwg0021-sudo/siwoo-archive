@@ -8,7 +8,7 @@
   "updated": "2026-12-08",
   "periodStart": "2025-09-28",
   "periodEnd": "2026-12-08",
-  "note": "2025년 9월 ~ 2026년 12월 8일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·홍보 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘홍보’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
+  "note": "2025년 9월 ~ 2026년 12월 8일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·홍보 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘OFFICE CRUSH’는 투어 전용 인스타그램(@officecrush_psw)이 올린 게시물만 모은 곳입니다(포스터·릴스·공지). ‘홍보’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
  },
  "platforms": [
   {
@@ -17,6 +17,13 @@
    "emoji": "📸",
    "c": "#C13584",
    "soft": "#FCE9F3"
+  },
+  {
+   "id": "officecrush",
+   "label": "OFFICE CRUSH",
+   "emoji": "💼",
+   "c": "#7C3AED",
+   "soft": "#F1E8FF"
   },
   {
    "id": "xiaohongshu",
@@ -1261,6 +1268,76 @@
   ]
  },
  "entries": [
+  {
+   "id": "2026-12-08-officecrush-macau-intern",
+   "date": "2026-12-08",
+   "time": "18:39",
+   "platform": "officecrush",
+   "kind": "photo",
+   "media": true,
+   "title": "OFFICE CRUSH — 마카오 팬미팅 포스터 · 인턴 박시우",
+   "summary": "마카오 공연 포스터의 인턴 컷. 홍콩 인턴 컷과 같은 줄무늬 니트·사원증 차림에 날짜·장소만 마카오로 바뀌었다 — DATE 2027.01.10 / MACAU, CHINA · BROADWAY THEATRE BROADWAY MACAU / TICKET OPEN 2026.12.10 14:00. 스티커는 ‘우리, 생각보다 잘 맞는 것 같지 않아요?’·‘인턴박시우’, 캡션도 한국어 ‘우리, 생각보다 잘 맞는 것 같지 않아요?’에 박시우 | 인턴. 게시 직후 ‘수정됨’ 표시가 붙었다. 확인 시점(12-08 19:10 KST) 좋아요 178·리포스트 23·댓글 0(아직 댓글 없음).",
+   "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING IN MACAU\n\n“우리, 생각보다 잘 맞는 것 같지 않아요?” \n박시우 | 인턴\n\n• DATE: 2027.01.10\n• VENUE: BROADWAY THEATRE BROADWAY MACAU\n• TICKET OPEN: 2026.12.10 14:00\n\n@parksiwooo_ @inuffcompany\n\n#PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "links": [
+    {
+     "label": "인스타 원문 (전용 계정, 12-08 18:39 KST)",
+     "url": "https://www.instagram.com/officecrush_psw/p/Dgrr50_Boto/"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-08-officecrush-macau-intern.jpg (1080×1350)",
+     "url": "https://drive.google.com/file/d/18CRHe4GJgd8OCSe69u6FbKqCjEneGD4A/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/OFFICE CRUSH)",
+     "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
+    }
+   ],
+   "sourceUrl": "https://www.instagram.com/officecrush_psw/p/Dgrr50_Boto/",
+   "thumbs": [
+    "assets/2026-12-08-officecrush-macau-intern-01.jpg"
+   ],
+   "thumb": "assets/2026-12-08-officecrush-macau-intern-01.jpg",
+   "author": "OFFICE CRUSH 전용 계정",
+   "handle": "인스타 @officecrush_psw"
+  },
+  {
+   "id": "2026-12-08-officecrush-macau-ceo",
+   "date": "2026-12-08",
+   "time": "18:30",
+   "platform": "officecrush",
+   "kind": "photo",
+   "media": true,
+   "title": "OFFICE CRUSH — 마카오 팬미팅 포스터 · CEO 박시우 (티켓 오픈 12-10 14:00)",
+   "summary": "마카오 공연(2027.01.10, BROADWAY THEATRE BROADWAY MACAU) 발표 포스터의 CEO 컷. 홍콩 CEO 컷과 같은 구도·의상(네이비 조끼·흰 셔츠·타이·뿔테 안경)에 표만 마카오로 바뀌었다 — TICKET OPEN 2026.12.10 14:00 / VENUE MACAU, CHINA · BROADWAY THEATRE BROADWAY MACAU / DATE 2027.01.10. 스티커 카피는 한국어로 ‘이번 주말, 시간 있어요?’·‘CEO 박시우’. 홍콩 포스터는 중국어 캡션이었는데 마카오는 한국어 캡션으로 올라왔다. 확인 시점(12-08 19:10 KST) 좋아요 193·댓글 5·리포스트 27 — 올라온 지 40분 남짓이라 숫자가 작다. 같은 날 18:39 KST에 올린 인턴 컷과 짝을 이룬다.",
+   "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING IN MACAU\n\n“이번 주말, 시간 있어요?”\n박시우 | CEO\n\n• DATE: 2027.01.10\n• VENUE: BROADWAY THEATRE BROADWAY MACAU\n• TICKET OPEN: 2026.12.10 14:00\n\n@parksiwooo_ @inuffcompany\n\n#PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "links": [
+    {
+     "label": "인스타 원문 (전용 계정, 12-08 18:30 KST)",
+     "url": "https://www.instagram.com/officecrush_psw/p/Dgrr6oyBzlK/"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-08-officecrush-macau-ceo.jpg (1080×1350)",
+     "url": "https://drive.google.com/file/d/1Oduvg4vvzLrkbmrpD5UvKb6Nw3dxlSzs/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/OFFICE CRUSH)",
+     "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
+    }
+   ],
+   "sourceUrl": "https://www.instagram.com/officecrush_psw/p/Dgrr6oyBzlK/",
+   "thumbs": [
+    "assets/2026-12-08-officecrush-macau-ceo-01.jpg"
+   ],
+   "thumb": "assets/2026-12-08-officecrush-macau-ceo-01.jpg",
+   "author": "OFFICE CRUSH 전용 계정",
+   "handle": "인스타 @officecrush_psw"
+  },
   {
    "id": "2026-12-08-inuff-photo-dgroiqwkukr",
    "date": "2026-12-08",
@@ -2526,6 +2603,78 @@
    "author": "斑斓椰蓉包",
    "handle": "샤오홍슈 팬 계정",
    "feed": false
+  },
+  {
+   "id": "2026-12-05-officecrush-hk-ceo",
+   "date": "2026-12-05",
+   "time": "10:00",
+   "platform": "officecrush",
+   "kind": "photo",
+   "media": true,
+   "title": "OFFICE CRUSH — 홍콩 팬미팅 포스터 · CEO 박시우 (티켓 오픈 12-08 14:00)",
+   "summary": "홍콩 공연(2026.12.26, HOPEWELL HOTEL GRAND BALLROOM) 발표 포스터의 대표(CEO) 컷. 네이비 조끼에 흰 셔츠·검정 타이, 검정 뿔테 안경 차림의 박시우가 사무실 배경 앞에서 정면을 본다. 왼쪽 위 초록 스티커 ‘이번 주말, 시간 있어요?’, 그 아래 보라 스티커 ‘CEO 박시우’, 오른쪽 위에는 노란 트로피 낙서와 별 장식. 맨 위 표는 TICKET OPEN 2026.12.08 14:00 / VENUE HONGKONG, CHINA · HOPEWELL HOTEL GRAND BALLROOM / DATE 2026.12.26, 하단에 ‘잠깐, 이 회사 사내연애에 금지라면서요?!’ 카피와 주최·주관 INUFFCOMPANY MΨT. 캡션은 중국어 ‘这个周末，你有时间吗?’(이번 주말, 시간 있어요?)에 SIWOO | CEO. 같은 날 10:00:05 KST에 올린 인턴 컷보다 10초 뒤(10:00:15)에 올라왔다. 확인 시점(12-08 19:10 KST) 좋아요 2,071·댓글 67·리포스트 322. 원본 1080×1350을 Drive ‘시우/OFFICE CRUSH’에 올려 링크 공개(anyoneWithLink reader)로 두었다.",
+   "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING IN HONG KONG\n\n这个周末，你有时间吗？\nSIWOO | CEO\n\n• DATE: 2026.12.26\n• VENUE: HOPEWELL HOTEL GRAND BALLROOM\n• TICKET OPEN: 2026.12.08 14:00\n\n#PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
+   "captionKo": "INUFF COMPANY : OFFICE CRUSH | 2026-27 박시우 팬미팅 인 홍콩\n\n이번 주말, 시간 있어요?\n시우 | CEO\n\n• 날짜: 2026.12.26\n• 장소: 호프웰 호텔 그랜드 볼룸\n• 티켓 오픈: 2026.12.08 14:00",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "links": [
+    {
+     "label": "인스타 원문 (전용 계정, 12-05 10:00 KST)",
+     "url": "https://www.instagram.com/officecrush_psw/p/DgjDJ4Hvm0k/"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-05-officecrush-hk-ceo.jpg (1080×1350)",
+     "url": "https://drive.google.com/file/d/1-rZHy21HJLVMDwpWeWLCNL8JNnKT1NTC/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/OFFICE CRUSH)",
+     "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
+    }
+   ],
+   "sourceUrl": "https://www.instagram.com/officecrush_psw/p/DgjDJ4Hvm0k/",
+   "thumbs": [
+    "assets/2026-12-05-officecrush-hk-ceo-01.jpg"
+   ],
+   "thumb": "assets/2026-12-05-officecrush-hk-ceo-01.jpg",
+   "author": "OFFICE CRUSH 전용 계정",
+   "handle": "인스타 @officecrush_psw"
+  },
+  {
+   "id": "2026-12-05-officecrush-hk-intern",
+   "date": "2026-12-05",
+   "time": "10:00",
+   "platform": "officecrush",
+   "kind": "photo",
+   "media": true,
+   "title": "OFFICE CRUSH — 홍콩 팬미팅 포스터 · 인턴 박시우",
+   "summary": "홍콩 공연 포스터의 인턴 컷. 흰 셔츠에 검정 타이, 회색 줄무늬 니트를 걸치고 목에 사원증 랜야드를 건 박시우가 창밖 도시가 보이는 사무실에서 카메라를 본다. 맨 위 파란 낙서, 오른쪽 위 종이 메모에 DATE 2026.12.26 / HONGKONG, CHINA · HOPEWELL HOTEL GRAND BALLROOM, 노란 스티커에 TICKET OPEN 2026.12.08 14:00. 왼쪽 초록 스티커 ‘우리, 생각보다 잘맞는 것 같지 않아요?’, 파란 스티커 ‘인턴박시우’. 하단 카피는 ‘잠깐, 이 회사 사내연애에 금지라면서요?!’. 캡션은 중국어 ‘我们，感觉没那么合得来，不是吗?’(우리, 생각보다 그렇게 잘 맞는 것 같지는 않은데?)에 SIWOO | INTERN. 같은 날 10:00:05 KST로 CEO 컷보다 10초 앞서 올라왔다. 확인 시점 좋아요 1,855·댓글 53·리포스트 319.",
+   "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING IN HONG KONG\n\n我们，感觉没那么合得来，不是吗？\nSIWOO | INTERN\n\n• DATE: 2026.12.26\n• VENUE: HOPEWELL HOTEL GRAND BALLROOM\n• TICKET OPEN: 2026.12.08 14:00\n\n@parksiwooo_ @inuffcompany \n\n#PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
+   "captionKo": "INUFF COMPANY : OFFICE CRUSH | 2026-27 박시우 팬미팅 인 홍콩\n\n우리, 생각보다 그렇게 잘 맞는 것 같지는 않은데?\n시우 | 인턴\n\n• 날짜: 2026.12.26\n• 장소: 호프웰 호텔 그랜드 볼룸\n• 티켓 오픈: 2026.12.08 14:00\n\n@parksiwooo_ @inuffcompany",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "links": [
+    {
+     "label": "인스타 원문 (전용 계정, 12-05 10:00 KST)",
+     "url": "https://www.instagram.com/officecrush_psw/p/DgjDInNhtaH/"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-05-officecrush-hk-intern.jpg (1080×1350)",
+     "url": "https://drive.google.com/file/d/1EOadswpio3yFIdJWxVSKsJAXNzVFhiWW/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/OFFICE CRUSH)",
+     "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
+    }
+   ],
+   "sourceUrl": "https://www.instagram.com/officecrush_psw/p/DgjDInNhtaH/",
+   "thumbs": [
+    "assets/2026-12-05-officecrush-hk-intern-01.jpg"
+   ],
+   "thumb": "assets/2026-12-05-officecrush-hk-intern-01.jpg",
+   "author": "OFFICE CRUSH 전용 계정",
+   "handle": "인스타 @officecrush_psw"
   },
   {
    "id": "2026-12-05-youtube-mtn-shorts-ifizzipg4qe",
@@ -6817,11 +6966,11 @@
    "id": "2026-11-30-officecrush-reels",
    "date": "2026-11-30",
    "time": "17:00",
-   "platform": "fanmeeting",
+   "platform": "officecrush",
    "kind": "video",
    "media": true,
-   "title": "OFFICE CRUSH 릴스 2편",
-   "summary": "전용 계정에 인턴슈·대표슈 콘셉트 릴스 두 편이 연달아 올라왔다. 발표 직후 팬덤 화력 지원용으로 바로 공유된 링크. 두 편 모두 인스타그램 원본 영상으로 카드에서 바로 재생된다.",
+   "title": "OFFICE CRUSH — 투어 티저 릴스 2편 (인턴슈 · 대표슈)",
+   "summary": "투어 전용 인스타그램(@officecrush_psw)이 11-30 17:04 KST에 1분 간격으로 올린 티저 릴스 두 편. 첫 편(인턴슈, 21.0초)과 둘째 편(대표슈, 17.9초) 모두 캡션은 ‘INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR / COMING SOON’. 두 편 다 인스타그램 원본 영상으로 카드에서 바로 재생되고, 원본 mp4는 Drive ‘시우/영상’에 올려 두었다. 확인 시점(12-08 19:10 KST) 인턴슈 좋아요 1.2만(11,920)·댓글 577, 대표슈 9,557·댓글 672.",
    "tags": [
     "OFFICE CRUSH"
    ],
@@ -6837,6 +6986,10 @@
     {
      "label": "구글 드라이브 영상 폴더",
      "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    },
+    {
+     "label": "Drive 폴더 (시우/OFFICE CRUSH)",
+     "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
     }
    ],
    "thumbs": [
@@ -6870,12 +7023,12 @@
   },
   {
    "id": "2026-11-30-officecrush-poster-ig",
-   "date": "2026-11-30",
-   "platform": "fanmeeting",
+   "date": "2026-12-01",
+   "platform": "officecrush",
    "kind": "photo",
    "media": true,
-   "title": "OFFICE CRUSH 메인 포스터 (전용 계정)",
-   "summary": "투어 전용 인스타그램 @officecrush_psw에 메인 포스터가 올라왔다. 사무실 배경에 인턴슈·대표슈 콘셉트.",
+   "title": "OFFICE CRUSH — 2026-27 아시아 투어 메인 포스터 (전용 계정)",
+   "summary": "투어 전용 인스타그램(@officecrush_psw)이 12-01 08:00 KST에 올린 메인 포스터(1080×1350). 인스타그램 화면에는 미국 시간 기준 11-30으로 찍히지만 KST로는 12-01 오전 8시 게시다. 사무실 배경에 인턴슈·대표슈 두 콘셉트를 한 장에 담았고, 하단에 ‘HONG KONG | 2026.12.26 / MACAU | 2027.01.10 / HO CHI MINH | 2027.01.16 / SEOUL : THE GRAND FINALE | 2027.01.23 / Additional city to be announced’ 일정이 적혀 있다. 캡션은 투어 타이틀과 함께 ‘COMING SOON’. @parksiwooo_·@inuffcompany와 공동 게시(콜라보) 형식이라 세 계정 피드에 모두 뜬다. 확인 시점(12-08 19:10 KST) 좋아요 5만(50,458)·댓글 914·리포스트 3,540. 원본 1080×1350을 Drive ‘시우/OFFICE CRUSH’에 올려 링크 공개(anyoneWithLink reader)로 두었다.",
    "tags": [
     "OFFICE CRUSH"
    ],
@@ -6883,6 +7036,14 @@
     {
      "label": "인스타 원문",
      "url": "https://www.instagram.com/officecrush_psw/p/DgYiOE7KlOd/"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-01-officecrush-poster.jpg (1080×1350)",
+     "url": "https://drive.google.com/file/d/1T5OUSMbUtwBr79YteTSDEHtrTNuW31wq/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/OFFICE CRUSH)",
+     "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
     }
    ],
    "thumbs": [
@@ -6890,7 +7051,8 @@
    ],
    "thumb": "assets/2026-11-30-officecrush-poster-ig-1.jpg",
    "author": "OFFICE CRUSH 전용 계정",
-   "handle": "인스타 @officecrush_psw"
+   "handle": "인스타 @officecrush_psw",
+   "time": "08:00"
   },
   {
    "id": "2026-11-30-showroom-open",

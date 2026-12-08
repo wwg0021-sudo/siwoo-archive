@@ -6,7 +6,7 @@
   · 타임라인(구 노선도) — 정거장 38개를 번호 없이 보라 노선·원으로 잇고, 왼쪽 대표 사진(01만 채움)
     + 이름·날짜 / 품목 한 줄 요약 / 기록 건수('N ›')만 보여 준다. 유형 다색 배지는 쓰지 않는다
   · 전체보기에서는 기사(press)·팬캠(fan)·feed:false를 빼고, 사진·영상이 있는 게시물만
-  · 대분류 12가지: 전체보기 / 인스타 / 샤오홍슈 / 웨이보 / inuffcompany / 홍보 / 라이브 / 유튜브 / 잡지 / 팬미팅 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
+  · 대분류 13가지: 전체보기 / 인스타 / OFFICE CRUSH / 샤오홍슈 / 웨이보 / inuffcompany / 홍보 / 라이브 / 유튜브 / 잡지 / 팬미팅 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
   · 인스타·샤오홍슈·웨이보는 시우 본인 계정 게시물만, inuffcompany는 소속사·인턴,
     홍보는 매거진·브랜드·행사 계정이 올린 것 (author 필드로 저자를 적는다)
   · 잡지(magazine)·팬미팅(fanmeeting)은 계정이 아니라 성격으로 묶는 탭 — 홍보·기사·팬캠에서
@@ -37,7 +37,7 @@ LOOKS = DATA.get("looks") or []
 ROUTE = DATA.get("route") or {}
 RST = [st for p in ROUTE.get("periods") or [] for st in p.get("stations") or []]
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
-CATS = ["all", "instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
+CATS = ["all", "instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
         "magazine", "fanmeeting", "fan", "press"]
 
 m = re.search(r"<script>\s*(\(function\(\)\{.*?\}\)\(\);)\s*</script>", HTML, re.S)
@@ -251,6 +251,11 @@ out.igHeadHasLabel = view.innerHTML.indexOf("인스타") !== -1;
 out.igOnly = view.innerHTML.indexOf('data-post="') !== -1 && count(view.innerHTML, 'class="igtile') > 0;
 out.igViolations = 0;
 ALL_IDS.forEach(function(e){ if (e.platform !== "instagram" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.igViolations++; });
+chip("officecrush");
+out.ocTiles = count(view.innerHTML, 'class="igtile');
+out.ocCat = String((view.innerHTML.match(/data-cathead="([^"]+)"/) || ["",""])[1]);
+out.ocViolations = 0;
+ALL_IDS.forEach(function(e){ if (e.platform !== "officecrush" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.ocViolations++; });
 chip("xiaohongshu");
 out.xhsTiles = count(view.innerHTML, 'class="igtile');
 out.xhsCat = String((view.innerHTML.match(/data-cathead="([^"]+)"/) || ["",""])[1]);
@@ -775,7 +780,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 436건", len(ALL) == 436, len(ALL))
+check("기록 440건", len(ALL) == 440, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -819,7 +824,7 @@ check("captionKo 는 한글이 들어간 다른 문장",
 check("captionKo 에 중국어 원문 요약 문구 없음",
       not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
-check("inuffcompany에 소속사 글만 (%d건 — OFFICE CRUSH 공식물은 팬미팅 탭)" % len(INUFF),
+check("inuffcompany에 소속사 글만 (%d건 — OFFICE CRUSH 공식물은 전용 탭)" % len(INUFF),
       len(INUFF) == 60 and all(e.get("author") for e in INUFF), len(INUFF))
 check("inuffcompany에 인턴 계정(Siwoo_goodluck) 기록 없음 — 화보집 QR 도슨트 7편은 홍보(두두두)로 옮김",
       not any("Siwoo_goodluck" in (e.get("handle") or "") for e in INUFF))
@@ -909,6 +914,7 @@ print()
 print("[0b] 잡지·팬미팅 탭 분류")
 MAG = plat_list(POSTS, "magazine")
 FM = plat_list(POSTS, "fanmeeting")
+OC = plat_list(POSTS, "officecrush")
 check("platforms: magazine=잡지(📖) / fanmeeting=팬미팅(🎤)",
       PLABEL.get("magazine") == "잡지" and PLABEL.get("fanmeeting") == "팬미팅",
       (PLABEL.get("magazine"), PLABEL.get("fanmeeting")))
@@ -916,7 +922,7 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 팬캠 → 기�
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건" % len(FM), len(FM) == 28, len(FM))
+check("팬미팅 %d건" % len(FM), len(FM) == 26, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -931,7 +937,7 @@ check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
 check("잡지에 전시 현장 취재(매거진 릴스)·브랜드 화보는 없음",
       not any(e["id"].startswith("2026-12-0") for e in MAG) and
       not any(e.get("tags") == ["OKSY"] or e.get("tags") == ["KIMTRUE且初"] for e in MAG))
-check("팬미팅 = 마카오·방콕·호찌민·홍콩 팬미팅 + OFFICE CRUSH + 팬사인회",
+check("팬미팅 = 마카오·방콕·호찌민·홍콩 팬미팅 + OFFICE CRUSH 일정 카드 + 팬사인회",
       any("MACAU" in e["title"] for e in FM) and
       any("BANGKOK" in e["title"] for e in FM) and
       any("HO CHI MINH" in e["title"] for e in FM) and
@@ -941,13 +947,24 @@ check("팬미팅 = 마카오·방콕·호찌민·홍콩 팬미팅 + OFFICE CRUSH
 check("팬미팅에 두두두 사진전·쇼룸 기록은 없음 (전시는 기존 탭 그대로)",
       not any("사진전" in e["title"] and "팬사인회" not in e["title"] for e in FM) and
       not any("쇼룸" in e["title"] for e in FM))
-check("팬미팅에 OFFICE CRUSH 공식 일정 + 릴스 2편(영상 2개) — X 중복 카드는 없음",
+check("팬미팅에 OFFICE CRUSH 공식 일정 카드 — X 중복 카드는 없음",
       any(e["id"] == "2026-12-01-officecrush-schedule" for e in FM) and
-      any(e["id"] == "2026-11-30-officecrush-reels" and len(e.get("videos") or []) == 2
-          for e in FM) and
       not any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in FM))
-check("팬미팅에 OFFICE CRUSH 전용 계정 2건",
-      len([e for e in FM if "officecrush_psw" in (e.get("handle") or "")]) == 2)
+check("OFFICE CRUSH 탭에 릴스 2편(영상 2개)",
+      any(e["id"] == "2026-11-30-officecrush-reels" and len(e.get("videos") or []) == 2 for e in OC))
+check("팬미팅에 OFFICE CRUSH 전용 계정 게시물은 없음 (전용 계정 탭으로 분리)",
+      len([e for e in FM if "officecrush_psw" in (e.get("handle") or "")]) == 0)
+check("OFFICE CRUSH 탭 = 전용 계정 게시물 6건 (사진 5 + 릴스 2편 묶음 1)",
+      len(OC) == 6 and len([e for e in OC if e["kind"] == "photo"]) == 5 and
+      len([e for e in OC if e["kind"] == "video"]) == 1 and
+      all("officecrush_psw" in (e.get("handle") or "") for e in OC), len(OC))
+check("OFFICE CRUSH 탭 = 12-01 메인 포스터 + 11-30 릴스 + 12-05·12-08 홍콩·마카오 포스터(CEO·인턴)",
+      {e["id"] for e in OC} == {"2026-11-30-officecrush-poster-ig", "2026-11-30-officecrush-reels",
+                                "2026-12-05-officecrush-hk-ceo", "2026-12-05-officecrush-hk-intern",
+                                "2026-12-08-officecrush-macau-ceo", "2026-12-08-officecrush-macau-intern"},
+      sorted(e["id"] for e in OC))
+check("OFFICE CRUSH 탭 사진 = 포스터 5장",
+      sum(len(tl(e)) for e in OC) == 7, sum(len(tl(e)) for e in OC))
 check("시우 본인 계정 탭은 그대로 (인스타 68 · 샤오홍슈 39 · 웨이보 30)",
       len(IG) == 68 and len(XHS) == 39 and len(WB) == 30 and
       not any(e["platform"] in ("instagram", "xiaohongshu", "weibo") for e in MAG + FM))
@@ -981,9 +998,9 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 12개", result["chips"] == 12, result["chips"])
-check("칩 이름 = 전체보기·인스타·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·잡지·팬미팅·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "잡지", "팬미팅", "팬캠", "기사"],
+check("칩 13개", result["chips"] == 13, result["chips"])
+check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·잡지·팬미팅·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "잡지", "팬미팅", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
@@ -992,8 +1009,9 @@ check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
 
 print()
 print("[2] 플랫폼별 인스타 스타일 그리드")
-for key, pid in (("ig", "instagram"), ("xhs", "xiaohongshu"), ("inuff", "inuff"), ("promo", "promo"),
-                 ("liv", "live"), ("yt", "youtube"), ("mag", "magazine"), ("fm", "fanmeeting")):
+for key, pid in (("ig", "instagram"), ("oc", "officecrush"), ("xhs", "xiaohongshu"), ("inuff", "inuff"),
+                 ("promo", "promo"), ("liv", "live"), ("yt", "youtube"), ("mag", "magazine"),
+                 ("fm", "fanmeeting")):
     rows = plat_list(POSTS, pid)
     got = result[key + "Tiles"]
     if key == "ig":
@@ -1002,6 +1020,8 @@ for key, pid in (("ig", "instagram"), ("xhs", "xiaohongshu"), ("inuff", "inuff")
         check("%s 타일 %d개" % (PLABEL[pid], len(rows)), got == len(rows), "%s vs %s" % (got, len(rows)))
 check("인스타 상단 사설 박스 없음", result["igCat"] == "", result["igCat"])
 check("인스타 탭에 다른 플랫폼 안 섞임", result["igViolations"] == 0, result["igViolations"])
+check("OFFICE CRUSH 상단 사설 박스 없음", result["ocCat"] == "", result["ocCat"])
+check("OFFICE CRUSH 탭에 다른 플랫폼 안 섞임", result["ocViolations"] == 0, result["ocViolations"])
 check("샤오홍슈 상단 사설 박스 없음", result["xhsCat"] == "", result["xhsCat"])
 check("샤오홍슈 탭에 다른 플랫폼 안 섞임", result["xhsViolations"] == 0, result["xhsViolations"])
 check("웨이보 타일 %d개" % len(WB), result["wbTiles"] == len(WB), "%s vs %s" % (result["wbTiles"], len(WB)))
@@ -1334,5 +1354,5 @@ print()
 if fails:
     print("실패 %d건: %s" % (len(fails), fails))
     sys.exit(1)
-print("QuickJS 로직 검증 전부 통과 — 기록 %d건 · 전체보기 %d개 묶음(사진 %d장) · 잡지 %d건 · 팬미팅 %d건 · 팬캠 %d건 · 기사 %d건 · 전신샷 %d착장"
-      % (len(ALL), len(FEED), sum(len(tl(e)) for e in FEED), len(MAG), len(FM), len(FAN), len(PRESS), len(LOOKS)))
+print("QuickJS 로직 검증 전부 통과 — 기록 %d건 · 전체보기 %d개 묶음(사진 %d장) · OFFICE CRUSH %d건 · 잡지 %d건 · 팬미팅 %d건 · 팬캠 %d건 · 기사 %d건 · 전신샷 %d착장"
+      % (len(ALL), len(FEED), sum(len(tl(e)) for e in FEED), len(OC), len(MAG), len(FM), len(FAN), len(PRESS), len(LOOKS)))

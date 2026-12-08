@@ -52,9 +52,9 @@ def load():
         for k in ("id", "label", "emoji"):
             if not p.get(k):
                 fail("platforms 항목에 %s 없음: %r" % (k, p))
-    if [p["id"] for p in data["platforms"][:6]] != ["instagram", "xiaohongshu", "weibo", "inuff", "promo", "live"]:
-        fail("platforms 순서: 인스타·샤오홍슈·웨이보·inuffcompany·홍보·라이브 순서로 두세요")
-    ORDER = ["instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
+    if [p["id"] for p in data["platforms"][:7]] != ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live"]:
+        fail("platforms 순서: 인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·홍보·라이브 순서로 두세요")
+    ORDER = ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
              "magazine", "fanmeeting", "fan", "press", "goods"]
     if pids != ORDER:
         fail("platforms 순서: %r — 유튜브 뒤에 잡지·팬미팅, 그 뒤에 팬캠·기사·구매품 순서로 두세요" % (pids,))

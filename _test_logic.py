@@ -775,7 +775,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 415건", len(ALL) == 415, len(ALL))
+check("기록 416건", len(ALL) == 416, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -842,8 +842,8 @@ YT = plat_list(POSTS, "youtube")
 def yt_id(e):
     return re.search(r"-youtube-(.+)$", e["id"]).group(1)
 
-check("유튜브 24건 — 이너프컴퍼니 공식 채널 (롱폼 18 · 쇼츠 6)",
-      len(YT) == 24 and all(e.get("author") == "이너프컴퍼니" for e in YT) and
+check("유튜브 25건 — 이너프컴퍼니 공식 채널 (롱폼 19 · 쇼츠 6)",
+      len(YT) == 25 and all(e.get("author") == "이너프컴퍼니" for e in YT) and
       len([e for e in YT if "(쇼츠 " in e["title"]]) == 6, len(YT))
 check("유튜브마다 썸네일 assets/youtube/{영상ID}.jpg+유튜브 임베드",
       all(tl(e) == ["assets/youtube/%s.jpg" % yt_id(e)] and

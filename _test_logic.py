@@ -775,7 +775,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 416건", len(ALL) == 416, len(ALL))
+check("기록 432건", len(ALL) == 432, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -827,12 +827,12 @@ check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미�
       any("Re:birth" in e["title"] for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 49 and all(e.get("author") for e in PROMO), len(PROMO))
-check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 3 · Bio-E 3 · DPDP 2)",
+      len(PROMO) == 64 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 3 · Bio-E 4 · DPDP 2)",
       len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
       len([e for e in PROMO if e["author"] == "두두두 서울"]) == 3 and
       len([e for e in PROMO if e["author"] == "OKSY"]) == 3 and
-      len([e for e in PROMO if e["author"] == "Bio-E"]) == 3 and
+      len([e for e in PROMO if e["author"] == "Bio-E"]) == 4 and
       len([e for e in PROMO if e["author"] == "DPDP"]) == 2)
 check("홍보에 유튜브 매체 영상 7건 (MTN 5 · iMBC 2)",
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 5 and
@@ -901,7 +901,7 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 팬캠 → 기�
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건" % len(FM), len(FM) == 27, len(FM))
+check("팬미팅 %d건" % len(FM), len(FM) == 28, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and

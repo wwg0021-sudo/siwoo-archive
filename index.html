@@ -395,10 +395,16 @@
     color:#fff;background:#111827;border-radius:999px;padding:1px 6px;line-height:1.5;
   }
   .vbadge svg{width:8px;height:8px}
+  /* 영상 타일 배지 — 글자 없이 동그란 재생 아이콘만. 날짜 줄 위에 띄워 겹치지 않는다 */
   .gtile .vtag{
-    position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;gap:3px;
-    font-size:9.5px;font-weight:800;color:#fff;background:rgba(17,24,39,.82);border-radius:999px;padding:1px 6px;
+    position:absolute;left:6px;bottom:23px;z-index:2;flex:none;white-space:nowrap;
+    width:17px;height:17px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;background:rgba(17,24,39,.62);
+    box-shadow:0 1px 4px rgba(0,0,0,.28);pointer-events:none;
+    -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
   }
+  .gtile .vtag svg{width:8px;height:8px;display:block;margin-left:1px}
   .linkbtn.play{background:#111827;border-color:#111827;color:#fff}
   .chip[data-videos]{border-style:dashed}
   .chip[aria-pressed="true"][data-videos]{border-style:solid}
@@ -3512,7 +3518,7 @@
       var overlay =
         (head ? '<span class="pbadge"><i class="dot" style="background:' + esc(p.c) + '"></i>' + esc(p.label) + '</span>' : '') +
         (head ? '<span class="gd">' + esc(dotDate(e.date)) + '</span>' : '') +
-        (v ? '<span class="vtag">' + playIcon() + '영상</span>' : '');
+        (v ? '<span class="vtag" aria-hidden="true">' + playIcon() + '</span>' : '');
       if (!s.src){
         var c = THEME[e.platform] || ["#A78BFA", "#6D28D9"];
         var grad = "background:linear-gradient(140deg," + c[0] + " " + (12 + (k * 7) % 30) + "%," + c[1] + " 92%);";

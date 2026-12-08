@@ -780,7 +780,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 440건", len(ALL) == 440, len(ALL))
+check("기록 441건", len(ALL) == 441, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
@@ -950,20 +950,24 @@ check("팬미팅에 두두두 사진전·쇼룸 기록은 없음 (전시는 기�
 check("팬미팅에 OFFICE CRUSH 공식 일정 카드 — X 중복 카드는 없음",
       any(e["id"] == "2026-12-01-officecrush-schedule" for e in FM) and
       not any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in FM))
-check("OFFICE CRUSH 탭에 릴스 2편(영상 2개)",
-      any(e["id"] == "2026-11-30-officecrush-reels" and len(e.get("videos") or []) == 2 for e in OC))
+check("OFFICE CRUSH 탭에 릴스 2편이 낱개 2건으로 (각 영상 1개·사진 1장)",
+      any(e["id"] == "2026-11-30-officecrush-reels-intern" and len(e.get("videos") or []) == 1
+          and len(tl(e)) == 1 for e in OC) and
+      any(e["id"] == "2026-11-30-officecrush-reels-ceo" and len(e.get("videos") or []) == 1
+          and len(tl(e)) == 1 for e in OC))
 check("팬미팅에 OFFICE CRUSH 전용 계정 게시물은 없음 (전용 계정 탭으로 분리)",
       len([e for e in FM if "officecrush_psw" in (e.get("handle") or "")]) == 0)
-check("OFFICE CRUSH 탭 = 전용 계정 게시물 6건 (사진 5 + 릴스 2편 묶음 1)",
-      len(OC) == 6 and len([e for e in OC if e["kind"] == "photo"]) == 5 and
-      len([e for e in OC if e["kind"] == "video"]) == 1 and
+check("OFFICE CRUSH 탭 = 전용 계정 게시물 7건 (사진 5 + 릴스 2)",
+      len(OC) == 7 and len([e for e in OC if e["kind"] == "photo"]) == 5 and
+      len([e for e in OC if e["kind"] == "video"]) == 2 and
       all("officecrush_psw" in (e.get("handle") or "") for e in OC), len(OC))
-check("OFFICE CRUSH 탭 = 12-01 메인 포스터 + 11-30 릴스 + 12-05·12-08 홍콩·마카오 포스터(CEO·인턴)",
-      {e["id"] for e in OC} == {"2026-11-30-officecrush-poster-ig", "2026-11-30-officecrush-reels",
+check("OFFICE CRUSH 탭 = 12-01 메인 포스터 + 11-30 릴스 2건 + 12-05·12-08 홍콩·마카오 포스터(CEO·인턴)",
+      {e["id"] for e in OC} == {"2026-11-30-officecrush-poster-ig",
+                                "2026-11-30-officecrush-reels-intern", "2026-11-30-officecrush-reels-ceo",
                                 "2026-12-05-officecrush-hk-ceo", "2026-12-05-officecrush-hk-intern",
                                 "2026-12-08-officecrush-macau-ceo", "2026-12-08-officecrush-macau-intern"},
       sorted(e["id"] for e in OC))
-check("OFFICE CRUSH 탭 사진 = 포스터 5장",
+check("OFFICE CRUSH 탭 이미지 = 포스터 5장 + 릴스 커버 2장",
       sum(len(tl(e)) for e in OC) == 7, sum(len(tl(e)) for e in OC))
 check("시우 본인 계정 탭은 그대로 (인스타 68 · 샤오홍슈 39 · 웨이보 30)",
       len(IG) == 68 and len(XHS) == 39 and len(WB) == 30 and

@@ -6971,28 +6971,29 @@
    "feed": false
   },
   {
-   "id": "2026-11-30-officecrush-reels",
+   "id": "2026-11-30-officecrush-reels-intern",
    "date": "2026-11-30",
-   "time": "17:00",
+   "time": "17:04",
    "platform": "officecrush",
    "kind": "video",
    "media": true,
-   "title": "OFFICE CRUSH — 투어 티저 릴스 2편 (인턴슈 · 대표슈)",
-   "summary": "투어 전용 인스타그램(@officecrush_psw)이 11-30 17:04 KST에 1분 간격으로 올린 티저 릴스 두 편. 첫 편(인턴슈, 21.0초)과 둘째 편(대표슈, 17.9초) 모두 캡션은 ‘INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR / COMING SOON’. 두 편 다 인스타그램 원본 영상으로 카드에서 바로 재생되고, 원본 mp4는 Drive ‘시우/영상’에 올려 두었다. 확인 시점(12-08 19:10 KST) 인턴슈 좋아요 1.2만(11,920)·댓글 577, 대표슈 9,557·댓글 672.",
+   "title": "OFFICE CRUSH — 아시아 투어 티저 릴스 · 인턴슈 (21초)",
+   "summary": "투어 전용 인스타그램(@officecrush_psw)이 11-30 17:04 KST에 올린 티저 릴스 첫 편. 21.0초 세로 영상으로, 회색 줄무늬 카디건에 흰 셔츠·검정 타이를 입고 손에 사원증을 든 인턴 콘셉트의 박시우가 나온다. 영상에는 ‘INUFF COMPANY : OFFICE CRUSH’ 타이틀 카드가 함께 걸린다. 같은 날 17:05에 1분 간격으로 올린 대표슈 편(17.9초)과 짝을 이룬다. 캡션은 ‘INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR / COMING SOON’. 인스타그램 원본 영상으로 카드에서 바로 재생되고, 원본 mp4는 Drive ‘시우/영상’에 2026-11-30-inuff-DgW7lNmt84h.mp4로 올려 두었다. 확인 시점(12-08 19:10 KST) 좋아요 11,920·댓글 577.",
+   "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
    "tags": [
     "OFFICE CRUSH"
    ],
    "links": [
     {
-     "label": "릴스 1 (인턴슈)",
+     "label": "인스타 원문 (전용 계정, 11-30 17:04 KST)",
      "url": "https://www.instagram.com/reel/DgW7lNmt84h/"
     },
     {
-     "label": "릴스 2 (대표슈)",
-     "url": "https://www.instagram.com/reel/DgW7vBQhAIm/"
+     "label": "Drive 원본 영상 · 2026-11-30-inuff-DgW7lNmt84h.mp4 (21.0초)",
+     "url": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/view"
     },
     {
-     "label": "구글 드라이브 영상 폴더",
+     "label": "Drive 폴더 (시우/영상)",
      "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
     },
     {
@@ -7000,14 +7001,13 @@
      "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
     }
    ],
+   "sourceUrl": "https://www.instagram.com/reel/DgW7lNmt84h/",
    "thumbs": [
-    "assets/2026-11-30-officecrush-reels-1.jpg",
-    "assets/2026-11-30-officecrush-reels-2.jpg"
+    "assets/2026-11-30-officecrush-reels-1.jpg"
    ],
    "thumb": "assets/2026-11-30-officecrush-reels-1.jpg",
    "author": "OFFICE CRUSH 전용 계정",
    "handle": "인스타 @officecrush_psw",
-   "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
    "videos": [
     {
      "thumb": "assets/2026-11-30-officecrush-reels-1.jpg",
@@ -7016,7 +7016,50 @@
      "embed": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/preview",
      "sourceUrl": "https://www.instagram.com/reel/DgW7lNmt84h/",
      "dur": 21.0
+    }
+   ],
+   "videoUrl": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/view",
+   "embed": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/preview"
+  },
+  {
+   "id": "2026-11-30-officecrush-reels-ceo",
+   "date": "2026-11-30",
+   "time": "17:05",
+   "platform": "officecrush",
+   "kind": "video",
+   "media": true,
+   "title": "OFFICE CRUSH — 아시아 투어 티저 릴스 · 대표슈 (18초)",
+   "summary": "투어 전용 인스타그램(@officecrush_psw)이 11-30 17:05 KST에 올린 티저 릴스 둘째 편. 17.9초 세로 영상으로, 네이비 조끼에 흰 셔츠·검정 타이, 검정 뿔테 안경을 쓴 대표(CEO) 콘셉트의 박시우가 책상 명패 ‘CEO | Park Si WOO’ 앞에서 서류를 든 모습으로 나온다. 1분 앞서 올린 인턴슈 편(21.0초)과 짝을 이룬다. 캡션은 ‘INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR / COMING SOON’. 인스타그램 원본 영상으로 카드에서 바로 재생되고, 원본 mp4는 Drive ‘시우/영상’에 2026-11-30-inuff-DgW7vBQhAIm.mp4로 올려 두었다. 확인 시점(12-08 19:10 KST) 좋아요 9,557·댓글 672.",
+   "caption": "INUFF COMPANY : OFFICE CRUSH | 2026-27 PARK SIWOO FAN MEETING ASIA TOUR COMING SOON #PARKSIWOO #박시우 #朴时宇 #INUFFCOMPANY #OFFICE_CRUSH",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "links": [
+    {
+     "label": "인스타 원문 (전용 계정, 11-30 17:05 KST)",
+     "url": "https://www.instagram.com/reel/DgW7vBQhAIm/"
     },
+    {
+     "label": "Drive 원본 영상 · 2026-11-30-inuff-DgW7vBQhAIm.mp4 (17.9초)",
+     "url": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    },
+    {
+     "label": "Drive 폴더 (시우/OFFICE CRUSH)",
+     "url": "https://drive.google.com/drive/folders/1r3EFOQd_FZ2wY4sbjmp3VrZVVJsodoUU"
+    }
+   ],
+   "sourceUrl": "https://www.instagram.com/reel/DgW7vBQhAIm/",
+   "thumbs": [
+    "assets/2026-11-30-officecrush-reels-2.jpg"
+   ],
+   "thumb": "assets/2026-11-30-officecrush-reels-2.jpg",
+   "author": "OFFICE CRUSH 전용 계정",
+   "handle": "인스타 @officecrush_psw",
+   "videos": [
     {
      "thumb": "assets/2026-11-30-officecrush-reels-2.jpg",
      "name": "2026-11-30-inuff-DgW7vBQhAIm.mp4",
@@ -7026,8 +7069,8 @@
      "dur": 17.9
     }
    ],
-   "videoUrl": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/view",
-   "embed": "https://drive.google.com/file/d/1N-FHo9u1M7TDGI1Flv3hXi9NGmbrzqFA/preview"
+   "videoUrl": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/view",
+   "embed": "https://drive.google.com/file/d/1KQgsozFEWe0m6ONBDeACHlKKirkl7Rj5/preview"
   },
   {
    "id": "2026-11-30-officecrush-poster-ig",

@@ -2960,7 +2960,7 @@
 <nav class="tabbar" role="tablist" aria-label="보기 전환">
   <div class="tabinner">
     <button class="tab" type="button" role="tab" data-view="gallery" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l4 4 2.5-2.5 3 3"/></svg></span>사진 전체</button>
-    <button class="tab" type="button" role="tab" data-view="route" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14"/><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19.4" r="1.7" fill="currentColor" stroke="none"/></svg></span>타임라인</button>
+    <button class="tab" type="button" role="tab" data-view="route" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.01 10.85A7.2 7.2 0 1 0 13.05 5.15"/><path d="M15.63 6.47 13.05 5.15 15.63 3.83"/><path d="M13.05 8.55V12.35L15.7 14.1"/></svg></span>타임라인</button>
     <button class="tab" type="button" role="tab" data-view="profile" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 0 0-13 0c0 4.9 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>프로필</button>
   </div>
 </nav>
@@ -3710,10 +3710,10 @@
   function routeListHTML(){
     var stat = routeStat();
     var head = '<section class="rhero" aria-label="박시우 활동 타임라인">' +
-      '<span class="reye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">' +
-        '<path d="M12 5v14"/><circle cx="12" cy="4.6" r="1.7" fill="currentColor" stroke="none"/>' +
-        '<circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>' +
-        '<circle cx="12" cy="19.4" r="1.7" fill="currentColor" stroke="none"/></svg>타임라인</span>' +
+      '<span class="reye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+        '<path d="M6.01 10.85A7.2 7.2 0 1 0 13.05 5.15"/>' +
+        '<path d="M15.63 6.47 13.05 5.15 15.63 3.83"/>' +
+        '<path d="M13.05 8.55V12.35L15.7 14.1"/></svg>타임라인</span>' +
       '<h2>박시우 활동 타임라인</h2>' +
       '<p>' + esc((routeData() && routeData().note) || "") + '</p>' +
       '<div class="rstat"><span>' + stat.stations + ' 정거장</span><span>' + stat.periods + ' 구간</span>' +

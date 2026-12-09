@@ -2917,10 +2917,12 @@
   .ivqn{flex:none;font-size:10.5px;font-weight:800;color:var(--lilac-dd);background:var(--lilac-soft);border:1px solid var(--lilac-line);border-radius:8px;padding:2px 6px;white-space:nowrap}
   .ivgo{flex:none;color:var(--lilac);font-size:15px;font-weight:800;line-height:1}
   /* 인터뷰 본문 — 게시글처럼 */
-  .ivpost{position:fixed;inset:0;z-index:76;background:rgba(14,10,24,.62);display:flex;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  /* 모바일에서 카드가 뷰포트 높이로 flex-stretch 되면 흰 배경이 첫 화면까지만 칠해져
+     본문이 뒤 페이지 위로 비친다 — 블록 흐름으로 두어 내용 높이만큼 카드가 늘어나게 한다. */
+  .ivpost{position:fixed;inset:0;z-index:76;background:rgba(14,10,24,.72);display:block;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .ivpost[hidden]{display:none}
-  .ivcard{width:100%;max-width:640px;background:var(--card);min-height:100%;padding-bottom:8px}
-  .ivhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:9px 14px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--lilac-line)}
+  .ivcard{width:100%;max-width:640px;margin:0 auto;background:#fff;min-height:100%;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .ivhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:9px 14px;background:#fff;border-bottom:1px solid var(--lilac-line)}
   .ivo{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:var(--lilac-dd);letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ivo .is{font-weight:600;color:var(--ink-3)}
   .ivx{flex:none;width:30px;height:30px;border-radius:9px;border:1px solid var(--lilac-line);background:#fff;color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer;line-height:1}

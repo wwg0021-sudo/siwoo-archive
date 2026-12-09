@@ -1023,7 +1023,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 482건", len(ALL) == 482, len(ALL))
+check("기록 485건", len(ALL) == 485, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1037,9 +1037,9 @@ INUFF = plat_list(POSTS, "inuff")
 PROMO = plat_list(POSTS, "promo")
 LIVE = plat_list(POSTS, "live")
 check("인스타는 시우 본인 계정만 (%d건)" % len(IG),
-      all(not e.get("author") for e in IG) and len(IG) == 68, len(IG))
+      all(not e.get("author") for e in IG) and len(IG) == 70, len(IG))
 check("샤오홍슈는 시우 본인 계정만 (%d건)" % len(XHS),
-      all(not e.get("author") for e in XHS) and len(XHS) == 39, len(XHS))
+      all(not e.get("author") for e in XHS) and len(XHS) == 40, len(XHS))
 WB = plat_list(POSTS, "weibo")
 check("웨이보는 시우 본인 계정만 (%d건)" % len(WB),
       all(not e.get("author") for e in WB) and len(WB) == 30, len(WB))
@@ -1080,8 +1080,8 @@ check("홍보에 화보집 QR 도슨트 7편 (시우_goodluck 인턴 · 두두�
       len([e for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7 and
       all("두두두 사진전" in (e.get("tags") or [])
           for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")))
-check("홍보에 MLB 차이나(MLB品牌) 12-08 명동 방문 2건 — 시우 본인 샤오홍슈 탭은 그대로 39",
-      len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 2 and len(XHS) == 39,
+check("홍보에 MLB 차이나(MLB品牌) 12-08 명동 방문 2건 — 시우 본인 샤오홍슈 탭 40",
+      len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 2 and len(XHS) == 40,
       len([e for e in PROMO if e.get("author") == "MLB品牌"]))
 check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · OKSY 4 · Bio-E 41 · DPDP 2)",
       len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
@@ -1212,8 +1212,8 @@ check("OFFICE CRUSH 탭 = 12-01 메인 포스터 + 11-30 릴스 2건 + 12-05·12
       sorted(e["id"] for e in OC))
 check("OFFICE CRUSH 탭 이미지 = 포스터 5장 + 릴스 커버 2장",
       sum(len(tl(e)) for e in OC) == 7, sum(len(tl(e)) for e in OC))
-check("시우 본인 계정 탭은 그대로 (인스타 68 · 샤오홍슈 39 · 웨이보 30)",
-      len(IG) == 68 and len(XHS) == 39 and len(WB) == 30 and
+check("시우 본인 계정 탭 (인스타 70 · 샤오홍슈 40 · 웨이보 30)",
+      len(IG) == 70 and len(XHS) == 40 and len(WB) == 30 and
       not any(e["platform"] in ("instagram", "xiaohongshu", "weibo") for e in MAG + FM))
 check("매체·팬 저장분에서 옮긴 기록은 feed:false (전체보기 제외)",
       all(e.get("feed") is False for e in MAG + FM if e["id"] in FEED_HIDDEN_IDS))

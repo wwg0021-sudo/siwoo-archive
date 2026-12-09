@@ -184,6 +184,7 @@ FEED_HIDDEN_IDS = {e["id"] for e in POSTS if e.get("feed") is False}
 MEDIA_POSTS = [e for e in POSTS if tl(e)]
 FAN = plat_list(POSTS, "fan")
 PRESS = plat_list(POSTS, "press")
+BEHIND = [e for e in ALL if e.get("behind")]
 
 harness = r"""
 var __registry = {};
@@ -294,6 +295,17 @@ out.chipLabels = (out.chipHTML.match(/<\/span>([^<]+)<span class="n">/g) || []).
 });
 out.chipAllPressed = out.chipHTML.indexOf('data-platform="all" aria-pressed="true"') !== -1;
 out.chipWeibo = String((out.chipHTML.match(/data-platform="weibo"[\s\S]*?<\/button>/) || [""])[0]);
+
+/* 1c. 🎬 비하인드 탭 — 플랫폼 탭과 별개로 behind 기록만 모아 본다 */
+chip("behind");
+out.behindPressed = __registry["chips"].innerHTML.indexOf('data-platform="behind" aria-pressed="true"') !== -1;
+out.behindTiles = count(view.innerHTML, 'class="igtile');
+out.behindHit = 0;
+BEHIND_IDS.forEach(function(id){ if (view.innerHTML.indexOf('data-post="' + id + '"') !== -1) out.behindHit++; });
+out.behindInfo = String(__registry["info"].innerHTML || "");
+out.behindCalHidden = __registry["cal"].hidden;
+out.behindBadHtml = view.innerHTML.indexOf("undefined") !== -1 || view.innerHTML.indexOf("NaN") !== -1;
+chip("all");
 
 /* 2. 플랫폼별 인스타 스타일 */
 function chip(id){
@@ -922,6 +934,7 @@ harness = harness.replace("STATION_N", json.dumps(str(STATION["n"])))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
 harness = harness.replace("FAN_IDS", json.dumps([e["id"] for e in FAN]))
 harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
+harness = harness.replace("BEHIND_IDS", json.dumps([e["id"] for e in BEHIND]))
 harness = harness.replace("LOOK_SHOTS", json.dumps([it["shot"] for it in LOOKS]))
 harness = harness.replace("LOOKS", json.dumps([it["shot"] for it in LOOKS]))
 harness = harness.replace("ALL_IDS", json.dumps([e["id"] for e in ALL]))
@@ -1002,8 +1015,8 @@ print("[0] 데이터 분류")
 check("기록 482건", len(ALL) == 482, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
-check("platforms: inuff=inuffcompany / promo=홍보 / live=라이브 / youtube=유튜브",
-      PLABEL["inuff"] == "inuffcompany" and PLABEL["promo"] == "홍보" and PLABEL["live"] == "라이브" and PLABEL["youtube"] == "유튜브",
+check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
+      PLABEL["inuff"] == "inuffcompany" and PLABEL["promo"] == "행사" and PLABEL["live"] == "라이브" and PLABEL["youtube"] == "유튜브",
       (PLABEL["inuff"], PLABEL["promo"], PLABEL.get("live"), PLABEL["youtube"]))
 check("platforms에 official(공식·X) 없음",
       "official" not in PLABEL, list(PLABEL))
@@ -1221,9 +1234,23 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 14개", result["chips"] == 14, result["chips"])
-check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·잡지·인터뷰·팬미팅·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "잡지", "인터뷰", "팬미팅", "팬캠", "기사"],
+check("칩 15개", result["chips"] == 15, result["chips"])
+check("🎬 비하인드 칩이 선택 표시", result["behindPressed"] is True)
+check("비하인드 탭 = 비하인드 기록 %d건 전부" % len(BEHIND), result["behindTiles"] == len(BEHIND),
+      "%s vs %s" % (result["behindTiles"], len(BEHIND)))
+check("비하인드 탭에 비하인드 기록이 빠짐없이 등장", result["behindHit"] == len(BEHIND),
+      "%s vs %s" % (result["behindHit"], len(BEHIND)))
+check("비하인드 탭 정보줄", ("<b>%d</b>건 비하인드" % len(BEHIND)) in result["behindInfo"], result["behindInfo"])
+check("비하인드 탭에서는 달력 숨김", result["behindCalHidden"] is True or result["behindCalHidden"] == "true",
+      result["behindCalHidden"])
+check("비하인드 탭에 undefined/NaN 없음", result["behindBadHtml"] is False)
+check("🎬 비하인드 표시 %d건 — Behind Film·비하인드·브이로그·花絮" % len(BEHIND), 60 <= len(BEHIND) <= 90, len(BEHIND))
+check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "behind" in e))
+check("비하인드에 웨이보·유튜브·inuff·행사 기록이 두루 있음",
+      {"weibo", "youtube", "inuff", "promo"} <= {e["platform"] for e in BEHIND},
+      sorted({e["platform"] for e in BEHIND}))
+check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·라이브·유튜브·잡지·비하인드·인터뷰·팬미팅·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "라이브", "유튜브", "잡지", "비하인드", "인터뷰", "팬미팅", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",

@@ -8,7 +8,7 @@
   "updated": "2026-12-09",
   "periodStart": "2025-09-28",
   "periodEnd": "2026-12-09",
-  "note": "2025년 9월 ~ 2026년 12월 9일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·홍보 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘OFFICE CRUSH’는 투어 전용 인스타그램(@officecrush_psw)이 올린 게시물만 모은 곳입니다(포스터·릴스·공지). ‘홍보’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
+  "note": "2025년 9월 ~ 2026년 12월 9일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·행사 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘OFFICE CRUSH’는 투어 전용 인스타그램(@officecrush_psw)이 올린 게시물만 모은 곳입니다(포스터·릴스·공지). ‘행사’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
  },
  "platforms": [
   {
@@ -48,7 +48,7 @@
   },
   {
    "id": "promo",
-   "label": "홍보",
+   "label": "행사",
    "emoji": "📢",
    "c": "#EA580C",
    "soft": "#FFF1E6"
@@ -1819,7 +1819,8 @@
    ],
    "thumb": "assets/2026-12-08-inuff-photo-dgroiqwkukr-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-12-08-inuff-reel-dgrhpjvyepw",
@@ -1866,7 +1867,8 @@
      "sourceUrl": "https://www.instagram.com/reel/DgrhpjvyePW/",
      "dur": 29.0
     }
-   ]
+   ],
+   "behind": true
   },
   {
    "id": "2026-12-08-youtube--rMnbyidD1o",
@@ -1903,7 +1905,8 @@
    ],
    "thumb": "assets/youtube/-rMnbyidD1o.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-12-08-xhs-6b177458",
@@ -2834,7 +2837,8 @@
     }
    ],
    "author": "OKSY",
-   "handle": "샤오홍슈 @OKSY"
+   "handle": "샤오홍슈 @OKSY",
+   "behind": true
   },
   {
    "id": "2026-12-07-xhs-bioe-6b15fe5d",
@@ -3486,7 +3490,8 @@
     }
    ],
    "author": "OKSY",
-   "handle": "샤오홍슈 @OKSY"
+   "handle": "샤오홍슈 @OKSY",
+   "behind": true
   },
   {
    "id": "2026-12-04-goods-vaseline-set",
@@ -4119,7 +4124,8 @@
     }
    ],
    "author": "iMBC연예",
-   "handle": "인스타 @imbcenews"
+   "handle": "인스타 @imbcenews",
+   "behind": true
   },
   {
    "id": "2026-12-03-youtube-mtn-review",
@@ -4302,7 +4308,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-12-02-fashionandstyle-reel-dgcwdjntsic",
@@ -4340,7 +4347,8 @@
     }
    ],
    "author": "패션앤스타일",
-   "handle": "인스타 @fashionandstyle.official"
+   "handle": "인스타 @fashionandstyle.official",
+   "behind": true
   },
   {
    "id": "2026-12-02-ent4kmag-reel-dgcua8stc",
@@ -5307,7 +5315,8 @@
    ],
    "thumb": "assets/2026-12-01-behind-macau-1.jpg",
    "author": "이너프컴퍼니",
-   "handle": "X @inuffcompany"
+   "handle": "X @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-12-01-officecrush-schedule",
@@ -5438,7 +5447,8 @@
    ],
    "thumb": "assets/2026-12-01-inuff-reel-DgZgAx-SfQW.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-12-01-inuff-reel-dgzxm3oy0xu",
@@ -6387,7 +6397,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-24-own-videos",
@@ -6583,7 +6594,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-21-xhs-6b01a94c",
@@ -6745,7 +6757,8 @@
    ],
    "thumb": "assets/youtube/hS5SCd9nvA8.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-21-own-videos",
@@ -7010,7 +7023,8 @@
    ],
    "thumb": "assets/youtube/-Y8vIaFrdtA.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-18-fansign-winners",
@@ -7182,7 +7196,8 @@
    ],
    "thumb": "assets/youtube/fEdc-QobKe4.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-16-inuffcompany",
@@ -7262,7 +7277,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-16-own-videos",
@@ -7565,7 +7581,8 @@
    ],
    "thumb": "assets/youtube/3lYagIUfN4w.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-11-xhs-6af46da7",
@@ -8002,7 +8019,8 @@
    ],
    "thumb": "assets/youtube/yvFxA8KEbnM.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-06-fan-studio-nov",
@@ -8034,7 +8052,8 @@
     "assets/fan-20261106-10.jpg",
     "assets/fan-20261106-11.jpg"
    ],
-   "thumb": "assets/fan-20261106-01.jpg"
+   "thumb": "assets/fan-20261106-01.jpg",
+   "behind": true
   },
   {
    "id": "2026-11-06-inuff-reel-dfzv9pnyjaq",
@@ -8071,7 +8090,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-06-own-videos",
@@ -8237,7 +8257,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-11-04-own-videos",
@@ -8450,7 +8471,8 @@
     "assets/fan-20261102-72.jpg",
     "assets/fan-20261102-73.jpg"
    ],
-   "thumb": "assets/fan-20261102-01.jpg"
+   "thumb": "assets/fan-20261102-01.jpg",
+   "behind": true
   },
   {
    "id": "2026-11-01-xhs-bioe-6ae2ae85",
@@ -9117,7 +9139,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adb7f61000000002403a330",
      "dur": 41.1
     }
-   ]
+   ],
+   "behind": true
   },
   {
    "id": "2026-10-28-xhs-bioe-6ae1893a",
@@ -9562,7 +9585,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adb5bce000000002c01126a",
      "dur": 33.9
     }
-   ]
+   ],
+   "behind": true
   },
   {
    "id": "2026-10-26-xhs-bioe-6adb5a10",
@@ -9762,7 +9786,8 @@
    ],
    "thumb": "assets/youtube/teERReOLQBE.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-26-inuff-reel-de86piusz37",
@@ -9799,7 +9824,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-25-xhs-bioe-6addce7b",
@@ -9838,7 +9864,8 @@
    ],
    "thumb": "assets/2026-10-25-xhs-bioe-6addce7b-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "behind": true
   },
   {
    "id": "2026-10-25-xhs-bioe-6adb56e5",
@@ -10571,7 +10598,8 @@
    ],
    "thumb": "assets/2026-10-22-inuff-reel-DeynLirScVK.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-21-weibo-5356397046793315",
@@ -10643,7 +10671,8 @@
    ],
    "thumb": "assets/youtube/Zw2lwsqe_HI.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-21-fan-oct-late",
@@ -10735,7 +10764,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-21-own-videos",
@@ -11254,7 +11284,8 @@
    ],
    "thumb": "assets/youtube/P_euNR2f8GE.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-13-inuff-reel-debi0buybx8",
@@ -11291,7 +11322,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-12-xhs-6acc7872",
@@ -11750,7 +11782,8 @@
    ],
    "thumb": "assets/2026-10-08-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-07-youtube-fQ1u7sCXVaI",
@@ -11782,7 +11815,8 @@
    ],
    "thumb": "assets/youtube/fQ1u7sCXVaI.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-07-fan-cat-selfie",
@@ -11843,7 +11877,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-10-07-own-videos",
@@ -12712,7 +12747,8 @@
    "thumb": "assets/fan-20260925-01.jpg",
    "author": "PowerCircle 世界",
    "handle": "팬 저장분",
-   "feed": false
+   "feed": false,
+   "behind": true
   },
   {
    "id": "fan-2026-09-25-collage",
@@ -12890,7 +12926,8 @@
     "assets/fan-20260924-04.jpg",
     "assets/fan-20260924-05.jpg"
    ],
-   "thumb": "assets/fan-20260924-01.jpg"
+   "thumb": "assets/fan-20260924-01.jpg",
+   "behind": true
   },
   {
    "id": "fan-2026-09-24-bunny",
@@ -13020,7 +13057,8 @@
     "assets/inuff-10.jpg",
     "assets/inuff-11.jpg"
    ],
-   "thumb": "assets/inuff-01.jpg"
+   "thumb": "assets/inuff-01.jpg",
+   "behind": true
   },
   {
    "id": "fan-2026-09-24-milan",
@@ -13291,7 +13329,8 @@
    ],
    "thumb": "assets/2026-09-23-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-23-psw-reel-ddngkllhgqc",
@@ -13358,7 +13397,8 @@
    ],
    "thumb": "assets/youtube/1ua2PqmtZVs.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-22-instagram",
@@ -13459,7 +13499,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-21-weibo-5345655533080283",
@@ -13622,7 +13663,8 @@
    ],
    "thumb": "assets/youtube/Ma39laSbI54.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "fan-2026-09-17-selfie",
@@ -13712,7 +13754,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-16-magazine",
@@ -13776,7 +13819,8 @@
    ],
    "thumb": "assets/2026-09-16-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-15-weibo-5343343567700467",
@@ -13848,7 +13892,8 @@
    ],
    "thumb": "assets/youtube/uPcL7DGh9Eg.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-15-inuff-photos",
@@ -13887,7 +13932,8 @@
    ],
    "thumb": "assets/2026-09-15-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-15-inuff-reel-ddtcijkstwo",
@@ -13924,7 +13970,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-14-inuff-photos",
@@ -13962,7 +14009,8 @@
    ],
    "thumb": "assets/2026-09-14-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-13-instagram",
@@ -14279,7 +14327,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-07-live-I87uCqFHBR8",
@@ -14342,7 +14391,8 @@
    ],
    "thumb": "assets/youtube/uX3aC-3Zltg.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-07-inuff-photos",
@@ -14403,7 +14453,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-06-xhs-6a9d7cd4",
@@ -14561,7 +14612,8 @@
    ],
    "thumb": "assets/youtube/_0FGmF8Nnrs.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-09-03-fan-drama-early",
@@ -14586,7 +14638,8 @@
     "assets/fan-20260903-03.jpg",
     "assets/fan-20260903-04.jpg"
    ],
-   "thumb": "assets/fan-20260903-01.jpg"
+   "thumb": "assets/fan-20260903-01.jpg",
+   "behind": true
   },
   {
    "id": "2026-09-03-instagram",
@@ -14774,7 +14827,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-29-xhs-6a92eff1",
@@ -15061,7 +15115,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-23-weibo-5335016026674823",
@@ -15267,7 +15322,8 @@
    ],
    "thumb": "assets/2026-08-22-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-21-youtube-_99802FIqsA",
@@ -15299,7 +15355,8 @@
    ],
    "thumb": "assets/youtube/_99802FIqsA.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-21-inuff-photos",
@@ -15361,7 +15418,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-19-weibo-5333698830139943",
@@ -15551,7 +15609,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-12-instagram",
@@ -15642,7 +15701,8 @@
    ],
    "thumb": "assets/2026-08-11-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-10-weibo-5330169028940988",
@@ -15739,7 +15799,8 @@
    ],
    "thumb": "assets/youtube/3HrHa4MDO1Y.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-10-instagram",
@@ -15841,7 +15902,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-08-09-weibo-5330138319556348",
@@ -16138,7 +16200,8 @@
      "label": "구글 드라이브 원본 사진",
      "url": "https://drive.google.com/file/d/1i4kiEiWvC6w41OpTDK3nP3XT7dfZGhBc/view"
     }
-   ]
+   ],
+   "behind": true
   },
   {
    "id": "2026-08-01-inuff-photos",
@@ -16172,7 +16235,8 @@
    ],
    "thumb": "assets/2026-08-01-inuff-01.jpg",
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-07-31-weibo-5326869450719760",
@@ -16212,7 +16276,8 @@
      "videoUrl": "https://drive.google.com/file/d/1d1ci8W-2jte0soCTo59cAGmqn_ZXuFiw/view",
      "embed": "https://drive.google.com/file/d/1d1ci8W-2jte0soCTo59cAGmqn_ZXuFiw/preview"
     }
-   ]
+   ],
+   "behind": true
   },
   {
    "id": "2026-07-31-weibo-5326836226590957",
@@ -16282,7 +16347,8 @@
    ],
    "thumb": "assets/youtube/TurhCOMeWM8.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-07-31-inuff-photos",
@@ -16351,7 +16417,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-07-30-xhs-6a6ad71e",
@@ -17536,7 +17603,8 @@
    ],
    "thumb": "assets/youtube/ISsKmmuORgM.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-06-10-inuff-reel-dzzl7rmxn2m",
@@ -17573,7 +17641,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-06-10-inuff-reel-dzzln8_rpyl",
@@ -17610,7 +17679,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-06-10-inuff-reel-dzzk7a9rhph",
@@ -17647,7 +17717,8 @@
     }
    ],
    "author": "이너프컴퍼니",
-   "handle": "인스타 @inuffcompany"
+   "handle": "인스타 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-06-07-instagram",
@@ -17807,7 +17878,8 @@
    ],
    "thumb": "assets/youtube/Dkke2x33ksE.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-06-01-youtube-5Sy3Qn74npc",
@@ -17839,7 +17911,8 @@
    ],
    "thumb": "assets/youtube/5Sy3Qn74npc.jpg",
    "author": "이너프컴퍼니",
-   "handle": "유튜브 @inuffcompany"
+   "handle": "유튜브 @inuffcompany",
+   "behind": true
   },
   {
    "id": "2026-06-01-instagram",

@@ -53,7 +53,7 @@ def load():
             if not p.get(k):
                 fail("platforms 항목에 %s 없음: %r" % (k, p))
     if [p["id"] for p in data["platforms"][:7]] != ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live"]:
-        fail("platforms 순서: 인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·홍보·라이브 순서로 두세요")
+        fail("platforms 순서: 인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·라이브 순서로 두세요")
     ORDER = ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
              "magazine", "fanmeeting", "fan", "press", "goods"]
     if pids != ORDER:
@@ -94,9 +94,11 @@ def load():
             if k in e and (not isinstance(e[k], str) or not e[k].strip()):
                 fail("%s 는 계정 이름 문자열이어야 합니다: %s" % (k, e["id"]))
         if e["platform"] in ("inuff", "promo") and not e.get("author"):
-            fail("inuffcompany·홍보 기록에는 author(계정 이름)가 필요합니다: %s" % e["id"])
+            fail("inuffcompany·행사 기록에는 author(계정 이름)가 필요합니다: %s" % e["id"])
         if e["platform"] in ("instagram", "xiaohongshu", "weibo") and e.get("author"):
             fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다: %s" % e["id"])
+        if "behind" in e and not isinstance(e["behind"], bool):
+            fail("behind 는 true/false 여야 합니다: %s" % e["id"])
         if e.get("time") and not re.match(r"^\d{2}:\d{2}$", e["time"]):
             fail("time 형식 오류(%s): %r" % (e["id"], e["time"]))
         links = e.get("links")

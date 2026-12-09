@@ -2936,7 +2936,7 @@
   .rmcard.fallback .pi{width:22px;height:22px;display:flex;align-items:center;justify-content:center;color:#fff}
   .rmcard.fallback .pi svg{width:100%;height:100%}
   .rmcard.fallback .cap{
-    font-size:9.5px;font-weight:700;line-height:1.35;color:#fff;text-align:center;word-break:keep-all;
+    font-size:9.5px;font-weight:700;line-height:1.35;color:var(--ink-2);text-align:center;word-break:keep-all;
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
   }
   @media (min-width:520px){ .rmcard{width:126px} }
@@ -3964,11 +3964,11 @@
   function routeMediaCardHTML(s, k){
     var e = s.e, p = platformOf(e.platform);
     if (!s.src){
-      var c = THEME[e.platform] || ["#EFE6FF", "#D9C7FA"];
+      /* 사진 없이 링크만 있는 기록 — 매체 색을 옅게 깐 카드로 게시물 상세를 연다 */
       return '<button type="button" class="rmcard fallback" data-post="' + esc(e.id) + '"' +
-        ' style="background:linear-gradient(140deg,' + esc(c[0]) + ' ' + (14 + (k * 9) % 28) + '%,' + esc(c[1]) + ' 94%)"' +
+        ' style="background:' + esc(p.soft || "#F1F5F9") + '"' +
         ' aria-label="' + esc(e.title) + ' 열기" title="' + esc(e.title) + '">' +
-        '<span class="pi" aria-hidden="true">' + platIcon(p.id) + '</span>' +
+        '<span class="pi" aria-hidden="true" style="color:' + esc(p.c || "#334155") + '">' + platIcon(p.id) + '</span>' +
         '<span class="cap">' + esc(String(e.title || "").split(" — ").pop()) + '</span></button>';
     }
     var v = videoOfThumb(e, s.i);

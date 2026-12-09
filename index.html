@@ -3916,9 +3916,10 @@
       var name = mediaNameOf(e), key = e.platform + "|" + name, g = byKey[key];
       if (!g){
         g = byKey[key] = { key: key, platform: e.platform, p: platformOf(e.platform), name: name,
-                           shots: [], photos: 0, videos: 0 };
+                           shots: [], photos: 0, videos: 0, entries: 0 };
         order.push(g);
       }
+      g.entries++;
       var th = thumbsOf(e);
       if (!th.length){ g.shots.push({ e: e, src: "", n: 0, i: 0 }); return; }
       th.forEach(function(src, i){
@@ -3940,7 +3941,18 @@
     var bits = [];
     if (g.photos) bits.push("사진 " + g.photos + "장");
     if (g.videos) bits.push("영상 " + g.videos + "편");
+    if (!bits.length) bits.push("기록 " + (g.entries || 1) + "건");   /* 사진 없이 링크만 있는 매체 */
     return bits.join(" · ");
+  }
+  /* 매체 이름이 플랫폼 이름으로 시작하면 겹치는 앞머리를 덜어 낸다 ("OFFICE CRUSH 전용 계정" → "전용 계정") */
+  function mediaShortName(g, label){
+    var n = String(g.name || "");
+    if (!n || n === label) return "";
+    if (label && n.indexOf(label) === 0){
+      var rest = n.slice(label.length).replace(/^[\s·\-–—]+/, "").trim();
+      return rest;
+    }
+    return n;
   }
   /* 영상 카드 배지 — 길이(dur, 초)가 있으면 0:26 처럼 적는다 */
   function durText(v){
@@ -3978,9 +3990,10 @@
         shots.push(s);
         return routeMediaCardHTML(s, k);
       }).join("");
+      var short = mediaShortName(g, label);
       var head = '<span class="rmpill" style="background:' + esc((g.p && g.p.soft) || "#EEF2F7") +
         ';color:' + esc((g.p && g.p.c) || "#334155") + '">' + esc(label) + '</span>' +
-        (g.name && g.name !== label ? '<b class="rmname">' + esc(g.name) + '</b>' : "");
+        (short ? '<b class="rmname">' + esc(short) + '</b>' : "");
       return '<section class="rmsect" data-media="' + esc(label + (g.name && g.name !== label ? " · " + g.name : "")) +
         '" data-mcount="' + g.shots.length + '" aria-label="' + esc(label + " " + (g.name || "")) + ' 기록">' +
         '<div class="rmhead"><div class="rmleft">' + head + '</div>' +

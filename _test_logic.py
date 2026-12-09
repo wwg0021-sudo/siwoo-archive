@@ -1459,6 +1459,10 @@ check("매체 헤더에 플랫폼 이름·매체명·'사진 N장'이 함께 적
       result["routeStationHeadText"][:2])
 check("영상은 '영상 N편'으로 셈", all(("영상 %d편" % g["videos"]) in result["routeStationHeadText"][i]
       for i, g in enumerate(STATION_GROUPS) if g["videos"]), result["routeStationHeadText"])
+check("사진 없이 링크만 있는 매체는 '기록 N건'으로 셈",
+      all(("기록 %d건" % len(g["rows"])) in result["routeStationHeadText"][i]
+          for i, g in enumerate(STATION_GROUPS) if not g["photos"] and not g["videos"]),
+      result["routeStationHeadText"][-1])
 check("정거장 머리에 매체 수·사진 수·영상 수",
       ("매체 %d곳" % len(STATION_GROUPS)) in result["routeStationMeta"] and
       ("사진 %d장" % sum(g["photos"] for g in STATION_GROUPS)) in result["routeStationMeta"],

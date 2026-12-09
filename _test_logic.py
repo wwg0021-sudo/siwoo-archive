@@ -728,6 +728,29 @@ userBack();
 out.navIdleSafe = __registry["post"].hidden === true && __registry["lb"].hidden === true &&
   __registry["memobox"].hidden === true && __hist.i === navBase;
 
+/* 18. 🎙 인터뷰 게시판 */
+chip("interview");
+out.ivBoard = view.innerHTML.indexOf('class="ivlist"') !== -1;
+out.ivRows = count(view.innerHTML, 'class="ivrow"');
+out.ivTitle = String((view.innerHTML.match(/<span class="ivmedia">([^<]*)/) || ["", ""])[1]);
+out.ivDates = count(view.innerHTML, 'class="ivdate"');
+out.ivQn = count(view.innerHTML, 'class="ivqn"');
+out.ivInfo = String(__registry["info"].innerHTML);
+out.ivChipPressed = __registry["chips"].innerHTML.indexOf('data-platform="interview" aria-pressed="true"') !== -1;
+var firstIv = String((view.innerHTML.match(/data-iv="([^"]+)"/) || ["", ""])[1]);
+out.ivFirstId = firstIv;
+__registry["view"]._h["click"](fake("[data-iv]", firstIv));
+out.ivOpenShown = __registry["ivpost"].hidden === false;
+out.ivQmarks = count(__registry["ivcontent"].innerHTML, 'class="qmark"');
+out.ivParas = count(__registry["ivcontent"].innerHTML, 'class="aline"');
+out.ivMediaHead = String(__registry["ivo"].innerHTML);
+out.ivLink = String((__registry["ivcontent"].innerHTML.match(/class="ivlinks"[\s\S]*?<a href="([^"]+)"/) || ["", ""])[1]);
+out.ivBad = __registry["ivcontent"].innerHTML.indexOf("undefined") !== -1 ||
+  __registry["ivcontent"].innerHTML.indexOf("NaN") !== -1;
+__registry["ivclose"]._h["click"]({});
+out.ivClosed = __registry["ivpost"].hidden === true;
+chip("all");
+
 JSON.stringify(out);
 """
 
@@ -1002,9 +1025,9 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 13개", result["chips"] == 13, result["chips"])
-check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·잡지·팬미팅·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "잡지", "팬미팅", "팬캠", "기사"],
+check("칩 14개", result["chips"] == 14, result["chips"])
+check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·홍보·라이브·유튜브·잡지·인터뷰·팬미팅·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "홍보", "라이브", "유튜브", "잡지", "인터뷰", "팬미팅", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
@@ -1353,6 +1376,29 @@ check("상단 바·하단 바 실제 높이를 재어 --lbtop/--lbbot 에 넣는
 check("영상 열 때 두 곳 + 화면 크기 바뀔 때 다시 잰다",
       HTML.count("syncLBVideoBox();") >= 3 and
       'addEventListener("resize", function(){ if (state.lbOpen) syncLBVideoBox(); })' in HTML)
+
+print()
+print("[18] 🎙 인터뷰 게시판 — 목록은 매체 이름, 누르면 Q&A 본문")
+IV = DATA.get("interviews") or []
+IV_QA = sum(len(i["qa"]) for i in IV)
+check("interviews %d편 · Q&A %d개" % (len(IV), IV_QA), len(IV) == 2 and IV_QA == 29, (len(IV), IV_QA))
+check("인터뷰 탭은 게시판 목록 (ivlist · 줄 %d개)" % len(IV),
+      result["ivBoard"] is True and result["ivRows"] == len(IV), (result["ivBoard"], result["ivRows"]))
+check("목록 제목 = 매체 이름 (%s)" % IV[0]["outlet"], result["ivTitle"] == IV[0]["outlet"], result["ivTitle"])
+check("줄마다 날짜·Q&A 수 붙음", result["ivDates"] == len(IV) and result["ivQn"] == len(IV),
+      (result["ivDates"], result["ivQn"]))
+check("인터뷰 칩이 선택 표시", result["ivChipPressed"] is True)
+check("정보줄 = 편수·질문 수", ("<b>%d</b>편 인터뷰" % len(IV)) in result["ivInfo"] and
+      ("질문 <b>%d</b>개" % IV_QA) in result["ivInfo"], result["ivInfo"])
+check("제목(매체)을 누르면 본문이 열림", result["ivOpenShown"] is True)
+check("본문 헤더 = 매체·호수", IV[0]["outlet"] in result["ivMediaHead"], result["ivMediaHead"])
+check("Q %d개가 질문 표시로 나뉨" % len(IV[0]["qa"]), result["ivQmarks"] == len(IV[0]["qa"]),
+      (result["ivQmarks"], len(IV[0]["qa"])))
+check("답변은 단락으로 나뉨 (단락 %d개)" % result["ivParas"], result["ivParas"] >= len(IV[0]["qa"]),
+      result["ivParas"])
+check("본문에 원문 링크", result["ivLink"].startswith("https://"), result["ivLink"])
+check("본문에 undefined/NaN 없음", result["ivBad"] is False)
+check("닫기 → 목록으로", result["ivClosed"] is True)
 
 print()
 if fails:

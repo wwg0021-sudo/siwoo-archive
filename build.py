@@ -183,6 +183,40 @@ def load():
         if ns != list(range(1, len(ns) + 1)):
             fail("타임라인 정거장 번호가 1부터 이어지지 않습니다: %r" % (ns[:5],))
 
+    # 🎙 인터뷰 — 게시판 목록(날짜·매체) + 질문/답변 본문 + 원문 링크
+    if "interviews" in data:
+        ivs = data["interviews"]
+        if not isinstance(ivs, list):
+            fail("interviews 는 배열이어야 합니다")
+        entry_ids = {e["id"] for e in data["entries"]}
+        seen_iv = []
+        for it in ivs:
+            for k in ("id", "date", "outlet", "headline", "qa", "links"):
+                if not it.get(k):
+                    fail("인터뷰 항목에 %s 가 없습니다: %r" % (k, it.get("id")))
+            if it["id"] in seen_iv:
+                fail("인터뷰 id 중복: %s" % it["id"])
+            seen_iv.append(it["id"])
+            if not DATE.match(it["date"]):
+                fail("인터뷰 날짜 형식 오류(%s): %r" % (it["id"], it["date"]))
+            if not isinstance(it["qa"], list) or not it["qa"]:
+                fail("인터뷰 Q&A 가 비었습니다: %s" % it["id"])
+            for qa in it["qa"]:
+                if not isinstance(qa, dict) or not str(qa.get("q", "")).strip() or not str(qa.get("a", "")).strip():
+                    fail("인터뷰 Q&A 의 질문·답변이 비었습니다: %s" % it["id"])
+            for k in ("issue", "headline", "deck", "byline", "photoNote", "lang"):
+                if k in it and (not isinstance(it[k], str) or not it[k].strip()):
+                    fail("인터뷰 %s 는 빈 문자열일 수 없습니다: %s" % (k, it["id"]))
+            for ph in it.get("photos") or []:
+                if not isinstance(ph, str) or not (URL.match(ph) or
+                        (ph.startswith("assets/") and ph.lower().endswith((".jpg", ".jpeg", ".png", ".webp")))):
+                    fail("인터뷰 사진 경로 오류(%s): %r" % (it["id"], ph))
+            for l in it["links"]:
+                if not l.get("label") or not URL.match(str(l.get("url", ""))):
+                    fail("인터뷰 링크 오류(%s): %r" % (it["id"], l))
+            if it.get("entryId") and it["entryId"] not in entry_ids:
+                fail("인터뷰가 가리키는 기록이 없습니다(%s): %s" % (it["id"], it["entryId"]))
+
     for s in data["schedule"]:
         for k in ("date", "title"):
             if not s.get(k):

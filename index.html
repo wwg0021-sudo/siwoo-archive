@@ -381,7 +381,8 @@
     border-radius:6px;padding:1.5px 6px}
   .lbtags span{gap:2px;align-items:center;display:inline-flex}
   .lbtags .tagdel{color:#C4B5E8}
-  .lbtags .tagadd{background:transparent;color:#DDD2F6;border-color:rgba(255,255,255,.26)}
+  .lbtags .bhtag{background:rgba(99,179,237,.28);color:#fff;font-weight:800}
+.lbtags .tagadd{background:transparent;color:#DDD2F6;border-color:rgba(255,255,255,.26)}
   .lblinks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .lb .linkbtn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff;font-size:10.5px;padding:4px 9px}
   .lb .linkbtn.play{background:#fff;border-color:#fff;color:#111827}
@@ -525,6 +526,7 @@
   .pmeta{margin:3px 0 0;font-size:12.5px;color:var(--ink-2)}
   .ptags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
   .ptags span{font-size:11px;font-weight:700;color:var(--lilac-dd);background:#fff;border:1px solid var(--lilac-line);border-radius:999px;padding:3px 9px}
+.ptags .ptag.bh{display:inline-flex;align-items:center;background:rgba(99,179,237,.22);color:#0369A1;font-weight:800;cursor:default}
   .plines{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
   .plines li{position:relative;padding-left:13px;font-size:12.8px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
   .plines li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--lilac)}
@@ -4191,7 +4193,7 @@
     if ($("postcapko")) $("postcapko").hidden = !capKo;
     if ($("posttags")){
       var tags = tagsOf(e);
-      $("posttags").innerHTML = tags.slice(0, 8).map(function(x){
+      $("posttags").innerHTML = (e.behind ? '<span class="ptag bh">#비하인드</span>' : '') + tags.slice(0, 8).map(function(x){
         return '<button type="button" class="ptag" data-kw="' + esc(x) + '">#' + esc(x) + '</button>';
       }).join("");
     }

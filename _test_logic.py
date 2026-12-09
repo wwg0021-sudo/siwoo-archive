@@ -15,6 +15,9 @@
   · 라이브는 시우가 생방송으로 한 기록 (인스타그램 라이브·웨이디안 라이브방송)
   · 게시물을 누르면 인스타 게시물 스타일 상세(프로필·날짜·좌우 캐러셀·점 인디케이터·캡션·원문 링크)
   · 기사는 기사 목록 카드
+  · 정거장을 열면 기록을 올린 매체(플랫폼 + 글쓴이)별로 세로 섹션이 나열되고, 섹션 안 사진·영상 카드는
+    손가락으로 옆으로 밀어 넘기는 가로 줄에 놓인다 — 매체 헤더에 플랫폼 배지·매체명·장수, 카드를 누르면
+    그 정거장 전체를 이어서 넘기는 크게 보기가 열린다 (2026-12-09)
 
 DOM은 최소 스텁으로 대신하고, 렌더 결과 HTML을 세어 확인한다.
 """
@@ -118,10 +121,62 @@ def route_rows(st):
                   key=lambda e: (e["date"], e.get("time") or ""))
 
 
+def media_name(e):
+    """매체 이름 — 앱의 mediaNameOf 와 같은 규칙."""
+    actor = (DATA.get("profile") or {}).get("name") or ""
+    a = str(e.get("author") or "").strip()
+    if e["platform"] in ("instagram", "xiaohongshu", "weibo") and (not a or a == actor or a.startswith(actor)):
+        return actor + " 본인"
+    if a:
+        i = a.find(" · ")
+        return a[:i].strip() if i > 0 else a
+    label = PLABEL.get(e["platform"], "")
+    t = e.get("title") or ""
+    j = t.find(" — ")
+    if j > 0:
+        src = t[:j].strip()
+        if src and len(src) <= 20 and src != label:
+            return src
+    return label
+
+
+def media_groups(rows):
+    """플랫폼 순서 → 카드 많은 순으로 정렬한 매체 묶음 (앱의 routeMediaGroups 와 같은 규칙)."""
+    groups, order = {}, []
+    for e in rows:
+        name = media_name(e)
+        key = (e["platform"], name)
+        if key not in groups:
+            groups[key] = {"p": e["platform"], "name": name, "rows": [], "photos": 0, "videos": 0, "cards": 0}
+            order.append(key)
+        g = groups[key]
+        g["rows"].append(e)
+        th = tl(e)
+        if not th:
+            g["cards"] += 1          # 사진 없이 링크만 있는 기록 — 대체 카드 한 장
+            continue
+        for i in range(len(th)):
+            g["cards"] += 1
+            if video_of_thumb(e, i):
+                g["videos"] += 1
+            else:
+                g["photos"] += 1
+    pidx = {p["id"]: i for i, p in enumerate(DATA["platforms"])}
+    order.sort(key=lambda k: (pidx.get(k[0], 99), -groups[k]["cards"], k[1]))
+    return [groups[k] for k in order]
+
+
+def media_title(g):
+    label = PLABEL.get(g["p"], "")
+    return label if g["name"] == label else label + " · " + g["name"]
+
+
 ROUTE_COUNTS = {str(st["n"]): len(route_rows(st)) for st in RST}
 ROUTE_SEEN = {e["id"] for st in RST for e in route_rows(st)}
 STATION = [st for st in RST if st["n"] == 17][0]
 STATION_ROWS = route_rows(STATION)
+STATION_GROUPS = media_groups(STATION_ROWS)
+STATION_NO_THUMB = [e for e in STATION_ROWS if not tl(e)]
 
 
 FEED = feed_list(POSTS)
@@ -516,7 +571,7 @@ out.routeNavBase = routeBase;
 __registry["view"]._h["click"](fake("[data-station]", STATION_N));
 out.routeStationOpen = count(view.innerHTML, 'data-station="') === 0 && view.innerHTML.indexOf("타임라인으로") !== -1;
 out.routeStationBack = count(view.innerHTML, 'data-routback="') === 1;
-out.routeStationTiles = count(view.innerHTML, 'class="igtile');
+out.routeStationTiles = count(view.innerHTML, 'class="rmcard');
 out.routeStationHead = count(view.innerHTML, 'class="ronehead"');
 out.routeStationTitle = String((view.innerHTML.match(/<h2>([^<]+)<\/h2>/) || ["",""])[1]);
 out.routeStationNav = __hist.i - routeBase;
@@ -525,20 +580,83 @@ out.routeStationIds = {};
   var re = /data-post="([^"]+)"/g, m;
   while ((m = re.exec(view.innerHTML))) out.routeStationIds[m[1]] = 1;
 })();
+out.routeStationMeta = String((view.innerHTML.match(/class="rmeta">([^<]*)</) || ["",""])[1]);
+out.routeStationSections = count(view.innerHTML, 'class="rmsect"');
+out.routeStationRails = count(view.innerHTML, 'class="rmrail"');
+out.routeStationPills = count(view.innerHTML, 'class="rmpill"');
+out.routeStationGroups = (function(){
+  var re = /<section class="rmsect" data-media="([^"]*)" data-mcount="(\d+)"/g, m, a = [];
+  while ((m = re.exec(view.innerHTML))) a.push([m[1], Number(m[2])]);
+  return a;
+})();
+out.routeStationSectionShots = (function(){
+  var re = /<section class="rmsect"[\s\S]*?<\/section>/g, m, a = [];
+  while ((m = re.exec(view.innerHTML))) a.push(count(m[0], 'data-shot="'));
+  return a;
+})();
+out.routeStationSectionSrcs = (function(){
+  var re = /<section class="rmsect"[\s\S]*?<\/section>/g, m, a = [];
+  while ((m = re.exec(view.innerHTML))) {
+    var imgs = {}, r2 = /<img src="([^"]+)"/g, m2;
+    while ((m2 = r2.exec(m[0]))) imgs[m2[1]] = 1;
+    a.push(imgs);
+  }
+  return a;
+})();
+out.routeStationHeadText = (function(){
+  var re = /<section class="rmsect"[\s\S]*?<div class="rmrail"/g, m, a = [];
+  while ((m = re.exec(view.innerHTML))) a.push(String((m[0].match(/class="rmhead">([\s\S]*)$/) || ["", ""])[1]));
+  return a;
+})();
+out.routeStationShotSeq = (function(){
+  var re = /data-shot="(\d+)"/g, m, a = [];
+  while ((m = re.exec(view.innerHTML))) a.push(Number(m[1]));
+  return a;
+})();
+out.routeStationScroll = count(view.innerHTML, 'class="rmrail" role="list"');
+out.routeStationHtml = String(view.innerHTML || "");
 userBack();
 out.routeBackToList = count(view.innerHTML, 'data-station="');
 out.routeBackNav = __hist.i - routeBase;
 
-/* 10d. 정거장 기록 → 게시물 상세 → 뒤로가기 두 번 */
+/* 10d. 정거장 카드 → 크게 보기 → 뒤로가기 */
 __registry["view"]._h["click"](fake("[data-station]", STATION_N));
+out.routeLbPos = "";
 (function(){
-  var mm = /data-post="([^"]+)"/.exec(view.innerHTML);
-  if (mm) __registry["view"]._h["click"](fake("[data-post]", mm[1]));
+  var mm = /data-shot="(\d+)"/.exec(view.innerHTML);
+  if (!mm) return;
+  out.routeFirstShot = mm[1];
+  __registry["view"]._h["click"](fake("[data-shot]", mm[1]));
+  out.routePostOpen = __registry["lb"].hidden === false;
+  out.routeLbEntry = String(__registry["lbdetail"].attrs["data-entry"] || "");
+  out.routeLbPos = String(__registry["lbpos"].textContent || "");
 })();
-out.routePostOpen = __registry["post"].hidden === false;
 out.routePostNav = __hist.i - routeBase;
 userBack();
-out.routePostBackKeepsStation = __registry["post"].hidden === true && count(view.innerHTML, 'data-station="') === 0;
+out.routePostClosed = __registry["lb"].hidden === true;
+out.routePostBackKeepsStation = __registry["lb"].hidden === true && count(view.innerHTML, 'data-station="') === 0 &&
+  count(view.innerHTML, 'class="ronehead"') === 1;
+out.routePostBackNav = __hist.i - routeBase;
+/* 사진 카드(영상 아님) 하나 → 그 사진 크게 보기 */
+out.routePhotoEntry = ""; out.routePhotoImg = "";
+(function(){
+  var mm = /<button class="rmcard" type="button" data-shot="(\d+)"/.exec(view.innerHTML);
+  if (!mm) return;
+  __registry["view"]._h["click"](fake("[data-shot]", mm[1]));
+  out.routePhotoEntry = String(__registry["lbdetail"].attrs["data-entry"] || "");
+  out.routePhotoImg = String(__registry["lbimg"].src || "");
+  userBack();
+})();
+/* 사진 없는 기록의 대체 카드 → 게시물 상세 */
+out.routeFallbackPost = "";
+(function(){
+  var mm = /class="rmcard fallback" data-post="([^"]+)"/.exec(view.innerHTML);
+  if (!mm) return;
+  out.routeFallbackPost = mm[1];
+  __registry["view"]._h["click"](fake("[data-post]", mm[1]));
+  out.routeFallbackOpen2 = __registry["post"].hidden === false;
+  userBack();
+})();
 userBack();
 out.routePostBackToList = count(view.innerHTML, 'data-station="');
 out.routePostBackNav = __hist.i - routeBase;
@@ -1305,11 +1423,58 @@ check("정거장 %d 클릭 → 그 정거장 기록 목록" % STATION["n"],
       result["routeStationOpen"] is True and result["routeStationHead"] == 1)
 check("목록 상단에 정거장 제목·'← 타임라인으로'", result["routeStationTitle"] == STATION["name"] and
       result["routeStationBack"] is True, result["routeStationTitle"])
-check("정거장 기록 %d건이 타일로" % len(STATION_ROWS),
-      result["routeStationTiles"] == len(STATION_ROWS),
-      "%s vs %s" % (result["routeStationTiles"], len(STATION_ROWS)))
-check("그 정거장 게시물만 있음", set(result["routeStationIds"]) == {e["id"] for e in STATION_ROWS},
-      list(result["routeStationIds"])[:3])
+exp_cards = sum(len(tl(e)) or 1 for e in STATION_ROWS)
+check("정거장 기록 %d건이 사진·영상 카드 %d장으로" % (len(STATION_ROWS), exp_cards),
+      result["routeStationTiles"] == exp_cards,
+      "%s vs %s" % (result["routeStationTiles"], exp_cards))
+check("사진 없는 기록만 대체 카드(게시물 상세로)", set(result["routeStationIds"]) == {e["id"] for e in STATION_NO_THUMB},
+      "%s vs %s" % (sorted(result["routeStationIds"])[:2], [e["id"] for e in STATION_NO_THUMB][:2]))
+check("대체 카드를 누르면 게시물 상세가 열림", result["routeFallbackOpen2"] is True, result["routeFallbackPost"])
+
+exp_titles = [media_title(g) for g in STATION_GROUPS]
+exp_mcounts = [g["cards"] for g in STATION_GROUPS]
+exp_section_shots = [len([s for e in g["rows"] for s in tl(e)]) for g in STATION_GROUPS]
+check("매체 %d곳이 세로 섹션으로 나뉨" % len(STATION_GROUPS),
+      result["routeStationSections"] == len(STATION_GROUPS) and
+      result["routeStationRails"] == len(STATION_GROUPS) and
+      result["routeStationScroll"] == len(STATION_GROUPS),
+      "%s / %s" % (result["routeStationSections"], result["routeStationRails"]))
+check("섹션 머리 = 매체 이름·장수, 순서는 플랫폼 순서 → 많은 순",
+      [g[0] for g in result["routeStationGroups"]] == exp_titles,
+      [g[0] for g in result["routeStationGroups"]])
+check("섹션마다 카드 수가 머리에 적힌 수와 같음",
+      [g[1] for g in result["routeStationGroups"]] == exp_mcounts, [g[1] for g in result["routeStationGroups"]])
+check("플랫폼 배지가 매체 섹션마다 하나", result["routeStationPills"] == len(STATION_GROUPS),
+      result["routeStationPills"])
+_sec_diff = [(i, media_title(g), sorted(result["routeStationSectionSrcs"][i]),
+              sorted({src for e in g["rows"] for src in tl(e)}))
+             for i, g in enumerate(STATION_GROUPS)
+             if set(result["routeStationSectionSrcs"][i]) != {src for e in g["rows"] for src in tl(e)}]
+check("섹션 안 카드 = 그 매체 사진만 (가로 줄 순서대로)",
+      result["routeStationSectionShots"] == exp_section_shots and not _sec_diff,
+      "%s | %s" % (result["routeStationSectionShots"], _sec_diff[:1]))
+check("매체 헤더에 플랫폼 이름·매체명·'사진 N장'이 함께 적힘",
+      all(PLABEL[g["p"]] in result["routeStationHeadText"][i] and "사진 " in result["routeStationHeadText"][i]
+          for i, g in enumerate(STATION_GROUPS) if g["photos"]),
+      result["routeStationHeadText"][:2])
+check("영상은 '영상 N편'으로 셈", all(("영상 %d편" % g["videos"]) in result["routeStationHeadText"][i]
+      for i, g in enumerate(STATION_GROUPS) if g["videos"]), result["routeStationHeadText"])
+check("정거장 머리에 매체 수·사진 수·영상 수",
+      ("매체 %d곳" % len(STATION_GROUPS)) in result["routeStationMeta"] and
+      ("사진 %d장" % sum(g["photos"] for g in STATION_GROUPS)) in result["routeStationMeta"],
+      result["routeStationMeta"])
+check("카드 순서 = 섹션 순서 (0부터 빈틈없이)",
+      result["routeStationShotSeq"] == list(range(sum(exp_section_shots))), result["routeStationShotSeq"][:6])
+check("정거장 카드를 넘기면 정거장 전체(%d장)를 이어서 봄" % sum(exp_section_shots),
+      result["routeLbPos"] == "1 / %d" % sum(exp_section_shots), result["routeLbPos"])
+check("정거장 사진 카드 → 그 사진 크게 보기",
+      result["routePhotoImg"].startswith("assets/") and result["routePhotoEntry"] in {e["id"] for e in STATION_ROWS},
+      "%s / %s" % (result["routePhotoEntry"], result["routePhotoImg"]))
+check("뒤로가기 → 크게 보기만 닫히고 정거장 유지",
+      result["routePostClosed"] is True and result["routePostBackKeepsStation"] is True,
+      "%s / %s" % (result["routePostClosed"], result["routePostBackKeepsStation"]))
+check("정거장에 undefined·NaN 없음",
+      "undefined" not in result["routeStationHtml"] and "NaN" not in result["routeStationHtml"])
 check("정거장을 열면 히스토리 한 칸", result["routeStationNav"] == 1, result["routeStationNav"])
 check("뒤로가기 → 타임라인으로", result["routeBackToList"] == len(RST) and result["routeBackNav"] == 0,
       (result["routeBackToList"], result["routeBackNav"]))

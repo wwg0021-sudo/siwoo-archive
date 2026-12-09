@@ -21,6 +21,10 @@ BLOCK = re.compile(
 )
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 URL = re.compile(r"^https?://")
+YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu\.be/)([\w-]{6,})", re.I)
+# 게시글 하나에 유튜브 영상은 본체 한 편만 — 다른 날·다른 상황 영상(쇼츠)을 연관으로 붙이지 않는다.
+# 그 게시글 자체가 여러 편짜리 시리즈인 기록만 예외로 적어 둔다 (MTN STAR 출국길 1·2편).
+SERIES_OK = {"2026-11-20-mtn-airport"}
 
 
 def fail(msg):
@@ -104,6 +108,14 @@ def load():
         links = e.get("links")
         if not isinstance(links, list) or not links:
             fail("links 가 비었습니다: %s" % e["id"])
+        yt = []
+        for l in links:
+            m = YT_ID.search(str(l.get("url") or ""))
+            if m and m.group(1) not in yt:
+                yt.append(m.group(1))
+        if len(yt) > 1 and e["id"] not in SERIES_OK:
+            fail("게시글에 유튜브 영상이 %d편 달렸습니다(연관 영상 금지 — 본체 한 편만): %s → %r"
+                 % (len(yt), e["id"], yt))
         for l in links:
             if not l.get("label"):
                 fail("링크 label 없음(%s)" % e["id"])

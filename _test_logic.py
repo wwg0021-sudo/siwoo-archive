@@ -42,6 +42,17 @@ RST = [st for p in ROUTE.get("periods") or [] for st in p.get("stations") or []]
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
 CATS = ["all", "instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
         "magazine", "fanmeeting", "fan", "press"]
+YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu\.be/)([\w-]{6,})", re.I)
+
+
+def yt_ids(e):
+    """그 기록의 링크에 달린 유튜브 영상 id 목록 (순서 유지)."""
+    out = []
+    for l in e.get("links") or []:
+        m = YT_ID.search(str(l.get("url") or ""))
+        if m:
+            out.append(m.group(1))
+    return out
 
 m = re.search(r"<script>\s*(\(function\(\)\{.*?\}\)\(\);)\s*</script>", HTML, re.S)
 if not m:
@@ -1707,6 +1718,15 @@ check("순수 영상 게시물(%s)도 재생 버튼 유지" % vid_post["id"],
       result.get("vidPostPlay") is True and result.get("vidLbPlay") >= 1,
       (result.get("vidPostPlay"), result.get("vidLbPlay")))
 check("테스트 끝 상태 = 모든 창 닫힘", result.get("endPostClosed") is True)
+
+print()
+print("[20] 게시글마다 본체 영상 한 편 — 연관 영상 붙이지 않음 (2026-12-09)")
+SERIES_OK = {"2026-11-20-mtn-airport"}   # 출국길 MTN STAR 1·2편은 그 글 자체가 시리즈
+multi_vid = [e["id"] for e in ALL if len(set(yt_ids(e))) > 1 and e["id"] not in SERIES_OK]
+check("유튜브 영상이 2편 이상 달린 게시글 0건 (시리즈 기록 제외)", multi_vid == [], multi_vid[:6])
+ma = [e for e in ALL if e["id"] == "2026-11-20-mtn-airport"]
+check("MTN STAR 출국길 = 시리즈 2편 유지",
+      ma and len(ma[0]["links"]) == 2 and len(ma[0]["thumbs"]) == 2, ma and len(ma[0]["links"]))
 
 print()
 if fails:

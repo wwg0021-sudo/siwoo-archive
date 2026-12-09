@@ -4284,13 +4284,12 @@
     if (!it) return;
     var head = '<div class="ivtop"><h2 class="ivhl">' + esc(it.headline) + '</h2>' +
       '<p class="ivmeta">' + esc(dotDate(it.date)) +
-      (it.byline ? ' · ' + esc(it.byline) : '') +
-      (it.lang && it.lang !== "ko" ? ' · 원문을 한국어로 옮김' : '') + '</p>' +
+      (it.byline ? ' · ' + esc(it.byline) : '') + '</p>' +
       (it.deck ? '<p class="ivdeck">' + esc(it.deck) + '</p>' : '') + '</div>';
     var ph = "";
     if ((it.photos || []).length){
       ph = '<div class="ivph">' + it.photos.map(function(src){
-        return '<img src="' + esc(src) + '" alt="" loading="lazy">';
+        return '<img src="' + esc(src) + '" alt="">';
       }).join("") + '</div>' + (it.photoNote ? '<p class="ivphnote">' + esc(it.photoNote) + '</p>' : "");
     }
     var lk = "";

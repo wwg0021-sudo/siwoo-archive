@@ -3324,6 +3324,29 @@
   function embedBlocked(u){
     return !u || /instagram\.com|xiaohongshu|rednote|x\.com\/|twitter\.com/i.test(u);
   }
+  /* 사진 칸에 붙던 '관련 영상' 링크를 걸러 낸다 — 사진 라이트박스·게시물 상세 모두.
+     영상 자체를 올린 게시물(영상 칸)에서는 그 영상 재생에 필요한 링크를 그대로 남긴다. */
+  var VIDEO_URL_RE = /\.(mp4|m4v|mov|webm|avi|mkv)(\?|#|$)/i;
+  var VIDEO_HOST_RE = /youtu\.be\/|youtube\.com\/(watch|embed|shorts|live|v\/)|instagram\.com\/(reel|reels)\//i;
+  var VIDEO_LABEL_RE = /영상|동영상|비디오|video|릴스|reel/i;
+  function isVideoLink(l){
+    if (!l) return false;
+    var u = String(l.url || ""), t = String(l.label || "");
+    if (VIDEO_URL_RE.test(u) || VIDEO_HOST_RE.test(u)) return true;
+    return VIDEO_LABEL_RE.test(t);
+  }
+  /* 이 칸이 영상인지 — 썸네일이 영상 포스터면 영상 칸, 영상뿐인 게시물의 한 장짜리 스틸도 영상 칸 */
+  function isVideoShot(e, i){
+    if (videoOfThumb(e, i)) return true;
+    if (!isVideo(e)) return false;
+    return thumbsOf(e).length <= 1;
+  }
+  /* 사진 칸에는 영상 링크를 붙이지 않는다 (영상 칸·영상뿐인 게시물은 전체 링크) */
+  function visibleLinksOf(e, i){
+    var list = linksOf(e);
+    if (isVideoShot(e, i)) return list;
+    return list.filter(function(l){ return !isVideoLink(l); });
+  }
   function videoEmbedOf(v){ return v ? embedUrlOf({ videos: [v] }) : ""; }
   function withAutoplay(u){
     if (!u) return u;
@@ -3692,7 +3715,8 @@
      DATA.route 의 정거장(38개)마다 rule 로 archive.json 기록을 이어 붙인다.
      rule 하나 안의 조건은 모두 만족해야 하고, 정거장은 rule 중 하나라도 맞으면 그 기록을 가진다.
      한 줄 = 정거장 하나. 왼쪽 보라 노선 + 대표 사진(thumb, 비면 빈 자리) + 이름·날짜 / 품목 요약 / 기록 건수.
-     정거장 번호는 archive.json 안에서만 쓰고 화면에는 숫자를 찍지 않는다. */
+     정거장 번호는 archive.json 안에서만 쓰고 화면에는 숫자를 찍지 않는다.
+     목록은 최신 정거장이 맨 위 — 기간도 뒤에서부터, 기간 안 정거장도 날짜 내림차순. */
   var ROUTE_RING = { "팬미팅": 1, "패션위크": 1, "전시": 1 };   /* 이중 원으로 그리는 정거장 */
   function routeData(){ return (DATA && DATA.route) || null; }
   function routePeriods(){ var r = routeData(); return (r && r.periods) || []; }
@@ -3702,6 +3726,15 @@
       (p.stations || []).forEach(function(s){ out.push(s); });
     });
     return out;
+  }
+  /* 화면 순서 — 기간은 뒤에서부터(최근 기간 먼저), 기간 안 정거장도 날짜 내림차순 */
+  function routePeriodsNewestFirst(){ return routePeriods().slice().reverse(); }
+  function routeStationsNewestFirst(p){
+    return (p && p.stations ? p.stations : []).slice().sort(function(a, b){
+      var da = String(a.date || ""), db = String(b.date || "");
+      if (da !== db) return da < db ? 1 : -1;
+      return Number(b.n) - Number(a.n);
+    });
   }
   function routeStation(n){
     var list = routeStations();
@@ -3786,8 +3819,8 @@
     return '<span class="rcnt' + (cnt ? "" : " zero") + '" aria-hidden="true">' + cnt + '<i>›</i></span>';
   }
   function routeListHTML(){
-    var body = routePeriods().map(function(p){
-      var items = (p.stations || []).map(function(s){
+    var body = routePeriodsNewestFirst().map(function(p){
+      var items = routeStationsNewestFirst(p).map(function(s){
         var cnt = routeRows(s).length;
         return '<li class="rstop' + (s.upcoming ? ' up' : '') + '">' +
           '<button type="button" data-station="' + esc(s.n) + '" aria-label="' +
@@ -3941,6 +3974,7 @@
     if ($("postdate")) $("postdate").textContent = dotDate(e.date) + (e.time ? " " + e.time : "");
     var img = $("postimg"), ph = $("postph"), play = $("postplay");
     var v = t.length ? videoOfThumb(e, i) : null;
+    var isVid = isVideoShot(e, i);   /* 이 칸이 영상인지 — 사진 칸에는 영상 링크를 붙이지 않는다 */
     if (img){
       if (t.length){ img.hidden = false; img.src = t[i]; img.alt = e.title; }
       else { img.hidden = true; img.removeAttribute("src"); }
@@ -3984,12 +4018,12 @@
       }).join("");
     }
     if ($("postmeta")){
-      $("postmeta").textContent = p.label + (e.badge ? " · " + e.badge : "") + (isVideo(e) ? " · 영상" : "");
+      $("postmeta").textContent = p.label + (e.badge ? " · " + e.badge : "") + (isVid && isVideo(e) ? " · 영상" : "");
     }
     if ($("postlinks")){
       var btns = '<button type="button" class="linkbtn" data-memo="' + esc(e.id) + '">💬 메모</button>';
       if (t.length) btns += '<button type="button" class="linkbtn" data-zoom="' + i + '">🔍 크게 보기</button>';
-      linksOf(e).slice(0, 6).forEach(function(l){
+      visibleLinksOf(e, i).slice(0, 6).forEach(function(l){
         btns += '<a class="linkbtn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">↗ ' + esc(shortLabel(l.label || "원문")) + '</a>';
       });
       $("postlinks").innerHTML = btns;
@@ -4044,9 +4078,9 @@
     if (pl) pl.innerHTML = '<span class="pchip" style="background:' + esc(p.c || "#6D28D9") + '">' +
       '<span class="pi">' + platIcon(p.id) + '</span>' + esc(p.label) + '</span>';
     var meta = dotDate(e.date) + (e.time ? " " + e.time : "");
-    var sv = videoOfThumb(e, s && s.i);
+    var sv = s ? isVideoShot(e, s.i) : true;   /* 이 칸이 영상인지 — 사진 칸에는 영상 UI 를 붙이지 않는다 */
     if (s && s.n) meta += (sv ? " · 영상 " : " · 사진 ") + (s.i + 1) + "/" + s.n;
-    if (isVideo(e) && !sv) meta += " · 영상";
+    else if (sv && isVideo(e)) meta += " · 영상";
     if (e.badge) meta += " · " + e.badge;
     if ($("lbcap")) $("lbcap").textContent = meta;
     if ($("lbtitle")) $("lbtitle").textContent = e.title;
@@ -4066,17 +4100,17 @@
       (tags.length > 6 ? '<span>+' + (tags.length - 6) + '</span>' : '') +
       '<button type="button" class="tagadd" data-tagadd="' + esc(e.id) + '">+ 태그</button>';
     var btns = "";
-    if (isVideo(e) && videoOpenUrl(e) !== "#")
+    if (sv && isVideo(e) && videoOpenUrl(e) !== "#")
       btns += '<button type="button" class="linkbtn play" data-play="' + esc(e.id) + '"><span class="ar" aria-hidden="true">▶</span>영상 보기</button>';
     btns += '<button type="button" class="linkbtn" data-memo="' + esc(e.id) + '">💬 메모</button>';
-    linksOf(e).forEach(function(l){
+    visibleLinksOf(e, s && s.i).forEach(function(l){
       btns += '<a class="linkbtn" href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' +
         '<span class="ar" aria-hidden="true">↗</span>' + esc(l.label || "원문") + '</a>';
     });
     if ($("lblinks")) $("lblinks").innerHTML = btns;
     if ($("lbdetail")) $("lbdetail").setAttribute("data-entry", e.id);
     if ($("lbbarcap")) $("lbbarcap").textContent = e.title || "";
-    var first = linksOf(e)[0];
+    var first = visibleLinksOf(e, s && s.i)[0];
     var openA = $("lbopenlink");
     if (openA){
       var fu = first ? safeUrl(first.url) : "#";

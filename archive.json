@@ -82,6 +82,13 @@
    "soft": "#FCE7F3"
   },
   {
+   "id": "poca",
+   "label": "포카·스캔본",
+   "emoji": "🃏",
+   "c": "#B45309",
+   "soft": "#FEF3C7"
+  },
+  {
    "id": "fan",
    "label": "팬캠",
    "emoji": "🎬",
@@ -18652,6 +18659,38 @@
     "assets/2025-09-28-instagram-4.jpg"
    ],
    "thumb": "assets/2025-09-28-instagram-1.jpg"
+  },
+  {
+   "id": "2026-11-28-poca-macao3",
+   "date": "2026-11-28",
+   "platform": "poca",
+   "kind": "photo",
+   "title": "마카오 3차 팬미팅 포카 스캔본 — 6장",
+   "summary": "검사실의 제안 마카오 피날레(3차) 팬미팅 포토카드 6장을 스캔한 소장본. 두 사람이 함께 나온 커플 포카라 시우·윤식 두 아카이브에 같은 세트로 들어 있습니다. 스캔 원본은 Drive(시우/포카 스캔본 · 윤식/포카 스캔본)에 있습니다.",
+   "tags": [
+    "포카"
+   ],
+   "links": [
+    {
+     "label": "Drive 폴더 (시우/포카 스캔본)",
+     "url": "https://drive.google.com/drive/folders/1QCaAeJc__SkqXuijeK1wQ76qYSRLURoO"
+    },
+    {
+     "label": "Drive 폴더 (윤식/포카 스캔본)",
+     "url": "https://drive.google.com/drive/folders/1OCjQHh2ZljCQ1NutgvGO_ko4RXcnm_n0"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-11-28-poca-macao3-01.jpg",
+    "assets/2026-11-28-poca-macao3-02.jpg",
+    "assets/2026-11-28-poca-macao3-03.jpg",
+    "assets/2026-11-28-poca-macao3-04.jpg",
+    "assets/2026-11-28-poca-macao3-05.jpg",
+    "assets/2026-11-28-poca-macao3-06.jpg"
+   ],
+   "thumb": "assets/2026-11-28-poca-macao3-01.jpg",
+   "author": "소장 포카",
+   "handle": "포카 스캔본"
   }
  ],
  "trips": [

@@ -3033,8 +3033,10 @@
   .cm-layer.on{opacity:1}
   .cm-blur{position:absolute;inset:-8%;background-position:center;background-size:cover;background-repeat:no-repeat;
     filter:blur(28px) brightness(.4) saturate(.95);transform:scale(1.08)}
-  .cm-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;
+  .cm-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;
     display:block;-webkit-user-drag:none;user-select:none}
+  /* 꽉참 끄면(전체 보기) 사진을 잘라 내지 않고 화면 안에 다 담는다 */
+  .cm.cm-fit-contain .cm-photo{object-fit:contain;object-position:center}
   .cm-grad{position:absolute;left:0;right:0;bottom:0;height:min(36vh,260px);pointer-events:none;
     background:linear-gradient(to top,rgba(6,5,10,.66) 0%,rgba(6,5,10,.32) 44%,rgba(6,5,10,0) 100%)}
   .cm-clock{
@@ -3058,7 +3060,7 @@
   .cm-bar{
     position:absolute;left:50%;top:max(10px,env(safe-area-inset-top));transform:translate(-50%,-8px);
     display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;
-    max-width:calc(100vw - 18px);padding:7px 8px;border-radius:16px;
+    width:max-content;max-width:calc(100vw - 18px);padding:7px 8px;border-radius:16px;
     background:rgba(16,14,22,.74);border:1px solid rgba(255,255,255,.14);
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
     box-shadow:0 10px 30px rgba(0,0,0,.35);
@@ -3111,7 +3113,6 @@
     </div>
     <div class="hright">
       <!-- CLOCK-BTN --><button class="clockbtn" id="clockbtn" type="button" aria-label="탁상시계로 보기"><span class="em" aria-hidden="true">🕒</span>탁상시계</button>
-      
       <a class="switch" href="https://wwg0021-sudo.github.io/yunsik-archive/" aria-label="김윤식 아카이브로 이동">윤식 아카이브 <span class="arw" aria-hidden="true">↗</span></a>
       <div class="count" id="count"><b>—</b><span>아카이브</span></div>
     </div>
@@ -3299,6 +3300,7 @@
       <button class="cm-b" type="button" data-cm-order="random">랜덤</button>
       <button class="cm-b" type="button" data-cm-order="latest">최신순</button>
     </div>
+    <button class="cm-b" type="button" id="cm-fit" aria-pressed="true">꽉참</button>
     <span class="cm-sep" aria-hidden="true"></span>
     <button class="cm-b cm-ico" type="button" id="cm-fs" title="전체화면" aria-label="전체화면"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 4.2H5.7a1.5 1.5 0 0 0-1.5 1.5v3.5M14.8 4.2h3.5a1.5 1.5 0 0 1 1.5 1.5v3.5M9.2 19.8H5.7a1.5 1.5 0 0 1-1.5-1.5v-3.5M14.8 19.8h3.5a1.5 1.5 0 0 0 1.5-1.5v-3.5"/></svg></button>
     <button class="cm-b cm-ico" type="button" id="cm-close" title="닫기" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6.4 6.4l11.2 11.2M17.6 6.4L6.4 17.6"/></svg></button>
@@ -5611,7 +5613,7 @@
   var photos = { siwoo: null, yunsik: null };     /* null = 아직 안 불러옴 */
   var pending = { siwoo: null, yunsik: null };
   var isOpen = false, curIdx = 0, currentSrc = "";
-  var st = { actor: CFG.def, gap: 20000, order: "random", pool: [], i: 0, timer: null, tick: null };
+  var st = { actor: CFG.def, gap: 20000, order: "random", fit: "cover", pool: [], i: 0, timer: null, tick: null };
   var barTimer = null, toastTimer = null, fails = 0, wl = null;
 
   function two(n){ return (n < 10 ? "0" : "") + n; }
@@ -5826,12 +5828,20 @@
       els[i].classList.toggle("on", o);
       els[i].setAttribute("aria-pressed", o ? "true" : "false");
     }
+    /* 꽉참 = 사진이 화면을 꽉 채우는 기본값. 끄면(전체 보기) 사진을 안 잘라 낸다 */
+    var fb = document.getElementById("cm-fit");
+    var cover = st.fit !== "contain";
+    if (fb){
+      fb.classList.toggle("on", cover);
+      fb.setAttribute("aria-pressed", cover ? "true" : "false");
+    }
+    if (root) root.classList.toggle("cm-fit-contain", !cover);
   }
 
   function save(){
     try {
       localStorage.setItem("archive-clock:" + CFG.self,
-        JSON.stringify({ actor: st.actor, gap: st.gap, order: st.order }));
+        JSON.stringify({ actor: st.actor, gap: st.gap, order: st.order, fit: st.fit }));
     } catch (e) {}
   }
   function restore(){
@@ -5841,6 +5851,8 @@
       if (o.actor === "siwoo" || o.actor === "yunsik" || o.actor === "both") st.actor = o.actor;
       if (o.gap === 10000 || o.gap === 20000 || o.gap === 30000 || o.gap === 60000) st.gap = o.gap;
       if (o.order === "random" || o.order === "latest") st.order = o.order;
+      if (o.fit === "cover" || o.fit === "contain") st.fit = o.fit;
+      else st.fit = "cover";
     } catch (e) {}
   }
 
@@ -5971,6 +5983,12 @@
       if (o){
         st.order = o;
         save(); syncBar(); buildPool(); fails = 0; nextPhoto(); showBar(4000);
+        return;
+      }
+      if (b.id === "cm-fit"){
+        st.fit = (st.fit === "contain") ? "cover" : "contain";
+        save(); syncBar();
+        showBar(4000);
         return;
       }
       if (b.id === "cm-fs"){ toggleFs(); showBar(4000); return; }

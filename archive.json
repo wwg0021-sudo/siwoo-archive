@@ -6295,8 +6295,8 @@
    "platform": "fan",
    "kind": "photo",
    "media": true,
-   "title": "MLB 촬영·공항",
-   "summary": "MLB 촬영 컷과 공항·차량 이동 컷. 11-25~11-26 저장분. 휴대폰에 저장해 둔 사진 31장.",
+   "title": "MLB 명동·공항",
+   "summary": "MLB 명동 매장 행사와 공항에서 남긴 사진 8장. 11-25~11-26 저장분.",
    "tags": [
     "MLB"
    ],
@@ -6307,19 +6307,6 @@
     }
    ],
    "thumbs": [
-    "assets/fan-20261125-01.jpg",
-    "assets/fan-20261125-02.jpg",
-    "assets/fan-20261125-03.jpg",
-    "assets/fan-20261125-04.jpg",
-    "assets/fan-20261125-05.jpg",
-    "assets/fan-20261125-06.jpg",
-    "assets/fan-20261125-07.jpg",
-    "assets/fan-20261125-08.jpg",
-    "assets/fan-20261125-09.jpg",
-    "assets/fan-20261125-10.jpg",
-    "assets/fan-20261125-11.jpg",
-    "assets/fan-20261125-12.jpg",
-    "assets/fan-20261125-13.jpg",
     "assets/fan-20261125-14.jpg",
     "assets/fan-20261125-15.jpg",
     "assets/fan-20261125-16.jpg",
@@ -6327,19 +6314,9 @@
     "assets/fan-20261125-18.jpg",
     "assets/fan-20261125-19.jpg",
     "assets/fan-20261125-20.jpg",
-    "assets/fan-20261125-21.jpg",
-    "assets/fan-20261125-22.jpg",
-    "assets/fan-20261125-23.jpg",
-    "assets/fan-20261125-24.jpg",
-    "assets/fan-20261125-25.jpg",
-    "assets/fan-20261125-26.jpg",
-    "assets/fan-20261125-27.jpg",
-    "assets/fan-20261125-28.jpg",
-    "assets/fan-20261125-29.jpg",
-    "assets/fan-20261125-30.jpg",
-    "assets/fan-20261125-31.jpg"
+    "assets/fan-20261125-21.jpg"
    ],
-   "thumb": "assets/fan-20261125-01.jpg"
+   "thumb": "assets/fan-20261125-14.jpg"
   },
   {
    "id": "2026-11-25-inuff-reel-dgkkg3tsowc",
@@ -19213,11 +19190,6 @@
   {
    "shot": "assets/2026-11-25-xhs-6b06e7d9-02.jpg",
    "id": "2026-11-25-xhs-6b06e7d9",
-   "date": "2026-11-25"
-  },
-  {
-   "shot": "assets/fan-20261125-31.jpg",
-   "id": "2026-11-25-fan-mlb-2",
    "date": "2026-11-25"
   },
   {

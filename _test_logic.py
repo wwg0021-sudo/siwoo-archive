@@ -1119,6 +1119,45 @@ out.arrLb = (function(){
   return r;
 })();
 
+/* 21b. 🗑️ 숨기기 — 상세에서 한 장 숨기면 그 자리에서 사라지고, 배지·복사·되돌리기가 따라온다 */
+function hideDB(){ return String(__ls[HIDE_KEY] || ""); }
+function hideBadge(){ return __registry["hidebar"].hidden === false; }
+function hideCountText(){ return String(__registry["hidecount"].textContent || ""); }
+chip(HIDE_PLAT);
+out.hideStartShots = count(view.innerHTML, 'data-shot="');
+out.hideStartHasAsset = view.innerHTML.indexOf(HIDE_ASSET) !== -1;
+__registry["view"]._h["click"](fake("[data-post]", HIDE_ID));
+out.hidePostOpen = __registry["post"].hidden === false;
+clickPost("[data-hide]", HIDE_ID + "|0");
+out.hidePostClosed = __registry["post"].hidden === true;
+out.hideBarShown = hideBadge();
+out.hideCount1 = hideCountText();
+out.hideStore1 = hideDB();
+out.hideAssetGone = view.innerHTML.indexOf(HIDE_ASSET) === -1;
+out.hideAssetCountAfter = count(view.innerHTML, 'data-shot="');
+/* 복사 — 이 환경에는 클립보드가 없어 복사 창(#copybox)으로 떨어진다 */
+__registry["hidecopy"]._h["click"]({ stopPropagation: function(){} });
+out.hideCopyBox = __registry["copybox"].hidden === false;
+out.hideCopyText = String(__registry["copytext"].value || "");
+/* 되돌리기 — 저장소를 비우고 원래 사진·카드를 되살린다 */
+__registry["hideundo"]._h["click"]({ stopPropagation: function(){} });
+out.hideBarHiddenAgain = __registry["hidebar"].hidden === true;
+out.hideStoreEmpty = hideDB();
+out.hideRestored = view.innerHTML.indexOf(HIDE_ASSET) !== -1;
+out.hideRestoredCount = count(view.innerHTML, 'data-shot="');
+/* 사진을 하나씩 다 숨기면 게시물 카드도 목록에서 사라진다 */
+for (var hi = 0; hi < HIDE_COUNT; hi++){
+  __registry["view"]._h["click"](fake("[data-post]", HIDE_ID));
+  clickPost("[data-hide]", HIDE_ID + "|0");
+}
+out.hideCardGone = view.innerHTML.indexOf('data-post="' + HIDE_ID + '"') === -1;
+out.hideCountAll = hideCountText();
+out.hideStoreAll = hideDB();
+__registry["hideundo"]._h["click"]({ stopPropagation: function(){} });
+out.hideCardBack = view.innerHTML.indexOf('data-post="' + HIDE_ID + '"') !== -1;
+out.hideBadgeOff = __registry["hidebar"].hidden === true;
+chip("all");
+
 JSON.stringify(out);
 """
 
@@ -1200,6 +1239,18 @@ harness = harness.replace("SINGLE_ID", json.dumps(single["id"]))
 harness = harness.replace("NOCAP_ID", json.dumps(nocap_post["id"]))
 harness = harness.replace("CAP_ID", json.dumps(cap_post["id"]))
 harness = harness.replace("FIRST_ID", json.dumps(first_feed["id"]))
+harness = harness.replace("HIDE_KEY", json.dumps("siwoo_hidden_v1"))
+harness = harness.replace("HIDE_HEAD", json.dumps("시우 아카이브 삭제 요청:"))
+
+HIDE = [e for e in FAN if e["id"] == "2026-11-25-fan-mlb-2"][0]
+HIDE_KEY = "siwoo_hidden_v1"
+HIDE_HEAD = "시우 아카이브 삭제 요청:"
+HIDE_ASSET = tl(HIDE)[0]
+HIDE_COUNT = len(tl(HIDE))
+harness = harness.replace("HIDE_PLAT", json.dumps(HIDE["platform"]))
+harness = harness.replace("HIDE_ID", json.dumps(HIDE["id"]))
+harness = harness.replace("HIDE_ASSET", json.dumps(HIDE_ASSET))
+harness = harness.replace("HIDE_COUNT", json.dumps(HIDE_COUNT))
 
 ctx = quickjs.Context()
 pathlib.Path("/workspace/work/_harness_dump.js").write_text(harness, encoding="utf-8")
@@ -2279,6 +2330,40 @@ SNACK = [e for e in ALL if e["id"] == "2026-08-29-xhs-6a8d98a4"]
 check("스낵페이퍼 Summer Romance 는 행사 → 앰배서더 (brand SnackPaper)",
       len(SNACK) == 1 and SNACK[0]["platform"] == "ambassador" and SNACK[0].get("brand") == "SnackPaper" and
       len(SNACK[0]["thumbs"]) == 9, SNACK and (SNACK[0]["platform"], SNACK[0].get("brand")))
+
+print("[22] 🗑️ 숨기기 — 내 폰에서만 즉시 감추고 목록 복사·되돌리기 (2026-12-12)")
+_s1 = json.loads(result["hideStore1"] or "[]")
+check("숨기기 전 팬캠 탭에 그 사진이 보임", result["hideStartHasAsset"] is True)
+check("상세에서 숨기면 상세가 닫히고 그 사진이 목록에서 즉시 사라짐",
+      result["hidePostOpen"] is True and result["hidePostClosed"] is True and
+      result["hideAssetGone"] is True and
+      result["hideAssetCountAfter"] == result["hideStartShots"] - 1,
+      (result["hidePostOpen"], result["hidePostClosed"], result["hideAssetGone"],
+       result["hideAssetCountAfter"], result["hideStartShots"]))
+check("‘숨긴 1건’ 배지 + localStorage 에 entryId·asset·title·date 로 저장",
+      result["hideBarShown"] is True and result["hideCount1"] == "숨긴 1건" and
+      len(_s1) == 1 and _s1[0].get("entryId") == HIDE["id"] and
+      _s1[0].get("asset") == HIDE_ASSET and _s1[0].get("date") == HIDE["date"] and
+      _s1[0].get("title"), (_s1, result["hideCount1"]))
+check("목록 복사 = ‘%s’ 머리 + [날짜] entryId / 사진경로" % HIDE_HEAD.rstrip(":"),
+      result["hideCopyBox"] is True and
+      result["hideCopyText"].startswith(HIDE_HEAD) and
+      ("- [%s] %s / %s" % (HIDE["date"], HIDE["id"], HIDE_ASSET)) in result["hideCopyText"],
+      result["hideCopyText"][:120])
+check("되돌리기 = 저장소를 비우고 사진·배지를 원래대로",
+      result["hideBarHiddenAgain"] is True and result["hideStoreEmpty"] == "[]" and
+      result["hideRestored"] is True and
+      result["hideRestoredCount"] == result["hideStartShots"],
+      (result["hideStoreEmpty"], result["hideRestoredCount"], result["hideStartShots"]))
+_s2 = json.loads(result["hideStoreAll"] or "[]")
+check("사진을 다 숨기면 게시물 카드도 사라짐 (숨긴 %d건 · 마지막은 게시물 전체)" % HIDE_COUNT,
+      result["hideCardGone"] is True and result["hideCountAll"] == ("숨긴 %d건" % HIDE_COUNT) and
+      len(_s2) == HIDE_COUNT and _s2[-1].get("asset") == "*" and
+      sum(1 for it in _s2 if it.get("asset") == "*") == 1,
+      (result["hideCountAll"], len(_s2), _s2[-1:] if _s2 else None))
+check("되돌리면 카드도 배지도 원래대로",
+      result["hideCardBack"] is True and result["hideBadgeOff"] is True)
+
 
 print()
 if fails:

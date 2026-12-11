@@ -4,11 +4,11 @@
   "title": "박시우 ARCHIVE",
   "roman": "PARK SI WOO",
   "handle": "@parksiwooo_",
-  "subtitle": "2025년 9월 ~ 2026년 12월 10일, 활동 기록과 모아 둔 사진",
-  "updated": "2026-12-10",
+  "subtitle": "2025년 9월 ~ 2026년 12월 11일, 활동 기록과 모아 둔 사진",
+  "updated": "2026-12-11",
   "periodStart": "2025-09-28",
-  "periodEnd": "2026-12-10",
-  "note": "2025년 9월 ~ 2026년 12월 10일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·행사 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘OFFICE CRUSH’는 투어 전용 인스타그램(@officecrush_psw)이 올린 게시물만 모은 곳입니다(포스터·릴스·공지). ‘행사’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
+  "periodEnd": "2026-12-11",
+  "note": "2025년 9월 ~ 2026년 12월 11일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·행사 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘OFFICE CRUSH’는 투어 전용 인스타그램(@officecrush_psw)이 올린 게시물만 모은 곳입니다(포스터·릴스·공지). ‘행사’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
  },
  "platforms": [
   {
@@ -317,6 +317,13 @@
    "note": "OK Sleepy 한정 콜라보 세트 (2026-12-03 공식 발표)"
   },
   {
+   "date": "2026-12-12",
+   "title": "MLB China 팬미팅 (광저우)",
+   "tag": "팬미팅",
+   "calLabel": "MLB팬미",
+   "note": "12-11 인천 출국. MLB China 팬미팅(광저우)."
+  },
+  {
    "date": "2026-12-15",
    "time": "23:59",
    "title": "2026 다날 에이판 스타 어워즈 본선 투표 마감",
@@ -334,17 +341,9 @@
   },
   {
    "date": "2026-12-20",
-   "time": "15:00",
-   "title": "박시우 MLB 광저우 행사",
-   "tag": "행사",
-   "calLabel": "광저우",
-   "note": "광저우"
-  },
-  {
-   "date": "2026-12-20",
    "time": "17:00",
    "title": "인사일런스 타이베이 일일 점장 (TAIPEI BREEZE CENTER 1F)",
-   "note": "타이베이 현지 16:00~18:00 = KST 17:00~19:00. 12-11~12-18 구매자 대상, 당첨 발표 12-19. 같은 날 15:00 광저우 MLB 행사와 겹친다.",
+   "note": "타이베이 현지 16:00~18:00 = KST 17:00~19:00. 12-11~12-18 구매자 대상, 당첨 발표 12-19.",
    "tag": "행사",
    "calLabel": "타이베이점장"
   },
@@ -412,7 +411,7 @@
   }
  ],
  "route": {
-  "note": "6월 26일 〈검사실의 제안〉 첫 방송부터 12월 26일 단독 투어 홍콩 공연까지 38개 정거장. 타임라인의 정거장을 누르면 그 자리의 기록이 열립니다.",
+  "note": "6월 26일 〈검사실의 제안〉 첫 방송부터 12월 26일 단독 투어 홍콩 공연까지 39개 정거장. 타임라인의 정거장을 누르면 그 자리의 기록이 열립니다.",
   "ruleNote": "정거장 기록은 행사 날짜와 그 전후에 올라온 비하인드·화보 공개 게시물을 날짜·태그·키워드로 묶었습니다. 날짜만 남은 팬캠 저장분과 구매품은 타임라인에 넣지 않았고, 타임라인에 붙지 않은 나머지 기록(개인 일상 게시물·다른 매거진 화보 등)은 전체보기·사진 전체 탭에 그대로 있습니다.",
   "periods": [
    {
@@ -1236,6 +1235,28 @@
      },
      {
       "n": 36,
+      "name": "MLB China 광저우 팬미팅",
+      "date": "2026-12-11",
+      "type": "팬미팅",
+      "sub": "26.12.11~12 · 인천 출국 & 광저우 팬미팅",
+      "item": "팬미팅 · 광저우",
+      "thumb": "assets/2026-12-11-xhs-6b1b9030-02.jpg",
+      "rules": [
+       {
+        "dates": [
+         "2026-12-11",
+         "2026-12-12"
+        ],
+        "kw": [
+         "광저우",
+         "广州",
+         "MLB China"
+        ]
+       }
+      ]
+     },
+     {
+      "n": 37,
       "name": "OKSY",
       "date": "2026-12-12",
       "type": "콜라보",
@@ -1254,7 +1275,7 @@
       ]
      },
      {
-      "n": 37,
+      "n": 38,
       "name": "인사일런스 대만 행사",
       "date": "2026-12-20",
       "type": "행사",
@@ -1274,7 +1295,7 @@
       ]
      },
      {
-      "n": 38,
+      "n": 39,
       "name": "박시우 홍콩 팬미팅",
       "date": "2026-12-26",
       "type": "투어",
@@ -1458,6 +1479,198 @@
   }
  ],
  "entries": [
+  {
+   "id": "2026-12-11-xhs-6b1b9030",
+   "date": "2026-12-11",
+   "platform": "fanmeeting",
+   "kind": "photo",
+   "media": true,
+   "bundleTitle": "인천 → 광저우 출국 · MLB China 팬미팅",
+   "title": "‘记录一个很萌的小孩’ — 인천공항 출국, 흰 퍼 후드 패딩 5컷 (别惹加菲猫🥕)",
+   "summary": "샤오홍슈 계정 别惹加菲猫🥕(표시 위치 韩国)가 12-11 오후에 올린 사진 5장. 제목 ‘记录一个很萌的小孩’(아주 귀여운 아이를 기록), 본문은 ‘20261211 ICN 出发’(20261211 ICN 출발)과 #朴时宇 #parksiwoo 해시태그뿐이다. 인천공항 출국길에 선 박시우를 가까이에서 찍은 5컷 — ① 흰 퍼 후드 패딩에 검은 반팔을 받쳐 입고 정면을 본 상반신 ② 고개를 살짝 돌려 웃는 상반신(왼쪽 가슴에 ‘LA’ 자수) ③ 옆으로 선 모습, 앞으로 올리브색 패딩을 입은 남자가 지나간다 ④ 두 손을 주머니에 넣고 정면을 본 상반신 ⑤ 짙은 회색 ‘NY’ 자수 카고팬츠에 흰 스니커즈 차림으로 공항 밖 보도블록을 걸어오는 전신. 확인 시점(12-11 16:52 KST) 좋아요 103·저장 8. 원본 1080×1620을 가로 800px JPEG로 줄여 넣었고, 썸네일은 첫 장(정면 상반신)이다.",
+   "caption": "20261211 ICN 出发\n\n#朴时宇[话题]# #parksiwoo[话题]#",
+   "tags": [
+    "MLB 광저우",
+    "출국"
+   ],
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (别惹加菲猫🥕, 12-11)",
+     "url": "https://www.rednote.com/discovery/item/6b1b9030000000000401b405"
+    },
+    {
+     "label": "공유 링크 (xhslink)",
+     "url": "http://xhslink.com/o/6XBiEdqNfLr"
+    }
+   ],
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b1b9030000000000401b405",
+   "thumbs": [
+    "assets/2026-12-11-xhs-6b1b9030-01.jpg",
+    "assets/2026-12-11-xhs-6b1b9030-02.jpg",
+    "assets/2026-12-11-xhs-6b1b9030-03.jpg",
+    "assets/2026-12-11-xhs-6b1b9030-04.jpg",
+    "assets/2026-12-11-xhs-6b1b9030-05.jpg"
+   ],
+   "thumb": "assets/2026-12-11-xhs-6b1b9030-01.jpg",
+   "author": "别惹加菲猫🥕",
+   "handle": "샤오홍슈 팬 계정"
+  },
+  {
+   "id": "2026-12-11-xhs-6b1b7f21",
+   "date": "2026-12-11",
+   "platform": "fanmeeting",
+   "kind": "video",
+   "media": true,
+   "bundleTitle": "인천 → 광저우 출국 · MLB China 팬미팅",
+   "title": "‘ICN 261211’ — 횡단보도 건너 출국길 (8.3초 · yoon6_siu)",
+   "summary": "샤오홍슈 계정 yoon6_siu(표시 위치 韩国)가 12-11 오후에 올린 8.3초 세로 영상(720×1280, 7.1MB). 제목 ‘ICN 261211’, 본문은 해시태그 #박시우 #PARKSIWOO #845뿐이다. 인천공항 T1 출발층 밖 횡단보도를 건너 터미널로 들어가는 출국길을 뒤에서 따라가듯 담았다 — 흰 퍼 후드 패딩에 검은 반팔, 검은 ‘NY’ 카고팬츠 차림으로 신호등 앞을 지나 차량 사이를 걸어오고, 마지막에는 카메라 앞을 스쳐 지나간다. 화면 아래에 @yoon6_siu 워터마크가 계속 붙어 있다. 확인 시점(12-11 16:52 KST) 좋아요 3.4천·저장 299·댓글 149로 이날 출국 영상 중 반응이 가장 컸고, 댓글에는 ‘广州好像’(광저우인 듯), ‘MLB粉丝见面会非公开的～’(MLB 팬미팅은 비공개) 같은 이야기와 ‘剪头发啦’(머리 잘랐다) 반응이 올라와 있다. 원본 mp4를 화질 그대로 Drive ‘시우/영상’에 올려 링크 공개(anyoneWithLink reader)로 두었고, 커버는 2.4초 지점(정면으로 걸어오는 전신)을 720px JPEG로 넣었다.",
+   "caption": "ICN 261211\n\n#박시우[话题]# #PARKSIWOO[话题]# #845[话题]#",
+   "tags": [
+    "MLB 광저우",
+    "출국"
+   ],
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (yoon6_siu, 12-11)",
+     "url": "https://www.rednote.com/discovery/item/6b1b7f21000000001a01edd4"
+    },
+    {
+     "label": "공유 링크 (xhslink)",
+     "url": "http://xhslink.com/o/3YJ3MsgRRzQ"
+    },
+    {
+     "label": "Drive 영상 · 2026-12-11-xhs-6b1b7f21.mp4 (720×1280, 8.3초, 7.1MB)",
+     "url": "https://drive.google.com/file/d/1sBkNFW2P9kU5xMJ0NyKL5JXdBySakyTP/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b1b7f21000000001a01edd4",
+   "thumbs": [
+    "assets/2026-12-11-xhs-6b1b7f21.jpg"
+   ],
+   "thumb": "assets/2026-12-11-xhs-6b1b7f21.jpg",
+   "author": "yoon6_siu",
+   "handle": "샤오홍슈 팬 계정",
+   "videoUrl": "https://drive.google.com/file/d/1sBkNFW2P9kU5xMJ0NyKL5JXdBySakyTP/view",
+   "embed": "https://drive.google.com/file/d/1sBkNFW2P9kU5xMJ0NyKL5JXdBySakyTP/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-11-xhs-6b1b7f21.jpg",
+     "name": "2026-12-11-xhs-6b1b7f21.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1sBkNFW2P9kU5xMJ0NyKL5JXdBySakyTP/view",
+     "embed": "https://drive.google.com/file/d/1sBkNFW2P9kU5xMJ0NyKL5JXdBySakyTP/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b1b7f21000000001a01edd4",
+     "dur": 8.3
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-xhs-6b1b85cf",
+   "date": "2026-12-11",
+   "platform": "fanmeeting",
+   "kind": "video",
+   "media": true,
+   "bundleTitle": "인천 → 광저우 출국 · MLB China 팬미팅",
+   "title": "‘帅到我也要避让锋芒！’ — 인천공항 중국남방항공 카운터 (28.5초 · 杂货铺你想要的我都有)",
+   "summary": "샤오홍슈 계정 杂货铺你想要的我都有(표시 위치 韩国)가 12-11 오후에 올린 28.5초 세로 영상(720×1280, 11.3MB). 제목은 ‘帅到我也要避让锋芒！’(잘생겨서 내가 피해야 할 정도), 본문은 #朴时宇 #明星机场 #韩国欧巴 해시태그다. 인천공항 T1 출국장 안 중국남방항공(中国南方航空) 카운터 앞을 지나는 장면으로, 배경에 ‘CORPORATE CUSTOMER 大客户优享’과 ‘CZ PRIORITY 南航优享’ 표지, E29·E30 카운터 번호가 계속 잡힌다. 체크인 줄 옆을 지나며 매니저로 보이는 남자가 손을 들어 길을 안내하고, 유리벽 안쪽에서 다른 승객들이 줄을 서 있는 모습, 마지막에는 ‘leidos’ 안내대와 셀프 체크인 기기 앞으로 걸어가는 뒷모습까지 담겼다. 확인 시점(12-11 16:52 KST) 좋아요 510·저장 50·공유 38·댓글 18. 댓글에는 ‘剪头发了呀～更加图图了’(머리 잘랐네, 더 투투 같아졌다) 같은 반응이 있다. 원본 mp4(11.3MB)를 Drive ‘시우/영상’에 그대로 올렸고, 커버는 12.5초 지점(카운터 앞에서 웃으며 정면을 보는 상반신)이다.",
+   "caption": "#朴时宇[话题]# #明星机场[话题]# #韩国欧巴[话题]# 帅到我也要避让锋芒！",
+   "tags": [
+    "MLB 광저우",
+    "출국"
+   ],
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (杂货铺你想要的我都有, 12-11)",
+     "url": "https://www.rednote.com/discovery/item/6b1b85cf000000001203c947"
+    },
+    {
+     "label": "공유 링크 (xhslink)",
+     "url": "http://xhslink.com/o/1vMsyFEpTwG"
+    },
+    {
+     "label": "Drive 영상 · 2026-12-11-xhs-6b1b85cf.mp4 (720×1280, 28.5초, 11.3MB)",
+     "url": "https://drive.google.com/file/d/1p0wp-qLyxn9XULw5vpZ9EQHW19uXxlee/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b1b85cf000000001203c947",
+   "thumbs": [
+    "assets/2026-12-11-xhs-6b1b85cf.jpg"
+   ],
+   "thumb": "assets/2026-12-11-xhs-6b1b85cf.jpg",
+   "author": "杂货铺你想要的我都有",
+   "handle": "샤오홍슈 팬 계정",
+   "videoUrl": "https://drive.google.com/file/d/1p0wp-qLyxn9XULw5vpZ9EQHW19uXxlee/view",
+   "embed": "https://drive.google.com/file/d/1p0wp-qLyxn9XULw5vpZ9EQHW19uXxlee/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-11-xhs-6b1b85cf.jpg",
+     "name": "2026-12-11-xhs-6b1b85cf.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1p0wp-qLyxn9XULw5vpZ9EQHW19uXxlee/view",
+     "embed": "https://drive.google.com/file/d/1p0wp-qLyxn9XULw5vpZ9EQHW19uXxlee/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b1b85cf000000001203c947",
+     "dur": 28.5
+    }
+   ]
+  },
+  {
+   "id": "2026-12-11-xhs-6b1b8b01",
+   "date": "2026-12-11",
+   "platform": "fanmeeting",
+   "kind": "video",
+   "media": true,
+   "bundleTitle": "인천 → 광저우 출국 · MLB China 팬미팅",
+   "title": "‘离得越远越好看😛’ — 출국장 클로즈업 19.1초 (MarsZootopia슈보아라)",
+   "summary": "샤오홍슈 계정 MarsZootopia슈보아라(표시 위치 中国香港)가 12-11 오후에 올린 19.1초 세로 영상(720×1280, 4.5MB). 제목은 ‘离得越远越好看😛说了什么笑这么开心’(멀리서 볼수록 더 예쁘다, 무슨 말에 그렇게 웃었을까), 본문은 #845 #朴时宇 #박시우 #parksiwoo 해시태그다. 인천공항 출국장 카운터 앞에서 박시우의 얼굴을 가까이 당겨 찍은 클로즈업 위주로, 옆을 보다가 정면으로 고개를 돌려 눈을 맞추는 장면과 입을 다문 채 카메라를 응시하는 장면이 이어진다. 배경에는 파란 출발 안내 전광판과 줄을 선 승객들이 흐릿하게 잡히고, 화면마다 MarsZootopia 워터마크가 있다. 확인 시점(12-11 16:52 KST) 좋아요 705·저장 71·댓글 39. 원본 mp4를 Drive ‘시우/영상’에 올렸고, 커버는 12.5초 지점(정면으로 고개를 돌린 클로즈업)으로, 사용자가 이 영상에서 골라 달라고 한 캡처 3장(frames/vid3_09·15·18)과 같은 구간이다.",
+   "caption": "#845[话题]# #朴时宇[话题]# #박시우[话题]# #parksiwoo[话题]#",
+   "tags": [
+    "MLB 광저우",
+    "출국"
+   ],
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (MarsZootopia슈보아라, 12-11)",
+     "url": "https://www.rednote.com/discovery/item/6b1b8b0100000000040198e0"
+    },
+    {
+     "label": "공유 링크 (xhslink)",
+     "url": "http://xhslink.com/o/75Ft5Eoy6Vl"
+    },
+    {
+     "label": "Drive 영상 · 2026-12-11-xhs-6b1b8b01.mp4 (720×1280, 19.1초, 4.5MB)",
+     "url": "https://drive.google.com/file/d/1WJRXNa7gjK4pQa-Oq28bVLFdDZdcgI93/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b1b8b0100000000040198e0",
+   "thumbs": [
+    "assets/2026-12-11-xhs-6b1b8b01.jpg"
+   ],
+   "thumb": "assets/2026-12-11-xhs-6b1b8b01.jpg",
+   "author": "MarsZootopia슈보아라",
+   "handle": "샤오홍슈 팬 계정",
+   "videoUrl": "https://drive.google.com/file/d/1WJRXNa7gjK4pQa-Oq28bVLFdDZdcgI93/view",
+   "embed": "https://drive.google.com/file/d/1WJRXNa7gjK4pQa-Oq28bVLFdDZdcgI93/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-11-xhs-6b1b8b01.jpg",
+     "name": "2026-12-11-xhs-6b1b8b01.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1WJRXNa7gjK4pQa-Oq28bVLFdDZdcgI93/view",
+     "embed": "https://drive.google.com/file/d/1WJRXNa7gjK4pQa-Oq28bVLFdDZdcgI93/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b1b8b0100000000040198e0",
+     "dur": 19.1
+    }
+   ]
+  },
   {
    "id": "2026-12-10-officecrush-qingdao",
    "date": "2026-12-10",

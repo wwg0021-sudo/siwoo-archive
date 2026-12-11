@@ -3,7 +3,7 @@
 
 2026-12-08 개편 기준
   · 전체보기(인스타 피드 3열 격자)가 메인, 아래 탭은 사진 전체 · 타임라인 · 프로필
-  · 타임라인(구 노선도) — 정거장 38개를 번호 없이 보라 노선·원으로 잇고, 왼쪽 대표 사진(01만 채움)
+  · 타임라인(구 노선도) — 정거장을 번호 없이 보라 노선·원으로 잇고, 왼쪽 대표 사진(thumb 이 있는 정거장만 채움)
     + 이름·날짜 / 품목 한 줄 요약 / 기록 건수('N ›')만 보여 준다. 유형 다색 배지는 쓰지 않는다
   · 전체보기에서는 기사(press)·팬캠(fan)·feed:false를 빼고, 사진·영상이 있는 게시물만
   · 대분류 13가지: 전체보기 / 인스타 / OFFICE CRUSH / 샤오홍슈 / 웨이보 / inuffcompany / 홍보 / 라이브 / 유튜브 / 잡지 / 팬미팅 / 팬캠 / 기사 (+ 달력·구매품·전신샷)
@@ -1053,7 +1053,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 487건", len(ALL) == 487, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 491, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1195,7 +1195,7 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬�
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건" % len(FM), len(FM) == 26, len(FM))
+check("팬미팅 %d건" % len(FM), len(FM) == 30, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -1461,10 +1461,11 @@ check("정거장마다 노선 원", result["routeDots"] == len(RST), result["rou
 check("정거장 번호는 화면에 없음", result["routeNos"] == [] and 'class="rno"' not in result["routeHtml"],
       result["routeNos"][:6])
 check("한 줄마다 사진 자리 %d개" % len(RST), result["routeShots"] == len(RST), result["routeShots"])
-check("01번만 사진 연결", result["routeShotImgs"] == 1 and
-      result["routeHtml"].count("assets/route/01-prosecutor.jpg") == 1,
-      (result["routeShotImgs"], result["routeHtml"].count("assets/route/01-prosecutor.jpg")))
-check("나머지 %d개는 빈 사진 자리" % (len(RST) - 1), result["routeBlank"] == len(RST) - 1, result["routeBlank"])
+SHOT_ST = [st for st in RST if (st.get("thumb") or "").strip()]
+check("대표 사진 연결 정거장 %d곳" % len(SHOT_ST), result["routeShotImgs"] == len(SHOT_ST) and
+      all(result["routeHtml"].count(st["thumb"]) == 1 for st in SHOT_ST),
+      (result["routeShotImgs"], [st["n"] for st in SHOT_ST]))
+check("나머지 %d개는 빈 사진 자리" % (len(RST) - len(SHOT_ST)), result["routeBlank"] == len(RST) - len(SHOT_ST), result["routeBlank"])
 check("빈 사진 자리에 숫자 없음",
       not re.search(r'class="rshot blank"[^>]*>(?:\s*)(?!<svg)\d', result["routeHtml"]))
 check("유형 다색 배지 없음", result["routeBadges"] == 0, result["routeBadges"])
@@ -1481,7 +1482,7 @@ check("타임라인 상단 안내 카드 없음", result["routeHero"] == 0 and
 check("타임라인은 최근 구간 헤더부터 시작 (최신순)",
       result["routeHtml"].startswith('<div class="route view-enter"><section class="rperiod"') and
       "11~12월" in result["routeHtml"][:300], result["routeHtml"][:140])
-check("정보줄 = 정거장·연결 기록", ("<b>38</b>개 정거장" in result["routeInfo"]) and
+check("정보줄 = 정거장·연결 기록", ("<b>%d</b>개 정거장" % len(RST) in result["routeInfo"]) and
       ("기록 <b>%d</b>건 연결" % len(ROUTE_SEEN)) in result["routeInfo"], result["routeInfo"])
 check("정거장별 연결 기록 수 %r" % ROUTE_COUNTS,
       result["routeCounts"] == ROUTE_COUNTS,

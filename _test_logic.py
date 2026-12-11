@@ -489,6 +489,8 @@ calCell("2026-12-02");
 out.detClosed = count(__registry["cal"].innerHTML, 'class="caldet"');
 calCell("2026-12-18");
 out.detDec18 = String(__registry["cal"].innerHTML || "");
+calCell("2026-12-11");
+out.detDec11 = String(__registry["cal"].innerHTML || "");
 calCell("2026-12-25");
 out.detEmpty = String(__registry["cal"].innerHTML || "");
 __registry["cal"]._h["click"](fake("[data-calgoday]", "2026-12-02"));
@@ -1421,9 +1423,13 @@ check("12/12 칸에 일정 2개가 같이 (MLB팬미 · OKSY발매)",
 check("12/12 칸은 두 줄용 class(ev2)로 높이를 더 줌",
       'ev2' in cell1212.split('>')[0] and 'evs multi' in cell1212, cell1212.split('>')[0])
 cell1211 = cal_cell(result["calHTML"], "2026-12-11")
-check("12/11 칸 = 오늘 표시(aria-current) + 출국 한 줄",
-      'aria-current="date"' in cell1211 and "출국" in cell1211 and ev_count(cell1211) == 1,
+check("12/11 칸 = 오늘 표시(aria-current) + 광저우출국 한 줄",
+      'aria-current="date"' in cell1211 and "광저우출국" in cell1211 and ev_count(cell1211) == 1,
       cell1211[:220])
+check("12/11 상세 — 인천 → 광저우 출국 일정·메모",
+      "인천 → 광저우 출국" in result["detDec11"] and "12-12 MLB China 팬미팅" in result["detDec11"]
+      and "기록 4건" in result["detDec11"],
+      result["detDec11"][:300])
 cell1215 = cal_cell(result["calHTML"], "2026-12-15")
 check("일정 1개인 날은 예전 그대로 한 줄",
       ev_count(cell1215) == 1 and "multi" not in cell1215 and 'ev2' not in cell1215.split('>')[0],

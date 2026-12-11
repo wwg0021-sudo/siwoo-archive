@@ -212,7 +212,8 @@ El.prototype.focus = function(){};
 El.prototype.select = function(){};
 El.prototype.closest = function(){ return null; };
 El.prototype.querySelectorAll = function(){ return []; };
-El.prototype.appendChild = function(){};
+El.prototype.appendChild = function(el){ if (el) { this.firstChild = el; el.parentNode = this; } return el; };
+El.prototype.removeChild = function(el){ if (this.firstChild === el) this.firstChild = null; if (el) el.parentNode = null; return el; };
 
 var __tabs = [];
 ["gallery", "route", "profile"].forEach(function(v){
@@ -231,6 +232,7 @@ var document = {
   },
   querySelectorAll: function(sel){ return sel === ".tab" ? __tabs : []; },
   querySelector: function(){ return null; },
+  createElement: function(tag){ var e = new El(""); e.tagName = String(tag).toUpperCase(); return e; },
   addEventListener: function(){}
 };
 var __winH = {};
@@ -269,6 +271,9 @@ function count(html, needle){
   return n;
 }
 function tab(v){ for (var i=0;i<__tabs.length;i++) if (__tabs[i].attrs["data-view"]===v) return __tabs[i]; }
+/* 크게 보기의 영상 iframe — 열 때마다 새로 만들어 #lbvidbox 에 넣는다 */
+function lbFrame(){ var b = __registry["lbvidbox"]; return b ? b.firstChild : null; }
+function lbFrameSrc(){ var f = lbFrame(); return f ? String(f.attrs["src"] || "") : ""; }
 function fake(sel, val){
   return { target: { closest: function(s){ return s === sel ? { getAttribute: function(){ return val; } } : null; } } };
 }
@@ -803,8 +808,8 @@ out.wbVidMeta = String(__registry["postmeta"].textContent || "");
 out.wbVidLinks = String(__registry["postlinks"].innerHTML || "");
 __registry["post"]._h["click"](fake("[data-zoom]", "0"));
 out.wbLbClass = String(__registry["lb"].className || "");
-out.wbLbSrc = String(__registry["lbvid"].attrs["src"] || "");
-out.wbLbFrameHidden = __registry["lbvid"].hidden === true;
+out.wbLbSrc = lbFrameSrc();
+out.wbLbFrameHidden = !lbFrame();
 __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
 __registry["post"]._h["click"](fake("[data-pclose]", "1"));
 openPost(WB_PHOTO_ID);
@@ -903,6 +908,41 @@ userBack();
 out.navIdleSafe = __registry["post"].hidden === true && __registry["lb"].hidden === true &&
   __registry["memobox"].hidden === true && __hist.i === navBase;
 
+/* 16h. iframe 내비게이션이 끼어 state 가 지워진 칸(null) — 뒤로가기 한 번에 창 하나만 닫고 칸을 보정 */
+openPost(MULTI_ID);
+clickPost("[data-zoom]", "0");
+__hist.list[__hist.i - 1] = { state: null };
+userBack();
+out.navNullClosesOne = __registry["lb"].hidden === true && __registry["post"].hidden === false;
+out.navNullRepaired = __hist.i === navBase + 2;
+userBack();
+out.navNullThenPost = __registry["post"].hidden === true && __hist.i === navBase + 1;
+userBack();
+out.navNullIdle = __registry["post"].hidden === true && __registry["lb"].hidden === true;
+
+/* 16i. 정거장 → 영상(iframe) → 뒤로가기 두 번 = 영상, 정거장 순서로 하나씩 */
+(function(){
+  var stBase = __hist.i;
+  tab("route")._h["click"]();
+  __registry["view"]._h["click"](fake("[data-station]", STVID_N));
+  var re2 = /data-shot="(\d+)"/g, m2, found = "";
+  while ((m2 = re2.exec(view.innerHTML))){
+    __registry["view"]._h["click"](fake("[data-shot]", m2[1]));
+    if (lbFrameSrc()){ found = m2[1]; break; }
+    if (__registry["lb"].hidden === false) userBack();   /* 영상이 아닌 칸은 닫고 다음 칸 */
+  }
+  out.stVidShot = found;
+  out.stVidFrame = lbFrameSrc();
+  out.stVidOpen = found !== "" && __registry["lb"].hidden === false;
+  userBack();
+  out.stVidBack1 = __registry["lb"].hidden === true && count(view.innerHTML, 'class="ronehead"') === 1;
+  out.stVidBack1Frame = lbFrameSrc();
+  userBack();
+  out.stVidBack2 = count(view.innerHTML, 'class="ronehead"') === 0 && count(view.innerHTML, 'data-station="') > 0;
+  out.stVidNavClean = __hist.i === stBase;
+  tab("gallery")._h["click"]();   /* 뒤 테스트는 사진 전체에서 시작 */
+})();
+
 /* 18. 🎙 인터뷰 게시판 */
 chip("interview");
 out.ivBoard = view.innerHTML.indexOf('class="ivlist"') !== -1;
@@ -938,7 +978,7 @@ out.mixLbPhotoMp4 = out.mixLbPhotoLinks.indexOf(".mp4") !== -1;
 out.mixLbPhotoKeepsPhoto = out.mixLbPhotoLinks.indexOf("사진 폴더") !== -1 || out.mixLbPhotoLinks.indexOf("원문") !== -1 || out.mixLbPhotoLinks.indexOf("Drive 원본") !== -1;
 out.mixLbPhotoMeta = String(__registry["lbcap"].textContent || "");
 out.mixLbPhotoImg = String(__registry["lbimg"].src || "");
-out.mixLbPhotoFrame = String(__registry["lbvid"].src || "");
+out.mixLbPhotoFrame = lbFrameSrc();
 out.mixPostLinks = String(__registry["postlinks"].innerHTML || "");
 out.mixPostPhotoVideoWord = out.mixPostLinks.indexOf("영상") !== -1;
 userBack();
@@ -984,8 +1024,8 @@ out.arrLb = (function(){
   var r = { postOpen: __registry["post"].hidden === false };
   clickPost("[data-zoom]", "0");
   r.lbOpen = __registry["lb"].hidden === false;
-  r.frameSrc = String(__registry["lbvid"].src || "");
-  r.frameHidden = __registry["lbvid"].hidden === true;
+  r.frameSrc = lbFrameSrc();
+  r.frameHidden = !lbFrame();
   r.img = String(__registry["lbimg"].src || "");
   r.links = lbLinks();
   r.meta = String(__registry["lbcap"].textContent || "");
@@ -1000,6 +1040,7 @@ harness = harness.replace("MOVED_ID", json.dumps("2026-10-21-fan-oct-late"))
 harness = harness.replace("STATION_N", json.dumps(str(STATION["n"])))
 harness = harness.replace("ST36_N", json.dumps(str([st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]["n"])))
 harness = harness.replace("ST17_N", json.dumps(str([st for st in RST if st["name"] == "파리 패션위크"][0]["n"])))
+harness = harness.replace("STVID_N", json.dumps(str([st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]["n"])))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
 harness = harness.replace("FAN_IDS", json.dumps([e["id"] for e in FAN]))
 harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
@@ -1362,7 +1403,7 @@ check("비하인드 탭 = 비하인드 기록 %d건 전부" % len(BEHIND), resul
       "%s vs %s" % (result["behindTiles"], len(BEHIND)))
 check("비하인드 탭에 비하인드 기록이 빠짐없이 등장", result["behindHit"] == len(BEHIND),
       "%s vs %s" % (result["behindHit"], len(BEHIND)))
-check("비하인드 탭 정보줄", ("<b>%d</b>건 비하인드" % len(BEHIND)) in result["behindInfo"], result["behindInfo"])
+check("브이로그 탭 정보줄", ("<b>%d</b>건 브이로그" % len(BEHIND)) in result["behindInfo"], result["behindInfo"])
 check("비하인드 탭에서는 달력 숨김", result["behindCalHidden"] is True or result["behindCalHidden"] == "true",
       result["behindCalHidden"])
 check("비하인드 탭에 undefined/NaN 없음", result["behindBadHtml"] is False)
@@ -1375,8 +1416,8 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드에 웨이보·유튜브·inuff·행사 기록이 두루 있음",
       {"weibo", "youtube", "inuff", "promo"} <= {e["platform"] for e in BEHIND},
       sorted({e["platform"] for e in BEHIND}))
-check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·라이브·유튜브·잡지·비하인드·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "라이브", "유튜브", "잡지", "비하인드", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
+check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
@@ -1819,6 +1860,19 @@ check("라이트박스 배경 클릭 → 라이트박스만 닫힘",
       (result["navLbBackdropClosesLb"], result["navLbBackdropDepth"]))
 check("그 뒤 뒤로가기 → 상세 닫힘", result["navLbBackdropThenBack"] is True)
 check("다 닫은 뒤 뒤로가기는 화면을 건드리지 않음", result["navIdleSafe"] is True)
+check("상태가 지워진 칸으로 돌아와도(iframe 내비게이션) 뒤로가기 한 번 = 창 하나만",
+      result["navNullClosesOne"] is True, result["navNullClosesOne"])
+check("그때 히스토리 칸을 남은 창 수로 보정", result["navNullRepaired"] is True, result["navNullRepaired"])
+check("보정 뒤 뒤로가기 → 남은 상세가 닫힘", result["navNullThenPost"] is True)
+check("그 다음 뒤로가기는 화면을 건드리지 않음", result["navNullIdle"] is True)
+check("정거장 영상 카드 → 영상 열림(iframe 새로 만듦)",
+      result["stVidOpen"] is True and result["stVidFrame"] != "",
+      (result["stVidShot"], result["stVidFrame"][:60]))
+check("뒤로가기 1번 → 영상만 닫히고 정거장 유지",
+      result["stVidBack1"] is True and result["stVidBack1Frame"] == "",
+      (result["stVidBack1"], result["stVidBack1Frame"][:40]))
+check("뒤로가기 2번 → 정거장 닫히고 타임라인 복귀", result["stVidBack2"] is True)
+check("정거장·영상 히스토리 칸이 원래대로", result["stVidNavClean"] is True)
 
 print()
 print("[17] 영상 라이트박스 — 닫기 버튼이 드라이브 팝아웃·상단 줄을 덮지 않는다")

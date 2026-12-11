@@ -323,6 +323,11 @@
     max-width:100%;max-height:100%;width:auto;height:auto;
     object-fit:contain;border-radius:0;display:block;
   }
+  /* 영상 무대 — iframe 은 열 때마다 새로 만들어 이 상자에 넣고, 닫을 때 DOM 에서 걷어 낸다.
+     같은 iframe 의 src 를 바꾸면 드라이브 프리뷰 같은 쪽이 브라우저 히스토리에 칸을 남겨
+     뒤로가기가 엉뚱한 칸으로 가고 사이트 창까지 닫히던 문제가 있었다(2026-12-11). */
+  .lbvidbox{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  .lbvidbox[hidden],.lbvidbox:empty{display:none}
   .lb iframe,.lb video{
     width:100%;height:100%;max-width:100%;max-height:100%;border:0;border-radius:0;
     background:#000;display:block;
@@ -3240,7 +3245,7 @@
   <div class="lbcard" id="lbcard">
     <div class="lbstage">
       <img id="lbimg" alt="">
-      <iframe id="lbvid" title="영상" allow="autoplay; fullscreen; encrypted-media" allowfullscreen hidden></iframe>
+      <div class="lbvidbox" id="lbvidbox" hidden></div>
       <div class="lbph" id="lbph" hidden><span class="big" id="lbphbig"></span><span id="lbphtx">사진 없음 · 원문에서 확인</span></div>
     </div>
     <div class="lbhead">
@@ -3362,13 +3367,21 @@
      상세·라이트박스·메모 시트를 열 때 히스토리를 한 칸씩 쌓고, 뒤로가기(popstate)로는
      맨 위 창 하나를 닫는다. 화면의 X·배경 클릭으로 닫을 때는 history.back() 으로
      쌓아 둔 칸을 함께 걷어 내 히스토리가 밀리지 않게 한다. */
-  var navDepth = 0;      /* 이 페이지가 지금 쌓아 둔 히스토리 칸 수 */
+  var navDepth = 0;      /* 이 페이지가 지금 쌓아 둔 히스토리 칸 수 = 열려 있는 창 수 */
   var navSelfBack = 0;   /* 화면에서 닫으면서 우리가 부른 history.back() 수 */
   var navBound = false;
+  var NAV_KEY = "siwoo";
 
   function navSupported(){
     return typeof history !== "undefined" && !!history &&
       typeof history.pushState === "function" && typeof history.back === "function";
+  }
+  /* 이 칸에 심어 둔 깊이. 우리가 심지 않은 칸(iframe 내비게이션·다른 문서)이면 null —
+     0 으로 단정하면 열려 있는 창을 한꺼번에 닫고 사이트를 떠나 버렸다. */
+  function navStateDepth(ev){
+    var st = ev ? ev.state : null;
+    if (st && typeof st[NAV_KEY] === "number") return st[NAV_KEY];
+    return null;
   }
   function navPush(){
     if (!navSupported()) return;
@@ -3383,6 +3396,16 @@
     try { history.back(); }
     catch (e) { navSelfBack--; }
   }
+  /* 지금 열려 있는 창 수 — navDepth 가 어긋났을 때 되맞추는 기준 */
+  function overlayCount(){
+    var n = 0;
+    if (state.memoEdit) n++;
+    if (state.lbOpen) n++;
+    if (state.post) n++;
+    if (state.iv) n++;
+    if (state.routeStation) n++;
+    return n;
+  }
   /* 열려 있는 창 중 가장 위 — 메모 시트(90) → 라이트박스(80) → 상세(75) */
   function closeTopOverlay(){
     if (state.memoEdit) { hideMemoModal(); return true; }
@@ -3393,25 +3416,39 @@
     return false;
   }
   function onNavPop(ev){
-    var i;
     if (navSelfBack > 0) { navSelfBack--; return; }   /* 화면에서 닫으며 부른 back — 이미 닫혔다 */
-    var st = ev ? ev.state : null;
-    var d = (st && typeof st.siwoo === "number") ? st.siwoo : 0;
-    if (d > navDepth) {   /* 앞으로가기로 우리 칸에 다시 들어옴 — 창은 되살리지 않고 다시 밀어낸다 */
+    var d = navStateDepth(ev);
+    if (d !== null && d > navDepth) {   /* 앞으로가기로 우리 칸에 다시 들어옴 — 창은 되살리지 않고 다시 밀어낸다 */
       navDepth = d;
       navPop();
       return;
     }
-    var steps = navDepth - d;   /* 한 번에 여러 칸을 건너뛴 back 도 따라간다 */
-    if (steps < 1) steps = 1;
-    navDepth = d;
-    for (i = 0; i < steps; i++) { if (!closeTopOverlay()) break; }
+    closeTopOverlay();               /* 뒤로가기 한 번 = 창 하나만 */
+    navDepth = overlayCount();
+    if (d === null || d !== navDepth){
+      /* 우리가 심은 칸이 아니거나(iframe 내비게이션 등) 칸 수가 어긋남 —
+         남은 창 수로 깊이를 맞추고, 창이 남아 있으면 히스토리 칸을 하나 보정해 둔다.
+         보정하지 않으면 다음 뒤로가기가 사이트 창 자체를 닫아 버린다. */
+      if (navDepth > 0){ try { history.pushState({ siwoo: navDepth }, ""); } catch (e) {} }
+    }
   }
   function navBind(){
     if (navBound) return;
     if (typeof window !== "undefined" && window && typeof window.addEventListener === "function"){
       window.addEventListener("popstate", onNavPop);
       navBound = true;
+      /* 지금 칸에 0(열린 창 없음) 표시를 심어 둔다 — 표시가 없으면 첫 뒤로가기의 state 가
+         null 이라 열린 창을 한꺼번에 닫았다. 기존 state 는 지우지 않고 합친다. */
+      if (navSupported() && typeof history.replaceState === "function"){
+        navDepth = 0;
+        try {
+          var st = {}, cur = history.state, k;
+          if (cur && typeof cur === "object")
+            for (k in cur) if (Object.prototype.hasOwnProperty.call(cur, k)) st[k] = cur[k];
+          st[NAV_KEY] = 0;
+          history.replaceState(st, "");
+        } catch (e) {}
+      }
     }
   }
 
@@ -3482,7 +3519,7 @@
     if (id === "all") return "전체보기";
     if (id === PRESS) return "기사";
     if (id === INTERVIEW) return "인터뷰";
-    if (id === BEHIND) return "비하인드";
+    if (id === BEHIND) return "브이로그";
     return platformOf(id).label;
   }
   function catEmoji(id){
@@ -3751,7 +3788,7 @@
     youtube: ["공식 유튜브 영상은 아직 없어요", "이너프컴퍼니 공식 유튜브 영상이 올라오면 여기에 모입니다."],
     inuff: ["inuffcompany 게시물이 없어요", "소속사 이너프컴퍼니가 올린 게시물이 여기에 모입니다."],
     promo: ["행사 게시물이 없어요", "매거진·브랜드·행사 계정이 올린 게시물이 여기에 모입니다."],
-    behind: ["비하인드·브이로그가 아직 없어요", "웨이보·인스타그램·유튜브·샤오홍슈에 올라온 비하인드·브이로그·花絮 게시물이 여기에 모입니다."],
+    behind: ["브이로그가 아직 없어요", "웨이보·인스타그램·유튜브·샤오홍슈에 올라온 브이로그·花絮 게시물이 여기에 모입니다."],
     live: ["라이브 방송 기록이 없어요", "인스타그램·웨이디안 라이브방송 같은 생방송 기록이 여기에 모입니다."],
     magazine: ["잡지 화보가 없어요", "매거진 커버·화보·인터뷰가 여기에 모입니다."],
     fanmeeting: ["팬미팅 기록이 없어요", "아시아 팬미팅 투어·팬사인회 기록이 여기에 모입니다."],
@@ -4510,6 +4547,33 @@
     var s = (state.shots || [])[state.lb];
     if (s) renderLBDetail(s.e, s);
   }
+  /* ---------- 영상 iframe ----------
+     열 때마다 새 <iframe> 을 만들어 상자(#lbvidbox)에 넣고, 닫을 때는 src 를 건드리지 않고
+     DOM 에서 걷어 낸다. 하나를 재사용해 src 를 바꾸면 드라이브 프리뷰 같은 쪽이 브라우저
+     히스토리에 칸을 남겨, 뒤로가기가 엉뚱한 칸으로 가고 창까지 닫히는 문제가 있었다(2026-12-11). */
+  var lbFrameEl = null;
+  function lbVideoClear(){
+    var box = $("lbvidbox");
+    lbFrameEl = null;
+    if (!box) return;
+    while (box.firstChild) box.removeChild(box.firstChild);
+    box.hidden = true;
+  }
+  function lbVideoShow(url){
+    var box = $("lbvidbox");
+    if (!box || typeof document === "undefined" || typeof document.createElement !== "function") return null;
+    lbVideoClear();
+    var frame = document.createElement("iframe");
+    frame.className = "lbvidframe";
+    frame.title = "영상";
+    frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
+    frame.setAttribute("allowfullscreen", "");
+    frame.setAttribute("src", withAutoplay(url));
+    box.appendChild(frame);
+    box.hidden = false;
+    lbFrameEl = frame;
+    return frame;
+  }
   function openLB(k){
     var shots = state.shots || [];
     if (!shots.length) return;
@@ -4525,8 +4589,7 @@
     state.lb = k;
     state.lbRange = [0, Math.max(0, shots.length - 1)];
     if ($("lbpos")) $("lbpos").textContent = lbPosText(k);
-    var frame = $("lbvid");
-    if (frame) { frame.hidden = true; frame.removeAttribute("src"); }
+    lbVideoClear();
     var img = $("lbimg"), ph = $("lbph");
     var v = s.still ? null : videoOfThumb(s.e, s.i);
     var vurl = v ? videoEmbedOf(v) : "";
@@ -4534,11 +4597,7 @@
     if (v && vurl && !embedBlocked(vurl)){
       if (img) { img.hidden = true; img.removeAttribute("src"); }
       if (ph) ph.hidden = true;
-      if (frame){
-        frame.hidden = false;
-        frame.setAttribute("src", withAutoplay(vurl));
-        frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
-      }
+      lbVideoShow(vurl);
     } else if (s.src){
       if (img) { img.hidden = false; img.src = s.src; img.alt = s.e.title; }
       if (ph) ph.hidden = true;
@@ -4578,8 +4637,8 @@
   }
   function openVideo(e){
     if (!e) return;
-    var lb = $("lb"), frame = $("lbvid"), img = $("lbimg");
-    if (!lb || !frame) return;
+    var lb = $("lb"), img = $("lbimg");
+    if (!lb || !$("lbvidbox")) return;
     var fresh = !state.lbOpen;
     var url = embedUrlOf(e);
     if (!url || embedBlocked(url)){
@@ -4600,9 +4659,7 @@
     if (img) { img.hidden = true; img.removeAttribute("src"); }
     if ($("lbph")) $("lbph").hidden = true;
     lb.className = "lb lb-video" + (lbInfoOpen() ? " lb-info" : "");
-    frame.hidden = false;
-    frame.setAttribute("src", withAutoplay(url));
-    frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
+    lbVideoShow(url);
     renderLBDetail(e, null);
     state.lbmKey = cardKey(e.id);
     state.lbmLabel = e.id + " · " + dotDate(e.date) + " · 영상";
@@ -4635,8 +4692,7 @@
     state.lbOpen = false;
     var lb = $("lb");
     if (lb) { lb.hidden = true; lb.className = "lb"; }
-    var frame = $("lbvid");
-    if (frame) { frame.hidden = true; frame.removeAttribute("src"); }
+    lbVideoClear();
     var img = $("lbimg");
     if (img) img.hidden = false;
     if ($("lbph")) $("lbph").hidden = true;
@@ -4776,7 +4832,7 @@
       info = '<b>' + ivl.length + '</b>편 인터뷰 · 질문 <b>' + ivl.reduce(function(n, it){ return n + (it.qa || []).length; }, 0) + '</b>개';
     } else if (state.platform === BEHIND){
       var bl = entries().filter(function(e){ return !!e.behind; });
-      info = '<b>' + bl.length + '</b>건 비하인드 · 브이로그 · 촬영 현장';
+      info = '<b>' + bl.length + '</b>건 브이로그 · 촬영 현장';
     } else if (state.looks){
       info = '<b>' + looksOf().length + '</b>착장 전신샷 · 한 착장에 한 컷';
     } else if (state.platform === GOODS){

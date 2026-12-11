@@ -171,6 +171,11 @@ def load():
                         fail("노선도 정거장에 %s 가 없습니다: %r" % (k, st.get("n")))
                 if not DATE.match(st["date"]):
                     fail("타임라인 정거장 날짜 형식 오류(%s): %r" % (st["n"], st["date"]))
+                if st.get("endDate"):
+                    if not DATE.match(st["endDate"]):
+                        fail("타임라인 정거장 endDate 형식 오류(%s): %r" % (st["n"], st["endDate"]))
+                    if st["endDate"] < st["date"]:
+                        fail("타임라인 정거장 기간이 거꾸로입니다(%s): %s~%s" % (st["n"], st["date"], st["endDate"]))
                 if not isinstance(st.get("item"), str) or not st["item"].strip():
                     fail("타임라인 정거장 %s 에 item(한 줄 요약·품목)이 없습니다" % st["n"])
                 if "thumb" not in st or not isinstance(st.get("thumb"), str):

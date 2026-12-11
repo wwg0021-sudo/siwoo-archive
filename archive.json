@@ -1244,8 +1244,9 @@
       "n": 36,
       "name": "MLB China 광저우 팬미팅",
       "date": "2026-12-11",
+      "endDate": "2026-12-13",
       "type": "팬미팅",
-      "sub": "26.12.11~12 · 인천 출국 & 광저우 팬미팅",
+      "sub": "26.12.11~13 · 인천 출국 & 광저우 팬미팅",
       "item": "팬미팅 · 광저우",
       "thumb": "assets/2026-12-11-xhs-6b1b9030-02.jpg",
       "rules": [
@@ -1690,7 +1691,7 @@
    "media": true,
    "bundleTitle": "인천 → 광저우 출국 · MLB China 팬미팅",
    "title": "‘欧妈广州到达’ — 광저우 바이윈 공항 도착 (13.1초 · 芝士妙想)",
-   "summary": "샤오홍슈 계정 芝士妙想(표시 위치 江苏)이 12-11 20:19 KST에 올린 13.1초 세로 영상(720×1280, 3.5MB). 제목 ‘欧妈广州到达’(오마 광저우 도착), 본문은 해시태그 #植时뿐이다. 광저우 바이윈 공항(白云机场) 도착층 밖 기둥 사이 픽업 차로를 담았다 — 밤 조명 아래 검은 BMW 5시리즈 세단(광저우 신에너지 번호판 粤A·FD9388)이 차로를 따라 카메라 앞으로 지나가고, 등 뒤에서 흰 차 한 대가 헤드라이트를 켜고 다가온다. 인도 쪽으로는 형광 조끼를 입은 공항 직원과 승객들이 오간다. 배우의 얼굴은 화면에 잡히지 않고, 그가 탄 차를 공항에서 기다리던 팬이 따라 찍은 영상이다 — 화면 가운데에 芝士妙想 워터마크가 계속 붙어 있다. 확인 시점(12-11 21:25 KST) 좋아요 512·저장 31·댓글 20·공유 102. 댓글에는 ‘居然能在白云机场蹲到’(바이윈 공항에서 기다려 만났다), ‘MLB见面会活动’, ‘他来广州干嘛呀’(광저우에 뭐 하러 왔대), ‘只有你接到了’(너만 그를 받았다) 같은 반응이 올라와 있다. 원본 mp4를 화질 그대로 Drive ‘시우/영상’에 올려 링크 공개(anyoneWithLink reader)로 두었고, 커버는 6.5초 지점(번호판 粤A·FD9388이 보이는 차 앞모습)을 720px JPEG로 넣었다.",
+   "summary": "샤오홍슈 계정 芝士妙想(표시 위치 江苏)이 12-11 20:19 KST에 올린 13.1초 세로 영상(720×1280, 3.5MB). 제목 ‘欧妈广州到达’(오마 광저우 도착), 본문은 해시태그 #植时뿐이다. 광저우 바이윈 공항(白云机场) 도착층 밖 기둥 사이 픽업 차로를 담았다 — 밤 조명 아래 검은 BMW 5시리즈 세단(광저우 신에너지 번호판 粤A·FD9388)이 차로를 따라 카메라 앞으로 지나가고, 등 뒤에서 흰 차 한 대가 헤드라이트를 켜고 다가온다. 인도 쪽으로는 형광 조끼를 입은 공항 직원과 승객들이 오간다. 배우의 얼굴은 화면에 잡히지 않고, 그가 탄 차를 공항에서 기다리던 팬이 따라 찍은 영상이다 — 화면 가운데에 芝士妙想 워터마크가 계속 붙어 있다. 확인 시점(12-11 21:25 KST) 좋아요 512·저장 31·댓글 20·공유 102. 댓글에는 ‘居然能在白云机场蹲到’(바이윈 공항에서 기다려 만났다), ‘MLB见面会活动’, ‘他来广州干嘛呀’(광저우에 뭐 하러 왔대), ‘只有你接到了’(너만 그를 받았다) 같은 반응이 올라와 있다. 원본 mp4는 Drive 백업 없이(12-11 사용자 지시로 올렸던 사본을 휴지통으로 옮김) 샤오홍슈 원문과만 연결해 두었고, 커버는 6.5초 지점(번호판 粤A·FD9388이 보이는 차 앞모습)을 720px JPEG로 넣었다.",
    "caption": "欧妈广州到达\n\n#植时[话题]#",
    "tags": [
     "MLB 광저우",
@@ -1704,14 +1705,6 @@
     {
      "label": "공유 링크 (xhslink)",
      "url": "http://xhslink.com/o/7l2mGMAOmlZ"
-    },
-    {
-     "label": "Drive 영상 · 2026-12-11-xhs-6b1bdc3c.mp4 (720×1280, 13.1초, 3.5MB)",
-     "url": "https://drive.google.com/file/d/1nX--MW77JE57BhepJal0f2igEz76xO4R/view"
-    },
-    {
-     "label": "Drive 폴더 (시우/영상)",
-     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
     }
    ],
    "sourceUrl": "https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
@@ -1721,14 +1714,11 @@
    "thumb": "assets/2026-12-11-xhs-6b1bdc3c.jpg",
    "author": "팬캠",
    "handle": "팬캠",
-   "videoUrl": "https://drive.google.com/file/d/1nX--MW77JE57BhepJal0f2igEz76xO4R/view",
-   "embed": "https://drive.google.com/file/d/1nX--MW77JE57BhepJal0f2igEz76xO4R/preview",
    "videos": [
     {
      "thumb": "assets/2026-12-11-xhs-6b1bdc3c.jpg",
-     "name": "2026-12-11-xhs-6b1bdc3c.mp4",
-     "videoUrl": "https://drive.google.com/file/d/1nX--MW77JE57BhepJal0f2igEz76xO4R/view",
-     "embed": "https://drive.google.com/file/d/1nX--MW77JE57BhepJal0f2igEz76xO4R/preview",
+     "videoUrl": "",
+     "embed": "",
      "sourceUrl": "https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
      "dur": 13.1
     }

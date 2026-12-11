@@ -966,6 +966,33 @@ userBack();
 userBack();
 out.endPostClosed = __registry["post"].hidden === true && __registry["lb"].hidden === true;
 
+/* 20. 정거장 머리 날짜 — 여러 날에 걸친 정거장은 endDate 로 범위 */
+function stationMeta(n){
+  tab("route")._h["click"]();
+  __registry["view"]._h["click"](fake("[data-station]", String(n)));
+  var m2 = /class="rmeta">([^<]*)</.exec(view.innerHTML);
+  var got = m2 ? m2[1] : "";
+  userBack();
+  return got;
+}
+out.st36meta = stationMeta(36);
+out.st17meta = stationMeta(17);
+/* Drive 백업이 없는 도착 영상 — 뷰어에서 임베드 주소 없이 커버·원문만 */
+chip("all");
+out.arrLb = (function(){
+  openPost("2026-12-11-xhs-6b1bdc3c");
+  var r = { postOpen: __registry["post"].hidden === false };
+  clickPost("[data-zoom]", "0");
+  r.lbOpen = __registry["lb"].hidden === false;
+  r.frameSrc = String(__registry["lbvid"].src || "");
+  r.frameHidden = __registry["lbvid"].hidden === true;
+  r.img = String(__registry["lbimg"].src || "");
+  r.links = lbLinks();
+  r.meta = String(__registry["lbcap"].textContent || "");
+  userBack(); userBack();
+  return r;
+})();
+
 JSON.stringify(out);
 """
 
@@ -1143,6 +1170,18 @@ check("광저우 출국·도착 5건의 글쓴이 = 팬 사진 / 팬캠 (팬 닉
       all({e["id"]: e.get("author") for e in route_rows(ST36)}.get(i) == "팬캠"
           for i in ("2026-12-11-xhs-6b1b7f21", "2026-12-11-xhs-6b1b85cf", "2026-12-11-xhs-6b1b8b01",
                     "2026-12-11-xhs-6b1bdc3c")))
+ARR = [e for e in ALL if e["id"] == "2026-12-11-xhs-6b1bdc3c"][0]
+check("도착 영상은 Drive 백업을 두지 않고 샤오홍슈 원문만 (링크·임베드 비움)",
+      [l["url"] for l in ARR["links"]] == ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
+                                           "http://xhslink.com/o/7l2mGMAOmlZ"] and
+      not ARR.get("embed") and not ARR.get("videoUrl") and
+      len(ARR.get("videos") or []) == 1 and ARR["videos"][0].get("thumb") == ARR["thumb"] and
+      not ARR["videos"][0].get("embed") and not ARR["videos"][0].get("videoUrl") and
+      "1nX--MW77JE57BhepJal0f2igEz76xO4R" not in json.dumps(ARR, ensure_ascii=False),
+      ARR["links"])
+check("도착 영상 카드는 커버와 함께 영상 칸으로 남는다 (재생 표시용)",
+      video_of_thumb(ARR, 0) is not None and any(l.get("url") for l in ARR["links"]),
+      ARR.get("thumb"))
 YT = plat_list(POSTS, "youtube")
 
 def yt_id(e):
@@ -1580,6 +1619,19 @@ check("정거장 머리에 매체 수·사진 수·영상 수",
       ("매체 %d곳" % len(STATION_GROUPS)) in result["routeStationMeta"] and
       ("사진 %d장" % sum(g["photos"] for g in STATION_GROUPS)) in result["routeStationMeta"],
       result["routeStationMeta"])
+check("36번 정거장 머리 날짜 = 2026.12.11 ~ 12.13 (11~13일 행사)",
+      result["st36meta"].startswith("2026.12.11 ~ 12.13 · "), result["st36meta"])
+check("endDate 없는 정거장은 날짜 한 줄 그대로 (17번 = 2026.10.02)",
+      result["st17meta"].startswith("2026.10.02 · ") and "~" not in result["st17meta"], result["st17meta"])
+check("도착 영상 뷰어 — 빈 임베드 없이 커버 사진이 열린다",
+      result["arrLb"]["lbOpen"] is True and result["arrLb"]["frameSrc"] == "" and
+      result["arrLb"]["frameHidden"] is True and
+      result["arrLb"]["img"].startswith("assets/2026-12-11-xhs-6b1bdc3c"), result["arrLb"])
+check("도착 영상 뷰어 — 샤오홍슈 원문 바로가기 버튼",
+      "샤오홍슈 원문" in result["arrLb"]["links"] and "xhslink" in result["arrLb"]["links"] and
+      "drive.google.com" not in result["arrLb"]["links"] and
+      'data-play="2026-12-11-xhs-6b1bdc3c"' in result["arrLb"]["links"],
+      result["arrLb"]["links"])
 check("카드 순서 = 섹션 순서 (0부터 빈틈없이)",
       result["routeStationShotSeq"] == list(range(sum(exp_section_shots))), result["routeStationShotSeq"][:6])
 check("정거장 카드를 넘기면 정거장 전체(%d장)를 이어서 봄" % sum(exp_section_shots),

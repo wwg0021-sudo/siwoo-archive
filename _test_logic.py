@@ -975,8 +975,8 @@ function stationMeta(n){
   userBack();
   return got;
 }
-out.st36meta = stationMeta(36);
-out.st17meta = stationMeta(17);
+out.st36meta = stationMeta(ST36_N);
+out.st17meta = stationMeta(ST17_N);
 /* Drive 백업이 없는 도착 영상 — 뷰어에서 임베드 주소 없이 커버·원문만 */
 chip("all");
 out.arrLb = (function(){
@@ -998,6 +998,8 @@ JSON.stringify(out);
 
 harness = harness.replace("MOVED_ID", json.dumps("2026-10-21-fan-oct-late"))
 harness = harness.replace("STATION_N", json.dumps(str(STATION["n"])))
+harness = harness.replace("ST36_N", json.dumps(str([st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]["n"])))
+harness = harness.replace("ST17_N", json.dumps(str([st for st in RST if st["name"] == "파리 패션위크"][0]["n"])))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
 harness = harness.replace("FAN_IDS", json.dumps([e["id"] for e in FAN]))
 harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
@@ -1151,15 +1153,15 @@ check("홍보에 매거진·브랜드·두두두 (할시온 8 · 두두두 3 · 
 check("홍보에 유튜브 매체 영상 7건 (MTN 5 · iMBC 2)",
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 5 and
       len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "iMBC연예"]) == 2)
-ST29 = [st for st in RST if st["n"] == 29][0]
+ST29 = [st for st in RST if st["name"] == "MLB China 2.0 광고"][0]
 ST29_IDS = {e["id"] for e in route_rows(ST29)}
 check("타임라인 MLB China 2.0 정거장에 12-08 MLB品牌 샤오홍슈 2건 연결",
       {"2026-12-08-xhs-6b1772b7", "2026-12-08-xhs-6b177458"} <= ST29_IDS, sorted(ST29_IDS)[:4])
-ST34 = [st for st in RST if st["n"] == 34][0]
+ST34 = [st for st in RST if st["name"] == "두두두 서울 사진전 & 쇼룸"][0]
 ST34_IDS = {e["id"] for e in route_rows(ST34)}
 check("타임라인 두두두 사진전 정거장에 옮긴 QR 도슨트 7편이 남아 있음",
       len([i for i in ST34_IDS if "2026-12-03-xhs-6b11" in i]) == 7)
-ST36 = [st for st in RST if st["n"] == 36][0]
+ST36 = [st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
 check("광저우 팬미팅 정거장은 '팬 사진'(사진 5장) · '팬캠'(영상 4편) 두 줄",
       [g["name"] for g in ST36_GROUPS] == ["팬 사진", "팬캠"] and
@@ -1170,6 +1172,32 @@ check("광저우 출국·도착 5건의 글쓴이 = 팬 사진 / 팬캠 (팬 닉
       all({e["id"]: e.get("author") for e in route_rows(ST36)}.get(i) == "팬캠"
           for i in ("2026-12-11-xhs-6b1b7f21", "2026-12-11-xhs-6b1b85cf", "2026-12-11-xhs-6b1b8b01",
                     "2026-12-11-xhs-6b1bdc3c")))
+COSMO = [st for st in RST if st["name"] == "코스모폴리탄 맨 9월호"][0]
+COSMO_ROWS = route_rows(COSMO)
+COSMO_GROUPS = media_groups(COSMO_ROWS)
+COSMO_IDS = {e["id"] for e in COSMO_ROWS}
+check("타임라인 15번 정거장 = 코스모폴리탄 맨 9월호 (SISLEY·DPDP 사이)",
+      COSMO["n"] == 15 and COSMO["date"] == "2026-09-15" and COSMO["type"] == "화보" and
+      COSMO["item"] == "잡지 화보" and COSMO["sub"] == "첫 국내 매거진 화보 · 2026.09" and
+      COSMO["thumb"] == "assets/2026-09-15-inuff-01.jpg",
+      (COSMO["n"], COSMO["date"], COSMO["type"], COSMO["item"], COSMO.get("thumb")))
+check("코스모폴리탄 정거장 = 비하인드 사진 16장 + 영상 2편 (3건)",
+      COSMO_IDS == {"2026-09-15-inuff-photos", "2026-09-15-inuff-reel-ddtcijkstwo",
+                    "2026-09-15-youtube-uPcL7DGh9Eg"} and
+      sum(g["photos"] for g in COSMO_GROUPS) == 16 and
+      sum(g["videos"] for g in COSMO_GROUPS) == 2,
+      (sorted(COSMO_IDS), sum(g["photos"] for g in COSMO_GROUPS),
+       sum(g["videos"] for g in COSMO_GROUPS)))
+check("코스모폴리탄 정거장에 발렌티노 베이징·소장 영상이 섞이지 않음",
+      not ({"2026-11-23-valentino-beijing", "2026-11-25-own-videos"} & COSMO_IDS),
+      sorted(COSMO_IDS))
+check("타임라인 안내문 정거장 수 = 실제 정거장 수 (%d)" % len(RST),
+      ("%d개 정거장" % len(RST)) in (ROUTE.get("note") or ""), ROUTE.get("note"))
+check("코스모폴리탄 인터뷰 호수 = 2026년 9월호",
+      [it["issue"] for it in (DATA.get("interviews") or [])
+       if it["id"] == "iv-2026-09-11-cosmopolitan"] == ["2026년 9월호 · 코스모폴리탄 맨"],
+      [it["issue"] for it in (DATA.get("interviews") or [])
+       if it["id"] == "iv-2026-09-11-cosmopolitan"])
 ARR = [e for e in ALL if e["id"] == "2026-12-11-xhs-6b1bdc3c"][0]
 check("도착 영상은 Drive 백업을 두지 않고 샤오홍슈 원문만 (링크·임베드 비움)",
       [l["url"] for l in ARR["links"]] == ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
@@ -1619,9 +1647,9 @@ check("정거장 머리에 매체 수·사진 수·영상 수",
       ("매체 %d곳" % len(STATION_GROUPS)) in result["routeStationMeta"] and
       ("사진 %d장" % sum(g["photos"] for g in STATION_GROUPS)) in result["routeStationMeta"],
       result["routeStationMeta"])
-check("36번 정거장 머리 날짜 = 2026.12.11 ~ 12.13 (11~13일 행사)",
+check("광저우 팬미팅 정거장 머리 날짜 = 2026.12.11 ~ 12.13 (11~13일 행사)",
       result["st36meta"].startswith("2026.12.11 ~ 12.13 · "), result["st36meta"])
-check("endDate 없는 정거장은 날짜 한 줄 그대로 (17번 = 2026.10.02)",
+check("endDate 없는 정거장은 날짜 한 줄 그대로 (파리 패션위크 = 2026.10.02)",
       result["st17meta"].startswith("2026.10.02 · ") and "~" not in result["st17meta"], result["st17meta"])
 check("도착 영상 뷰어 — 빈 임베드 없이 커버 사진이 열린다",
       result["arrLb"]["lbOpen"] is True and result["arrLb"]["frameSrc"] == "" and
@@ -1655,7 +1683,7 @@ check("뒤로가기 2번 → 타임라인으로", result["routePostBackToList"] 
 check("정거장을 연 채 탭을 옴겨도 히스토리 안 꼬임",
       result["routeTabSwitchNav"] == 0 and result["routeTabSwitchView"] is True,
       (result["routeTabSwitchNav"], result["routeTabSwitchView"]))
-check("다시 타임라인 탭 → 정거장 38개", result["routeBackListAgain"] == len(RST), result["routeBackListAgain"])
+check("다시 타임라인 탭 → 정거장 %d개" % len(RST), result["routeBackListAgain"] == len(RST), result["routeBackListAgain"])
 
 print()
 print("[11] 구매품 구역")

@@ -1130,6 +1130,16 @@ ST34 = [st for st in RST if st["n"] == 34][0]
 ST34_IDS = {e["id"] for e in route_rows(ST34)}
 check("타임라인 두두두 사진전 정거장에 옮긴 QR 도슨트 7편이 남아 있음",
       len([i for i in ST34_IDS if "2026-12-03-xhs-6b11" in i]) == 7)
+ST36 = [st for st in RST if st["n"] == 36][0]
+ST36_GROUPS = media_groups(route_rows(ST36))
+check("광저우 팬미팅 정거장은 '팬 사진'(사진 5장) · '팬캠'(영상 3편) 두 줄",
+      [g["name"] for g in ST36_GROUPS] == ["팬 사진", "팬캠"] and
+      ST36_GROUPS[0]["photos"] == 5 and ST36_GROUPS[1]["videos"] == 3,
+      [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
+check("광저우 출국 4건의 글쓴이 = 팬 사진 / 팬캠 (팬 닉네임 없음)",
+      {e["id"]: e.get("author") for e in route_rows(ST36)}.get("2026-12-11-xhs-6b1b9030") == "팬 사진" and
+      all({e["id"]: e.get("author") for e in route_rows(ST36)}.get(i) == "팬캠"
+          for i in ("2026-12-11-xhs-6b1b7f21", "2026-12-11-xhs-6b1b85cf", "2026-12-11-xhs-6b1b8b01")))
 YT = plat_list(POSTS, "youtube")
 
 def yt_id(e):
@@ -1396,6 +1406,28 @@ check("달력 칸 렌더", result["calCells"] >= 28, result["calCells"])
 check("출국~입국 음영", result["calTrip"] >= 10, result["calTrip"])
 check("칸 안 일정 글자", result["calLabels"] >= 3, result["calLabels"])
 check("월 이동 버튼 2개", result["calNav"] == 2, result["calNav"])
+
+def cal_cell(html, ds):
+    m = re.search(r'<button[^>]*data-caldate="' + ds + r'"[^>]*>([\s\S]*?)</button>', html)
+    return m.group(0) if m else ""
+
+def ev_count(cell):
+    return len(re.findall(r'class="ev(?: |")', cell))
+
+cell1212 = cal_cell(result["calHTML"], "2026-12-12")
+check("12/12 칸에 일정 2개가 같이 (MLB팬미 · OKSY발매)",
+      ev_count(cell1212) == 2 and "MLB팬미" in cell1212 and "OKSY발매" in cell1212,
+      cell1212[:220])
+check("12/12 칸은 두 줄용 class(ev2)로 높이를 더 줌",
+      'ev2' in cell1212.split('>')[0] and 'evs multi' in cell1212, cell1212.split('>')[0])
+cell1211 = cal_cell(result["calHTML"], "2026-12-11")
+check("12/11 칸 = 오늘 표시(aria-current) + 출국 한 줄",
+      'aria-current="date"' in cell1211 and "출국" in cell1211 and ev_count(cell1211) == 1,
+      cell1211[:220])
+cell1215 = cal_cell(result["calHTML"], "2026-12-15")
+check("일정 1개인 날은 예전 그대로 한 줄",
+      ev_count(cell1215) == 1 and "multi" not in cell1215 and 'ev2' not in cell1215.split('>')[0],
+      cell1215[:180])
 check("12/2 날짜 상세 — 일정·시간",
       'class="caldet"' in result["detDec2"] and "두두두 서울 미디어 데이" in result["detDec2"] and "16:00" in result["detDec2"])
 check("같은 날짜 다시 → 상세 닫힘", result["detClosed"] == 0, result["detClosed"])

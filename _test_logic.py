@@ -1204,7 +1204,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 496, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 456, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1257,30 +1257,33 @@ check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미�
       any("Re:birth" in e["title"] for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 51 and all(e.get("author") for e in PROMO), len(PROMO))
-check("홍보에 화보집 QR 도슨트 7편 (시우_goodluck 인턴 · 두두두 사진전 태그)",
-      len([e for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")]) == 7 and
-      all("두두두 사진전" in (e.get("tags") or [])
-          for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")))
+      len(PROMO) == 10 and all(e.get("author") for e in PROMO), len(PROMO))
+QR = [e for e in PROMO if e["id"] == "2026-12-03-hwabojip-qr-docent"]
+check("홍보에 화보집 QR 도슨트는 1박스 (인턴 계정 · 카드 7장 · 두두두 사진전 태그)",
+      len(QR) == 1 and len(QR[0]["thumbs"]) == 7 and len(QR[0].get("videos") or []) == 7 and
+      "Siwoo_goodluck" in QR[0]["handle"] and "두두두 사진전" in QR[0]["tags"] and
+      all(g for g in QR[0].get("shotLinks") or []), QR and QR[0].get("handle"))
 check("홍보에 MLB 차이나(MLB品牌) 기록은 없음 — 앰배서더로 이동 (시우 본인 샤오홍슈 탭 40)",
       len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 0 and len(XHS) == 40 and
       len([e for e in AMB if e.get("brand") == "MLB"]) == 13,
       len([e for e in AMB if e.get("brand") == "MLB"]))
-check("홍보에는 매거진·두두두가 남아 있고 브랜드는 빠짐 (할시온 8 · 두두두 3)",
-      len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
-      len([e for e in PROMO if e["author"] == "두두두 서울"]) == 3 and
-      not any(e["author"] in ("OKSY", "Bio-E", "DPDP") for e in PROMO))
-check("홍보에 유튜브 매체 영상 7건 (MTN 5 · iMBC 2)",
-      len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "MTN STAR"]) == 5 and
-      len([e for e in PROMO if (e.get("handle") or "").startswith("유튜브") and e["author"] == "iMBC연예"]) == 2)
+check("홍보에는 매거진·두두두가 남아 있고 브랜드 광고는 없음 (두두두 서울 2건 · SnackPaper 는 앰배서더로)",
+      len([e for e in PROMO if e["author"] == "두두두 서울"]) == 2 and
+      not any(e["author"] in ("OKSY", "Bio-E", "DPDP", "SnackPaper") for e in PROMO) and
+      not any("brand" in e for e in PROMO))
+YTP = [i for e in PROMO for i in yt_ids(e)]
+check("홍보에 유튜브 매체 영상 8편이 합친 박스 안에 그대로 (MTN 6 · iMBC 2)",
+      len(YTP) == len(set(YTP)) == 8, YTP)
 ST29 = [st for st in RST if st["name"] == "MLB China 2.0 광고"][0]
 ST29_IDS = {e["id"] for e in route_rows(ST29)}
 check("타임라인 MLB China 2.0 정거장에 12-08 MLB品牌 샤오홍슈 2건 연결",
       {"2026-12-08-xhs-6b1772b7", "2026-12-08-xhs-6b177458"} <= ST29_IDS, sorted(ST29_IDS)[:4])
 ST34 = [st for st in RST if st["name"] == "두두두 서울 사진전 & 쇼룸"][0]
 ST34_IDS = {e["id"] for e in route_rows(ST34)}
-check("타임라인 두두두 사진전 정거장에 옮긴 QR 도슨트 7편이 남아 있음",
-      len([i for i in ST34_IDS if "2026-12-03-xhs-6b11" in i]) == 7)
+check("타임라인 두두두 사진전 정거장에 합친 QR 도슨트 박스가 남아 있음",
+      "2026-12-03-hwabojip-qr-docent" in ST34_IDS, sorted(ST34_IDS)[:4])
+check("타임라인 두두두 사진전 정거장에 12-02·12-03 사진전 박스도 남아 있음",
+      {"2026-12-02-rebirth-exhibit-media-day", "2026-12-03-rebirth-exhibit-opening"} <= ST34_IDS)
 ST36 = [st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
 check("광저우 팬미팅 정거장은 '팬 사진'(사진 5장) · '팬캠'(영상 4편) 두 줄",
@@ -1582,9 +1585,9 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 64 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 8, AMB_BRANDS)
-check("앰배서더 브랜드 = Bio-E·DPDP·OKSY·KIMTRUE·MLB·바세린·인사일런스·웨이디안",
-      {"Bio-E", "DPDP", "OKSY", "KIMTRUE且初", "MLB", "바세린", "인사일런스", "웨이디안"} == set(AMB_BRANDS),
+      len(AMB) == 65 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
+check("앰배서더 브랜드 = Bio-E·DPDP·OKSY·KIMTRUE·MLB·SnackPaper·바세린·인사일런스·웨이디안",
+      {"Bio-E", "DPDP", "OKSY", "KIMTRUE且初", "MLB", "SnackPaper", "바세린", "인사일런스", "웨이디안"} == set(AMB_BRANDS),
       AMB_BRANDS)
 check("앰배서더 이름표 = 브랜드별 · 최신순 · 낱장 전부",
       result["ambBoxes"] == AMB_ST["boxes"] and result["ambNames"] == AMB_ST["names"] and
@@ -1614,7 +1617,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 51 and
+      len(plat_list(POSTS, "promo")) == 10 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 
@@ -2216,12 +2219,55 @@ check("테스트 끝 상태 = 모든 창 닫힘", result.get("endPostClosed") is
 
 print()
 print("[20] 게시글마다 본체 영상 한 편 — 연관 영상 붙이지 않음 (2026-12-09)")
-SERIES_OK = {"2026-11-20-mtn-airport"}   # 출국길 MTN STAR 1·2편은 그 글 자체가 시리즈
+SERIES_OK = {"2026-11-20-mtn-airport", "2026-12-02-rebirth-exhibit-media-day",
+             "2026-12-05-mtn-star-jikcam-shorts"}   # 출국길 1·2편, 행사 탭에서 주제별로 합친 박스
 multi_vid = [e["id"] for e in ALL if len(set(yt_ids(e))) > 1 and e["id"] not in SERIES_OK]
 check("유튜브 영상이 2편 이상 달린 게시글 0건 (시리즈 기록 제외)", multi_vid == [], multi_vid[:6])
 ma = [e for e in ALL if e["id"] == "2026-11-20-mtn-airport"]
 check("MTN STAR 출국길 = 시리즈 2편 유지",
       ma and len(ma[0]["links"]) == 2 and len(ma[0]["thumbs"]) == 2, ma and len(ma[0]["links"]))
+
+print()
+print("[21] 📢 행사 탭 — 같은 주제·같은 날짜는 1박스로 (2026-12-12)")
+MERGED = [e for e in PROMO if e.get("merged")]
+WANT_MERGED = {"2026-12-08-mlb-myeongdong-reels": 7, "2026-12-03-hwabojip-qr-docent": 7,
+               "2026-12-03-rebirth-exhibit-opening": 7, "2026-12-02-rebirth-exhibit-media-day": 24,
+               "2026-12-05-mtn-star-jikcam-shorts": 2}
+check("행사 탭에 합친 박스 %d개 — 12.08 MLB·12.03 QR 도슨트·12.03 사진전·12.02 사진전·12.05 MTN" % len(MERGED),
+      {e["id"] for e in MERGED} == set(WANT_MERGED), sorted(e["id"] for e in MERGED))
+check("합친 박스마다 카드 수 = 원본 게시물의 사진·영상 합",
+      {e["id"]: len(tl(e)) for e in MERGED} == WANT_MERGED,
+      {e["id"]: len(tl(e)) for e in MERGED})
+for e in MERGED:
+    th = tl(e)
+    tag = e["id"]
+    ok_len = (len(e.get("thumbMedia") or []) == len(th) == len(e.get("thumbTitles") or [])
+              == len(e.get("shotLinks") or []))
+    ok_file = all((ROOT / t).is_file() for t in th)
+    ok_links = all(len(g) and all(l.get("label") and str(l.get("url", "")).startswith("http") for l in g)
+                   for g in e.get("shotLinks") or [])
+    ok_vid = all(vd.get("thumb") in th for vd in e.get("videos") or [])
+    ok_title = all(t.strip() for t in e.get("thumbTitles") or [])
+    check("%s — 카드 %d장: 매체·제목·원문 링크가 카드마다 있고 썸네일 파일도 있음" % (tag, len(th)),
+          ok_len and ok_file and ok_links and ok_vid and ok_title,
+          (ok_len, ok_file, ok_links, ok_vid, ok_title))
+MLB = [e for e in MERGED if e["id"] == "2026-12-08-mlb-myeongdong-reels"][0]
+check("12.08 MLB 박스 = 영상 7편 · 매체 3곳 (엠엠엠 2 · 패스트페이퍼 3 · 셀패진 2)",
+      len(MLB.get("videos") or []) == 7 and
+      MLB["thumbMedia"].count("엠엠엠 매거진") == 2 and MLB["thumbMedia"].count("패스트페이퍼") == 3 and
+      MLB["thumbMedia"].count("셀패진") == 2, MLB["thumbMedia"])
+check("12.08 MLB 박스 머리 = [행사] 12.08 · MLB 명동 플래그십 스토어 오픈 행사 — 매체 릴스 모음 · 영상 7편 · 옆으로 →",
+      "MLB 명동 플래그십 스토어 오픈 행사 — 매체 릴스 모음" in result["promoHtml"] and
+      '<i class="pboxdate">12.08</i>' in result["promoHtml"] and
+      result["promoHtml"].count("영상 7편 · 옆으로 →") >= 1,
+      (result["promoHtml"].count("영상 7편 · 옆으로 →"),))
+check("행사 탭 = 1열 풀폭 박스 %d개 (합친 박스 포함, 다른 플랫폼 안 섞임)" % len(PROMO),
+      result["promoTiles"] == len(PROMO) and result["promoViolations"] == 0,
+      (result["promoTiles"], len(PROMO)))
+SNACK = [e for e in ALL if e["id"] == "2026-08-29-xhs-6a8d98a4"]
+check("스낵페이퍼 Summer Romance 는 행사 → 앰배서더 (brand SnackPaper)",
+      len(SNACK) == 1 and SNACK[0]["platform"] == "ambassador" and SNACK[0].get("brand") == "SnackPaper" and
+      len(SNACK[0]["thumbs"]) == 9, SNACK and (SNACK[0]["platform"], SNACK[0].get("brand")))
 
 print()
 if fails:

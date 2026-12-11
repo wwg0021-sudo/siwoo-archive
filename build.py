@@ -24,7 +24,9 @@ URL = re.compile(r"^https?://")
 YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu\.be/)([\w-]{6,})", re.I)
 # 게시글 하나에 유튜브 영상은 본체 한 편만 — 다른 날·다른 상황 영상(쇼츠)을 연관으로 붙이지 않는다.
 # 그 게시글 자체가 여러 편짜리 시리즈인 기록만 예외로 적어 둔다 (MTN STAR 출국길 1·2편).
-SERIES_OK = {"2026-11-20-mtn-airport"}
+# 2026-12-12: 행사 탭에서 주제별로 한 박스에 합친 기록은 그 박스가 곧 여러 편짜리 시리즈다.
+SERIES_OK = {"2026-11-20-mtn-airport", "2026-12-02-rebirth-exhibit-media-day",
+             "2026-12-05-mtn-star-jikcam-shorts"}
 
 
 def fail(msg):
@@ -108,6 +110,28 @@ def load():
             fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다: %s" % e["id"])
         if "behind" in e and not isinstance(e["behind"], bool):
             fail("behind 는 true/false 여야 합니다: %s" % e["id"])
+        if "merged" in e and not isinstance(e["merged"], bool):
+            fail("merged 는 true/false 여야 합니다: %s" % e["id"])
+        # 여러 게시물을 한 박스로 합친 기록 — 카드마다 매체(thumbMedia)와 그 원문 링크(shotLinks)를 적어 둔다
+        if "thumbMedia" in e or "shotLinks" in e:
+            th = e.get("thumbs") or ([e["thumb"]] if e.get("thumb") else [])
+            for key in ("thumbMedia", "thumbTitles", "shotLinks"):
+                if key not in e:
+                    fail("합친 기록에는 %s 가 있어야 합니다: %s" % (key, e["id"]))
+                if not isinstance(e[key], list) or len(e[key]) != len(th):
+                    fail("%s 길이가 카드 수(%d)와 다릅니다: %s" % (key, len(th), e["id"]))
+            for name in e["thumbMedia"]:
+                if not isinstance(name, str) or not name.strip():
+                    fail("thumbMedia 항목이 비었습니다: %s" % e["id"])
+            for t in e["thumbTitles"]:
+                if not isinstance(t, str) or not t.strip():
+                    fail("thumbTitles 항목이 비었습니다: %s" % e["id"])
+            for group in e["shotLinks"]:
+                if not isinstance(group, list) or not group:
+                    fail("shotLinks 의 카드마다 원문 링크가 있어야 합니다: %s" % e["id"])
+                for l in group:
+                    if not l.get("label") or not URL.match(str(l.get("url", ""))):
+                        fail("shotLinks 링크 오류(%s): %r" % (e["id"], l))
         if e.get("time") and not re.match(r"^\d{2}:\d{2}$", e["time"]):
             fail("time 형식 오류(%s): %r" % (e["id"], e["time"]))
         links = e.get("links")

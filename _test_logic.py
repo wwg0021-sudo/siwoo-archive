@@ -1055,7 +1055,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 491, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 492, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1134,14 +1134,15 @@ check("타임라인 두두두 사진전 정거장에 옮긴 QR 도슨트 7편이
       len([i for i in ST34_IDS if "2026-12-03-xhs-6b11" in i]) == 7)
 ST36 = [st for st in RST if st["n"] == 36][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
-check("광저우 팬미팅 정거장은 '팬 사진'(사진 5장) · '팬캠'(영상 3편) 두 줄",
+check("광저우 팬미팅 정거장은 '팬 사진'(사진 5장) · '팬캠'(영상 4편) 두 줄",
       [g["name"] for g in ST36_GROUPS] == ["팬 사진", "팬캠"] and
-      ST36_GROUPS[0]["photos"] == 5 and ST36_GROUPS[1]["videos"] == 3,
+      ST36_GROUPS[0]["photos"] == 5 and ST36_GROUPS[1]["videos"] == 4,
       [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
-check("광저우 출국 4건의 글쓴이 = 팬 사진 / 팬캠 (팬 닉네임 없음)",
+check("광저우 출국·도착 5건의 글쓴이 = 팬 사진 / 팬캠 (팬 닉네임 없음)",
       {e["id"]: e.get("author") for e in route_rows(ST36)}.get("2026-12-11-xhs-6b1b9030") == "팬 사진" and
       all({e["id"]: e.get("author") for e in route_rows(ST36)}.get(i) == "팬캠"
-          for i in ("2026-12-11-xhs-6b1b7f21", "2026-12-11-xhs-6b1b85cf", "2026-12-11-xhs-6b1b8b01")))
+          for i in ("2026-12-11-xhs-6b1b7f21", "2026-12-11-xhs-6b1b85cf", "2026-12-11-xhs-6b1b8b01",
+                    "2026-12-11-xhs-6b1bdc3c")))
 YT = plat_list(POSTS, "youtube")
 
 def yt_id(e):
@@ -1207,7 +1208,7 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬�
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건" % len(FM), len(FM) == 30, len(FM))
+check("팬미팅 %d건" % len(FM), len(FM) == 31, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -1428,7 +1429,7 @@ check("12/11 칸 = 오늘 표시(aria-current) + 광저우출국 한 줄",
       cell1211[:220])
 check("12/11 상세 — 인천 → 광저우 출국 일정·메모",
       "인천 → 광저우 출국" in result["detDec11"] and "12-12 MLB China 팬미팅" in result["detDec11"]
-      and "기록 4건" in result["detDec11"],
+      and "기록 5건" in result["detDec11"],
       result["detDec11"][:300])
 cell1215 = cal_cell(result["calHTML"], "2026-12-15")
 check("일정 1개인 날은 예전 그대로 한 줄",

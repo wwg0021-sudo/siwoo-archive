@@ -21,6 +21,7 @@
 
 DOM은 최소 스텁으로 대신하고, 렌더 결과 HTML을 세어 확인한다.
 """
+import datetime
 import html
 import json
 import pathlib
@@ -375,6 +376,12 @@ out.magBoxes = count(view.innerHTML, 'class="mbox"') + count(view.innerHTML, 'cl
 out.magTiles = count(view.innerHTML, 'class="boxtile');
 out.magShotButtons = count(view.innerHTML, 'data-shot="');
 out.magNilTiles = count(view.innerHTML, 'class="boxtile nil"');
+out.magCards = count(view.innerHTML, 'class="mpost"') + count(view.innerHTML, 'class="mpost nil"');
+out.magNilCards = count(view.innerHTML, 'class="mpost nil"');
+out.magMultis = count(view.innerHTML, 'class="mslide multi"');
+out.magOneSlides = count(view.innerHTML, 'class="mslide one"');
+out.magTitles = (view.innerHTML.match(/class="mposttitle"[^>]*>[^<]*/g) || []).map(function(x){ return x.replace(/^.*>/, ''); });
+out.magFirstCardPost = String((view.innerHTML.match(/class="mposttitle" data-post="([^"]+)"/) || ["",""])[1]);
 out.magNames = boxNames(view.innerHTML);
 out.magHtml = String(view.innerHTML);
 out.magInfo = String(__registry["info"].innerHTML || "");
@@ -409,6 +416,11 @@ out.magDescPressed = view.innerHTML.indexOf('data-boxsort="desc" aria-pressed="t
 chip("ambassador");
 out.ambBoxes = count(view.innerHTML, 'class="mbox"') + count(view.innerHTML, 'class="mbox undecided"');
 out.ambTiles = count(view.innerHTML, 'class="boxtile');
+out.ambCards = count(view.innerHTML, 'class="mpost"') + count(view.innerHTML, 'class="mpost nil"');
+out.ambNilCards = count(view.innerHTML, 'class="mpost nil"');
+out.ambMultis = count(view.innerHTML, 'class="mslide multi"');
+out.ambTitles = (view.innerHTML.match(/class="mposttitle"[^>]*>[^<]*/g) || []).map(function(x){ return x.replace(/^.*>/, ''); });
+out.ambFirstCardPost = String((view.innerHTML.match(/class="mposttitle" data-post="([^"]+)"/) || ["",""])[1]);
 out.ambNames = boxNames(view.innerHTML);
 out.ambInfo = String(__registry["info"].innerHTML || "");
 out.ambSortBtns = count(view.innerHTML, 'data-boxsort="');
@@ -1191,7 +1203,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 492, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 496, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1251,7 +1263,7 @@ check("홍보에 화보집 QR 도슨트 7편 (시우_goodluck 인턴 · 두두�
           for e in PROMO if "Siwoo_goodluck" in (e.get("handle") or "")))
 check("홍보에 MLB 차이나(MLB品牌) 기록은 없음 — 앰배서더로 이동 (시우 본인 샤오홍슈 탭 40)",
       len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 0 and len(XHS) == 40 and
-      len([e for e in AMB if e.get("brand") == "MLB"]) == 9,
+      len([e for e in AMB if e.get("brand") == "MLB"]) == 13,
       len([e for e in AMB if e.get("brand") == "MLB"]))
 check("홍보에는 매거진·두두두가 남아 있고 브랜드는 빠짐 (할시온 8 · 두두두 3)",
       len([e for e in PROMO if e["author"] == "할시온 매거진"]) == 8 and
@@ -1528,11 +1540,29 @@ check("잡지 정렬 토글 오래된순으로 누르면 순서가 뒤집힘 (�
       result["magAscNames"][-1] == "미분류 (확인 필요)",
       (result["magAscNames"], MAG_ST_ASC["names"]))
 check("잡지 박스 수·낱장 수·정렬 토글 = 화면",
-      result["magBoxes"] == MAG_ST["boxes"] and result["magTiles"] == MAG_ST["photos"] + MAG_ST["videos"] + MAG_ST["nil"] and
+      result["magBoxes"] == MAG_ST["boxes"] and result["magTiles"] == MAG_ST["photos"] + MAG_ST["videos"] and
       result["magShotButtons"] == result["magShots"] == MAG_ST["photos"] + MAG_ST["videos"] and
-      result["magNilTiles"] == MAG_ST["nil"] and result["magSortBtns"] == 2 and
+      result["magSortBtns"] == 2 and
       result["magSortDesc"] is True and result["magAscPressed"] is True and result["magDescPressed"] is True,
       (result["magBoxes"], result["magTiles"], result["magShots"], result["magShotButtons"]))
+MAG_MULTI = len([e for e in MAG if len(tl(e)) > 1])
+MAG_NIL = len([e for e in MAG if not tl(e)])
+check("잡지 박스 안 = 게시물마다 작은 카드 %d개 (낱장 그리드 아님, 사진 없는 기록 %d개는 '사진 없음' 카드)" % (len(MAG), MAG_NIL),
+      result["magCards"] == len(MAG) and result["magNilCards"] == MAG_NIL and
+      result["magNilTiles"] == 0 and result["magOneSlides"] + result["magMultis"] == len(MAG) - MAG_NIL,
+      (result["magCards"], result["magNilCards"], result["magOneSlides"], result["magMultis"]))
+check("사진 여러 장인 게시물은 카드 안에서 가로 슬라이드 (%d개 카드)" % MAG_MULTI,
+      result["magMultis"] == MAG_MULTI, (result["magMultis"], MAG_MULTI))
+check("잡지 카드 제목 = 간결히 ('브랜드 — ' 접두어·(사진 N장) 꼬리 없음)",
+      len(result["magTitles"]) == len(MAG) and
+      all((" — " not in t) and not re.search(r"\((사진|영상|카드)", t) for t in result["magTitles"]),
+      result["magTitles"][:3])
+MAG_FIRST_BOX_IDS = {e["id"] for e in MAG
+                     if ((e.get("magazine") or "").strip() or "미분류 (확인 필요)") == MAG_ST["names"][0]}
+check("카드 제목을 누르면 그 게시물 상세 (data-post = 첫 박스의 카드)",
+      result["magFirstCardPost"] in MAG_FIRST_BOX_IDS, (result["magFirstCardPost"], sorted(MAG_FIRST_BOX_IDS)[:2]))
+check("타일의 1/9 같은 분수 번호 없음 (boxnum 제거)",
+      "boxnum" not in result["magHtml"] and "boxnum" not in HTML and ".mposttitle{" in HTML)
 check("잡지 박스 정보줄 = N종 잡지 · 사진 X장 · 영상 Y편",
       box_info_expect(MAG, "magazine", "종 잡지") in result["magInfo"],
       (box_info_expect(MAG, "magazine", "종 잡지"), result["magInfo"]))
@@ -1545,16 +1575,25 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".boxtile .vtag{" in HTML and ".boxtile .vtag svg{width:8px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 60 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 8, AMB_BRANDS)
+      len(AMB) == 64 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 8, AMB_BRANDS)
 check("앰배서더 브랜드 = Bio-E·DPDP·OKSY·KIMTRUE·MLB·바세린·인사일런스·웨이디안",
       {"Bio-E", "DPDP", "OKSY", "KIMTRUE且初", "MLB", "바세린", "인사일런스", "웨이디안"} == set(AMB_BRANDS),
       AMB_BRANDS)
 check("앰배서더 박스 = 브랜드별 · 최신순 · 낱장 전부",
       result["ambBoxes"] == AMB_ST["boxes"] and result["ambNames"] == AMB_ST["names"] and
-      result["ambTiles"] == AMB_ST["photos"] + AMB_ST["videos"] + AMB_ST["nil"] and
+      result["ambTiles"] == AMB_ST["photos"] + AMB_ST["videos"] and
       result["ambShots"] == AMB_ST["photos"] + AMB_ST["videos"] and
       result["ambSortBtns"] == 2 and result["ambDescNames"] == AMB_ST["names"],
       (result["ambNames"], AMB_ST["names"]))
+AMB_MULTI = len([e for e in AMB if len(tl(e)) > 1])
+AMB_NIL = len([e for e in AMB if not tl(e)])
+check("앰배서더 = 게시물마다 작은 카드 %d개 · 슬라이드 %d개 · '사진 없음' 카드 %d개" % (len(AMB), AMB_MULTI, AMB_NIL),
+      result["ambCards"] == len(AMB) and result["ambMultis"] == AMB_MULTI and result["ambNilCards"] == AMB_NIL,
+      (result["ambCards"], result["ambMultis"], result["ambNilCards"]))
+check("앰배서더 카드 제목 = 간결히 ('MLB 차이나 — …' 접두어·(사진 N장) 꼬리 없음)",
+      len(result["ambTitles"]) == len(AMB) and
+      all((" — " not in t) and not re.search(r"\((사진|영상|카드)", t) for t in result["ambTitles"]),
+      result["ambTitles"][:3])
 check("앰배서더 정렬 토글 = 오래된순으로 뒤집힘",
       result["ambAscNames"] == AMB_ST_ASC["names"] and result["ambAscNames"] != result["ambDescNames"] and
       result["ambAscPressed"] is True,
@@ -1733,8 +1772,16 @@ check("12/12 칸에 일정 2개가 같이 (MLB팬미 · OKSY발매)",
 check("12/12 칸은 두 줄용 class(ev2)로 높이를 더 줌",
       'ev2' in cell1212.split('>')[0] and 'evs multi' in cell1212, cell1212.split('>')[0])
 cell1211 = cal_cell(result["calHTML"], "2026-12-11")
-check("12/11 칸 = 오늘 표시(aria-current) + 광저우출국 한 줄",
-      'aria-current="date"' in cell1211 and "광저우출국" in cell1211 and ev_count(cell1211) == 1,
+TODAY = datetime.date.today().isoformat()
+if TODAY.startswith("2026-12"):
+    cell_today = cal_cell(result["calHTML"], TODAY)
+    check("오늘(%s) 칸에 오늘 표시(aria-current)는 한 곳뿐" % TODAY,
+          'aria-current="date"' in cell_today and result["calHTML"].count('aria-current="date"') == 1,
+          cell_today[:200])
+else:
+    check("달력 오늘 표시는 한 칸에만", result["calHTML"].count('aria-current="date"') == 1, TODAY)
+check("12/11 칸 = 광저우출국 한 줄",
+      "광저우출국" in cell1211 and ev_count(cell1211) == 1,
       cell1211[:220])
 check("12/11 상세 — 인천 → 광저우 출국 일정·메모",
       "인천 → 광저우 출국" in result["detDec11"] and "12-12 MLB China 팬미팅" in result["detDec11"]

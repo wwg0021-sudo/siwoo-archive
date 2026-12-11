@@ -46,7 +46,7 @@ def load():
     pids = [p.get("id") for p in data["platforms"]]
     if len(pids) != len(set(pids)):
         fail("platforms id 중복: %r" % pids)
-    for need in ("instagram", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube", "magazine", "fanmeeting", "poca", "fan", "press"):
+    for need in ("instagram", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "live", "youtube", "magazine", "fanmeeting", "poca", "fan", "press"):
         if need not in pids:
             fail("platforms 에 %s 가 없습니다: %r" % (need, pids))
     if "official" in pids:
@@ -56,9 +56,9 @@ def load():
         for k in ("id", "label", "emoji"):
             if not p.get(k):
                 fail("platforms 항목에 %s 없음: %r" % (k, p))
-    if [p["id"] for p in data["platforms"][:7]] != ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live"]:
-        fail("platforms 순서: 인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·라이브 순서로 두세요")
-    ORDER = ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "live", "youtube",
+    if [p["id"] for p in data["platforms"][:8]] != ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "live"]:
+        fail("platforms 순서: 인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·라이브 순서로 두세요")
+    ORDER = ["instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "live", "youtube",
              "magazine", "fanmeeting", "poca", "fan", "press", "goods"]
     if pids != ORDER:
         fail("platforms 순서: %r — 유튜브 뒤에 잡지·팬미팅·포카, 그 뒤에 팬캠·기사·구매품 순서로 두세요" % (pids,))
@@ -97,8 +97,13 @@ def load():
         for k in ("author", "handle"):
             if k in e and (not isinstance(e[k], str) or not e[k].strip()):
                 fail("%s 는 계정 이름 문자열이어야 합니다: %s" % (k, e["id"]))
-        if e["platform"] in ("inuff", "promo") and not e.get("author"):
-            fail("inuffcompany·행사 기록에는 author(계정 이름)가 필요합니다: %s" % e["id"])
+        if e["platform"] in ("inuff", "promo", "ambassador") and not e.get("author"):
+            fail("inuffcompany·행사·앰배서더 기록에는 author(계정 이름)가 필요합니다: %s" % e["id"])
+        if e["platform"] == "ambassador":
+            if not isinstance(e.get("brand"), str) or not e["brand"].strip():
+                fail("앰배서더 기록에는 brand(브랜드명)가 있어야 합니다: %s" % e["id"])
+        if e["platform"] == "magazine" and not isinstance(e.get("magazine"), str):
+            fail("잡지 기록에는 magazine(잡지명, 못 정하면 빈 문자열) 키가 있어야 합니다: %s" % e["id"])
         if e["platform"] in ("instagram", "xiaohongshu", "weibo") and e.get("author"):
             fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다: %s" % e["id"])
         if "behind" in e and not isinstance(e["behind"], bool):

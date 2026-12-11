@@ -8,7 +8,7 @@
   "updated": "2026-12-11",
   "periodStart": "2025-09-28",
   "periodEnd": "2026-12-11",
-  "note": "2025년 9월 ~ 2026년 12월 11일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·행사 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘OFFICE CRUSH’는 투어 전용 인스타그램(@officecrush_psw)이 올린 게시물만 모은 곳입니다(포스터·릴스·공지). ‘행사’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다."
+  "note": "2025년 9월 ~ 2026년 12월 11일의 활동 기록과 모아 둔 사진입니다. ‘전체보기’는 시우·소속사·행사 게시물을 게시물 묶음으로 보여 주고, ‘인스타·샤오홍슈·웨이보’는 시우 본인 계정(@parksiwooo_·朴时宇)이 올린 게시물만, ‘inuffcompany’는 소속사 이너프컴퍼니(인스타·X·웨이보) 게시물을 모은 곳입니다. ‘OFFICE CRUSH’는 투어 전용 인스타그램(@officecrush_psw)이 올린 게시물만 모은 곳입니다(포스터·릴스·공지). ‘행사’는 매거진·브랜드·두두두 서울처럼 다른 계정이 올린 화보·행사·홍보 영상, ‘라이브’는 인스타그램·웨이디안 라이브방송처럼 생방송으로 한 기록(인스타그램 라이브는 유튜브 @yomizzing, 웨이디안 라이브방송은 유튜브 PPSn 다시보기로 연결), ‘유튜브’는 이너프컴퍼니 공식 유튜브(@inuffcompany)의 박시우 영상 25편(롱폼 19·쇼츠 6)을 모은 곳입니다. ‘잡지’는 매거진 커버·화보·인터뷰를, ‘팬미팅’은 아시아 팬미팅 투어와 팬사인회 기록을 한곳에 모았습니다. ‘팬캠’·‘기사’·‘구매품’·‘전신샷’은 그대로 따로 모았습니다. ‘잡지’는 매거진 이름별 박스, ‘앰배서더’는 브랜드 공식 채널이 올린 광고·앰배서더 게시물을 브랜드별 박스로 묶어 사진·영상을 낱장으로 모두 펼쳐 보여 주고(오래된순↔최신순), 어느 쪽인지 못 정한 기록은 ‘미분류 (확인 필요)’ 박스에 따로 둡니다."
  },
  "platforms": [
   {
@@ -52,6 +52,13 @@
    "emoji": "📢",
    "c": "#EA580C",
    "soft": "#FFF1E6"
+  },
+  {
+   "id": "ambassador",
+   "label": "앰배서더",
+   "emoji": "✨",
+   "c": "#A21CAF",
+   "soft": "#FAE8FF"
   },
   {
    "id": "live",
@@ -1910,7 +1917,7 @@
    "id": "2026-12-09-xhs-bioe-6b17c8e9",
    "date": "2026-12-09",
    "time": "14:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘时宇冰箱大公开｜连冰箱都藏着满满的元气感’ 냉장고 대공개 영상 (23초)",
@@ -1956,12 +1963,13 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6b17c8e9000000000401bb96",
      "dur": 23.0
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-09-oksy-pajama",
    "date": "2026-12-09",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "bundleTitle": "OKSY × 박시우 한정 콜라보",
@@ -1996,13 +2004,14 @@
      "embed": "https://drive.google.com/file/d/11HQ68m8pXqgUCrmewANIQrEWKuDHIy7_/preview",
      "dur": 10.9
     }
-   ]
+   ],
+   "brand": "OKSY"
   },
   {
    "id": "2026-12-09-xhs-bioe-6b17c7e4",
    "date": "2026-12-09",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘左滑👉 查看朴时宇同款轻养Routine’ 轻养 시계표 사진 (2장 중 시우 컷 1장)",
@@ -2028,7 +2037,8 @@
    ],
    "thumb": "assets/2026-12-09-xhs-bioe-6b17c7e4-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-09-naver-mk-hongkong-soldout",
@@ -2125,7 +2135,7 @@
    "id": "2026-12-08-xhs-bioe-6b1661c9",
    "date": "2026-12-08",
    "time": "19:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘공개! 박시우의 매일 작은 습관🐰’ 아침 루틴 영상 (영상 26초)",
@@ -2175,7 +2185,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6b1661c9000000000b03a4d4",
      "dur": 26.0
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-08-officecrush-macau-intern",
@@ -2374,7 +2385,7 @@
    "id": "2026-12-08-xhs-6b177458",
    "date": "2026-12-08",
    "time": "12:30",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "MLB 차이나 — ‘박시우와 서울에서 쇼핑하면 어떤 기분?’ 명동 스토어 방문 영상 (28초)",
@@ -2420,7 +2431,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6b1774580000000028023e8e",
      "dur": 27.8
     }
-   ]
+   ],
+   "brand": "MLB"
   },
   {
    "id": "2026-12-08-mmm-myeongdong-xmas",
@@ -2474,7 +2486,7 @@
    "id": "2026-12-08-xhs-6b1772b7",
    "date": "2026-12-08",
    "time": "12:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "MLB 차이나 — ‘서울 명동에 도착🙋 박시우, 워밍업 모드 시작’ 명동 스토어 화보 (사진 9장)",
@@ -2508,7 +2520,8 @@
    ],
    "thumb": "assets/2026-12-08-xhs-6b1772b7-01.jpg",
    "author": "MLB品牌",
-   "handle": "샤오홍슈 @MLB品牌"
+   "handle": "샤오홍슈 @MLB品牌",
+   "brand": "MLB"
   },
   {
    "id": "2026-12-08-mmm-myeongdong-cover-up",
@@ -2562,7 +2575,7 @@
    "id": "2026-12-08-xhs-bioe-6b16555b",
    "date": "2026-12-08",
    "time": "12:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘박시우 영상통화 사인 공략｜설렘의 약속’ (사진 1장)",
@@ -2592,13 +2605,14 @@
    ],
    "thumb": "assets/2026-12-08-xhs-bioe-6b16555b-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-08-xhs-bioe-6b164f22",
    "date": "2026-12-08",
    "time": "11:30",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘🐱 왼쪽으로! 박시우 만날 기회 열기’ 2차 콜라보 혜택 (사진 1장)",
@@ -2628,13 +2642,14 @@
    ],
    "thumb": "assets/2026-12-08-xhs-bioe-6b164f22-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-08-xhs-bioe-6b164ba9",
    "date": "2026-12-08",
    "time": "11:15",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘저장! 박시우 친필사인+한정 우표 증정 중’ 12-08 시간대별 이벤트 (사진 1장)",
@@ -2664,13 +2679,14 @@
    ],
    "thumb": "assets/2026-12-08-xhs-bioe-6b164ba9-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-08-mlbkorea-myeongdong-teaser",
    "date": "2026-12-08",
    "time": "11:07",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "MLB Korea — 명동 플래그십 스토어 ‘곧 다가올 시우와의 특별한 순간’ 예고 릴스 (27초)",
@@ -2712,13 +2728,14 @@
      "sourceUrl": "https://www.instagram.com/reel/Dgq5HpRjvPF/",
      "dur": 27.6
     }
-   ]
+   ],
+   "brand": "MLB"
   },
   {
    "id": "2026-12-08-mlbkorea-myeongdong-05",
    "date": "2026-12-08",
    "time": "11:05",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "MLB Korea — 명동 플래그십 스토어 윈터 컬렉션 화보 — 니트 모자 진열대 앞 전신 (사진 1장)",
@@ -2740,13 +2757,14 @@
    ],
    "thumb": "assets/2026-12-08-mlbkorea-myeongdong-05-01.jpg",
    "author": "MLB Korea",
-   "handle": "인스타 @mlbkorea"
+   "handle": "인스타 @mlbkorea",
+   "brand": "MLB"
   },
   {
    "id": "2026-12-08-mlbkorea-myeongdong-04",
    "date": "2026-12-08",
    "time": "11:04",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "MLB Korea — 명동 플래그십 스토어 윈터 컬렉션 화보 — ‘MLB’ 레터링 앞 전신 (사진 2장)",
@@ -2769,13 +2787,14 @@
    ],
    "thumb": "assets/2026-12-08-mlbkorea-myeongdong-04-01.jpg",
    "author": "MLB Korea",
-   "handle": "인스타 @mlbkorea"
+   "handle": "인스타 @mlbkorea",
+   "brand": "MLB"
   },
   {
    "id": "2026-12-08-mlbkorea-myeongdong-03",
    "date": "2026-12-08",
    "time": "11:03",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "MLB Korea — 명동 플래그십 스토어 윈터 컬렉션 화보 — 차콜 커브 패딩과 니트 소품 (사진 2장)",
@@ -2798,13 +2817,14 @@
    ],
    "thumb": "assets/2026-12-08-mlbkorea-myeongdong-03-01.jpg",
    "author": "MLB Korea",
-   "handle": "인스타 @mlbkorea"
+   "handle": "인스타 @mlbkorea",
+   "brand": "MLB"
   },
   {
    "id": "2026-12-08-mlbkorea-myeongdong-02",
    "date": "2026-12-08",
    "time": "11:01",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "MLB Korea — 명동 플래그십 스토어 윈터 컬렉션 화보 — 베이지 커브 패딩, 신발 진열대 (사진 2장)",
@@ -2827,7 +2847,8 @@
    ],
    "thumb": "assets/2026-12-08-mlbkorea-myeongdong-02-01.jpg",
    "author": "MLB Korea",
-   "handle": "인스타 @mlbkorea"
+   "handle": "인스타 @mlbkorea",
+   "brand": "MLB"
   },
   {
    "id": "2026-12-08-fastpaper-myeongdong-rps",
@@ -3073,7 +3094,7 @@
    "id": "2026-12-08-xhs-bioe-6b16429d",
    "date": "2026-12-08",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘🐰「时遇礼盒」清单速览｜心意逐一揭晓’ 时遇礼盒 구성 안내 (사진 1장)",
@@ -3106,13 +3127,14 @@
    ],
    "thumb": "assets/2026-12-08-xhs-bioe-6b16429d-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-08-mlbkorea-myeongdong-01",
    "date": "2026-12-08",
    "time": "10:59",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "MLB Korea — 명동 플래그십 스토어 윈터 컬렉션 화보 — 민트 커브 패딩 (사진 1장)",
@@ -3134,7 +3156,8 @@
    ],
    "thumb": "assets/2026-12-08-mlbkorea-myeongdong-01-01.jpg",
    "author": "MLB Korea",
-   "handle": "인스타 @mlbkorea"
+   "handle": "인스타 @mlbkorea",
+   "brand": "MLB"
   },
   {
    "id": "2026-12-07-nan-portrait-paris",
@@ -3179,7 +3202,7 @@
    "id": "2026-12-07-insilence-taipei-store-manager-dgpxewlex2n",
    "date": "2026-12-07",
    "time": "20:53",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "인사일런스 — ‘INSILENCE IN TAIPEI 一日店長特別活動’ 타이베이 브리즈센터 1F 일일 점장 이벤트 공지 (사진 2장)",
@@ -3205,13 +3228,14 @@
    ],
    "thumb": "assets/2026-12-07-insilence-taipei-01.jpg",
    "author": "인사일런스",
-   "handle": "인스타 @insilence_official"
+   "handle": "인스타 @insilence_official",
+   "brand": "인사일런스"
   },
   {
    "id": "2026-12-07-xhs-bioe-6b166137",
    "date": "2026-12-07",
    "time": "19:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E ‘「时遇・来信」💌限定典藏邮票随机掉落中’ — 호주 우체국 제작 한정 우표 230장 이벤트 공지 (사진 1장)",
@@ -3244,13 +3268,14 @@
    ],
    "thumb": "assets/2026-12-07-xhs-bioe-6b166137-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-07-xhs-oksy-6b164c0c",
    "date": "2026-12-07",
    "time": "15:02",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "OKSY ‘OKSY✖朴时宇｜他说好好睡觉💜’ — 12-12 발매 앞둔 두 번째 비하인드 클립 (12초)",
@@ -3300,13 +3325,14 @@
    ],
    "author": "OKSY",
    "handle": "샤오홍슈 @OKSY",
-   "behind": true
+   "behind": true,
+   "brand": "OKSY"
   },
   {
    "id": "2026-12-07-xhs-bioe-6b15fe5d",
    "date": "2026-12-07",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E ‘「时遇礼盒」发售’ — 12-08 10:00 발매 D-1 예고 (사진 1장)",
@@ -3339,7 +3365,8 @@
    ],
    "thumb": "assets/2026-12-07-xhs-bioe-6b15fe5d-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-12-07-bnt-exhibition-wrap",
@@ -3948,7 +3975,7 @@
    "id": "2026-12-04-xhs-oksy-6b123ebc",
    "date": "2026-12-04",
    "time": "13:17",
-   "platform": "promo",
+   "platform": "ambassador",
    "bundleTitle": "OKSY × 박시우 한정 콜라보",
    "kind": "video",
    "media": true,
@@ -3995,7 +4022,8 @@
    ],
    "author": "OKSY",
    "handle": "샤오홍슈 @OKSY",
-   "behind": true
+   "behind": true,
+   "brand": "OKSY"
   },
   {
    "id": "2026-12-04-goods-vaseline-set",
@@ -4023,7 +4051,7 @@
   {
    "id": "2026-12-04-vaseline-music-poster",
    "date": "2026-12-04",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "박시우 바세린 음악 포스터 — 공식 페이지 + 23초 보이스 (가로·세로 2장)",
@@ -4052,7 +4080,8 @@
    ],
    "thumb": "assets/2026-12-04-vaseline-poster-1.jpg",
    "author": "바세린 (凡士林)",
-   "handle": "바세린 공식 음악 포스터"
+   "handle": "바세린 공식 음악 포스터",
+   "brand": "바세린"
   },
   {
    "id": "2026-12-03-dududoseoul-exhibit-opening-dgev5kjk7rl",
@@ -4496,7 +4525,7 @@
    "id": "2026-12-03-xhs-oksy-6b10db33",
    "date": "2026-12-03",
    "time": "12:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "bundleTitle": "OKSY × 박시우 한정 콜라보",
    "kind": "photo",
    "media": true,
@@ -4522,7 +4551,8 @@
    ],
    "thumb": "assets/2026-12-03-xhs-oksy-6b10db33-1.jpg",
    "author": "OKSY",
-   "handle": "샤오홍슈 @OKSY"
+   "handle": "샤오홍슈 @OKSY",
+   "brand": "OKSY"
   },
   {
    "id": "2026-12-03-eyesmag-reel-dgeazbqhi65",
@@ -6425,7 +6455,7 @@
    "id": "2026-11-26-xhs-bioe-6b07f213",
    "date": "2026-11-26",
    "time": "20:29",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘🐰시위 동款 구미 출시, 친필사인 이벤트 예고’ (사진 1장)",
@@ -6455,7 +6485,8 @@
    ],
    "thumb": "assets/2026-11-26-xhs-bioe-6b07f213-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-11-26-instagram",
@@ -7429,7 +7460,7 @@
    "id": "2026-11-19-dpdp-reel",
    "date": "2026-11-19",
    "time": "11:45",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "DPDP '可爱存档' 영상",
@@ -7444,7 +7475,8 @@
     }
    ],
    "author": "DPDP",
-   "handle": "샤오홍슈 @DPDP"
+   "handle": "샤오홍슈 @DPDP",
+   "brand": "DPDP"
   },
   {
    "id": "2026-11-19-dududo-promo",
@@ -7558,7 +7590,7 @@
   {
    "id": "2026-11-18-dpdp-recap",
    "date": "2026-11-18",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "DPDP 양저우 오프라인 행사 리캡",
@@ -7577,7 +7609,8 @@
     }
    ],
    "author": "DPDP",
-   "handle": "샤오홍슈 @DPDP"
+   "handle": "샤오홍슈 @DPDP",
+   "brand": "DPDP"
   },
   {
    "id": "2026-11-17-xhs-6afc2b40",
@@ -7612,7 +7645,7 @@
    "id": "2026-11-17-xhs-bioe-6afbca73",
    "date": "2026-11-17",
    "time": "14:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘박시우 동款｜5중 철 구미 신제품 첫 출시’ 24시간 한정 (사진 2장)",
@@ -7643,7 +7676,8 @@
    ],
    "thumb": "assets/2026-11-17-xhs-bioe-6afbca73-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-11-16-exhibition-reservation",
@@ -7782,7 +7816,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "ELLEMEN 新青年"
   },
   {
    "id": "2026-11-16-own-videos",
@@ -7906,7 +7941,7 @@
    "id": "2026-11-14-weidian-notebook",
    "date": "2026-11-14",
    "time": "14:05",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "news",
    "media": false,
    "title": "웨이디안 콜라보 수첩·다이어리 기프트박스 판매 개시",
@@ -7925,7 +7960,8 @@
     }
    ],
    "author": "웨이디안",
-   "handle": "웨이디안 · 생원"
+   "handle": "웨이디안 · 생원",
+   "brand": "웨이디안"
   },
   {
    "id": "2026-11-14-live--DzNcDdkZ-E",
@@ -8140,7 +8176,8 @@
    ],
    "author": "ELLEMEN 新青年",
    "handle": "매거진 ELLEMEN",
-   "feed": false
+   "feed": false,
+   "magazine": "ELLEMEN 新青年"
   },
   {
    "id": "2026-11-11-fan-nov-mid",
@@ -8203,7 +8240,8 @@
    ],
    "thumb": "assets/2026-11-10-ellemen-cover-2.jpg",
    "author": "ELLEMEN 新青年",
-   "handle": "ELLEMEN 新青年"
+   "handle": "ELLEMEN 新青年",
+   "magazine": "ELLEMEN 新青年"
   },
   {
    "id": "2026-11-10-fan-ellemen-milano",
@@ -8245,7 +8283,8 @@
    "thumb": "assets/fan-20261110-01.jpg",
    "author": "ELLEMEN 新青年",
    "handle": "팬 저장분",
-   "feed": false
+   "feed": false,
+   "magazine": "ELLEMEN 新青年"
   },
   {
    "id": "2026-11-09-photobook",
@@ -8491,7 +8530,8 @@
    ],
    "thumb": "assets/2026-11-06-ellemen-teaser-1.jpg",
    "author": "ELLEMEN 新青年",
-   "handle": "인스타 @ellemenfresh"
+   "handle": "인스타 @ellemenfresh",
+   "magazine": "ELLEMEN 新青年"
   },
   {
    "id": "2026-11-06-youtube-yvFxA8KEbnM",
@@ -8817,7 +8857,8 @@
    ],
    "author": "ELLEMEN 新青年",
    "handle": "매거진 ELLEMEN",
-   "feed": false
+   "feed": false,
+   "magazine": "ELLEMEN 新青年"
   },
   {
    "id": "2026-11-03-inuffcompany",
@@ -8982,7 +9023,7 @@
    "id": "2026-11-01-xhs-bioe-6ae2ae85",
    "date": "2026-11-01",
    "time": "19:01",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘구미 하나로 여는 작은 기쁨’ 멀티비타민 구미 화보 (사진 1장)",
@@ -9012,7 +9053,8 @@
    ],
    "thumb": "assets/2026-11-01-xhs-bioe-6ae2ae85-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-11-01-live-qHdremNwxA8",
@@ -9076,7 +9118,7 @@
    "id": "2026-10-31-xhs-bioe-6ae2adc8",
    "date": "2026-10-31",
    "time": "13:01",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘「시」의 시간 우체국｜너의 마음을 보내’ 우표 스티커 이벤트 (사진 1장)",
@@ -9106,7 +9148,8 @@
    ],
    "thumb": "assets/2026-10-31-xhs-bioe-6ae2adc8-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-31-bangkok",
@@ -9253,7 +9296,7 @@
    "id": "2026-10-30-xhs-bioe-6adef06a",
    "date": "2026-10-30",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘야옹— 고양이 관찰자 등장🐱’ 고양이 시점 영상 (영상 23초)",
@@ -9303,7 +9346,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adef06a0000000014019936",
      "dur": 23.0
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-30-fan-bangkok",
@@ -9432,7 +9476,7 @@
    "id": "2026-10-29-xhs-bioe-6adeefd8",
    "date": "2026-10-29",
    "time": "15:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘설렘 포착, 전용 순간을 담다’ 인생네컷 2차 창작 이벤트 (사진 1장)",
@@ -9462,13 +9506,14 @@
    ],
    "thumb": "assets/2026-10-29-xhs-bioe-6adeefd8-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-29-xhs-bioe-6adeef59",
    "date": "2026-10-29",
    "time": "13:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘가을날 무기력 구하기, 박시우와 천천히 지키는 다정함’ 화보 (사진 1장)",
@@ -9498,13 +9543,14 @@
    ],
    "thumb": "assets/2026-10-29-xhs-bioe-6adeef59-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-29-xhs-bioe-6adeeefa",
    "date": "2026-10-29",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘딩~ 새로운 따뜻한 초대가 왔어🐰’ 호박 음료 영상 (영상 32초)",
@@ -9554,7 +9600,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adeeefa0000000018006597",
      "dur": 32.2
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-29-own-videos",
@@ -9593,7 +9640,7 @@
    "id": "2026-10-28-xhs-bioe-6adb7f61",
    "date": "2026-10-28",
    "time": "19:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘박시우 새 비하인드｜나른하고 사랑스러운 순간’ (영상 41초)",
@@ -9644,13 +9691,14 @@
      "dur": 41.1
     }
    ],
-   "behind": true
+   "behind": true,
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-28-xhs-bioe-6ae1893a",
    "date": "2026-10-28",
    "time": "16:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘한국에서, 모퉁이에서 박시우를 만나다’ 옥외 광고 영상 (영상 21초)",
@@ -9700,13 +9748,14 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6ae1893a000000002a01ebd2",
      "dur": 21.0
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-28-xhs-bioe-6adb79f7",
    "date": "2026-10-28",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘열정 진행 「시」｜사랑을 올려라’ 세트 인증 이벤트 (사진 1장)",
@@ -9736,13 +9785,14 @@
    ],
    "thumb": "assets/2026-10-28-xhs-bioe-6adb79f7-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-27-xhs-bioe-6adb7b8a",
    "date": "2026-10-27",
    "time": "19:01",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘전용 배경화면｜「시」의 운이 트이고 「위」가 곁에’ 6장 (사진 6장)",
@@ -9777,13 +9827,14 @@
    ],
    "thumb": "assets/2026-10-27-xhs-bioe-6adb7b8a-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-27-xhs-bioe-6adb7998",
    "date": "2026-10-27",
    "time": "15:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘「위」의 설렘｜구매평 이벤트’ 20명 추첨 안내 (사진 1장)",
@@ -9813,13 +9864,14 @@
    ],
    "thumb": "assets/2026-10-27-xhs-bioe-6adb7998-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-27-xhs-bioe-6adb78a8",
    "date": "2026-10-27",
    "time": "13:01",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘가을·겨울 촉촉함의 답은 지중해의 낭만’ 레몬 전구 음료 화보 (사진 1장)",
@@ -9849,13 +9901,14 @@
    ],
    "thumb": "assets/2026-10-27-xhs-bioe-6adb78a8-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-27-xhs-bioe-6adb77fa",
    "date": "2026-10-27",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘박시우와 함께, 편안히 가을로🍂’ 작은 주방 영상 (영상 23초)",
@@ -9905,7 +9958,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adb77fa000000002c0100ee",
      "dur": 23.0
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-27-live-i0ZoPpu55Mo",
@@ -10039,7 +10093,7 @@
    "id": "2026-10-26-xhs-bioe-6adb5bce",
    "date": "2026-10-26",
    "time": "19:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘전원 집결 마무리! 세 미션 전부 달성’ 세 번째 영상·촬영 비하인드 (영상 34초)",
@@ -10090,13 +10144,14 @@
      "dur": 33.9
     }
    ],
-   "behind": true
+   "behind": true,
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-26-xhs-bioe-6adb5a10",
    "date": "2026-10-26",
    "time": "15:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘박시우와 함께, 이 상쾌한 여유를 받아’ 청바나나 음료 화보 (사진 1장)",
@@ -10126,13 +10181,14 @@
    ],
    "thumb": "assets/2026-10-26-xhs-bioe-6adb5a10-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-26-xhs-bioe-6adb5b55",
    "date": "2026-10-26",
    "time": "13:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘딩～🐰 미션 2 완전 점등!’ 두 번째 숨은 영상 (영상 23초)",
@@ -10182,7 +10238,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adb5b550000000024038e28",
      "dur": 23.0
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-26-weibo-5358216573879153",
@@ -10228,7 +10285,7 @@
    "id": "2026-10-26-xhs-bioe-6adb591f",
    "date": "2026-10-26",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘「시」의 순간 선물, 「위」의 친필 설렘’ 친필사인 추첨 (사진 1장)",
@@ -10258,7 +10315,8 @@
    ],
    "thumb": "assets/2026-10-26-xhs-bioe-6adb591f-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-26-youtube-teERReOLQBE",
@@ -10335,7 +10393,7 @@
    "id": "2026-10-25-xhs-bioe-6addce7b",
    "date": "2026-10-25",
    "time": "18:40",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘촬영하다 “배부르다” 외친 현장’ 촬영 비하인드 (사진 4장)",
@@ -10369,13 +10427,14 @@
    "thumb": "assets/2026-10-25-xhs-bioe-6addce7b-01.jpg",
    "author": "Bio-E",
    "handle": "샤오홍슈 @Bio-E",
-   "behind": true
+   "behind": true,
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-xhs-bioe-6adb56e5",
    "date": "2026-10-25",
    "time": "16:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘마침 「위」를 만나, 호주에서 자연과의 약속’ 시드니 매장 이벤트 (사진 1장)",
@@ -10405,13 +10464,14 @@
    ],
    "thumb": "assets/2026-10-25-xhs-bioe-6adb56e5-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-xhs-bioe-6adb5aff",
    "date": "2026-10-25",
    "time": "15:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘딩～🐰 미션 1 완전 점등!’ 첫 숨은 영상 공개 (영상 23초)",
@@ -10461,13 +10521,14 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adb5aff0000000031024517",
      "dur": 23.0
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-xhs-bioe-6adb3539",
    "date": "2026-10-25",
    "time": "14:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘「시」의 시간은 배신하지 않아, 「위」와 약속대로’ 대형 스크린 응원 인증전 (사진 1장)",
@@ -10497,13 +10558,14 @@
    ],
    "thumb": "assets/2026-10-25-xhs-bioe-6adb3539-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-xhs-bioe-6adb52d4",
    "date": "2026-10-25",
    "time": "13:01",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘「위」와 한마음, 토끼 한정 영상 해금’ 3단계 미션 (사진 1장)",
@@ -10533,13 +10595,14 @@
    ],
    "thumb": "assets/2026-10-25-xhs-bioe-6adb52d4-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-xhs-bioe-6adb5469",
    "date": "2026-10-25",
    "time": "12:30",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘「시」와의 약속｜한정 깜짝 선물 받는 법’ 응모 안내 (사진 1장)",
@@ -10569,7 +10632,8 @@
    ],
    "thumb": "assets/2026-10-25-xhs-bioe-6adb5469-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-weibo-5357868306137722",
@@ -10615,7 +10679,7 @@
    "id": "2026-10-25-xhs-bioe-6adb53cb",
    "date": "2026-10-25",
    "time": "12:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘한정 예물세트, 「시」와의 만남’ 박시우 전용 기프트박스 2종 (사진 1장)",
@@ -10645,13 +10709,14 @@
    ],
    "thumb": "assets/2026-10-25-xhs-bioe-6adb53cb-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-xhs-bioe-6add66fa",
    "date": "2026-10-25",
    "time": "11:18",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘박시우, Bio-E 아오바이이 브랜드 활력 대사 취임’ 공식 발표 (사진 1장)",
@@ -10681,13 +10746,14 @@
    ],
    "thumb": "assets/2026-10-25-xhs-bioe-6add66fa-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-xhs-bioe-6adccb6d",
    "date": "2026-10-25",
    "time": "11:01",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘가볍게 잘 챙기는 법, 활력 등장’ 앰버서더 공식 광고 (영상 29초)",
@@ -10737,7 +10803,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6adccb6d000000003301b421",
      "dur": 28.9
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-25-fan-hotel-ingredients",
@@ -10803,7 +10870,8 @@
    "thumb": "assets/fan-20261025-01.jpg",
    "author": "IngredIENTS",
    "handle": "팬 저장분",
-   "feed": false
+   "feed": false,
+   "magazine": "IngredIENTS"
   },
   {
    "id": "2026-10-25-own-videos",
@@ -10842,7 +10910,7 @@
    "id": "2026-10-24-xhs-bioe-6ad73bd3",
    "date": "2026-10-24",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘공식 발표 D-1｜자연의 힘, 새로운 만남’ 카운트다운 (사진 1장)",
@@ -10872,13 +10940,14 @@
    ],
    "thumb": "assets/2026-10-24-xhs-bioe-6ad73bd3-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-23-xhs-bioe-6ad73b20",
    "date": "2026-10-23",
    "time": "19:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘공식 발표 D-2｜브랜드 대사가 자리에’ 카운트다운 (사진 1장)",
@@ -10908,13 +10977,14 @@
    ],
    "thumb": "assets/2026-10-23-xhs-bioe-6ad73b20-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-23-xhs-bioe-6ad73ac0",
    "date": "2026-10-23",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "video",
    "media": true,
    "title": "Bio-E — ‘먼 곳에서 온 목소리가 도착했어요🎵’ 티저 영상 (영상 7초)",
@@ -10964,7 +11034,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6ad73ac00000000025034743",
      "dur": 7.2
     }
-   ]
+   ],
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-22-xhs-6ad9fe9a",
@@ -10998,7 +11069,7 @@
    "id": "2026-10-22-xhs-bioe-6ad57b5b",
    "date": "2026-10-22",
    "time": "19:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "Bio-E — ‘공식 발표 D-3｜브랜드 활력 대사 곧 공개’ 카운트다운 (사진 1장)",
@@ -11028,7 +11099,8 @@
    ],
    "thumb": "assets/2026-10-22-xhs-bioe-6ad57b5b-01.jpg",
    "author": "Bio-E",
-   "handle": "샤오홍슈 @Bio-E"
+   "handle": "샤오홍슈 @Bio-E",
+   "brand": "Bio-E"
   },
   {
    "id": "2026-10-22-inuffcompany",
@@ -11269,7 +11341,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "하퍼스 바자 맨"
   },
   {
    "id": "2026-10-21-own-videos",
@@ -11369,7 +11442,7 @@
    "id": "2026-10-19-mlb-ambassador",
    "date": "2026-10-19",
    "time": "11:00",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "news",
    "media": false,
    "title": "MLB 앰배서더 공식 발표 · 한정 굿즈",
@@ -11388,7 +11461,8 @@
     }
    ],
    "author": "MLB",
-   "handle": "MLB 공식"
+   "handle": "MLB 공식",
+   "brand": "MLB"
   },
   {
    "id": "2026-10-19-fan-mlb-1",
@@ -12025,7 +12099,8 @@
    ],
    "author": "하퍼스바자 차이나",
    "handle": "매거진 BAZAAR",
-   "feed": false
+   "feed": false,
+   "magazine": "하퍼스 바자 맨"
   },
   {
    "id": "2026-10-11-fan-magazine-red",
@@ -12070,7 +12145,8 @@
    "thumb": "assets/fan-20261011-01.jpg",
    "author": "매거진",
    "handle": "팬 저장분",
-   "feed": false
+   "feed": false,
+   "magazine": ""
   },
   {
    "id": "2026-10-11-instagram",
@@ -12382,7 +12458,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "마리끌레르 코리아"
   },
   {
    "id": "2026-10-07-own-videos",
@@ -13252,7 +13329,8 @@
    "author": "PowerCircle 世界",
    "handle": "팬 저장분",
    "feed": false,
-   "behind": true
+   "behind": true,
+   "magazine": "PowerCircles"
   },
   {
    "id": "fan-2026-09-25-collage",
@@ -14004,7 +14082,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "KINO Magazine"
   },
   {
    "id": "2026-09-21-weibo-5345655533080283",
@@ -14101,7 +14180,8 @@
    "thumb": "assets/marieclaire-01.jpg",
    "author": "마리끌레르 코리아",
    "handle": "팬 저장분",
-   "feed": false
+   "feed": false,
+   "magazine": "마리끌레르 코리아"
   },
   {
    "id": "2026-09-17-xhs-6aaaec8e",
@@ -14259,7 +14339,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "SnackPaper"
   },
   {
    "id": "2026-09-16-magazine",
@@ -14284,7 +14365,8 @@
    "thumb": "assets/2026-09-16-magazine-1.jpg",
    "author": "매거진",
    "handle": "매거진 화보",
-   "feed": false
+   "feed": false,
+   "magazine": "마리끌레르 코리아"
   },
   {
    "id": "2026-09-16-inuff-photos",
@@ -14475,7 +14557,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "코스모폴리탄"
   },
   {
    "id": "2026-09-14-inuff-photos",
@@ -15050,7 +15133,8 @@
    "thumb": "assets/2026-09-06-magazine-1.jpg",
    "author": "매거진",
    "handle": "매거진 화보",
-   "feed": false
+   "feed": false,
+   "magazine": "코스모폴리탄"
   },
   {
    "id": "2026-09-03-weibo-5339107008185637",
@@ -15733,7 +15817,7 @@
    "id": "2026-08-22-xhs-6a8873c1",
    "date": "2026-08-22",
    "time": "00:50",
-   "platform": "promo",
+   "platform": "ambassador",
    "kind": "photo",
    "media": true,
    "title": "🐰🩷",
@@ -15759,7 +15843,8 @@
    ],
    "thumb": "assets/2026-08-22-xhs-6a8873c1-01.jpg",
    "author": "KIMTRUE且初",
-   "handle": "샤오홍슈 @KIMTRUE且初"
+   "handle": "샤오홍슈 @KIMTRUE且初",
+   "brand": "KIMTRUE且初"
   },
   {
    "id": "2026-08-22-instagram",
@@ -16407,7 +16492,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "마담 피가로"
   },
   {
    "id": "2026-08-09-weibo-5330138319556348",
@@ -16922,7 +17008,8 @@
    ],
    "author": "이너프컴퍼니",
    "handle": "인스타 @inuffcompany",
-   "behind": true
+   "behind": true,
+   "magazine": "LOADING"
   },
   {
    "id": "2026-07-30-xhs-6a6ad71e",

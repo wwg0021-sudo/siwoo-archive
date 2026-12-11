@@ -1542,6 +1542,8 @@ check("잡지 낱장을 누르면 라이트박스로 바로 열림",
       (result["magLbOpen"], result["magLbSrc"], result["magLbVid"]))
 check("잡지 탭에서는 달력 숨김", result["magCalHidden"] is True)
 check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0, result["magViolations"])
+check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
+      ".boxtile .vtag{" in HTML and ".boxtile .vtag svg{width:8px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스" % (len(AMB), len(AMB_BRANDS)),
       len(AMB) == 60 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 8, AMB_BRANDS)
 check("앰배서더 브랜드 = Bio-E·DPDP·OKSY·KIMTRUE·MLB·바세린·인사일런스·웨이디안",

@@ -153,21 +153,32 @@ def media_name(e):
 
 
 def media_groups(rows):
-    """플랫폼 순서 → 카드 많은 순으로 정렬한 매체 묶음 (앱의 routeMediaGroups 와 같은 규칙)."""
+    """플랫폼 순서 → 카드 많은 순으로 정렬한 매체 묶음 (앱의 routeMediaGroups 와 같은 규칙).
+
+    여러 게시물을 한 박스로 합친 기록은 카드마다 적어 둔 매체(thumbMedia) 줄로 나뉜다.
+    """
     groups, order = {}, []
-    for e in rows:
-        name = media_name(e)
+
+    def group_of(e, name):
         key = (e["platform"], name)
         if key not in groups:
             groups[key] = {"p": e["platform"], "name": name, "rows": [], "photos": 0, "videos": 0, "cards": 0}
             order.append(key)
-        g = groups[key]
-        g["rows"].append(e)
+        return groups[key]
+
+    for e in rows:
+        name = media_name(e)
         th = tl(e)
+        tm = e.get("thumbMedia") or []
         if not th:
+            g = group_of(e, name)
+            g["rows"].append(e)
             g["cards"] += 1          # 사진 없이 링크만 있는 기록 — 대체 카드 한 장
             continue
         for i in range(len(th)):
+            g = group_of(e, tm[i] if i < len(tm) else name)
+            if i == 0:
+                g["rows"].append(e)
             g["cards"] += 1
             if video_of_thumb(e, i):
                 g["videos"] += 1

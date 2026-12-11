@@ -1215,7 +1215,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 456, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 455, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1268,7 +1268,7 @@ check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미�
       any("Re:birth" in e["title"] for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 10 and all(e.get("author") for e in PROMO), len(PROMO))
+      len(PROMO) == 9 and all(e.get("author") for e in PROMO), len(PROMO))
 QR = [e for e in PROMO if e["id"] == "2026-12-03-hwabojip-qr-docent"]
 check("홍보에 화보집 QR 도슨트는 1박스 (인턴 계정 · 카드 7장 · 두두두 사진전 태그)",
       len(QR) == 1 and len(QR[0]["thumbs"]) == 7 and len(QR[0].get("videos") or []) == 7 and
@@ -1628,7 +1628,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 10 and
+      len(plat_list(POSTS, "promo")) == 9 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 

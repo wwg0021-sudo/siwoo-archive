@@ -3365,9 +3365,9 @@
   </div>
 </div>
 
-<div class="sheet" id="copybox" role="dialog" aria-modal="true" aria-label="수정 메모 복사" hidden>
+<div class="sheet" id="copybox" role="dialog" aria-modal="true" aria-label="목록 복사" hidden>
   <div class="sheetpanel">
-    <div class="sheethead"><b>📋 수정 메모 복사</b><button type="button" id="copyclose" aria-label="닫기">✕</button></div>
+    <div class="sheethead"><b id="copytitle">📋 수정 메모 복사</b><button type="button" id="copyclose" aria-label="닫기">✕</button></div>
     <textarea id="copytext" rows="6" readonly></textarea>
     <div class="srow"><button type="button" id="copyselect">전체 선택</button><button type="button" id="copydone">닫기</button></div>
     <p class="snote">클립보드에 복사되지 않았다면 위 내용을 길게 눌러 선택해 복사하세요.</p>
@@ -5704,6 +5704,7 @@
   function copyMemos(){
     var text = memoExportText();
     if (!text) return;
+    if ($("copytitle")) $("copytitle").textContent = "📋 수정 메모 복사";
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
         var p = navigator.clipboard.writeText(text);
@@ -5885,6 +5886,7 @@
   function copyHidden(){
     if (!hiddenStore.length) return;
     var text = hiddenListText();
+    if ($("copytitle")) $("copytitle").textContent = "🗑️ 숨긴 목록 복사";
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText){
         var p = navigator.clipboard.writeText(text);

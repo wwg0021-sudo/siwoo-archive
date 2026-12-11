@@ -311,17 +311,17 @@
   },
   {
    "date": "2026-12-12",
-   "title": "OKSY × 박시우 한정 콜라보 발매",
-   "tag": "발매",
-   "calLabel": "OKSY발매",
-   "note": "OK Sleepy 한정 콜라보 세트 (2026-12-03 공식 발표)"
-  },
-  {
-   "date": "2026-12-12",
    "title": "MLB China 팬미팅 (광저우)",
    "tag": "팬미팅",
    "calLabel": "MLB팬미",
    "note": "12-11 인천 출국. MLB China 팬미팅(광저우)."
+  },
+  {
+   "date": "2026-12-12",
+   "title": "OKSY × 박시우 한정 콜라보 발매",
+   "tag": "발매",
+   "calLabel": "OKSY발매",
+   "note": "OK Sleepy 한정 콜라보 세트 (2026-12-03 공식 발표)"
   },
   {
    "date": "2026-12-15",

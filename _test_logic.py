@@ -1215,7 +1215,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 455, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 454, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1384,8 +1384,8 @@ check("외부 재생이 막힌 10건은 임베드 없이 유튜브에서 보기 
           e["videos"][0].get("thumb") == e["thumb"] and not e["videos"][0].get("embed") and
           not e["videos"][0].get("videoUrl")
           for e in IGLIVE if not e.get("embed")))
-check("팬캠 56건 (사진첩 53 + 팬이 올린 영상 3)",
-      len(FAN) == 56, len(FAN))
+check("팬캠 55건 (사진첩 52 + 팬이 올린 영상 3)",
+      len(FAN) == 55, len(FAN))
 check("팬캠에 팬사인회 영상은 없음 — 팬미팅 탭으로 옮김",
       not any(e["id"] == "2026-12-05-xhs-6b13b1b4" for e in FAN))
 check("기사 22건 (매거진·팬미팅 보도는 각 탭으로 옮김)", len(PRESS) == 22, len(PRESS))

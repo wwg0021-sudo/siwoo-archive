@@ -138,6 +138,35 @@ def load():
                 for l in group:
                     if not l.get("label") or not URL.match(str(l.get("url", ""))):
                         fail("shotLinks 링크 오류(%s): %r" % (e["id"], l))
+        # 여러 게시물을 한 박스로 합친 기록 — 카드마다 작성일(thumbDates)·그 게시물 설명(thumbNotes)을 함께 둔다
+        if "thumbDates" in e or "thumbNotes" in e:
+            th2 = e.get("thumbs") or ([e["thumb"]] if e.get("thumb") else [])
+            for key in ("thumbDates", "thumbNotes"):
+                if key not in e:
+                    fail("합친 기록에는 %s 도 있어야 합니다: %s" % (key, e["id"]))
+                if not isinstance(e[key], list) or len(e[key]) != len(th2):
+                    fail("%s 길이가 카드 수(%d)와 다릅니다: %s" % (key, len(th2), e["id"]))
+                for v in e[key]:
+                    if not isinstance(v, str) or not v.strip():
+                        fail("%s 항목이 비었습니다: %s" % (key, e["id"]))
+            for d in e["thumbDates"]:
+                if not DATE.match(d):
+                    fail("thumbDates 날짜 형식 오류(%s): %r" % (e["id"], d))
+            if "thumbTitles" not in e:
+                fail("thumbDates 가 있으면 thumbTitles 도 있어야 합니다: %s" % e["id"])
+        # 기간이 여러 날인 합친 기록 — 박스 머리 기간(dateFrom)·타임라인 정거장 핀(stations)
+        if "dateFrom" in e:
+            if not isinstance(e["dateFrom"], str) or not DATE.match(e["dateFrom"]) or e["dateFrom"] > e["date"]:
+                fail("dateFrom 은 date 이전 날짜여야 합니다: %s" % e["id"])
+        if "dateTo" in e:
+            if not isinstance(e["dateTo"], str) or not DATE.match(e["dateTo"]) or e["dateTo"] < e["date"]:
+                fail("dateTo 는 date 이후 날짜여야 합니다: %s" % e["id"])
+        if "stations" in e:
+            if (not isinstance(e["stations"], list) or not e["stations"]
+                    or not all(isinstance(n, int) and not isinstance(n, bool) for n in e["stations"])):
+                fail("stations 는 정거장 번호 정수 배열이어야 합니다: %s" % e["id"])
+            if len(set(e["stations"])) != len(e["stations"]):
+                fail("stations 정거장 번호가 중복입니다: %s" % e["id"])
         if e.get("time") and not re.match(r"^\d{2}:\d{2}$", e["time"]):
             fail("time 형식 오류(%s): %r" % (e["id"], e["time"]))
         links = e.get("links")
@@ -236,6 +265,11 @@ def load():
                 ns.append(st["n"])
         if ns != list(range(1, len(ns) + 1)):
             fail("타임라인 정거장 번호가 1부터 이어지지 않습니다: %r" % (ns[:5],))
+        # 합친 기록의 stations 핀이 실제 정거장 번호를 가리키는지
+        for e in data["entries"]:
+            for pin in e.get("stations") or []:
+                if pin not in ns:
+                    fail("기록 %s 의 stations 정거장 번호가 없습니다: %s" % (e["id"], pin))
 
     # 🎙 인터뷰 — 게시판 목록(날짜·매체) + 질문/답변 본문 + 원문 링크
     if "interviews" in data:

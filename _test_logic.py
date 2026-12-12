@@ -39,6 +39,24 @@ POSTS = [e for e in ALL if e["platform"] not in HIDDEN]
 GOODS = [e for e in ALL if e["platform"] in HIDDEN]
 LOOKS = DATA.get("looks") or []
 ROUTE = DATA.get("route") or {}
+# 로컬 체크아웃은 assets 를 sparse 로 빼 두기도 한다 — 썸네일이 저장소에 들어 있는지도 함께 본다
+def _tracked_assets():
+    try:
+        import subprocess
+        out = subprocess.run(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", "HEAD", "assets"],
+                             capture_output=True, text=True, timeout=90)
+        if out.returncode == 0:
+            return set(out.stdout.split())
+    except Exception:
+        pass
+    return set()
+
+
+TRACKED_ASSETS = _tracked_assets()
+
+
+def asset_ok(path):
+    return (ROOT / path).is_file() or (path in TRACKED_ASSETS)
 RST = [st for p in ROUTE.get("periods") or [] for st in p.get("stations") or []]
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
 CATS = ["all", "instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "live", "youtube",
@@ -129,7 +147,9 @@ def route_rule_hit(r, e):
 
 
 def route_rows(st):
-    return sorted([e for e in ALL if any(route_rule_hit(r, e) for r in st.get("rules") or [])],
+    # 앱의 routeRows 와 같음 — 합친 기록은 stations 에 적어 둔 정거장에도 붙는다
+    return sorted([e for e in ALL if ((e.get("stations") or []) and st["n"] in e["stations"])
+                   or any(route_rule_hit(r, e) for r in st.get("rules") or [])],
                   key=lambda e: (e["date"], e.get("time") or ""))
 
 
@@ -459,6 +479,21 @@ out.ambAscNames = boxNames(view.innerHTML);
 out.ambAscPressed = view.innerHTML.indexOf('data-boxsort="asc" aria-pressed="true"') !== -1;
 __registry["view"]._h["click"](fake("[data-boxsort]", "desc"));
 out.ambDescNames = boxNames(view.innerHTML);
+/* 브랜드 통합 박스 — Bio-E 박스 첫 카드를 열어 그 카드의 날짜·설명·원문 링크가 나오는지 */
+(function(){
+  var h = String(view.innerHTML || ""), i = h.indexOf('aria-label="Bio-E 아오바이이');
+  var m = i < 0 ? null : /data-shot="(\d+)"/.exec(h.slice(i));
+  out.bioeShotIdx = m ? Number(m[1]) : -1;
+  if (m){
+    __registry["view"]._h["click"](fake("[data-shot]", m[1]));
+    out.bioeLbOpen = __registry["lb"].hidden === false;
+    out.bioeLbCap = String(__registry["lbcap"].textContent || "");
+    out.bioeLbTitle = String(__registry["lbtitle"].textContent || "");
+    out.bioeLbSum = String(__registry["lbsum"].textContent || "");
+    out.bioeLbLinks = String(__registry["lblinks"].innerHTML || "");
+    __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+  }
+})();
 /* 전체보기로 돌아가도 앰배서더 기록이 그대로 나온다 */
 chip("all");
 out.allHasAmb = 0;
@@ -1309,7 +1344,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 461, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 403, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1368,9 +1403,9 @@ check("홍보에 화보집 QR 도슨트는 1박스 (인턴 계정 · 카드 7장
       len(QR) == 1 and len(QR[0]["thumbs"]) == 7 and len(QR[0].get("videos") or []) == 7 and
       "Siwoo_goodluck" in QR[0]["handle"] and "두두두 사진전" in QR[0]["tags"] and
       all(g for g in QR[0].get("shotLinks") or []), QR and QR[0].get("handle"))
-check("홍보에 MLB 차이나(MLB品牌) 기록은 없음 — 앰배서더로 이동 (시우 본인 샤오홍슈 탭 40)",
+check("홍보에 MLB 차이나(MLB品牌) 기록은 없음 — 앰배서더 MLB 1박스로 (시우 본인 샤오홍슈 탭 40)",
       len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 0 and len(XHS) == 40 and
-      len([e for e in AMB if e.get("brand") == "MLB"]) == 13,
+      len([e for e in AMB if e.get("brand") == "MLB"]) == 1,
       len([e for e in AMB if e.get("brand") == "MLB"]))
 check("홍보에는 매거진·두두두가 남아 있고 브랜드 광고는 없음 (두두두 서울 2건 · SnackPaper 는 앰배서더로)",
       len([e for e in PROMO if e["author"] == "두두두 서울"]) == 2 and
@@ -1381,8 +1416,11 @@ check("홍보에 유튜브 매체 영상 8편이 합친 박스 안에 그대로 
       len(YTP) == len(set(YTP)) == 8, YTP)
 ST29 = [st for st in RST if st["name"] == "MLB China 2.0 광고"][0]
 ST29_IDS = {e["id"] for e in route_rows(ST29)}
-check("타임라인 MLB China 2.0 정거장에 12-08 MLB品牌 샤오홍슈 2건 연결",
-      {"2026-12-08-xhs-6b1772b7", "2026-12-08-xhs-6b177458"} <= ST29_IDS, sorted(ST29_IDS)[:4])
+check("타임라인 MLB China 2.0 정거장에 MLB 통합 박스가 그대로 연결 (12-08 MLB品牌 카드 포함)",
+      "2026-12-08-mlb-ambassador-all" in ST29_IDS and
+      any(t.startswith("MLB 차이나") and "MLB品牌" in (e.get("thumbMedia") or [])
+          for e in route_rows(ST29) for t in [e.get("title") or ""]),
+      sorted(ST29_IDS)[:4])
 ST34 = [st for st in RST if st["name"] == "두두두 서울 사진전 & 쇼룸"][0]
 ST34_IDS = {e["id"] for e in route_rows(ST34)}
 check("타임라인 두두두 사진전 정거장에 합친 QR 도슨트 박스가 남아 있음",
@@ -1599,9 +1637,11 @@ def box_order(rows, field, sort):
     for e in rows:
         name = (e.get(field) or "").strip() or "미분류 (확인 필요)"
         g = groups.setdefault(name, {"name": name, "undecided": not (e.get(field) or "").strip(),
-                                     "min": e["date"], "max": e["date"], "photos": 0, "videos": 0, "nil": 0})
-        g["min"] = min(g["min"], e["date"])
-        g["max"] = max(g["max"], e["date"])
+                                     "min": (e.get("dateFrom") or e["date"]),
+                                     "max": (e.get("dateTo") or e["date"]), "photos": 0, "videos": 0, "nil": 0})
+        # 여러 게시물을 한 박스로 합친 기록은 dateFrom·dateTo 로 원래 기간을 적는다 (앱의 boxGroups 와 같음)
+        g["min"] = min(g["min"], e.get("dateFrom") or e["date"])
+        g["max"] = max(g["max"], e.get("dateTo") or e["date"])
         t = tl(e)
         if not t:
             g["nil"] += 1
@@ -1715,8 +1755,8 @@ check("잡지 탭에서는 달력 숨김", result["magCalHidden"] is True)
 check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0, result["magViolations"])
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
-check("앰배서더 %d건 — 브랜드 %d곳 박스" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 67 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
+check("앰배서더 %d건 — 브랜드 %d곳 박스 (브랜드당 1박스)" % (len(AMB), len(AMB_BRANDS)),
+      len(AMB) == 9 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
 check("앰배서더 브랜드 = Bio-E·DPDP·OKSY·KIMTRUE·MLB·SnackPaper·바세린·인사일런스·웨이디안",
       {"Bio-E", "DPDP", "OKSY", "KIMTRUE且初", "MLB", "SnackPaper", "바세린", "인사일런스", "웨이디안"} == set(AMB_BRANDS),
       AMB_BRANDS)
@@ -1799,7 +1839,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 451건은 원래 탭에 그대로", len(ALL) - len(BEHIND) == 451)
+check("behind 를 뺀 393건은 원래 탭에 그대로", len(ALL) - len(BEHIND) == 393)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2437,7 +2477,7 @@ for e in MERGED:
     tag = e["id"]
     ok_len = (len(e.get("thumbMedia") or []) == len(th) == len(e.get("thumbTitles") or [])
               == len(e.get("shotLinks") or []))
-    ok_file = all((ROOT / t).is_file() for t in th)
+    ok_file = all(asset_ok(t) for t in th)
     ok_links = all(len(g) and all(l.get("label") and str(l.get("url", "")).startswith("http") for l in g)
                    for g in e.get("shotLinks") or [])
     ok_vid = all(vd.get("thumb") in th for vd in e.get("videos") or [])
@@ -2462,6 +2502,59 @@ SNACK = [e for e in ALL if e["id"] == "2026-08-29-xhs-6a8d98a4"]
 check("스낵페이퍼 Summer Romance 는 행사 → 앰배서더 (brand SnackPaper)",
       len(SNACK) == 1 and SNACK[0]["platform"] == "ambassador" and SNACK[0].get("brand") == "SnackPaper" and
       len(SNACK[0]["thumbs"]) == 9, SNACK and (SNACK[0]["platform"], SNACK[0].get("brand")))
+
+print()
+print("[23] ✨ 앰배서더 탭 — 브랜드마다 박스 1개로 통합 (2026-12-12)")
+AMB_WANT = {
+    "2026-12-09-bioe-ambassador-all": ("Bio-E", 50, 12, 41),
+    "2026-12-08-mlb-ambassador-all": ("MLB", 32, 4, 12),
+    "2026-12-12-oksy-ambassador-all": ("OKSY", 11, 3, 4),
+    "2026-12-12-weidian-ambassador-all": ("웨이디안", 5, 0, 1),
+    "2026-11-19-dpdp-ambassador-all": ("DPDP", 2, 0, 1),
+}
+AMB_MERGED = {e["id"]: e for e in AMB if e.get("merged")}
+check("앰배서더에 합친 박스 5개 — Bio-E·MLB·OKSY·웨이디안·DPDP", set(AMB_MERGED) == set(AMB_WANT), sorted(AMB_MERGED))
+check("브랜드당 박스 1개 — 앰배서더 기록 9건 = 9브랜드 9박스", len(AMB) == 9 and len(AMB_BRANDS) == 9,
+      (len(AMB), len(AMB_BRANDS)))
+check("합친 박스마다 브랜드·카드·영상 = 원본 게시물의 사진·영상 합",
+      {k: (v.get("brand"), len(tl(v)), len(v.get("videos") or [])) for k, v in AMB_MERGED.items()} ==
+      {k: (b, c, v) for k, (b, c, v, _n) in AMB_WANT.items()},
+      {k: (v.get("brand"), len(tl(v)), len(v.get("videos") or [])) for k, v in AMB_MERGED.items()})
+for e in AMB_MERGED.values():
+    th, tag = tl(e), e["id"]
+    ok_len = (len(e.get("thumbMedia") or []) == len(th) == len(e.get("thumbTitles") or [])
+              == len(e.get("thumbDates") or []) == len(e.get("thumbNotes") or [])
+              == len(e.get("shotLinks") or []))
+    ok_file = all(asset_ok(t) for t in th)
+    ok_links = all(len(g) and all(l.get("label") and str(l.get("url") or "").startswith("http") for l in g)
+                   for g in e.get("shotLinks") or [])
+    ok_vid = all(vd.get("thumb") in th for vd in e.get("videos") or [])
+    ok_date = bool(e.get("dateFrom")) and all(
+        re.match(r"^\d{4}-\d{2}-\d{2}$", d) and e["dateFrom"] <= d <= e["date"] for d in e.get("thumbDates") or [])
+    ok_note = all(len(n) > 20 for n in e.get("thumbNotes") or [])
+    check("%s — 카드 %d장: 작성일·제목·매체·설명·원문 링크가 카드마다 있고 셈네일 파일도 있음" % (tag, len(th)),
+          ok_len and ok_file and ok_links and ok_vid and ok_date and ok_note,
+          (ok_len, ok_file, ok_links, ok_vid, ok_date, ok_note))
+SRC_RE = re.compile(r"rednote\.com/discovery/item|instagram\.com/(?:reel|p)/|weidian\.com/")
+for k, (brand, cards, vids, srcs) in AMB_WANT.items():
+    e = AMB_MERGED[k]
+    got = {l["url"].split("?")[0] for g in e.get("shotLinks") or [] for l in g if SRC_RE.search(l["url"])}
+    check("%s — 원본 게시물 원문 주소가 카드마다 남아 있음 (연결된 원문 %d개)" % (brand, srcs), len(got) >= srcs,
+          len(got))
+check("Bio-E 박스 기간 = 2026.10.22 ~ 2026.12.09 (머리) — dateFrom 마감일까지",
+      "2026.10.22 ~ 2026.12.09" in result["ambHtml"], result["ambHtml"][:0])
+check("타임라인 정거장 연결 유지 — Bio-E는 25·36, MLB는 23·30·33, OKSY는 38",
+      AMB_MERGED["2026-12-09-bioe-ambassador-all"].get("stations") == [25, 36] and
+      AMB_MERGED["2026-12-08-mlb-ambassador-all"].get("stations") == [23, 30, 33] and
+      AMB_MERGED["2026-12-12-oksy-ambassador-all"].get("stations") == [38] and
+      all("2026-12-09-bioe-ambassador-all" in {x["id"] for x in route_rows(st)} for st in RST if st["n"] in (25, 36)) and
+      all("2026-12-08-mlb-ambassador-all" in {x["id"] for x in route_rows(st)} for st in RST if st["n"] in (23, 30, 33)),
+      [st["n"] for st in RST if "2026-12-09-bioe-ambassador-all" in {x["id"] for x in route_rows(st)}])
+check("Bio-E 박스 첫 카드를 열면 그 카드의 날짜·제목·설명·원문 링크가 나온다",
+      result["bioeLbOpen"] is True and "12.09" in result["bioeLbCap"] and
+      "냉장고 대공개" in result["bioeLbTitle"] and "냉장고" in result["bioeLbSum"] and
+      ("샤오홍슈 원문" in result["bioeLbLinks"]),
+      (result["bioeLbOpen"], result["bioeLbCap"], result["bioeLbTitle"][:40], result["bioeLbSum"][:40]))
 
 print("[22] 🗑️ 숨기기 — 내 폰에서만 즉시 감추고 목록 복사·되돌리기 (2026-12-12)")
 _s1 = json.loads(result["hideStore1"] or "[]")

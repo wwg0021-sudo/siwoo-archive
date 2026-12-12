@@ -1363,7 +1363,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (2026-12-12 웨이디안 탭 신설·사진/영상 분리·바세린·킴트루 반영 뒤)" % len(ALL), len(ALL) == 363, len(ALL))
+check("기록 %d건 (2026-12-12 웨이디안 탭 신설·사진/영상 분리·바세린·킴트루·INTO YOU·DPDP 반영 뒤)" % len(ALL), len(ALL) == 371, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1794,9 +1794,9 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스 (브랜드 안에서 사진·영상 박스로 나눔)" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 20 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
-check("앰배서더 브랜드 = Bio-E·DPDP·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린·인사일런스 (웨이디안은 전용 탭)",
-      {"Bio-E", "DPDP", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린", "인사일런스"} == set(AMB_BRANDS),
+      len(AMB) == 28 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 10, AMB_BRANDS)
+check("앰배서더 브랜드 = Bio-E·DPDP·INTO YOU·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린·인사일런스 (웨이디안은 전용 탭)",
+      {"Bio-E", "DPDP", "INTO YOU", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린", "인사일런스"} == set(AMB_BRANDS),
       AMB_BRANDS)
 check("앰배서더 이름표 = 브랜드별 · 최신순 · 낱장 전부",
       result["ambBoxes"] == AMB_ST["boxes"] and result["ambNames"] == AMB_ST["names"] and
@@ -1877,7 +1877,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 353)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 361)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2554,7 +2554,15 @@ AMB_WANT = {
     "2026-12-08-mlb-china-ambassador-photo-2": ("MLB China", 5, 0),
     "2026-12-08-mlb-china-ambassador-video": ("MLB China", 3, 3),
     "2026-12-12-oksy-ambassador-all": ("OKSY", 11, 3),
-    "2026-11-19-dpdp-ambassador-all": ("DPDP", 2, 0),
+    "2026-11-17-intoyou-ambassador-photo-1": ("INTO YOU", 15, 0),
+    "2026-11-17-intoyou-ambassador-photo-2": ("INTO YOU", 15, 0),
+    "2026-11-17-intoyou-ambassador-photo-3": ("INTO YOU", 15, 0),
+    "2026-11-17-intoyou-ambassador-photo-4": ("INTO YOU", 7, 0),
+    "2026-11-17-intoyou-ambassador-video": ("INTO YOU", 6, 6),
+    "2026-11-19-dpdp-ambassador-photo-1": ("DPDP", 15, 0),
+    "2026-11-19-dpdp-ambassador-photo-2": ("DPDP", 15, 0),
+    "2026-11-19-dpdp-ambassador-photo-3": ("DPDP", 11, 0),
+    "2026-11-19-dpdp-ambassador-video": ("DPDP", 8, 8),
     "2026-12-04-vaseline-ambassador-photo-1": ("바세린", 15, 0),
     "2026-12-04-vaseline-ambassador-photo-2": ("바세린", 9, 0),
     "2026-12-04-vaseline-ambassador-video": ("바세린", 9, 9),
@@ -2564,7 +2572,7 @@ AMB_WANT = {
     "2026-08-26-kimtrue-ambassador-video": ("KIMTRUE且初", 7, 7),
 }
 AMB_MERGED = {e["id"]: e for e in AMB if e.get("merged")}
-check("앰배서더에 나눈 박스 %d개 — Bio-E 4·MLB Korea 2·MLB China 3·OKSY·DPDP·바세린 3·KIMTRUE 4" % len(AMB_WANT),
+check("앰배서더에 나눈 박스 %d개 — Bio-E 4·MLB Korea 2·MLB China 3·OKSY·바세린 3·KIMTRUE 4·INTO YOU 5·DPDP 4" % len(AMB_WANT),
       set(AMB_WANT) <= set(AMB_MERGED), sorted(set(AMB_WANT) - set(AMB_MERGED)))
 _SPLIT = {k: v for k, v in AMB_WANT.items() if "-photo-" in k or "-video" in k}
 check("사진 박스는 모두 15장 이하 · 영상 카드 없음 / 영상 박스는 영상 카드만",
@@ -2575,14 +2583,14 @@ check("사진 박스는 모두 15장 이하 · 영상 카드 없음 / 영상 박
           for k, (b, c, v) in _SPLIT.items()),
       {k: (len(tl(AMB_MERGED[k])), sum(1 for i in range(len(tl(AMB_MERGED[k]))) if video_of_thumb(AMB_MERGED[k], i)))
        for k in AMB_WANT if k in AMB_MERGED})
-BRAND_WANT = {"Bio-E": (50, 12), "MLB Korea": (9, 1), "MLB China": (23, 3), "OKSY": (11, 3), "DPDP": (2, 0),
-              "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (9, 0), "인사일런스": (2, 0)}
+BRAND_WANT = {"Bio-E": (50, 12), "MLB Korea": (9, 1), "MLB China": (23, 3), "OKSY": (11, 3), "DPDP": (49, 8),
+              "INTO YOU": (58, 6), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (9, 0), "인사일런스": (2, 0)}
 _got = {}
 for e in AMB:
     g = _got.setdefault(e["brand"], [0, 0])
     g[0] += len(tl(e))
     g[1] += len(e.get("videos") or [])
-check("브랜드별 카드·영상 합 = 원본 게시물 합 (Bio-E 50·12, MLBB Korea/China 9·1 + 23·3, 바세린 33·9, 킴트루 42·7)",
+check("브랜드별 카드·영상 합 = 원본 게시물 합 (Bio-E 50·12, MLB Korea/China 9·1 + 23·3, 바세린 33·9, 킴트루 42·7, INTO YOU 58·6, DPDP 49·8)",
       {k: tuple(v) for k, v in _got.items()} == BRAND_WANT, _got)
 check("박스마다 브랜드·카드·영상 수", 
       {k: (AMB_MERGED[k].get("brand"), len(tl(AMB_MERGED[k])), len(AMB_MERGED[k].get("videos") or []))
@@ -2604,7 +2612,7 @@ for e in AMB_MERGED.values():
           ok_len and ok_file and ok_links and ok_vid and ok_date and ok_note,
           (ok_len, ok_file, ok_links, ok_vid, ok_date, ok_note))
 SRC_RE = re.compile(r"rednote\.com/discovery/item|instagram\.com/(?:reel|p)/")
-for brand in ("Bio-E", "MLB Korea", "MLB China", "바세린", "KIMTRUE且初"):
+for brand in ("Bio-E", "MLB Korea", "MLB China", "바세린", "KIMTRUE且初", "INTO YOU", "DPDP"):
     boxes = [e for e in AMB if e.get("brand") == brand]
     got = {l["url"].split("?")[0] for e in boxes for g in e.get("shotLinks") or [] for l in g if SRC_RE.search(l["url"])}
     check("%s — 카드마다 원문 주소가 남아 있음 (연결된 원문 %d개)" % (brand, len(got)), len(got) >= 5, len(got))
@@ -2639,6 +2647,11 @@ def _box_pos(sub):
     return next((i for i, t in enumerate(result["ambTitles"]) if sub in t), -1)
 
 
+check("INTO YOU·DPDP 박스도 타임라인 정거장에 붙음 — INTO YOU는 11·24, DPDP는 16",
+      all(AMB_MERGED[k].get("stations") == [11, 24] for k in AMB_WANT if k.startswith("2026-11-17-intoyou")) and
+      all(AMB_MERGED[k].get("stations") == [16] for k in AMB_WANT if k.startswith("2026-11-19-dpdp")) and
+      all({x["id"] for x in route_rows(st)} & set(AMB_WANT) for st in RST if st["n"] in (11, 16, 24)),
+      [st["n"] for st in RST if st["n"] in (11, 16, 24) and not ({x["id"] for x in route_rows(st)} & set(AMB_WANT))])
 check("박스 순서 = 사진 (1/3) → (2/3) → (3/3) → 영상 (boxSeq · 번호가 끊기지 않음)",
       -1 < _box_pos("Bio-E 아오바이이 — 공식 화보·사진 (1/3)") < _box_pos("Bio-E 아오바이이 — 공식 화보·사진 (2/3)")
       < _box_pos("Bio-E 아오바이이 — 공식 화보·사진 (3/3)") < _box_pos("Bio-E 아오바이이 — 공식 영상 모음") and
@@ -2646,7 +2659,9 @@ check("박스 순서 = 사진 (1/3) → (2/3) → (3/3) → 영상 (boxSeq · �
       < _box_pos("KIMTRUE且初 — 공식 화보·사진 (3/3)") < _box_pos("KIMTRUE且初 — 공식 영상 모음") and
       -1 < _box_pos("바세린 — 공식 화보·사진 (1/2)") < _box_pos("바세린 — 공식 화보·사진 (2/2)")
       < _box_pos("바세린 — 공식 영상 모음") and
-      -1 < _box_pos("[MLB Korea] 명동 스토어 윈터 컬렉션 — 공식 사진") < _box_pos("[MLB Korea] 명동 스토어 예고 릴스 — 공식 영상"),
+      -1 < _box_pos("[MLB Korea] 명동 스토어 윈터 컬렉션 — 공식 사진") < _box_pos("[MLB Korea] 명동 스토어 예고 릴스 — 공식 영상") and
+      -1 < _box_pos("INTO YOU — 공식 화보·사진 (1/4)") < _box_pos("INTO YOU — 공식 화보·사진 (4/4)") < _box_pos("INTO YOU — 공식 영상 모음") and
+      -1 < _box_pos("DPDP — 공식 화보·사진 (1/3)") < _box_pos("DPDP — 공식 화보·사진 (3/3)") < _box_pos("DPDP — 공식 영상 모음"),
       [result["ambTitles"].index(t) if t in result["ambTitles"] else -1 for t in []])
 check("Bio-E 사진 박스 첫 카드를 열면 그 카드의 날짜·제목·설명·원문 링크가 나온다",
       result["bioeLbOpen"] is True and "12.09" in result["bioeLbCap"] and

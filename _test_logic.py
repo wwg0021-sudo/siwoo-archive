@@ -409,7 +409,13 @@ out.xhsViolations = 0;
 chip("xiaohongshu");
 ALL_IDS.forEach(function(e){ if (e.platform !== "xiaohongshu" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.xhsViolations++; });
 chip("weibo");
-out.wbTiles = count(view.innerHTML, 'class="rmsect pbox"');
+/* 💬 웨이보 탭만 12-11 이전 3열 사진 격자로 되돌렸다 (2026-12-13 사용자 지시) */
+out.wbGrid = count(view.innerHTML, 'class="iggrid');
+out.wbTiles = count(view.innerHTML, 'class="igtile');
+out.wbBoxes = count(view.innerHTML, 'class="rmsect pbox"');
+out.wbMulti = count(view.innerHTML, 'class="igmulti"');
+out.wbDates = count(view.innerHTML, 'class="igdate"');
+out.wbFirstPost = String((view.innerHTML.match(/class="igtile[^"]*" data-post="([^"]+)"/) || ["",""])[1]);
 out.wbCat = String((view.innerHTML.match(/data-cathead="([^"]+)"/) || ["",""])[1]);
 out.wbViolations = 0;
 ALL_IDS.forEach(function(e){ if (e.platform !== "weibo" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.wbViolations++; });
@@ -1403,6 +1409,8 @@ check("인스타는 시우 본인 계정만 (%d건)" % len(IG),
 check("샤오홍슈는 시우 본인 계정만 (%d건 — 앰배서더에 잘못 있던 08-22 개인 글 1건 포함)" % len(XHS),
       all(not e.get("author") for e in XHS) and len(XHS) == 41, len(XHS))
 WB = plat_list(POSTS, "weibo")
+WB_MULTI = len([e for e in WB if len(tl(e)) > 1])   # 격자 칸에 장수 배지(igmulti)가 붙는 게시물
+WB_FIRST = sorted(WB, key=lambda e: (e["date"], e.get("time") or "00:00"), reverse=True)[0]["id"]
 check("웨이보는 시우 본인 계정만 (%d건)" % len(WB),
       all(not e.get("author") for e in WB) and len(WB) == 30, len(WB))
 check("웨이보 사진 69장 + 영상 16편 = 썸네일 85장",
@@ -1972,7 +1980,15 @@ check("OFFICE CRUSH 상단 사설 박스 없음", result["ocCat"] == "", result[
 check("OFFICE CRUSH 탭에 다른 플랫폼 안 섞임", result["ocViolations"] == 0, result["ocViolations"])
 check("샤오홍슈 상단 사설 박스 없음", result["xhsCat"] == "", result["xhsCat"])
 check("샤오홍슈 탭에 다른 플랫폼 안 섞임", result["xhsViolations"] == 0, result["xhsViolations"])
-check("웨이보 박스 %d개" % len(WB), result["wbTiles"] == len(WB), "%s vs %s" % (result["wbTiles"], len(WB)))
+check("웨이보 탭 = 12-11 이전 3열 사진 격자 %d칸 (1열 박스 아님)" % len(WB),
+      result["wbTiles"] == len(WB) and result["wbBoxes"] == 0 and result["wbGrid"] == 1,
+      "칸 %s / 기대 %s · 1열 박스 %s · 격자 %s" % (result["wbTiles"], len(WB), result["wbBoxes"], result["wbGrid"]))
+check("웨이보 격자 칸마다 날짜 배지", result["wbDates"] == len(WB),
+      "%s vs %s" % (result["wbDates"], len(WB)))
+check("웨이보 사진 여러 장 게시물은 칸에 장수 배지 (사진 2장 이상 %d건)" % WB_MULTI,
+      result["wbMulti"] == WB_MULTI, "%s vs %s" % (result["wbMulti"], WB_MULTI))
+check("웨이보 칸을 누르면 그 게시물 상세가 열림 (data-post)",
+      result["wbFirstPost"] == WB_FIRST, "%s vs %s" % (result["wbFirstPost"], WB_FIRST))
 check("웨이보 상단 사설 박스 없음", result["wbCat"] == "", result["wbCat"])
 check("웨이보 탭에 다른 플랫폼 안 섞임", result["wbViolations"] == 0, result["wbViolations"])
 check("inuffcompany 상단 사설 박스 없음", result["inuffCat"] == "", result["inuffCat"])

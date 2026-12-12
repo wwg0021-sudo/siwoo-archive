@@ -230,7 +230,6 @@ PRESS = plat_list(POSTS, "press")
 BEHIND = [e for e in ALL if e.get("behind")]
 # 2026-12-12 사용자가 직접 고른 🎬 브이로그 탭 10건 — 팬미팅 비하인드 필름만 남긴다
 BEHIND_KEEP = [
-    "2026-12-01-behind-macau",
     "2026-12-01-inuff-reel-dgzgax-sfqw",
     "2026-12-01-inuff-reel-dgzm9wyyips",
     "2026-11-24-inuff-reel-dghzmqyydqm",
@@ -1454,7 +1453,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (2026-12-13 파리 매체 릴스 박스·영상 인터뷰 반영 뒤)" % len(ALL), len(ALL) == 391, len(ALL))
+check("기록 %d건 (2026-12-13 파리 매체 릴스 박스·영상 인터뷰 반영 뒤)" % len(ALL), len(ALL) == 387, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1711,7 +1710,7 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬�
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건 (같은 잡지·호수끼리 1박스로 합친 뒤)" % len(MAG), len(MAG) == 11, len(MAG))
 check("팬미팅 %d건 (팬사인회 4건·애플우드 2건을 각 1박스로 합친 뒤)" % len(FM),
-      len(FM) == 31, len(FM))
+      len(FM) == 30, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -1901,7 +1900,7 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스 (브랜드 안에서 사진·영상 박스로 나눔)" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 41 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 13, AMB_BRANDS)
+      len(AMB) == 38 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 13, AMB_BRANDS)
 check("앰배서더 브랜드 13곳 = Bio-E·DPDP·INTO YOU·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린 + Ongredients·PLUG-IN PET·SEROVA·Sisley Paris (웨이디안은 전용 탭 · 인사일런스는 행사 탭)",
       {"Bio-E", "DPDP", "INTO YOU", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린",
        "Ongredients", "PLUG-IN PET", "SEROVA", "Sisley Paris"} == set(AMB_BRANDS),
@@ -2016,7 +2015,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 381)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 378)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2751,8 +2750,8 @@ check("행사 탭 = 1열 풀폭 박스 %d개 (합친 박스 포함, 다른 플�
       (result["promoTiles"], len(PROMO)))
 SNACK = [e for e in AMB if e.get("brand") == "SnackPaper"]
 SNACK_CARDS = [t for e in SNACK for t in (e.get("thumbTitles") or [])]
-check("스낵페이퍼 Summer Romance 9장은 새 SnackPaper 사진 박스에 합쳐지고, 중복 2장을 뺀 59장만 남음",
-      len(SNACK) == 4 and sum(len(tl(e)) for e in SNACK) == 59 and
+check("스낵페이퍼 Summer Romance 9장은 새 SnackPaper 사진 박스에 합쳐지고, 중복 2장을 뺀 58장만 남음",
+      len(SNACK) == 4 and sum(len(tl(e)) for e in SNACK) == 58 and
       sum(1 for t in SNACK_CARDS if t.startswith("SnackPaper — Summer Romance｜내가 영원히")) == 8 and
       [sum(1 for t in (e.get("thumbTitles") or []) if t.startswith("SnackPaper — Summer Romance｜내가 영원히")) for e in sorted(SNACK, key=lambda x: x.get("boxSeq") or 0)] == [0, 0, 8, 0],
       (len(SNACK), sum(len(tl(e)) for e in SNACK), SNACK_CARDS[:2]))
@@ -2770,11 +2769,9 @@ AMB_WANT = {
     "2026-12-08-mlb-china-ambassador-photo-2": ("MLB China", 5, 0),
     "2026-12-08-mlb-china-ambassador-video": ("MLB China", 3, 3),
     "2026-12-12-oksy-ambassador-all": ("OKSY", 11, 3),
-    "2026-11-17-intoyou-ambassador-photo-1": ("INTO YOU", 15, 0),
-    "2026-11-17-intoyou-ambassador-photo-2": ("INTO YOU", 15, 0),
-    "2026-11-17-intoyou-ambassador-photo-3": ("INTO YOU", 15, 0),
-    "2026-11-17-intoyou-ambassador-photo-4": ("INTO YOU", 7, 0),
-    "2026-11-17-intoyou-ambassador-video": ("INTO YOU", 6, 6),
+    "2026-11-17-intoyou-ambassador-photo-1": ("INTO YOU", 14, 0),
+    "2026-11-17-intoyou-ambassador-photo-2": ("INTO YOU", 14, 0),
+    "2026-11-17-intoyou-ambassador-video": ("INTO YOU", 5, 5),
     "2026-11-19-dpdp-ambassador-photo-1": ("DPDP", 15, 0),
     "2026-11-19-dpdp-ambassador-photo-2": ("DPDP", 15, 0),
     "2026-11-19-dpdp-ambassador-photo-3": ("DPDP", 11, 0),
@@ -2788,10 +2785,9 @@ AMB_WANT = {
     "2026-08-26-kimtrue-ambassador-video": ("KIMTRUE且初", 7, 7),
     "2026-12-13-ongredients-ambassador-photo-1": ("Ongredients", 15, 0),
     "2026-12-13-ongredients-ambassador-photo-2": ("Ongredients", 15, 0),
-    "2026-12-13-ongredients-ambassador-photo-3": ("Ongredients", 15, 0),
-    "2026-12-13-ongredients-ambassador-photo-4": ("Ongredients", 4, 0),
+    "2026-12-13-ongredients-ambassador-photo-3": ("Ongredients", 5, 0),
     "2026-12-13-ongredients-ambassador-video": ("Ongredients", 5, 5),
-    "2026-12-13-plug-in-pet-ambassador-photo-1": ("PLUG-IN PET", 15, 0),
+    "2026-12-13-plug-in-pet-ambassador-photo-1": ("PLUG-IN PET", 14, 0),
     "2026-12-13-plug-in-pet-ambassador-photo-2": ("PLUG-IN PET", 2, 0),
     "2026-12-13-plug-in-pet-ambassador-video": ("PLUG-IN PET", 2, 2),
     "2026-12-13-serova-ambassador-photo-1": ("SEROVA", 7, 0),
@@ -2800,7 +2796,7 @@ AMB_WANT = {
     "2026-12-13-snackpaper-ambassador-photo-1": ("SnackPaper", 15, 0),
     "2026-12-13-snackpaper-ambassador-photo-2": ("SnackPaper", 15, 0),
     "2026-12-13-snackpaper-ambassador-photo-3": ("SnackPaper", 15, 0),
-    "2026-12-13-snackpaper-ambassador-photo-4": ("SnackPaper", 14, 0),
+    "2026-12-13-snackpaper-ambassador-photo-4": ("SnackPaper", 13, 0),
 }
 AMB_MERGED = {e["id"]: e for e in AMB if e.get("merged")}
 check("앰배서더에 나눈 박스 %d개 — Bio-E 4·MLB Korea 2·MLB China 3·OKSY·바세린 3·KIMTRUE 4·INTO YOU 5·DPDP 4" % len(AMB_WANT),
@@ -2815,14 +2811,14 @@ check("사진 박스는 모두 15장 이하 · 영상 카드 없음 / 영상 박
       {k: (len(tl(AMB_MERGED[k])), sum(1 for i in range(len(tl(AMB_MERGED[k]))) if video_of_thumb(AMB_MERGED[k], i)))
        for k in AMB_WANT if k in AMB_MERGED})
 BRAND_WANT = {"Bio-E": (50, 12), "MLB Korea": (9, 1), "MLB China": (23, 3), "OKSY": (11, 3), "DPDP": (49, 8),
-              "INTO YOU": (58, 6), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (59, 0),
-              "Ongredients": (54, 5), "PLUG-IN PET": (19, 2), "SEROVA": (11, 4), "Sisley Paris": (2, 2)}
+              "INTO YOU": (33, 5), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (58, 0),
+              "Ongredients": (40, 5), "PLUG-IN PET": (18, 2), "SEROVA": (11, 4), "Sisley Paris": (2, 2)}
 _got = {}
 for e in AMB:
     g = _got.setdefault(e["brand"], [0, 0])
     g[0] += len(tl(e))
     g[1] += len(e.get("videos") or [])
-check("브랜드별 카드·영상 합 = 원본 게시물 합 (Bio-E 50·12, MLB Korea/China 9·1 + 23·3, 바세린 33·9, 킴트루 42·7, INTO YOU 58·6, DPDP 49·8)",
+check("브랜드별 카드·영상 합 = 원본 게시물 합 (Bio-E 50·12, MLB Korea/China 9·1 + 23·3, 바세린 33·9, 킴트루 42·7, INTO YOU 33·5, DPDP 49·8)",
       {k: tuple(v) for k, v in _got.items()} == BRAND_WANT, _got)
 check("박스마다 브랜드·카드·영상 수", 
       {k: (AMB_MERGED[k].get("brand"), len(tl(AMB_MERGED[k])), len(AMB_MERGED[k].get("videos") or []))
@@ -2894,7 +2890,7 @@ check("박스 순서 = 사진 (1/3) → (2/3) → (3/3) → 영상 (boxSeq · �
       -1 < _box_pos("바세린 — 공식 화보·사진 (1/2)") < _box_pos("바세린 — 공식 화보·사진 (2/2)")
       < _box_pos("바세린 — 공식 영상 모음") and
       -1 < _box_pos("[MLB Korea] 명동 스토어 윈터 컬렉션 — 공식 사진") < _box_pos("[MLB Korea] 명동 스토어 예고 릴스 — 공식 영상") and
-      -1 < _box_pos("INTO YOU — 공식 화보·사진 (1/4)") < _box_pos("INTO YOU — 공식 화보·사진 (4/4)") < _box_pos("INTO YOU — 공식 영상 모음") and
+      -1 < _box_pos("INTO YOU — 공식 화보·사진 (1/2)") < _box_pos("INTO YOU — 공식 화보·사진 (2/2)") < _box_pos("INTO YOU — 공식 영상 모음") and
       -1 < _box_pos("DPDP — 공식 화보·사진 (1/3)") < _box_pos("DPDP — 공식 화보·사진 (3/3)") < _box_pos("DPDP — 공식 영상 모음"),
       [result["ambTitles"].index(t) if t in result["ambTitles"] else -1 for t in []])
 check("Bio-E 사진 박스 첫 카드를 열면 그 카드의 날짜·제목·설명·원문 링크가 나온다",

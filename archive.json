@@ -1513,6 +1513,32 @@
  ],
  "entries": [
   {
+   "id": "2026-12-12-weidian-duffle-selfie",
+   "date": "2026-12-12",
+   "platform": "ambassador",
+   "brand": "웨이디안",
+   "kind": "photo",
+   "media": true,
+   "title": "12.12 웨이디엔(微店 @朴时宇) 더플코트 셀카",
+   "summary": "웨이디엔(微店) 공식 채널 @朴时宇에 올라온 셀카 1장. 오트밀 베이지 더플코트의 후드를 뒤집어쓰고 흰 벽 앞에서 정면을 본 상반신이다. 사진 오른쪽 아래에 ‘微店 @朴时宇’ 워터마크가 찍혀 있다. 사용자가 12-12 13:26 KST에 보내온 원본 1200×1600 JPEG을 가로 800px로 줄여 아카이브에 넣었고, 원본은 구글 드라이브 ‘시우/사진/2026-12-12 웨이디엔 셀카’에 비공개로 보관했다.",
+   "tags": [
+    "웨이디안",
+    "셀카"
+   ],
+   "links": [
+    {
+     "label": "微店 (웨이디엔)",
+     "url": "https://weidian.com/"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-12-weidian-duffle.jpg"
+   ],
+   "thumb": "assets/2026-12-12-weidian-duffle.jpg",
+   "author": "웨이디안",
+   "handle": "微店 @朴时宇"
+  },
+  {
    "id": "2026-12-12-xhs-oksy-6b1cab07",
    "date": "2026-12-12",
    "time": "11:01",

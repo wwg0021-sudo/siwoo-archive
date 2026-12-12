@@ -1266,7 +1266,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 455, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 456, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1647,7 +1647,7 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 66 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
+      len(AMB) == 67 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
 check("앰배서더 브랜드 = Bio-E·DPDP·OKSY·KIMTRUE·MLB·SnackPaper·바세린·인사일런스·웨이디안",
       {"Bio-E", "DPDP", "OKSY", "KIMTRUE且初", "MLB", "SnackPaper", "바세린", "인사일런스", "웨이디안"} == set(AMB_BRANDS),
       AMB_BRANDS)

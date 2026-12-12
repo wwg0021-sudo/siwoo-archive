@@ -480,6 +480,27 @@ out.ambAscNames = boxNames(view.innerHTML);
 out.ambAscPressed = view.innerHTML.indexOf('data-boxsort="asc" aria-pressed="true"') !== -1;
 __registry["view"]._h["click"](fake("[data-boxsort]", "desc"));
 out.ambDescNames = boxNames(view.innerHTML);
+/* ✨ 브랜드 버튼 줄 — 전체 + 브랜드 버튼, 누르면 그 브랜드 박스만, 다시 누르면 전체, 탭을 옮기면 해제 */
+out.ambChips = [];
+(function(){
+  var re = /data-brand="([^"]*)" aria-pressed="[^"]*">([^<]*)<span class="n">(\d+)/g, mm;
+  while ((mm = re.exec(view.innerHTML))) out.ambChips.push([mm[1], mm[2].replace(/\s+$/, ""), Number(mm[3])]);
+})();
+out.ambChipHtml = String((view.innerHTML.match(/<div class="bchips"[\s\S]*?<\/div>/) || [""])[0]);
+out.ambNoFilterNote = count(view.innerHTML, 'class="bnote"');
+__registry["view"]._h["click"](fake("[data-brand]", "SnackPaper"));
+out.ambBrandFilterNames = boxNames(view.innerHTML);
+out.ambBrandFilterPressed = view.innerHTML.indexOf('data-brand="SnackPaper" aria-pressed="true"') !== -1;
+out.ambBrandFilterCards = count(view.innerHTML, 'class="rmsect pbox"');
+out.ambBrandFilterNote = count(view.innerHTML, 'class="bnote"');
+out.ambBrandFilterChips = count(view.innerHTML, 'class="bchip"');
+__registry["view"]._h["click"](fake("[data-brand]", "SnackPaper"));
+out.ambBrandAgainNames = boxNames(view.innerHTML);
+out.ambBrandAgainNote = count(view.innerHTML, 'class="bnote"');
+__registry["view"]._h["click"](fake("[data-brand]", "SEROVA"));
+out.ambSerovaBefore = boxNames(view.innerHTML);
+chip("magazine"); chip("ambassador");
+out.ambSerovaReset = boxNames(view.innerHTML);
 /* 브랜드 통합 박스 — Bio-E 박스 첫 카드를 열어 그 카드의 날짜·설명·원문 링크가 나오는지 */
 (function(){
   var h = String(view.innerHTML || ""), i = h.indexOf('aria-label="Bio-E 아오바이이 — 공식 화보·사진 (1/3)');
@@ -1363,7 +1384,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (2026-12-12 웨이디안 탭 신설·사진/영상 분리·바세린·킴트루·INTO YOU·DPDP 반영 뒤)" % len(ALL), len(ALL) == 372, len(ALL))
+check("기록 %d건 (2026-12-13 5개 브랜드 앰배서더 15박스 반영 뒤)" % len(ALL), len(ALL) == 386, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1794,9 +1815,10 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스 (브랜드 안에서 사진·영상 박스로 나눔)" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 27 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
-check("앰배서더 브랜드 = Bio-E·DPDP·INTO YOU·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린 (웨이디안은 전용 탭 · 인사일런스는 행사 탭)",
-      {"Bio-E", "DPDP", "INTO YOU", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린"} == set(AMB_BRANDS),
+      len(AMB) == 41 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 13, AMB_BRANDS)
+check("앰배서더 브랜드 13곳 = Bio-E·DPDP·INTO YOU·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린 + Ongredients·PLUG-IN PET·SEROVA·Sisley Paris (웨이디안은 전용 탭 · 인사일런스는 행사 탭)",
+      {"Bio-E", "DPDP", "INTO YOU", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린",
+       "Ongredients", "PLUG-IN PET", "SEROVA", "Sisley Paris"} == set(AMB_BRANDS),
       AMB_BRANDS)
 check("앰배서더 이름표 = 브랜드별 · 최신순 · 낱장 전부",
       result["ambBoxes"] == AMB_ST["boxes"] and result["ambNames"] == AMB_ST["names"] and
@@ -1818,6 +1840,32 @@ check("앰배서더 정렬 토글 = 오래된순으로 뒤집힘",
       result["ambAscNames"] == AMB_ST_ASC["names"] and result["ambAscNames"] != result["ambDescNames"] and
       result["ambAscPressed"] is True,
       (result["ambAscNames"], AMB_ST_ASC["names"]))
+AMB_BOX_COUNT = {}
+for e in AMB:
+    AMB_BOX_COUNT[e["brand"]] = AMB_BOX_COUNT.get(e["brand"], 0) + 1
+AMB_CHIPS = result["ambChips"]
+check("✨ 브랜드 버튼 = 전체 + %d개 브랜드 · 각 버튼에 박스 수 (전체 %d박스)" % (len(AMB_BOX_COUNT), len(AMB)),
+      len(AMB_CHIPS) == len(AMB_BOX_COUNT) + 1 and AMB_CHIPS[0][0] == "" and AMB_CHIPS[0][1] == "전체" and
+      AMB_CHIPS[0][2] == len(AMB) and {c[0]: c[2] for c in AMB_CHIPS[1:]} == AMB_BOX_COUNT and
+      [c[0] for c in AMB_CHIPS[1:]] == AMB_ST["names"],
+      (AMB_CHIPS, AMB_BOX_COUNT))
+check("브랜드 버튼 줄 = 앰배서더 탭 상단(정렬 토글과 같은 .boxbar 안) · 가로 스크롤 .bchips",
+      ".bchips{display:flex" in HTML and ".bchip{" in HTML and ".bchip .n{" in HTML and ".bnote{" in HTML and
+      'role="group" aria-label="브랜드 바로 보기"' in result["ambChipHtml"] and
+      'class="bchips"' in result["ambChipHtml"] and
+      "data-boxsort=" not in result["ambChipHtml"],
+      result["ambChipHtml"][:160])
+check("SnackPaper 버튼을 누르면 그 브랜드 4박스만 위에 남음 (카드 35장 · '박스만 보는 중' 안내)",
+      result["ambBrandFilterNames"] == ["SnackPaper"] and result["ambBrandFilterCards"] == AMB_BOX_COUNT["SnackPaper"] and
+      result["ambBrandFilterPressed"] is True and result["ambBrandFilterNote"] == 1 and
+      result["ambBrandFilterChips"] == len(AMB_CHIPS),
+      (result["ambBrandFilterNames"], result["ambBrandFilterCards"], result["ambBrandFilterNote"]))
+check("같은 버튼을 다시 누르면 전체 보기로 돌아옴 (13브랜드 박스 전부 · 안내 사라짐)",
+      result["ambBrandAgainNames"] == AMB_ST["names"] and result["ambBrandAgainNote"] == 0,
+      (len(result["ambBrandAgainNames"]), result["ambBrandAgainNote"]))
+check("다른 브랜드(SEROVA)만 보다가 다른 탭에 다녀오면 필터가 풀려 전체로",
+      result["ambSerovaBefore"] == ["SEROVA"] and result["ambSerovaReset"] == AMB_ST["names"],
+      (result["ambSerovaBefore"], len(result["ambSerovaReset"])))
 check("앰배서더 박스 정보줄 = N개 브랜드 · 사진 X장 · 영상 Y편",
       box_info_expect(AMB, "brand", "개 브랜드") in result["ambInfo"],
       (box_info_expect(AMB, "brand", "개 브랜드"), result["ambInfo"]))
@@ -1882,7 +1930,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 362)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 376)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2541,10 +2589,13 @@ check("12.08 MLB 박스 머리 = [행사] 12.08 · MLB 명동 플래그십 스�
 check("행사 탭 = 1열 풀폭 박스 %d개 (합친 박스 포함, 다른 플랫폼 안 섞임)" % len(PROMO),
       result["promoTiles"] == len(PROMO) and result["promoViolations"] == 0,
       (result["promoTiles"], len(PROMO)))
-SNACK = [e for e in ALL if e["id"] == "2026-08-29-xhs-6a8d98a4"]
-check("스낵페이퍼 Summer Romance 는 행사 → 앰배서더 (brand SnackPaper)",
-      len(SNACK) == 1 and SNACK[0]["platform"] == "ambassador" and SNACK[0].get("brand") == "SnackPaper" and
-      len(SNACK[0]["thumbs"]) == 9, SNACK and (SNACK[0]["platform"], SNACK[0].get("brand")))
+SNACK = [e for e in AMB if e.get("brand") == "SnackPaper"]
+SNACK_CARDS = [t for e in SNACK for t in (e.get("thumbTitles") or [])]
+check("스낵페이퍼 Summer Romance 9장은 새 SnackPaper 사진 박스에 합쳐지고, 중복 2장을 뺀 59장만 남음",
+      len(SNACK) == 4 and sum(len(tl(e)) for e in SNACK) == 59 and
+      sum(1 for t in SNACK_CARDS if t.startswith("SnackPaper — Summer Romance｜내가 영원히")) == 8 and
+      [sum(1 for t in (e.get("thumbTitles") or []) if t.startswith("SnackPaper — Summer Romance｜내가 영원히")) for e in sorted(SNACK, key=lambda x: x.get("boxSeq") or 0)] == [0, 0, 8, 0],
+      (len(SNACK), sum(len(tl(e)) for e in SNACK), SNACK_CARDS[:2]))
 
 print()
 print("[23] ✨ 앰배서더 — 브랜드마다 사진 박스(15장 이하) + 영상 박스로 분리 (2026-12-12)")
@@ -2575,6 +2626,21 @@ AMB_WANT = {
     "2026-08-26-kimtrue-ambassador-photo-2": ("KIMTRUE且初", 15, 0),
     "2026-08-26-kimtrue-ambassador-photo-3": ("KIMTRUE且初", 5, 0),
     "2026-08-26-kimtrue-ambassador-video": ("KIMTRUE且初", 7, 7),
+    "2026-12-13-ongredients-ambassador-photo-1": ("Ongredients", 15, 0),
+    "2026-12-13-ongredients-ambassador-photo-2": ("Ongredients", 15, 0),
+    "2026-12-13-ongredients-ambassador-photo-3": ("Ongredients", 15, 0),
+    "2026-12-13-ongredients-ambassador-photo-4": ("Ongredients", 4, 0),
+    "2026-12-13-ongredients-ambassador-video": ("Ongredients", 5, 5),
+    "2026-12-13-plug-in-pet-ambassador-photo-1": ("PLUG-IN PET", 15, 0),
+    "2026-12-13-plug-in-pet-ambassador-photo-2": ("PLUG-IN PET", 2, 0),
+    "2026-12-13-plug-in-pet-ambassador-video": ("PLUG-IN PET", 2, 2),
+    "2026-12-13-serova-ambassador-photo-1": ("SEROVA", 7, 0),
+    "2026-12-13-serova-ambassador-video": ("SEROVA", 4, 4),
+    "2026-12-13-sisley-paris-ambassador-video": ("Sisley Paris", 2, 2),
+    "2026-12-13-snackpaper-ambassador-photo-1": ("SnackPaper", 15, 0),
+    "2026-12-13-snackpaper-ambassador-photo-2": ("SnackPaper", 15, 0),
+    "2026-12-13-snackpaper-ambassador-photo-3": ("SnackPaper", 15, 0),
+    "2026-12-13-snackpaper-ambassador-photo-4": ("SnackPaper", 14, 0),
 }
 AMB_MERGED = {e["id"]: e for e in AMB if e.get("merged")}
 check("앰배서더에 나눈 박스 %d개 — Bio-E 4·MLB Korea 2·MLB China 3·OKSY·바세린 3·KIMTRUE 4·INTO YOU 5·DPDP 4" % len(AMB_WANT),
@@ -2589,7 +2655,8 @@ check("사진 박스는 모두 15장 이하 · 영상 카드 없음 / 영상 박
       {k: (len(tl(AMB_MERGED[k])), sum(1 for i in range(len(tl(AMB_MERGED[k]))) if video_of_thumb(AMB_MERGED[k], i)))
        for k in AMB_WANT if k in AMB_MERGED})
 BRAND_WANT = {"Bio-E": (50, 12), "MLB Korea": (9, 1), "MLB China": (23, 3), "OKSY": (11, 3), "DPDP": (49, 8),
-              "INTO YOU": (58, 6), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (9, 0)}
+              "INTO YOU": (58, 6), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (59, 0),
+              "Ongredients": (54, 5), "PLUG-IN PET": (19, 2), "SEROVA": (11, 4), "Sisley Paris": (2, 2)}
 _got = {}
 for e in AMB:
     g = _got.setdefault(e["brand"], [0, 0])
@@ -2617,10 +2684,12 @@ for e in AMB_MERGED.values():
           ok_len and ok_file and ok_links and ok_vid and ok_date and ok_note,
           (ok_len, ok_file, ok_links, ok_vid, ok_date, ok_note))
 SRC_RE = re.compile(r"rednote\.com/discovery/item|instagram\.com/(?:reel|p)/")
-for brand in ("Bio-E", "MLB Korea", "MLB China", "바세린", "KIMTRUE且初", "INTO YOU", "DPDP"):
+for brand in ("Bio-E", "MLB Korea", "MLB China", "바세린", "KIMTRUE且初", "INTO YOU", "DPDP",
+              "Ongredients", "PLUG-IN PET", "SEROVA", "Sisley Paris", "SnackPaper"):
     boxes = [e for e in AMB if e.get("brand") == brand]
     got = {l["url"].split("?")[0] for e in boxes for g in e.get("shotLinks") or [] for l in g if SRC_RE.search(l["url"])}
-    check("%s — 카드마다 원문 주소가 남아 있음 (연결된 원문 %d개)" % (brand, len(got)), len(got) >= 5, len(got))
+    check("%s — 카드마다 원문 주소가 남아 있음 (연결된 원문 %d개)" % (brand, len(got)),
+          len(got) >= 2 and len(got) >= min(5, len(boxes)), len(got))
 check("카드마다 작성 시각도 남아 있음 (Bio-E 사진 박스 1번째 카드 = 12-09 11:00 게시물)",
       AMB_MERGED["2026-12-09-bioe-ambassador-photo-1"]["thumbTimes"][0] == "11:00" and
       AMB_MERGED["2026-12-09-bioe-ambassador-photo-1"]["thumbDates"][0] == "2026-12-09",

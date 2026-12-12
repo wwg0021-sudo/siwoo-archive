@@ -1487,21 +1487,21 @@ check("타임라인 두두두 사진전 정거장에 사진전 박스가 예약�
       {"2026-12-03-promo-rebirth-exhibition", "2026-11-16-exhibition-reservation"} <= ST34_IDS)
 ST36 = [st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
-check("광저우 팬미팅 정거장은 '팬캠'(영상 13편) · '팬 사진'(사진 6장) 두 줄 — 카드 많은 순",
+check("광저우 팬미팅 정거장은 '팬캠'(영상 13편) · '팬 사진'(사진 8장) 두 줄 — 카드 많은 순",
       [g["name"] for g in ST36_GROUPS] == ["팬캠", "팬 사진"] and
-      ST36_GROUPS[0]["videos"] == 13 and ST36_GROUPS[1]["photos"] == 6,
+      ST36_GROUPS[0]["videos"] == 13 and ST36_GROUPS[1]["photos"] == 8,
       [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
 GW = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"]
-check("광저우 출국·도착·12-12 현장·하이바이 15건은 행사 탭 한 박스 (통합 기록 1건 · 카드 19장)",
+check("광저우 출국·도착·12-12 현장·하이바이·12-13 토끼귀 16건은 행사 탭 한 박스 (통합 기록 1건 · 카드 21장)",
       len(GW) == 1 and GW[0]["platform"] == "promo" and GW[0].get("merged") is True and
-      len(tl(GW[0])) == 19 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL),
+      len(tl(GW[0])) == 21 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL),
       len(GW))
-check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 10 + 하이바이 영상 3·꽃 사진 1)",
+check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 10 + 하이바이 영상 3·꽃 사진 1 + 12-13 사진 2)",
       GW[0].get("author") == "팬 사진 · 팬캠" and
-      GW[0]["thumbMedia"] == ["팬 사진"] * 5 + ["팬캠"] * 10 + ["팬캠", "팬캠", "팬캠", "팬 사진"],
+      GW[0]["thumbMedia"] == ["팬 사진"] * 5 + ["팬캠"] * 10 + ["팬캠", "팬캠", "팬캠", "팬 사진"] + ["팬 사진"] * 2,
       GW[0].get("thumbMedia"))
-check("통합 박스 카드마다 제목·원문 링크 (12-11 9장·12-12 10장, 도착 카드는 Drive 없이 원문만)",
-      len(GW[0]["thumbTitles"]) == 19 and len(GW[0]["shotLinks"]) == 19 and
+check("통합 박스 카드마다 제목·원문 링크 (12-11 9장·12-12 10장·12-13 2장, 도착 카드는 Drive 없이 원문만)",
+      len(GW[0]["thumbTitles"]) == 21 and len(GW[0]["shotLinks"]) == 21 and
       all(g and g[0]["url"].startswith("https://www.rednote.com/discovery/item/6b1b")
           for g in GW[0]["shotLinks"][:9]) and
       all(g[0]["url"].startswith("https://www.rednote.com/discovery/item/6b1d")
@@ -1520,6 +1520,20 @@ check("통합 박스 영상 13편 — 카드 6~15·16~18에 붙고, 도착 영�
 check("통합 박스는 12-11 달력 라벨을 늘리지 않음 (noCal) ",
       GW[0].get("noCal") is True and
       [s["calLabel"] for s in DATA["schedule"] if s["date"] == "2026-12-11"] == ["광저우출국"])
+check("12-13 토끼귀·꽃받침 사진 2장이 박스 끝 카드 20·21로 붙고 800px 썸네일·원문 링크를 가짐",
+      tl(GW[0])[19:] == ["assets/2026-12-13-xhs-6b1d8d3c-01.jpg",
+                         "assets/2026-12-13-xhs-6b1d8d3c-02.jpg"] and
+      GW[0]["thumbDates"][19:] == ["2026-12-13", "2026-12-13"] and
+      GW[0]["thumbMedia"][19:] == ["팬 사진", "팬 사진"] and
+      all("토끼귀" in t or "꽃받침" in t for t in GW[0]["thumbTitles"][19:]) and
+      all("哈哈哈拖鞋女士" in t for t in GW[0]["thumbTitles"][19:]) and
+      [g[0]["url"] for g in GW[0]["shotLinks"][19:]] ==
+      ["https://www.rednote.com/discovery/item/6b1d8d3c000000000d03b3ac"] * 2 and
+      not any("drive.google.com" in l["url"] for g in GW[0]["shotLinks"][19:] for l in g),
+      (tl(GW[0])[19:], GW[0]["thumbTitles"][19:]))
+check("12-13 사진 카드는 영상 칸에 들어가지 않음 (영상 13편 그대로)",
+      len(GW[0]["videos"]) == 13 and
+      not any("2026-12-13" in json.dumps(v, ensure_ascii=False) for v in GW[0]["videos"]))
 COSMO = [st for st in RST if st["name"] == "코스모폴리탄 맨 9월호"][0]
 COSMO_ROWS = route_rows(COSMO)
 COSMO_GROUPS = media_groups(COSMO_ROWS)
@@ -2557,7 +2571,7 @@ print("[21] 📢 행사 탭 — 같은 주제·같은 날짜는 1박스로 (2026
 MERGED = [e for e in PROMO if e.get("merged")]
 WANT_MERGED = {"2026-12-08-mlb-myeongdong-reels": 7,
                "2026-12-03-promo-rebirth-exhibition": 38,
-               "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 19}
+               "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 21}
 check("행사 탭에 합친 박스 %d개 — 12.08 MLB·12.02~03 사진전(미디어데이·개막·QR)·12.05 MTN·12.11 광저우" % len(MERGED),
       {e["id"] for e in MERGED} == set(WANT_MERGED), sorted(e["id"] for e in MERGED))
 check("합친 박스마다 카드 수 = 원본 게시물의 사진·영상 합",

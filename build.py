@@ -80,6 +80,12 @@ def load():
             fail("bundleTitle 이 비었습니다: %s" % e["id"])
         if "noCal" in e and not isinstance(e["noCal"], bool):
             fail("noCal 은 true/false 만: %s" % e["id"])
+        # section: 탭 맨 위에 한 박스로 묶을 묶음 이름 (지금은 팬미팅 탭의 풀버전 9편)
+        if "section" in e:
+            if not isinstance(e["section"], str) or not e["section"].strip():
+                fail("section 은 묶음 이름 문자열이어야 합니다(없으면 키를 빼세요): %s" % e["id"])
+            if not (e.get("thumbs") or e.get("thumb")):
+                fail("section 으로 묶는 기록에는 썸네일이 있어야 합니다: %s" % e["id"])
         if "feed" in e and not isinstance(e["feed"], bool):
             fail("feed 는 true/false 만(전체보기에 넣지 않을 기록만 false): %s" % e["id"])
         if "caption" in e:

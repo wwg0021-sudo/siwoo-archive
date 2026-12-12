@@ -458,6 +458,30 @@ BOX_ROWS.forEach(function(e){
 out.allTilesAfterBox = count(view.innerHTML, 'class="igtile');
 chip("fanmeeting");
 out.fmTiles = count(view.innerHTML, 'class="rmsect pbox"');
+out.fmSectionBoxes = count(view.innerHTML, 'class="rmsect fmfull"');
+out.fmSectionCards = count(view.innerHTML, 'class="fmcard');
+out.fmSectionFirst = view.innerHTML.indexOf('class="rmsect fmfull"') !== -1 &&
+  (view.innerHTML.indexOf('class="rmsect pbox"') === -1 ||
+   view.innerHTML.indexOf('class="rmsect fmfull"') < view.innerHTML.indexOf('class="rmsect pbox"'));
+out.fmSectionHtml = String(view.innerHTML);
+out.fmSectionNames = (view.innerHTML.match(/<h3 class="fmname">([^<]*)<\/h3>/g) || []).map(function(x){ return x.replace(/<[^>]*>/g, ''); });
+out.fmSectionDates = (view.innerHTML.match(/<span class="fmdate">([^<]*)<\/span>/g) || []).map(function(x){ return x.replace(/<[^>]*>/g, ''); });
+out.fmSectionDurs = (view.innerHTML.match(/<span class="fmdur">([^<]*)<\/span>/g) || []).map(function(x){ return x.replace(/<[^>]*>/g, ''); });
+out.fmSectionBadges = (view.innerHTML.match(/<span class="fmbar"><i>([^<]*)<\/i>/g) || []).map(function(x){ return x.replace(/<[^>]*>/g, ''); });
+/* 첫 칸(마카오 1차)을 누르면 아카이브 안 유튜브 임베드로 열린다 */
+(function(){
+  var mm = /class="fmcard[^"]*"[^>]*data-shot="(\d+)"/.exec(view.innerHTML);
+  out.fmFirstIdx = mm ? Number(mm[1]) : -1;
+  if (mm){
+    __registry["view"]._h["click"](fake("[data-shot]", mm[1]));
+    out.fmLbOpen = __registry["lb"].hidden === false;
+    out.fmLbVid = lbFrameSrc();
+    out.fmLbTitle = String(__registry["lbtitle"].textContent || "");
+    out.fmLbLinks = String(__registry["lblinks"].innerHTML || "");
+    out.fmLbCap = String(__registry["lbcap"].textContent || "");
+    __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+  }
+})();
 out.fmViolations = 0;
 ALL_IDS.forEach(function(e){ if (e.platform !== "fanmeeting" && view.innerHTML.indexOf('data-post="' + e.id + '"') !== -1) out.fmViolations++; });
 
@@ -1266,7 +1290,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 456, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 465, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1460,7 +1484,7 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬�
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건" % len(FM), len(FM) == 31, len(FM))
+check("팬미팅 %d건 (기존 31 + 『검사실의 제안』 팬미팅 풀버전 9편)" % len(FM), len(FM) == 40, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -1747,7 +1771,9 @@ for key, pid in (("ig", "instagram"), ("oc", "officecrush"), ("xhs", "xiaohongsh
     if key == "ig":
         check("인스타 박스 %d개" % len(rows), got == len(rows), "%s vs %s" % (got, len(rows)))
     else:
-        check("%s 박스 %d개" % (PLABEL[pid], len(rows)), got == len(rows), "%s vs %s" % (got, len(rows)))
+        # section 으로 묶은 기록은 탭 맨 위 한 박스(.rmsect fmfull)로 빠지므로 1열 박스 수에서 뺀다
+        want = len(rows) - len([e for e in rows if (e.get("section") or "").strip()])
+        check("%s 박스 %d개" % (PLABEL[pid], want), got == want, "%s vs %s" % (got, want))
 check("인스타 상단 사설 박스 없음", result["igCat"] == "", result["igCat"])
 check("인스타 탭에 다른 플랫폼 안 섞임", result["igViolations"] == 0, result["igViolations"])
 check("OFFICE CRUSH 상단 사설 박스 없음", result["ocCat"] == "", result["ocCat"])
@@ -1781,6 +1807,65 @@ for key, pid, rows in (("ig", "instagram", IG), ("promo", "promo", PROMO)):
           re.search(r'<span class="rmcount">사진 \d+장', h) is not None or
           re.search(r'<span class="rmcount">영상 \d+편', h) is not None,
           h[h.find('rmcount'):h.find('rmcount') + 60])
+
+print()
+print("[2a] 🎤 팬미팅 탭 — 『검사실의 제안』 팬미팅 풀버전 9편 (2026-12-12)")
+FULL = [e for e in FM if (e.get("section") or "").strip()]
+FULL_IDS = ["2026-08-09-youtube-GpoT7VPcZ3U", "2026-08-22-youtube-En7-nZ50E9o",
+            "2026-08-22-youtube-zp-ESYeNI3c", "2026-08-29-youtube-0s1n27ZbrKA",
+            "2026-09-05-youtube-YEr4EbJof0A", "2026-09-06-youtube-TrkM5alozIU",
+            "2026-10-18-youtube-ArhXuaxcSRs", "2026-10-31-youtube-USCSer8wcPU",
+            "2026-11-21-youtube-sN1Thrw-xBQ"]
+check("section 『%s』 = 9편" % DATA["entries"][0].get("section", ""),
+      len(FULL) == 9 and all(e.get("section") == "『검사실의 제안』 팬미팅 풀버전" for e in FULL),
+      len(FULL))
+check("9편 id — 8.09 마카오 1차 → 11.21 호치민",
+      sorted(e["id"] for e in FULL) == sorted(FULL_IDS),
+      sorted(set(FULL_IDS) - {e["id"] for e in FULL}))
+check("9편 모두 kind=video · 유튜브 링크 1편(본체) · embed 는 youtube/embed",
+      all(e["kind"] == "video" and len(e.get("videos") or []) == 1 and
+          e["embed"].startswith("https://www.youtube.com/embed/") and
+          len(yt_ids(e)) == 1 and
+          e["thumbs"] == ["assets/youtube/%s.jpg" % e["videos"][0]["name"]] for e in FULL),
+      [(e["id"], len(yt_ids(e))) for e in FULL])
+check("9편 모두 썸네일 파일이 저장소에 있음 (800px JPEG)",
+      all((ROOT / t).is_file() for e in FULL for t in tl(e)),
+      [t for e in FULL for t in tl(e) if not (ROOT / t).is_file()])
+check("9편 길이(초)가 원제·설명과 일치",
+      [f["videos"][0]["dur"] for f in sorted(FULL, key=lambda e: (e["date"], e.get("time") or ""))] ==
+      [4439, 6500, 7382, 6371, 5665, 5867, 6001, 6432, 6165],
+      [f["videos"][0]["dur"] for f in sorted(FULL, key=lambda e: (e["date"], e.get("time") or ""))])
+check("팬미팅 탭 맨 위 = 섹션 박스 1개 · 칸 9장 · 섹션 뒤에 기존 기록 31박스",
+      result["fmSectionBoxes"] == 1 and result["fmSectionCards"] == 9 and
+      result["fmSectionFirst"] is True and result["fmTiles"] == len(FM) - 9,
+      (result["fmSectionBoxes"], result["fmSectionCards"], result["fmSectionFirst"], result["fmTiles"]))
+check("섹션 머리 = 『검사실의 제안』 팬미팅 풀버전 · 영상 9편 · 유튜브",
+      result["fmSectionNames"] == ["『검사실의 제안』 팬미팅 풀버전"] and
+      "영상 9편 · 유튜브" in result["fmSectionHtml"] and
+      "2026.08.09 → 2026.11.21" in result["fmSectionHtml"],
+      result["fmSectionNames"])
+check("칸마다 날짜·길이·회차 이름 (08.09 → 11.21 · 1:13:59 → 1:42:45)",
+      result["fmSectionDates"] == ["08.09", "08.22", "08.22", "08.29", "09.05", "09.06",
+                                  "10.18", "10.31", "11.21"] and
+      result["fmSectionDurs"] == ["1:13:59", "1:48:20", "2:03:02", "1:46:11", "1:34:25",
+                                 "1:37:47", "1:40:01", "1:47:12", "1:42:45"] and
+      result["fmSectionBadges"] == ["마카오 1차", "서울 14:00", "서울 19:00", "방콕 1차", "홍콩 1일차",
+                                     "홍콩 2일차", "마카오 앵콜", "방콕 앵콜", "호치민"],
+      (result["fmSectionDates"], result["fmSectionDurs"], result["fmSectionBadges"]))
+check("첫 칸을 누르면 아카이브 안에서 유튜브 임베드가 열림 (GpoT7VPcZ3U)",
+      result["fmLbOpen"] is True and
+      "youtube.com/embed/GpoT7VPcZ3U" in (result["fmLbVid"] or ""),
+      (result["fmLbOpen"], result["fmLbVid"]))
+check("크게 보기에 ‘유튜브에서 보기’ 원문 링크가 함께 있음",
+      "유튜브에서 보기" in (result["fmLbLinks"] or "") and
+      "youtube.com/watch?v=GpoT7VPcZ3U" in (result["fmLbLinks"] or ""),
+      result["fmLbLinks"])
+check("9편은 전체보기 격자에도 그대로 나옴 (팬미팅 탭에서만 묶음)",
+      all(any(e["id"] == f["id"] for e in FEED) for f in FULL),
+      [f["id"] for f in FULL if not any(e["id"] == f["id"] for e in FEED)])
+check("9편은 타임라인 해당 정거장(마카오·서울·방콕·홍콩·앵콜·호치민)에 붙음",
+      all(any(route_rule_hit(r, f) for st in RST for r in st["rules"]) for f in FULL),
+      [f["id"] for f in FULL if not any(route_rule_hit(r, f) for st in RST for r in st["rules"])])
 
 print()
 print("[2b] 팬캠")

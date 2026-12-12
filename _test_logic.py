@@ -1416,8 +1416,8 @@ check("inuffcompany에 사진전·쇼룸 기록이 남아 있음 (화보집·사
       any(e["id"] == "2026-12-05-inuff-rebirth" for e in INUFF) and
       any(e["id"] == "2026-11-25-inuff-reel-dgkkg3tsowc" for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
-check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤)" % len(PROMO),
-      len(PROMO) == 8 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로)" % len(PROMO),
+      len(PROMO) == 9 and all(e.get("author") for e in PROMO), len(PROMO))
 QR = [e for e in PROMO if e["id"] == "2026-12-03-promo-rebirth-exhibition"]
 QR_TITLES = [t for t in (QR[0]["thumbTitles"] if QR else []) if t.startswith("화보집 QR 도슨트")]
 QR_MEDIA = [m for t, m in zip(QR[0]["thumbTitles"], QR[0]["thumbMedia"]) if t.startswith("화보집 QR 도슨트")] if QR else []
@@ -1794,9 +1794,9 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스 (브랜드 안에서 사진·영상 박스로 나눔)" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 28 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 10, AMB_BRANDS)
-check("앰배서더 브랜드 = Bio-E·DPDP·INTO YOU·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린·인사일런스 (웨이디안은 전용 탭)",
-      {"Bio-E", "DPDP", "INTO YOU", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린", "인사일런스"} == set(AMB_BRANDS),
+      len(AMB) == 27 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 9, AMB_BRANDS)
+check("앰배서더 브랜드 = Bio-E·DPDP·INTO YOU·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린 (웨이디안은 전용 탭 · 인사일런스는 행사 탭)",
+      {"Bio-E", "DPDP", "INTO YOU", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린"} == set(AMB_BRANDS),
       AMB_BRANDS)
 check("앰배서더 이름표 = 브랜드별 · 최신순 · 낱장 전부",
       result["ambBoxes"] == AMB_ST["boxes"] and result["ambNames"] == AMB_ST["names"] and
@@ -1826,9 +1826,14 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 8 and
+      len(plat_list(POSTS, "promo")) == 9 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
+INSIL = [e for e in plat_list(POSTS, "promo") if e["id"] == "2026-12-07-insilence-taipei-store-manager-dgpxewlex2n"]
+check("인사일런스 타이베이 일일 점장 공지는 📢 행사 탭 (앰배서더에서 이동 · brand 없음 · author 인사일런스)",
+      len(INSIL) == 1 and INSIL[0].get("author") == "인사일런스" and "brand" not in INSIL[0] and
+      not any(e["id"] == INSIL[0]["id"] for e in plat_list(POSTS, "ambassador")),
+      [e["id"] for e in plat_list(POSTS, "promo")])
 
 print()
 print("[1] 전체보기 (메인)")
@@ -2584,7 +2589,7 @@ check("사진 박스는 모두 15장 이하 · 영상 카드 없음 / 영상 박
       {k: (len(tl(AMB_MERGED[k])), sum(1 for i in range(len(tl(AMB_MERGED[k]))) if video_of_thumb(AMB_MERGED[k], i)))
        for k in AMB_WANT if k in AMB_MERGED})
 BRAND_WANT = {"Bio-E": (50, 12), "MLB Korea": (9, 1), "MLB China": (23, 3), "OKSY": (11, 3), "DPDP": (49, 8),
-              "INTO YOU": (58, 6), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (9, 0), "인사일런스": (2, 0)}
+              "INTO YOU": (58, 6), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (9, 0)}
 _got = {}
 for e in AMB:
     g = _got.setdefault(e["brand"], [0, 0])

@@ -138,20 +138,25 @@ def load():
                 for l in group:
                     if not l.get("label") or not URL.match(str(l.get("url", ""))):
                         fail("shotLinks 링크 오류(%s): %r" % (e["id"], l))
-        # 여러 게시물을 한 박스로 합친 기록 — 카드마다 작성일(thumbDates)·그 게시물 설명(thumbNotes)을 함께 둔다
-        if "thumbDates" in e or "thumbNotes" in e:
+        # 여러 게시물을 한 박스로 합친 기록 — 카드마다 작성일(thumbDates)·시각(thumbTimes)·그 게시물 설명(thumbNotes)을 함께 둔다
+        if "thumbDates" in e or "thumbTimes" in e or "thumbNotes" in e:
             th2 = e.get("thumbs") or ([e["thumb"]] if e.get("thumb") else [])
-            for key in ("thumbDates", "thumbNotes"):
+            for key in ("thumbDates", "thumbTimes", "thumbNotes"):
                 if key not in e:
                     fail("합친 기록에는 %s 도 있어야 합니다: %s" % (key, e["id"]))
                 if not isinstance(e[key], list) or len(e[key]) != len(th2):
                     fail("%s 길이가 카드 수(%d)와 다릅니다: %s" % (key, len(th2), e["id"]))
                 for v in e[key]:
-                    if not isinstance(v, str) or not v.strip():
+                    if not isinstance(v, str):
+                        fail("%s 항목은 문자열이어야 합니다: %s" % (key, e["id"]))
+                    if key != "thumbTimes" and not v.strip():
                         fail("%s 항목이 비었습니다: %s" % (key, e["id"]))
             for d in e["thumbDates"]:
                 if not DATE.match(d):
                     fail("thumbDates 날짜 형식 오류(%s): %r" % (e["id"], d))
+            for t in e["thumbTimes"]:
+                if t and not re.match(r"^\d{2}:\d{2}$", t):
+                    fail("thumbTimes 시각 형식 오류(%s): %r" % (e["id"], t))
             if "thumbTitles" not in e:
                 fail("thumbDates 가 있으면 thumbTitles 도 있어야 합니다: %s" % e["id"])
         # 기간이 여러 날인 합친 기록 — 박스 머리 기간(dateFrom)·타임라인 정거장 핀(stations)

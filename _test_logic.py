@@ -492,6 +492,15 @@ out.ambDescNames = boxNames(view.innerHTML);
     out.bioeLbSum = String(__registry["lbsum"].textContent || "");
     out.bioeLbLinks = String(__registry["lblinks"].innerHTML || "");
     __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+    /* 두 번째 카드 = 11:00 게시물 — 그 카드의 시각이 14:00(박스 머리)이 아니라 11:00 으로 나와야 한다 */
+    var re2 = /data-shot="(\d+)"/g, m2, k = 0, second = null;
+    while ((m2 = re2.exec(h.slice(i)))) { k++; if (k === 2) { second = m2[1]; break; } }
+    if (second !== null){
+      __registry["view"]._h["click"](fake("[data-shot]", second));
+      out.bioeLbCap2 = String(__registry["lbcap"].textContent || "");
+      out.bioeLbSum2 = String(__registry["lbsum"].textContent || "");
+      __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
+    }
   }
 })();
 /* 전체보기로 돌아가도 앰배서더 기록이 그대로 나온다 */
@@ -2523,8 +2532,8 @@ check("합친 박스마다 브랜드·카드·영상 = 원본 게시물의 사�
 for e in AMB_MERGED.values():
     th, tag = tl(e), e["id"]
     ok_len = (len(e.get("thumbMedia") or []) == len(th) == len(e.get("thumbTitles") or [])
-              == len(e.get("thumbDates") or []) == len(e.get("thumbNotes") or [])
-              == len(e.get("shotLinks") or []))
+              == len(e.get("thumbDates") or []) == len(e.get("thumbTimes") or [])
+              == len(e.get("thumbNotes") or []) == len(e.get("shotLinks") or []))
     ok_file = all(asset_ok(t) for t in th)
     ok_links = all(len(g) and all(l.get("label") and str(l.get("url") or "").startswith("http") for l in g)
                    for g in e.get("shotLinks") or [])
@@ -2541,6 +2550,14 @@ for k, (brand, cards, vids, srcs) in AMB_WANT.items():
     got = {l["url"].split("?")[0] for g in e.get("shotLinks") or [] for l in g if SRC_RE.search(l["url"])}
     check("%s — 원본 게시물 원문 주소가 카드마다 남아 있음 (연결된 원문 %d개)" % (brand, srcs), len(got) >= srcs,
           len(got))
+check("카드마다 작성 시각도 남아 있음 (Bio-E 2번째 카드 = 12-09 11:00 게시물)",
+      AMB_MERGED["2026-12-09-bioe-ambassador-all"]["thumbTimes"][1] == "11:00" and
+      AMB_MERGED["2026-12-09-bioe-ambassador-all"]["thumbDates"][1] == "2026-12-09",
+      (AMB_MERGED["2026-12-09-bioe-ambassador-all"]["thumbTimes"][:3],
+       AMB_MERGED["2026-12-09-bioe-ambassador-all"]["thumbDates"][:3]))
+check("Bio-E 박스 2번째 카드 크게 보기 — 머리 날짜가 박스 날짜가 아니라 그 카드의 11:00 으로",
+      "11:00" in result.get("bioeLbCap2", "") and "14:00" not in result.get("bioeLbCap2", "") and
+      "轻养" in result.get("bioeLbSum2", ""), (result.get("bioeLbCap2"), result.get("bioeLbSum2", "")[:40]))
 check("Bio-E 박스 기간 = 2026.10.22 ~ 2026.12.09 (머리) — dateFrom 마감일까지",
       "2026.10.22 ~ 2026.12.09" in result["ambHtml"], result["ambHtml"][:0])
 check("타임라인 정거장 연결 유지 — Bio-E는 25·36, MLB는 23·30·33, OKSY는 38",

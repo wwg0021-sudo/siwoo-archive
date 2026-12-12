@@ -1205,7 +1205,7 @@ harness = harness.replace("ST36_N", json.dumps(str([st for st in RST if st["name
 harness = harness.replace("ST17_N", json.dumps(str([st for st in RST if st["name"] == "파리 패션위크"][0]["n"])))
 harness = harness.replace("STVID_N", json.dumps(str([st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]["n"])))
 GW_BOX = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"][0]
-ARR_I = len(tl(GW_BOX)) - 1
+ARR_I = tl(GW_BOX).index("assets/2026-12-11-xhs-6b1bdc3c.jpg")   # 도착 영상 카드(9번째, 뒤에 12-12 현장 카드가 붙는다)
 harness = harness.replace("ARR_ID", json.dumps(GW_BOX["id"]))
 harness = harness.replace("ARR_I", json.dumps(ARR_I))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
@@ -1391,32 +1391,34 @@ check("타임라인 두두두 사진전 정거장에 12-02·12-03 사진전 박�
       {"2026-12-02-rebirth-exhibit-media-day", "2026-12-03-rebirth-exhibit-opening"} <= ST34_IDS)
 ST36 = [st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
-check("광저우 팬미팅 정거장은 '팬 사진'(사진 5장) · '팬캠'(영상 4편) 두 줄",
-      [g["name"] for g in ST36_GROUPS] == ["팬 사진", "팬캠"] and
-      ST36_GROUPS[0]["photos"] == 5 and ST36_GROUPS[1]["videos"] == 4,
+check("광저우 팬미팅 정거장은 '팬캠'(영상 10편) · '팬 사진'(사진 5장) 두 줄 — 카드 많은 순",
+      [g["name"] for g in ST36_GROUPS] == ["팬캠", "팬 사진"] and
+      ST36_GROUPS[0]["videos"] == 10 and ST36_GROUPS[1]["photos"] == 5,
       [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
 GW = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"]
-check("광저우 출국·도착 5건은 팬미팅 탭 한 박스 (통합 기록 1건 · 카드 9장)",
+check("광저우 출국·도착·12-12 현장 11건은 팬미팅 탭 한 박스 (통합 기록 1건 · 카드 15장)",
       len(GW) == 1 and GW[0]["platform"] == "fanmeeting" and GW[0].get("merged") is True and
-      len(tl(GW[0])) == 9 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL),
+      len(tl(GW[0])) == 15 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL),
       len(GW))
-check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 4)",
+check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 10)",
       GW[0].get("author") == "팬 사진 · 팬캠" and
-      GW[0]["thumbMedia"] == ["팬 사진"] * 5 + ["팬캠"] * 4,
+      GW[0]["thumbMedia"] == ["팬 사진"] * 5 + ["팬캠"] * 10,
       GW[0].get("thumbMedia"))
-check("통합 박스 카드마다 제목·원문 링크 (샤오홍슈 5곳, 도착 카드는 Drive 없이 원문만)",
-      len(GW[0]["thumbTitles"]) == 9 and len(GW[0]["shotLinks"]) == 9 and
+check("통합 박스 카드마다 제목·원문 링크 (12-11 5곳·12-12 6곳, 도착 카드는 Drive 없이 원문만)",
+      len(GW[0]["thumbTitles"]) == 15 and len(GW[0]["shotLinks"]) == 15 and
       all(g and g[0]["url"].startswith("https://www.rednote.com/discovery/item/6b1b")
-          for g in GW[0]["shotLinks"]) and
+          for g in GW[0]["shotLinks"][:9]) and
+      all(g[0]["url"].startswith("https://www.rednote.com/discovery/item/6b1d")
+          for g in GW[0]["shotLinks"][9:]) and
       [l["url"] for l in GW[0]["shotLinks"][8]] ==
       ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
        "http://xhslink.com/o/7l2mGMAOmlZ"] and
       sum(1 for l in GW[0]["shotLinks"][8] if "drive.google.com" in l["url"]) == 0,
       GW[0]["shotLinks"][8])
-check("통합 박스 영상 4편 — 카드 6~9에 붙고, 도착 영상만 임베드 없이 커버만",
+check("통합 박스 영상 10편 — 카드 6~15에 붙고, 도착 영상만 임베드 없이 커버만",
       [v["thumb"] for v in GW[0]["videos"]] == tl(GW[0])[5:] and
       all(v.get("dur") for v in GW[0]["videos"]) and
-      len([v for v in GW[0]["videos"] if v.get("embed")]) == 3 and
+      len([v for v in GW[0]["videos"] if v.get("embed")]) == 9 and
       not GW[0]["videos"][3].get("embed") and not GW[0]["videos"][3].get("videoUrl"),
       [(v["thumb"], bool(v.get("embed"))) for v in GW[0]["videos"]])
 check("통합 박스는 12-11 달력 라벨을 늘리지 않음 (noCal) ",
@@ -1449,13 +1451,13 @@ check("코스모폴리탄 인터뷰 호수 = 2026년 9월호",
       [it["issue"] for it in (DATA.get("interviews") or [])
        if it["id"] == "iv-2026-09-11-cosmopolitan"])
 GW_BOX = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"][0]
-ARR_I = len(tl(GW_BOX)) - 1          # 도착 영상 = 마지막 카드(9번째)
+ARR_I = tl(GW_BOX).index("assets/2026-12-11-xhs-6b1bdc3c.jpg")   # 도착 영상 = 9번째 카드
 ARR = GW_BOX
 check("도착 영상은 Drive 백업을 두지 않고 샤오홍슈 원문만 (링크·임베드 비움)",
       [l["url"] for l in ARR["shotLinks"][ARR_I]] == ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
                                            "http://xhslink.com/o/7l2mGMAOmlZ"] and
-      not ARR["videos"][-1].get("embed") and not ARR["videos"][-1].get("videoUrl") and
-      ARR["videos"][-1].get("thumb") == ARR["thumbs"][ARR_I] and
+      not ARR["videos"][3].get("embed") and not ARR["videos"][3].get("videoUrl") and
+      ARR["videos"][3].get("thumb") == ARR["thumbs"][ARR_I] and
       "1nX--MW77JE57BhepJal0f2igEz76xO4R" not in json.dumps(ARR, ensure_ascii=False),
       ARR["shotLinks"][ARR_I])
 check("도착 영상 카드는 커버와 함께 영상 칸으로 남는다 (재생 표시용)",

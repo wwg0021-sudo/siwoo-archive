@@ -208,6 +208,19 @@ MEDIA_POSTS = [e for e in POSTS if tl(e)]
 FAN = plat_list(POSTS, "fan")
 PRESS = plat_list(POSTS, "press")
 BEHIND = [e for e in ALL if e.get("behind")]
+# 2026-12-12 사용자가 직접 고른 🎬 브이로그 탭 10건 — 팬미팅 비하인드 필름만 남긴다
+BEHIND_KEEP = [
+    "2026-12-01-behind-macau",
+    "2026-12-01-inuff-reel-dgzgax-sfqw",
+    "2026-12-01-inuff-reel-dgzm9wyyips",
+    "2026-11-24-inuff-reel-dghzmqyydqm",
+    "2026-11-04-inuff-reel-dfums9us_0x",
+    "2026-10-22-inuff-reel-deynlirscvk",
+    "2026-09-08-inuff-reel-ddbpmaasvyo",
+    "2026-08-31-inuff-reel-dcs0tduyumy",
+    "2026-08-24-inuff-reel-dca8dlxsmzc",
+    "2026-08-13-inuff-reel-db-lipwsseu",
+]
 
 harness = r"""
 var __registry = {};
@@ -1778,11 +1791,13 @@ check("비하인드 상세에 #비하인드 태그 칩", '<span class="ptag bh">
 check("정거장 영상 카드 재생 버튼 = 글자 없는 원형 (vtag)",
       '<span class="vtag" aria-hidden="true">' in HTML and ".rmcard .vtag{" in HTML and
       '.rmcard .vtag svg{width:12px' in HTML)
-check("🎬 비하인드 표시 %d건 — Behind Film·비하인드·브이로그·花絮" % len(BEHIND), 60 <= len(BEHIND) <= 90, len(BEHIND))
+check("🎬 비하인드 표시 = 사용자가 고른 팬미팅 비하인드 필름 %d건" % len(BEHIND_KEEP),
+      sorted(e["id"] for e in BEHIND) == sorted(BEHIND_KEEP), sorted(e["id"] for e in BEHIND))
 check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "behind" in e))
-check("비하인드에 웨이보·유튜브·inuff·행사 기록이 두루 있음",
-      {"weibo", "youtube", "inuff", "promo"} <= {e["platform"] for e in BEHIND},
+check("비하인드는 전부 팬미팅 비하인드 영상",
+      {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
+check("behind 를 뺀 451건은 원래 탭에 그대로", len(ALL) - len(BEHIND) == 451)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])

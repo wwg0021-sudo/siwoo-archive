@@ -3937,7 +3937,7 @@
     var box = $("subtabs");
     if (!box) return;
     var defs = subDefs();
-    if (!defs.length){
+    if (!defs.length || state.view !== "feed"){
       box.hidden = true;
       box.innerHTML = "";
       return;

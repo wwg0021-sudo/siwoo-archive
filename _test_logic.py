@@ -1225,6 +1225,13 @@ out.subOnAll = __registry["subtabs"].hidden;
 out.subOnAllHtml = String(__registry["subtabs"].innerHTML || "");
 chip("weibo");
 out.subOnWeibo = __registry["subtabs"].hidden;
+/* 사진 전체·타임라인·정거장 화면에서는 서브 탭을 띄우지 않는다 */
+chip("interview");
+tab("gallery")._h["click"]();
+out.subOnGallery = __registry["subtabs"].hidden;
+tab("route")._h["click"]();
+out.subOnRoute = __registry["subtabs"].hidden;
+tab("gallery")._h["click"]();
 chip("all");
 
 /* 19. 사진 칸에는 '관련 영상' 링크를 붙이지 않는다 — 모든 글에 동일하게 적용 */
@@ -2644,6 +2651,9 @@ check("전체로 돌아오면 41박스", result["xhsRowsBack"] == len(XHS))
 check("다른 탭에서는 서브 탭이 숨는다 (전체보기·웨이보)",
       result["subOnAll"] is True and result["subOnWeibo"] is True and result["subOnAllHtml"] == "",
       (result["subOnAll"], result["subOnWeibo"]))
+check("사진 전체·타임라인 화면에서는 서브 탭 숨김",
+      result["subOnGallery"] is True and result["subOnRoute"] is True,
+      (result["subOnGallery"], result["subOnRoute"]))
 
 print()
 print("[19] 사진 칸의 무관한 영상 링크 제거 — 모든 글")

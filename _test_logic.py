@@ -2635,6 +2635,19 @@ check("타임라인 정거장 연결 유지 — Bio-E 4박스는 25·36, MLB Kor
       all("2026-12-09-bioe-ambassador-photo-1" in {x["id"] for x in route_rows(st)} for st in RST if st["n"] in (25, 36)) and
       all("2026-12-08-mlb-china-ambassador-photo-1" in {x["id"] for x in route_rows(st)} for st in RST if st["n"] in (23, 30, 33)),
       sorted({k: AMB_MERGED[k].get("stations") for k in AMB_WANT}.items())[:3])
+def _box_pos(sub):
+    return next((i for i, t in enumerate(result["ambTitles"]) if sub in t), -1)
+
+
+check("박스 순서 = 사진 (1/3) → (2/3) → (3/3) → 영상 (boxSeq · 번호가 끊기지 않음)",
+      -1 < _box_pos("Bio-E 아오바이이 — 공식 화보·사진 (1/3)") < _box_pos("Bio-E 아오바이이 — 공식 화보·사진 (2/3)")
+      < _box_pos("Bio-E 아오바이이 — 공식 화보·사진 (3/3)") < _box_pos("Bio-E 아오바이이 — 공식 영상 모음") and
+      -1 < _box_pos("KIMTRUE且初 — 공식 화보·사진 (1/3)") < _box_pos("KIMTRUE且初 — 공식 화보·사진 (2/3)")
+      < _box_pos("KIMTRUE且初 — 공식 화보·사진 (3/3)") < _box_pos("KIMTRUE且初 — 공식 영상 모음") and
+      -1 < _box_pos("바세린 — 공식 화보·사진 (1/2)") < _box_pos("바세린 — 공식 화보·사진 (2/2)")
+      < _box_pos("바세린 — 공식 영상 모음") and
+      -1 < _box_pos("[MLB Korea] 명동 스토어 윈터 컬렉션 — 공식 사진") < _box_pos("[MLB Korea] 명동 스토어 예고 릴스 — 공식 영상"),
+      [result["ambTitles"].index(t) if t in result["ambTitles"] else -1 for t in []])
 check("Bio-E 사진 박스 첫 카드를 열면 그 카드의 날짜·제목·설명·원문 링크가 나온다",
       result["bioeLbOpen"] is True and "12.09" in result["bioeLbCap"] and
       "轻养" in result["bioeLbTitle"] and "轻养" in result["bioeLbSum"] and

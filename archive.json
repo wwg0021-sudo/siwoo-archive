@@ -2399,7 +2399,8 @@
    "stations": [
     25,
     36
-   ]
+   ],
+   "boxSeq": 1
   },
   {
    "id": "2026-12-09-bioe-ambassador-photo-2",
@@ -2751,7 +2752,8 @@
    "stations": [
     25,
     36
-   ]
+   ],
+   "boxSeq": 2
   },
   {
    "id": "2026-12-09-bioe-ambassador-photo-3",
@@ -2963,7 +2965,8 @@
    "stations": [
     25,
     36
-   ]
+   ],
+   "boxSeq": 3
   },
   {
    "id": "2026-12-09-bioe-ambassador-video",
@@ -3449,7 +3452,8 @@
    "stations": [
     25,
     36
-   ]
+   ],
+   "boxSeq": 4
   },
   {
    "id": "2026-12-08-mlb-korea-ambassador-photo",
@@ -3595,7 +3599,8 @@
     23,
     30,
     33
-   ]
+   ],
+   "boxSeq": 1
   },
   {
    "id": "2026-12-08-mlb-korea-ambassador-video",
@@ -3679,7 +3684,8 @@
     23,
     30,
     33
-   ]
+   ],
+   "boxSeq": 2
   },
   {
    "id": "2026-12-08-mlb-china-ambassador-photo-1",
@@ -3972,7 +3978,8 @@
     23,
     30,
     33
-   ]
+   ],
+   "boxSeq": 1
   },
   {
    "id": "2026-12-08-mlb-china-ambassador-photo-2",
@@ -4105,7 +4112,8 @@
     23,
     30,
     33
-   ]
+   ],
+   "boxSeq": 2
   },
   {
    "id": "2026-12-08-mlb-china-ambassador-video",
@@ -4260,7 +4268,8 @@
     23,
     30,
     33
-   ]
+   ],
+   "boxSeq": 3
   },
   {
    "id": "2026-12-12-oksy-ambassador-all",
@@ -19086,7 +19095,8 @@
      }
     ]
    ],
-   "dateFrom": "2026-10-15"
+   "dateFrom": "2026-10-15",
+   "boxSeq": 1
   },
   {
    "id": "2026-12-04-vaseline-ambassador-photo-2",
@@ -19241,7 +19251,8 @@
      }
     ]
    ],
-   "dateFrom": "2026-10-10"
+   "dateFrom": "2026-10-10",
+   "boxSeq": 2
   },
   {
    "id": "2026-12-04-vaseline-ambassador-video",
@@ -19509,7 +19520,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6ac8a105000000000a01c0c4",
      "dur": 12.1
     }
-   ]
+   ],
+   "boxSeq": 3
   },
   {
    "id": "2026-08-26-kimtrue-ambassador-photo-1",
@@ -19736,7 +19748,8 @@
      }
     ]
    ],
-   "dateFrom": "2026-08-11"
+   "dateFrom": "2026-08-11",
+   "boxSeq": 1
   },
   {
    "id": "2026-08-26-kimtrue-ambassador-photo-2",
@@ -19963,7 +19976,8 @@
      }
     ]
    ],
-   "dateFrom": "2026-08-05"
+   "dateFrom": "2026-08-05",
+   "boxSeq": 2
   },
   {
    "id": "2026-08-26-kimtrue-ambassador-photo-3",
@@ -20070,7 +20084,8 @@
      }
     ]
    ],
-   "dateFrom": "2026-08-04"
+   "dateFrom": "2026-08-04",
+   "boxSeq": 3
   },
   {
    "id": "2026-08-26-kimtrue-ambassador-video",
@@ -20291,7 +20306,8 @@
      "sourceUrl": "https://www.rednote.com/discovery/item/6a70aa4d00000000330117ee",
      "dur": 6.3
     }
-   ]
+   ],
+   "boxSeq": 4
   },
   {
    "id": "2026-08-28-instagram",

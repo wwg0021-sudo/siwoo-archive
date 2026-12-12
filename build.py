@@ -166,6 +166,9 @@ def load():
         if "dateTo" in e:
             if not isinstance(e["dateTo"], str) or not DATE.match(e["dateTo"]) or e["dateTo"] < e["date"]:
                 fail("dateTo 는 date 이후 날짜여야 합니다: %s" % e["id"])
+        if "boxSeq" in e:
+            if (not isinstance(e["boxSeq"], int) or isinstance(e["boxSeq"], bool) or e["boxSeq"] < 1):
+                fail("boxSeq 는 1 이상 정수여야 합니다(사진 1/3·2/3… 순서, 영상 박스는 맨 뒤): %s" % e["id"])
         if "stations" in e:
             if (not isinstance(e["stations"], list) or not e["stations"]
                     or not all(isinstance(n, int) and not isinstance(n, bool) for n in e["stations"])):

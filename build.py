@@ -287,7 +287,7 @@ def load():
         entry_ids = {e["id"] for e in data["entries"]}
         seen_iv = []
         for it in ivs:
-            for k in ("id", "date", "outlet", "headline", "qa", "links"):
+            for k in ("id", "date", "outlet", "headline", "links"):
                 if not it.get(k):
                     fail("인터뷰 항목에 %s 가 없습니다: %r" % (k, it.get("id")))
             if it["id"] in seen_iv:
@@ -295,11 +295,23 @@ def load():
             seen_iv.append(it["id"])
             if not DATE.match(it["date"]):
                 fail("인터뷰 날짜 형식 오류(%s): %r" % (it["id"], it["date"]))
-            if not isinstance(it["qa"], list) or not it["qa"]:
-                fail("인터뷰 Q&A 가 비었습니다: %s" % it["id"])
-            for qa in it["qa"]:
+            # 영상 인터뷰(kind: "video")는 글로 옮긴 Q&A가 아직 없을 수 있다 — 서면 인터뷰(kind: "text", 기본)는 Q&A 필수
+            kind = it.get("kind") or "text"
+            if kind not in ("video", "text"):
+                fail("인터뷰 kind 는 video / text 만: %s" % it["id"])
+            if "qa" in it and not isinstance(it["qa"], list):
+                fail("인터뷰 qa 는 배열이어야 합니다: %s" % it["id"])
+            if kind == "text" and (not isinstance(it.get("qa"), list) or not it["qa"]):
+                fail("서면 인터뷰 Q&A 가 비었습니다: %s" % it["id"])
+            for qa in it.get("qa") or []:
                 if not isinstance(qa, dict) or not str(qa.get("q", "")).strip() or not str(qa.get("a", "")).strip():
                     fail("인터뷰 Q&A 의 질문·답변이 비었습니다: %s" % it["id"])
+            for k in ("embed", "videoUrl", "dur"):
+                if k in it and (not isinstance(it[k], str) or not it[k].strip()):
+                    fail("인터뷰 %s 는 빈 문자열일 수 없습니다: %s" % (k, it["id"]))
+            for k in ("embed", "videoUrl"):
+                if k in it and not URL.match(it[k]):
+                    fail("인터뷰 %s 주소 오류: %s" % (k, it["id"]))
             for k in ("issue", "headline", "deck", "byline", "photoNote", "lang"):
                 if k in it and (not isinstance(it[k], str) or not it[k].strip()):
                     fail("인터뷰 %s 는 빈 문자열일 수 없습니다: %s" % (k, it["id"]))

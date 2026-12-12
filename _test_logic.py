@@ -1147,13 +1147,19 @@ out.navNullIdle = __registry["post"].hidden === true && __registry["lb"].hidden 
   tab("gallery")._h["click"]();   /* 뒤 테스트는 사진 전체에서 시작 */
 })();
 
-/* 18. 🎙 인터뷰 게시판 */
+/* 18. 🎙 인터뷰 게시판 — 전체·영상 인터뷰·서면 인터뷰 */
+function subChips(){ var h = __registry["subtabs"].innerHTML, o = [], re = /class="subtab" data-sub="([^"]+)" aria-pressed="(true|false)">([^<]*)<span class="n">(\d+)/g, m;
+  while ((m = re.exec(h))) o.push(m[1] + ":" + m[3] + ":" + m[4] + ":" + m[2]);
+  return o; }
+function clickSub(v){ __registry["subtabs"]._h["click"](fake("[data-sub]", v)); }
 chip("interview");
 out.ivBoard = view.innerHTML.indexOf('class="ivlist"') !== -1;
 out.ivRows = count(view.innerHTML, 'class="ivrow"');
 out.ivTitle = String((view.innerHTML.match(/<span class="ivmedia">([^<]*)/) || ["", ""])[1]);
 out.ivDates = count(view.innerHTML, 'class="ivdate"');
 out.ivQn = count(view.innerHTML, 'class="ivqn"');
+out.ivKindBadge = count(view.innerHTML, 'class="ivkind"');
+out.ivSubChips = subChips().join("|");
 out.ivInfo = String(__registry["info"].innerHTML);
 out.ivChipPressed = __registry["chips"].innerHTML.indexOf('data-platform="interview" aria-pressed="true"') !== -1;
 var firstIv = String((view.innerHTML.match(/data-iv="([^"]+)"/) || ["", ""])[1]);
@@ -1163,11 +1169,62 @@ out.ivOpenShown = __registry["ivpost"].hidden === false;
 out.ivQmarks = count(__registry["ivcontent"].innerHTML, 'class="qmark"');
 out.ivParas = count(__registry["ivcontent"].innerHTML, 'class="aline"');
 out.ivMediaHead = String(__registry["ivo"].innerHTML);
-out.ivLink = String((__registry["ivcontent"].innerHTML.match(/class="ivlinks"[\s\S]*?<a href="([^"]+)"/) || ["", ""])[1]);
+out.ivLink = String((__registry["ivcontent"].innerHTML.match(/class="ivlinks"[\s\S]*?<a href="([^"]+)/) || ["", ""])[1]);
 out.ivBad = __registry["ivcontent"].innerHTML.indexOf("undefined") !== -1 ||
   __registry["ivcontent"].innerHTML.indexOf("NaN") !== -1;
 __registry["ivclose"]._h["click"]({});
 out.ivClosed = __registry["ivpost"].hidden === true;
+/* 영상 인터뷰만 보기 */
+clickSub("video");
+out.ivVidRows = count(view.innerHTML, 'class="ivrow"');
+out.ivVidBadges = count(view.innerHTML, 'class="ivkind"');
+out.ivVidInfo = String(__registry["info"].innerHTML);
+out.ivVidPressed = count(__registry["subtabs"].innerHTML, 'data-sub="video" aria-pressed="true"');
+var firstVidIv = String((view.innerHTML.match(/data-iv="([^"]+)"/) || ["", ""])[1]);
+out.ivVidFirst = firstVidIv;
+/* 인스타 릴스로만 공개된 영상 인터뷰(MMM) — 임베드 대신 원문 링크 상자 */
+__registry["view"]._h["click"](fake("[data-iv]", "iv-2026-12-02-mmm-mag"));
+out.ivIgFrame = count(__registry["ivcontent"].innerHTML, 'class="ivvid"');
+out.ivIgLinkBox = count(__registry["ivcontent"].innerHTML, 'class="ivvidlink"');
+__registry["ivclose"]._h["click"]({});
+/* 유튜브 영상 인터뷰(SOHU KOREA) — 본문 위에 임베드 iframe */
+__registry["view"]._h["click"](fake("[data-iv]", "iv-2026-07-24-sohu-korea"));
+out.ivVidFrame = String((__registry["ivcontent"].innerHTML.match(/class="ivvid"><iframe src="([^"]+)/) || ["", ""])[1]);
+out.ivVidQmarks = count(__registry["ivcontent"].innerHTML, 'class="qmark"');
+out.ivVidNote = count(__registry["ivcontent"].innerHTML, 'class="ivvnote"');
+out.ivVidDur = count(__registry["ivcontent"].innerHTML, 'class="ivdur"');
+out.ivVidLink = String((__registry["ivcontent"].innerHTML.match(/class="ivlinks"[\s\S]*?<a href="([^"]+)/) || ["", ""])[1]);
+out.ivVidBad = __registry["ivcontent"].innerHTML.indexOf("undefined") !== -1;
+__registry["ivclose"]._h["click"]({});
+/* 서면 인터뷰만 보기 */
+clickSub("text");
+out.ivTextRows = count(view.innerHTML, 'class="ivrow"');
+out.ivTextBadges = count(view.innerHTML, 'class="ivkind"');
+out.ivTextPressed = count(__registry["subtabs"].innerHTML, 'data-sub="text" aria-pressed="true"');
+var firstTextIv = String((view.innerHTML.match(/data-iv="([^"]+)"/) || ["", ""])[1]);
+__registry["view"]._h["click"](fake("[data-iv]", firstTextIv));
+out.ivTextQmarks = count(__registry["ivcontent"].innerHTML, 'class="qmark"');
+out.ivTextFrame = count(__registry["ivcontent"].innerHTML, 'class="ivvid"');
+__registry["ivclose"]._h["click"]({});
+/* 샤오홍슈 — 전체·이미지·영상 */
+chip("xiaohongshu");
+out.xhsSubChips = subChips().join("|");
+out.xhsRowsAll = count(view.innerHTML, 'class="rmhead"');
+out.xhsInfoAll = String(__registry["info"].innerHTML);
+clickSub("image");
+out.xhsRowsImage = count(view.innerHTML, 'class="rmhead"');
+out.xhsImageSub = count(__registry["subtabs"].innerHTML, 'data-sub="image" aria-pressed="true"');
+clickSub("video");
+out.xhsRowsVideo = count(view.innerHTML, 'class="rmhead"');
+out.xhsVideoWord = count(view.innerHTML, "영상");
+out.xhsInfoVideo = String(__registry["info"].innerHTML);
+clickSub("all");
+out.xhsRowsBack = count(view.innerHTML, 'class="rmhead"');
+chip("all");
+out.subOnAll = __registry["subtabs"].hidden;
+out.subOnAllHtml = String(__registry["subtabs"].innerHTML || "");
+chip("weibo");
+out.subOnWeibo = __registry["subtabs"].hidden;
 chip("all");
 
 /* 19. 사진 칸에는 '관련 영상' 링크를 붙이지 않는다 — 모든 글에 동일하게 적용 */
@@ -1390,7 +1447,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (2026-12-13 5개 브랜드 앰배서더 15박스 반영 뒤)" % len(ALL), len(ALL) == 390, len(ALL))
+check("기록 %d건 (2026-12-13 파리 매체 릴스 박스·영상 인터뷰 반영 뒤)" % len(ALL), len(ALL) == 391, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1445,8 +1502,8 @@ check("inuffcompany에 사진전·쇼룸 기록이 남아 있음 (화보집·사
       any(e["id"] == "2026-12-05-inuff-rebirth" for e in INUFF) and
       any(e["id"] == "2026-11-25-inuff-reel-dgkkg3tsowc" for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
-check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로)" % len(PROMO),
-      len(PROMO) == 10 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로 · 파리 매체 릴스 1박스)" % len(PROMO),
+      len(PROMO) == 11 and all(e.get("author") for e in PROMO), len(PROMO))
 QR = [e for e in PROMO if e["id"] == "2026-12-03-promo-rebirth-exhibition"]
 QR_TITLES = [t for t in (QR[0]["thumbTitles"] if QR else []) if t.startswith("화보집 QR 도슨트")]
 QR_MEDIA = [m for t, m in zip(QR[0]["thumbTitles"], QR[0]["thumbMedia"]) if t.startswith("화보집 QR 도슨트")] if QR else []
@@ -1896,7 +1953,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 10 and
+      len(plat_list(POSTS, "promo")) == 11 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 INSIL = [e for e in plat_list(POSTS, "promo") if e["id"] == "2026-12-07-insilence-taipei-store-manager-dgpxewlex2n"]
@@ -1952,7 +2009,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 380)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 381)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2522,27 +2579,71 @@ check("영상 열 때 두 곳 + 화면 크기 바뀔 때 다시 잰다",
       'addEventListener("resize", function(){ if (state.lbOpen) syncLBVideoBox(); })' in HTML)
 
 print()
-print("[18] 🎙 인터뷰 게시판 — 목록은 매체 이름, 누르면 Q&A 본문")
+print("[18] 🎙 인터뷰 게시판 — 전체·영상 인터뷰·서면 인터뷰 (2026-12-13)")
 IV = DATA.get("interviews") or []
-IV_QA = sum(len(i["qa"]) for i in IV)
-check("interviews %d편 · Q&A %d개" % (len(IV), IV_QA), len(IV) == 2 and IV_QA == 29, (len(IV), IV_QA))
+IV_VIDEO = [i for i in IV if i.get("kind") == "video"]
+IV_TEXT = [i for i in IV if (i.get("kind") or "text") == "text"]
+IV_QA = sum(len(i.get("qa") or []) for i in IV)
+IV_SORTED = sorted(IV, key=lambda it: it["date"], reverse=True)
+IV_VIDEO_SORTED = sorted(IV_VIDEO, key=lambda it: it["date"], reverse=True)
+check("interviews %d편 (영상 %d · 서면 %d) · Q&A %d개" % (len(IV), len(IV_VIDEO), len(IV_TEXT), IV_QA),
+      len(IV) == 6 and len(IV_VIDEO) == 4 and len(IV_TEXT) == 2 and IV_QA == 29,
+      (len(IV), len(IV_VIDEO), len(IV_TEXT), IV_QA))
 check("인터뷰 탭은 게시판 목록 (ivlist · 줄 %d개)" % len(IV),
       result["ivBoard"] is True and result["ivRows"] == len(IV), (result["ivBoard"], result["ivRows"]))
-check("목록 제목 = 매체 이름 (%s)" % IV[0]["outlet"], result["ivTitle"] == IV[0]["outlet"], result["ivTitle"])
-check("줄마다 날짜·Q&A 수 붙음", result["ivDates"] == len(IV) and result["ivQn"] == len(IV),
+check("목록 제목 = 매체 이름 (%s)" % IV_SORTED[0]["outlet"], result["ivTitle"] == IV_SORTED[0]["outlet"], result["ivTitle"])
+check("줄마다 날짜·편수 표기 붙음", result["ivDates"] == len(IV) and result["ivQn"] == len(IV),
       (result["ivDates"], result["ivQn"]))
+check("영상 인터뷰 줄에만 ▶ 영상 배지 (%d개)" % len(IV_VIDEO), result["ivKindBadge"] == len(IV_VIDEO),
+      result["ivKindBadge"])
+check("서브 탭 = 전체·영상 인터뷰·서면 인터뷰 (편수 포함)",
+      result["ivSubChips"] == "all:전체:%d:true|video:영상 인터뷰:%d:false|text:서면 인터뷰:%d:false"
+      % (len(IV), len(IV_VIDEO), len(IV_TEXT)), result["ivSubChips"])
 check("인터뷰 칩이 선택 표시", result["ivChipPressed"] is True)
 check("정보줄 = 편수·질문 수", ("<b>%d</b>편 인터뷰" % len(IV)) in result["ivInfo"] and
       ("질문 <b>%d</b>개" % IV_QA) in result["ivInfo"], result["ivInfo"])
 check("제목(매체)을 누르면 본문이 열림", result["ivOpenShown"] is True)
-check("본문 헤더 = 매체·호수", IV[0]["outlet"] in result["ivMediaHead"], result["ivMediaHead"])
-check("Q %d개가 질문 표시로 나뉨" % len(IV[0]["qa"]), result["ivQmarks"] == len(IV[0]["qa"]),
-      (result["ivQmarks"], len(IV[0]["qa"])))
-check("답변은 단락으로 나뉨 (단락 %d개)" % result["ivParas"], result["ivParas"] >= len(IV[0]["qa"]),
-      result["ivParas"])
+check("본문 헤더 = 매체·호수", IV_SORTED[0]["outlet"] in result["ivMediaHead"], result["ivMediaHead"])
 check("본문에 원문 링크", result["ivLink"].startswith("https://"), result["ivLink"])
 check("본문에 undefined/NaN 없음", result["ivBad"] is False)
 check("닫기 → 목록으로", result["ivClosed"] is True)
+check("영상 인터뷰 탭 = %d줄 · 모두 ▶ 배지 · 탭 선택 표시" % len(IV_VIDEO),
+      result["ivVidRows"] == len(IV_VIDEO) and result["ivVidBadges"] == len(IV_VIDEO)
+      and result["ivVidPressed"] == 1,
+      (result["ivVidRows"], result["ivVidBadges"], result["ivVidPressed"]))
+check("영상 탭 정보줄 = %d편" % len(IV_VIDEO), ("<b>%d</b>편 인터뷰" % len(IV_VIDEO)) in result["ivVidInfo"],
+      result["ivVidInfo"])
+check("영상 인터뷰 본문에 유튜브 임베드 iframe (SOHU KOREA)",
+      result["ivVidFrame"].startswith("https://www.youtube.com/embed/"), result["ivVidFrame"])
+check("인스타 릴스 영상 인터뷰(MMM)는 임베드 대신 원문 링크 상자",
+      result["ivIgFrame"] == 0 and result["ivIgLinkBox"] == 1,
+      (result["ivIgFrame"], result["ivIgLinkBox"]))
+check("영상 인터뷰 본문 = 영상 길이 · 글로 옮긴 Q&A 없음 안내", result["ivVidDur"] == 1 and result["ivVidQmarks"] == 0)
+check("영상 인터뷰 본문에 원문 링크", result["ivVidLink"].startswith("https://"), result["ivVidLink"])
+check("영상 인터뷰 본문에 undefined 없음", result["ivVidBad"] is False)
+check("서면 인터뷰 탭 = %d줄 · ▶ 배지 없음 · 탭 선택 표시" % len(IV_TEXT),
+      result["ivTextRows"] == len(IV_TEXT) and result["ivTextBadges"] == 0 and result["ivTextPressed"] == 1,
+      (result["ivTextRows"], result["ivTextBadges"], result["ivTextPressed"]))
+check("서면 인터뷰 본문 = Q&A 질문 표시 · 영상 없음",
+      result["ivTextQmarks"] >= 1 and result["ivTextFrame"] == 0,
+      (result["ivTextQmarks"], result["ivTextFrame"]))
+
+print()
+print("[18b] 📕 샤오홍슈 탭 서브 탭 — 전체·이미지·영상 (2026-12-13)")
+XHS_VIDEO = [e for e in XHS if e.get("kind") == "video" or e.get("videos") or e.get("videoUrl")]
+check("샤오홍슈 서브 탭 = 전체·이미지·영상 (%d/%d/%d)" % (len(XHS), len(XHS) - len(XHS_VIDEO), len(XHS_VIDEO)),
+      result["xhsSubChips"] == "all:전체:%d:true|image:이미지:%d:false|video:영상:%d:false"
+      % (len(XHS), len(XHS) - len(XHS_VIDEO), len(XHS_VIDEO)), result["xhsSubChips"])
+check("전체 = 41박스", result["xhsRowsAll"] == len(XHS), result["xhsRowsAll"])
+check("이미지 = 사진 글 %d박스 · 탭 선택 표시" % (len(XHS) - len(XHS_VIDEO)),
+      result["xhsRowsImage"] == len(XHS) - len(XHS_VIDEO) and result["xhsImageSub"] == 1,
+      (result["xhsRowsImage"], result["xhsImageSub"]))
+check("영상 = 영상 글 %d박스" % len(XHS_VIDEO), result["xhsRowsVideo"] == len(XHS_VIDEO), result["xhsRowsVideo"])
+check("영상 탭 박스마다 영상 표기", result["xhsVideoWord"] >= len(XHS_VIDEO), result["xhsVideoWord"])
+check("전체로 돌아오면 41박스", result["xhsRowsBack"] == len(XHS))
+check("다른 탭에서는 서브 탭이 숨는다 (전체보기·웨이보)",
+      result["subOnAll"] is True and result["subOnWeibo"] is True and result["subOnAllHtml"] == "",
+      (result["subOnAll"], result["subOnWeibo"]))
 
 print()
 print("[19] 사진 칸의 무관한 영상 링크 제거 — 모든 글")
@@ -2583,13 +2684,31 @@ check("MTN STAR 출국길 = 시리즈 2편 유지",
       ma and len(ma[0]["links"]) == 2 and len(ma[0]["thumbs"]) == 2, ma and len(ma[0]["links"]))
 
 print()
+print("[18c] 🕒 18번 파리 패션위크 정거장 · 🎬 브이로그 제목 (2026-12-13)")
+ST18 = [st for st in RST if st["n"] == 18][0]
+check("18번 정거장 대표 사진 = 발렌티노 현장 컷", ST18.get("thumb") == "assets/2026-10-04-paris-press-reels-02.jpg"
+      and asset_ok(ST18["thumb"]), ST18.get("thumb"))
+PARIS = [e for e in ALL if e["id"] == "2026-10-04-paris-press-reels"]
+check("파리 매체 릴스 박스가 18번 정거장에 붙음",
+      len(PARIS) == 1 and 18 in (PARIS[0].get("stations") or []) and PARIS[0]["platform"] == "promo"
+      and len(PARIS[0]["thumbs"]) == 2 and all(asset_ok(t) for t in PARIS[0]["thumbs"]),
+      PARIS and PARIS[0].get("stations"))
+check("매체 릴스 카드마다 원문 링크·작성일·설명",
+      len(PARIS[0]["shotLinks"]) == 2 and len(PARIS[0]["thumbDates"]) == 2 and
+      len(PARIS[0]["thumbNotes"]) == 2 and
+      all(g[0]["url"].startswith("https://www.instagram.com/reel/") for g in PARIS[0]["shotLinks"]))
+PLACES = ("서울", "마카오", "방콕", "홍콩", "호찌민", "아시아")
+no_place = [e["title"] for e in BEHIND if not any(p in e["title"] for p in PLACES)]
+check("브이로그 %d건 모두 제목에 나라·팬미팅명이 있음" % len(BEHIND), no_place == [], no_place)
+
+print()
 print("[21] 📢 행사 탭 — 같은 주제·같은 날짜는 1박스로 (2026-12-12)")
 MERGED = [e for e in PROMO if e.get("merged")]
-WANT_MERGED = {"2026-12-08-mlb-myeongdong-reels": 7,
+WANT_MERGED = {"2026-10-04-paris-press-reels": 2, "2026-12-08-mlb-myeongdong-reels": 7,
                "2026-12-03-promo-rebirth-exhibition": 38,
                "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 21,
                "2026-11-15-dpdp-yangzhou-event": 8}
-check("행사 탭에 합친 박스 %d개 — 12.08 MLB·12.02~03 사진전(미디어데이·개막·QR)·12.05 MTN·12.11 광저우" % len(MERGED),
+check("행사 탭에 합친 박스 %d개 — 10.04 파리 매체 릴스·12.08 MLB·12.02~03 사진전(미디어데이·개막·QR)·12.05 MTN·12.11 광저우" % len(MERGED),
       {e["id"] for e in MERGED} == set(WANT_MERGED), sorted(e["id"] for e in MERGED))
 check("합친 박스마다 카드 수 = 원본 게시물의 사진·영상 합",
       {e["id"]: len(tl(e)) for e in MERGED} == WANT_MERGED,

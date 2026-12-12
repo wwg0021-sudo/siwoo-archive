@@ -1311,7 +1311,7 @@ def _mix_shots(e):
 
 
 # 한 박스로 합친 기록(merged)은 카드마다 매체·원문이 따로 붙는 별도 규칙을 쓰므로 여기서는 뺀다
-mix_posts = [e for e in ALL if _mix_shots(e) and not e.get("merged")]
+mix_posts = [e for e in ALL if _mix_shots(e)]   # 2026-12-12: 합친 박스도 사진·영상이 섞인 카드라 여기서 검사한다
 
 
 def _has_video_link(e):
@@ -1338,7 +1338,7 @@ harness = harness.replace("FIRST_ID", json.dumps(first_feed["id"]))
 harness = harness.replace("HIDE_KEY", json.dumps("siwoo_hidden_v1"))
 harness = harness.replace("HIDE_HEAD", json.dumps("시우 아카이브 삭제 요청:"))
 
-HIDE = [e for e in FAN if e["id"] == "2026-11-25-fan-mlb-2"][0]
+HIDE = [e for e in FAN if e["id"] == "2026-11-22-fan-photobooth"][0]
 HIDE_KEY = "siwoo_hidden_v1"
 HIDE_HEAD = "시우 아카이브 삭제 요청:"
 HIDE_ASSET = tl(HIDE)[0]
@@ -1362,7 +1362,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 403, len(ALL))
+check("기록 %d건 (2026-12-12 탭별 1박스 통합 뒤)" % len(ALL), len(ALL) == 350, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1407,19 +1407,23 @@ check("captionKo 는 한글이 들어간 다른 문장",
 check("captionKo 에 중국어 원문 요약 문구 없음",
       not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
-check("inuffcompany에 소속사 글만 (%d건 — OFFICE CRUSH 공식물은 전용 탭)" % len(INUFF),
-      len(INUFF) == 60 and all(e.get("author") for e in INUFF), len(INUFF))
+check("inuffcompany에 소속사 글만 (%d건 — 시리즈별 1박스로 합친 뒤 · OFFICE CRUSH 공식물은 전용 탭)" % len(INUFF),
+      len(INUFF) == 31 and all(e.get("author") for e in INUFF), len(INUFF))
 check("inuffcompany에 인턴 계정(Siwoo_goodluck) 기록 없음 — 화보집 QR 도슨트 7편은 홍보(두두두)로 옮김",
       not any("Siwoo_goodluck" in (e.get("handle") or "") for e in INUFF))
-check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미팅·잡지로 옮긴 것만 빠짐)",
-      any("Re:birth" in e["title"] for e in INUFF) and
+check("inuffcompany에 사진전·쇼룸 기록이 남아 있음 (화보집·사진전 1박스 + 일정 릴스, 팬미팅·잡지로 옮긴 것만 빠짐)",
+      any(e["id"] == "2026-12-05-inuff-rebirth" for e in INUFF) and
+      any(e["id"] == "2026-11-25-inuff-reel-dgkkg3tsowc" for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
-check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 10 and all(e.get("author") for e in PROMO), len(PROMO))
-QR = [e for e in PROMO if e["id"] == "2026-12-03-hwabojip-qr-docent"]
-check("홍보에 화보집 QR 도슨트는 1박스 (인턴 계정 · 카드 7장 · 두두두 사진전 태그)",
-      len(QR) == 1 and len(QR[0]["thumbs"]) == 7 and len(QR[0].get("videos") or []) == 7 and
+check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤)" % len(PROMO),
+      len(PROMO) == 8 and all(e.get("author") for e in PROMO), len(PROMO))
+QR = [e for e in PROMO if e["id"] == "2026-12-03-promo-rebirth-exhibition"]
+QR_TITLES = [t for t in (QR[0]["thumbTitles"] if QR else []) if t.startswith("화보집 QR 도슨트")]
+QR_MEDIA = [m for t, m in zip(QR[0]["thumbTitles"], QR[0]["thumbMedia"]) if t.startswith("화보집 QR 도슨트")] if QR else []
+check("홍보에 화보집 QR 도슨트는 사진전 1박스 안에 카드 7장 (인턴 계정 · 두두두 사진전 태그)",
+      len(QR) == 1 and len(QR_TITLES) == 7 and len(QR[0].get("videos") or []) == 32 and
       "Siwoo_goodluck" in QR[0]["handle"] and "두두두 사진전" in QR[0]["tags"] and
+      all("Siwoo_goodluck" in m for m in QR_MEDIA) and
       all(g for g in QR[0].get("shotLinks") or []), QR and QR[0].get("handle"))
 check("홍보에 MLB 차이나(MLB品牌) 기록은 없음 — 앰배서더 MLB 1박스로 (시우 본인 샤오홍슈 탭 40)",
       len([e for e in PROMO if e.get("author") == "MLB品牌"]) == 0 and len(XHS) == 40 and
@@ -1429,8 +1433,21 @@ check("홍보에는 매거진·두두두가 남아 있고 브랜드 광고는 �
       len([e for e in PROMO if e["author"] == "두두두 서울"]) == 2 and
       not any(e["author"] in ("OKSY", "Bio-E", "DPDP", "SnackPaper") for e in PROMO) and
       not any("brand" in e for e in PROMO))
-YTP = [i for e in PROMO for i in yt_ids(e)]
-check("홍보에 유튜브 매체 영상 8편이 합친 박스 안에 그대로 (MTN 6 · iMBC 2)",
+def all_yt_ids(e):
+    out = []
+    for l in e.get("links") or []:
+        for i in yt_ids({"links": [l]}):
+            if i not in out:
+                out.append(i)
+    for g in e.get("shotLinks") or []:
+        for i in yt_ids({"links": g}):
+            if i not in out:
+                out.append(i)
+    return out
+
+
+YTP = [i for e in PROMO for i in all_yt_ids(e)]
+check("홍보에 유튜브 매체 영상이 합친 박스 안에 그대로 (카드 원문 링크까지 · 8편)",
       len(YTP) == len(set(YTP)) == 8, YTP)
 ST29 = [st for st in RST if st["name"] == "MLB China 2.0 광고"][0]
 ST29_IDS = {e["id"] for e in route_rows(ST29)}
@@ -1441,10 +1458,10 @@ check("타임라인 MLB China 2.0 정거장에 MLB 통합 박스가 그대로 �
       sorted(ST29_IDS)[:4])
 ST34 = [st for st in RST if st["name"] == "두두두 서울 사진전 & 쇼룸"][0]
 ST34_IDS = {e["id"] for e in route_rows(ST34)}
-check("타임라인 두두두 사진전 정거장에 합친 QR 도슨트 박스가 남아 있음",
-      "2026-12-03-hwabojip-qr-docent" in ST34_IDS, sorted(ST34_IDS)[:4])
-check("타임라인 두두두 사진전 정거장에 12-02·12-03 사진전 박스도 남아 있음",
-      {"2026-12-02-rebirth-exhibit-media-day", "2026-12-03-rebirth-exhibit-opening"} <= ST34_IDS)
+check("타임라인 두두두 사진전 정거장에 사진전 1박스(미디어데이·개막·QR 도슨트)가 남아 있음",
+      "2026-12-03-promo-rebirth-exhibition" in ST34_IDS, sorted(ST34_IDS)[:4])
+check("타임라인 두두두 사진전 정거장에 사진전 박스가 예약·쇼룸 기록과 함께 있음",
+      {"2026-12-03-promo-rebirth-exhibition", "2026-11-16-exhibition-reservation"} <= ST34_IDS)
 ST36 = [st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
 check("광저우 팬미팅 정거장은 '팬캠'(영상 10편) · '팬 사진'(사진 5장) 두 줄 — 카드 많은 순",
@@ -1489,10 +1506,10 @@ check("타임라인 15번 정거장 = 코스모폴리탄 맨 9월호 (SISLEY·DP
       COSMO["item"] == "잡지 화보" and COSMO["sub"] == "첫 국내 매거진 화보 · 2026.09" and
       COSMO["thumb"] == "assets/2026-09-15-inuff-01.jpg",
       (COSMO["n"], COSMO["date"], COSMO["type"], COSMO["item"], COSMO.get("thumb")))
-check("코스모폴리탄 정거장 = 비하인드 사진 16장 + 영상 2편 (3건)",
-      COSMO_IDS == {"2026-09-15-inuff-photos", "2026-09-15-inuff-reel-ddtcijkstwo",
+check("코스모폴리탄 정거장 = 비하인드 사진 16장(이너프) + 매거진 박스(화보 3장·필름) + 유튜브 (3건)",
+      COSMO_IDS == {"2026-09-15-inuff-photos", "2026-09-15-mag-cosmopolitan",
                     "2026-09-15-youtube-uPcL7DGh9Eg"} and
-      sum(g["photos"] for g in COSMO_GROUPS) == 16 and
+      sum(g["photos"] for g in COSMO_GROUPS) == 19 and
       sum(g["videos"] for g in COSMO_GROUPS) == 2,
       (sorted(COSMO_IDS), sum(g["photos"] for g in COSMO_GROUPS),
        sum(g["videos"] for g in COSMO_GROUPS)))
@@ -1559,8 +1576,8 @@ check("외부 재생이 막힌 10건은 임베드 없이 유튜브에서 보기 
           e["videos"][0].get("thumb") == e["thumb"] and not e["videos"][0].get("embed") and
           not e["videos"][0].get("videoUrl")
           for e in IGLIVE if not e.get("embed")))
-check("팬캠 55건 (사진첩 52 + 팬이 올린 영상 3)",
-      len(FAN) == 55, len(FAN))
+check("팬캠 53건 (MLB 명동 행사 3건을 1박스로 합친 뒤)",
+      len(FAN) == 53, len(FAN))
 check("팬캠에 팬사인회 영상은 없음 — 팬미팅 탭으로 옮김",
       not any(e["id"] == "2026-12-05-xhs-6b13b1b4" for e in FAN))
 check("기사 22건 (매거진·팬미팅 보도는 각 탭으로 옮김)", len(PRESS) == 22, len(PRESS))
@@ -1583,9 +1600,9 @@ check("platforms: magazine=잡지(📖) / fanmeeting=팬미팅(🎤)",
 check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬캠 → 기사 → 구매품",
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
-check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건 (기존 31 + 『검사실의 제안』 팬미팅 풀버전 9편 − 광저우 박스는 행사 탭으로)" % len(FM),
-      len(FM) == 35, len(FM))
+check("잡지 %d건 (같은 잡지·호수끼리 1박스로 합친 뒤)" % len(MAG), len(MAG) == 11, len(MAG))
+check("팬미팅 %d건 (팬사인회 4건·애플우드 2건을 각 1박스로 합친 뒤)" % len(FM),
+      len(FM) == 31, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -1613,24 +1630,25 @@ check("팬미팅에 두두두 사진전·쇼룸 기록은 없음 (전시는 기�
 check("팬미팅에 OFFICE CRUSH 공식 일정 카드 — X 중복 카드는 없음",
       any(e["id"] == "2026-12-01-officecrush-schedule" for e in FM) and
       not any(e["id"] == "2026-11-30-officecrush-comingsoon" for e in FM))
-check("OFFICE CRUSH 탭에 릴스 2편이 낱개 2건으로 (각 영상 1개·사진 1장)",
-      any(e["id"] == "2026-11-30-officecrush-reels-intern" and len(e.get("videos") or []) == 1
-          and len(tl(e)) == 1 for e in OC) and
-      any(e["id"] == "2026-11-30-officecrush-reels-ceo" and len(e.get("videos") or []) == 1
-          and len(tl(e)) == 1 for e in OC))
+OC_TOUR = [e for e in OC if e["id"] == "2026-12-10-officecrush-tour"]
+check("OFFICE CRUSH 탭 = 투어 1박스 (릴스 2편은 카드 2장 + 영상 2편으로 남음)",
+      len(OC_TOUR) == 1 and len(OC_TOUR[0].get("videos") or []) == 2 and
+      any("티저 릴스 · 인턴슈" in t for t in OC_TOUR[0]["thumbTitles"]) and
+      any("티저 릴스 · 대표슈" in t for t in OC_TOUR[0]["thumbTitles"]))
 check("팬미팅에 OFFICE CRUSH 전용 계정 게시물은 없음 (전용 계정 탭으로 분리)",
       len([e for e in FM if "officecrush_psw" in (e.get("handle") or "")]) == 0)
-check("OFFICE CRUSH 탭 = 전용 계정 게시물 8건 (사진 6 + 릴스 2)",
-      len(OC) == 8 and len([e for e in OC if e["kind"] == "photo"]) == 6 and
-      len([e for e in OC if e["kind"] == "video"]) == 2 and
+check("OFFICE CRUSH 탭 = 전용 계정 게시물 8건이 1박스 (카드 9장 · 영상 2편)",
+      len(OC) == 1 and len(tl(OC[0])) == 9 and len(OC[0].get("videos") or []) == 2 and
+      len(OC[0]["thumbTitles"]) == 9 and
       all("officecrush_psw" in (e.get("handle") or "") for e in OC), len(OC))
-check("OFFICE CRUSH 탭 = 12-01 메인 포스터 + 11-30 릴스 2건 + 12-05·12-08 홍콩·마카오 포스터(CEO·인턴) + 12-10 칭다오 추가 도시",
-      {e["id"] for e in OC} == {"2026-11-30-officecrush-poster-ig",
-                                "2026-11-30-officecrush-reels-intern", "2026-11-30-officecrush-reels-ceo",
-                                "2026-12-05-officecrush-hk-ceo", "2026-12-05-officecrush-hk-intern",
-                                "2026-12-08-officecrush-macau-ceo", "2026-12-08-officecrush-macau-intern",
-                                "2026-12-10-officecrush-qingdao"},
-      sorted(e["id"] for e in OC))
+OC_WANT = ["홍콩 팬미팅 포스터 · 인턴", "홍콩 팬미팅 포스터 · CEO",
+           "마카오 팬미팅 포스터 · 인턴", "마카오 팬미팅 포스터 · CEO",
+           "추가 도시 칭다오", "아시아 투어 메인 포스터",
+           "아시아 투어 티저 릴스 · 인턴슈", "아시아 투어 티저 릴스 · 대표슈"]
+check("OFFICE CRUSH 1박스 안에 11-30 티저·포스터 + 12-05·12-08 홍콩·마카오 포스터(CEO·인턴) + 12-10 칭다오가 카드로",
+      len(OC) == 1 and all(any(w in t for t in OC[0]["thumbTitles"]) for w in OC_WANT) and
+      all(g and g[0]["url"].startswith("https://www.instagram.com/") for g in OC[0]["shotLinks"]),
+      [t[:22] for t in (OC[0]["thumbTitles"] if OC else [])])
 check("OFFICE CRUSH 탭 이미지 = 포스터 5장 + 칭다오 2장 + 릴스 커버 2장",
       sum(len(tl(e)) for e in OC) == 9, sum(len(tl(e)) for e in OC))
 check("시우 본인 계정 탭 (인스타 70 · 샤오홍슈 40 · 웨이보 30)",
@@ -1806,7 +1824,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 10 and
+      len(plat_list(POSTS, "promo")) == 8 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 
@@ -1857,7 +1875,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 393건은 원래 탭에 그대로", len(ALL) - len(BEHIND) == 393)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 340)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2482,10 +2500,10 @@ check("MTN STAR 출국길 = 시리즈 2편 유지",
 print()
 print("[21] 📢 행사 탭 — 같은 주제·같은 날짜는 1박스로 (2026-12-12)")
 MERGED = [e for e in PROMO if e.get("merged")]
-WANT_MERGED = {"2026-12-08-mlb-myeongdong-reels": 7, "2026-12-03-hwabojip-qr-docent": 7,
-               "2026-12-03-rebirth-exhibit-opening": 7, "2026-12-02-rebirth-exhibit-media-day": 24,
+WANT_MERGED = {"2026-12-08-mlb-myeongdong-reels": 7,
+               "2026-12-03-promo-rebirth-exhibition": 38,
                "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 15}
-check("행사 탭에 합친 박스 %d개 — 12.08 MLB·12.03 QR 도슨트·12.03 사진전·12.02 사진전·12.05 MTN·12.11 광저우" % len(MERGED),
+check("행사 탭에 합친 박스 %d개 — 12.08 MLB·12.02~03 사진전(미디어데이·개막·QR)·12.05 MTN·12.11 광저우" % len(MERGED),
       {e["id"] for e in MERGED} == set(WANT_MERGED), sorted(e["id"] for e in MERGED))
 check("합친 박스마다 카드 수 = 원본 게시물의 사진·영상 합",
       {e["id"]: len(tl(e)) for e in MERGED} == WANT_MERGED,

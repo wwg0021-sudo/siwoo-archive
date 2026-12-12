@@ -1130,9 +1130,10 @@ out.st17meta = stationMeta(ST17_N);
 /* Drive 백업이 없는 도착 영상 — 뷰어에서 임베드 주소 없이 커버·원문만 */
 chip("all");
 out.arrLb = (function(){
-  openPost("2026-12-11-xhs-6b1bdc3c");
+  openPost(ARR_ID);
   var r = { postOpen: __registry["post"].hidden === false };
-  clickPost("[data-zoom]", "0");
+  for (var ai = 0; ai < ARR_I; ai++) clickPost("[data-pnav]", "1");
+  clickPost("[data-zoom]", String(ARR_I));
   r.lbOpen = __registry["lb"].hidden === false;
   r.frameSrc = lbFrameSrc();
   r.frameHidden = !lbFrame();
@@ -1190,6 +1191,10 @@ harness = harness.replace("STATION_N", json.dumps(str(STATION["n"])))
 harness = harness.replace("ST36_N", json.dumps(str([st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]["n"])))
 harness = harness.replace("ST17_N", json.dumps(str([st for st in RST if st["name"] == "파리 패션위크"][0]["n"])))
 harness = harness.replace("STVID_N", json.dumps(str([st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]["n"])))
+GW_BOX = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"][0]
+ARR_I = len(tl(GW_BOX)) - 1
+harness = harness.replace("ARR_ID", json.dumps(GW_BOX["id"]))
+harness = harness.replace("ARR_I", json.dumps(ARR_I))
 harness = harness.replace("PRESS_IDS", json.dumps([e["id"] for e in PRESS]))
 harness = harness.replace("FAN_IDS", json.dumps([e["id"] for e in FAN]))
 harness = harness.replace("GOODS_IDS", json.dumps([e["id"] for e in GOODS]))
@@ -1239,7 +1244,8 @@ def _mix_shots(e):
     return photos, vids
 
 
-mix_posts = [e for e in ALL if _mix_shots(e)]
+# 한 박스로 합친 기록(merged)은 카드마다 매체·원문이 따로 붙는 별도 규칙을 쓰므로 여기서는 뺀다
+mix_posts = [e for e in ALL if _mix_shots(e) and not e.get("merged")]
 
 
 def _has_video_link(e):
@@ -1290,7 +1296,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건" % len(ALL), len(ALL) == 465, len(ALL))
+check("기록 %d건" % len(ALL), len(ALL) == 461, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1376,11 +1382,33 @@ check("광저우 팬미팅 정거장은 '팬 사진'(사진 5장) · '팬캠'(�
       [g["name"] for g in ST36_GROUPS] == ["팬 사진", "팬캠"] and
       ST36_GROUPS[0]["photos"] == 5 and ST36_GROUPS[1]["videos"] == 4,
       [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
-check("광저우 출국·도착 5건의 글쓴이 = 팬 사진 / 팬캠 (팬 닉네임 없음)",
-      {e["id"]: e.get("author") for e in route_rows(ST36)}.get("2026-12-11-xhs-6b1b9030") == "팬 사진" and
-      all({e["id"]: e.get("author") for e in route_rows(ST36)}.get(i) == "팬캠"
-          for i in ("2026-12-11-xhs-6b1b7f21", "2026-12-11-xhs-6b1b85cf", "2026-12-11-xhs-6b1b8b01",
-                    "2026-12-11-xhs-6b1bdc3c")))
+GW = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"]
+check("광저우 출국·도착 5건은 팬미팅 탭 한 박스 (통합 기록 1건 · 카드 9장)",
+      len(GW) == 1 and GW[0]["platform"] == "fanmeeting" and GW[0].get("merged") is True and
+      len(tl(GW[0])) == 9 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL),
+      len(GW))
+check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 4)",
+      GW[0].get("author") == "팬 사진 · 팬캠" and
+      GW[0]["thumbMedia"] == ["팬 사진"] * 5 + ["팬캠"] * 4,
+      GW[0].get("thumbMedia"))
+check("통합 박스 카드마다 제목·원문 링크 (샤오홍슈 5곳, 도착 카드는 Drive 없이 원문만)",
+      len(GW[0]["thumbTitles"]) == 9 and len(GW[0]["shotLinks"]) == 9 and
+      all(g and g[0]["url"].startswith("https://www.rednote.com/discovery/item/6b1b")
+          for g in GW[0]["shotLinks"]) and
+      [l["url"] for l in GW[0]["shotLinks"][8]] ==
+      ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
+       "http://xhslink.com/o/7l2mGMAOmlZ"] and
+      sum(1 for l in GW[0]["shotLinks"][8] if "drive.google.com" in l["url"]) == 0,
+      GW[0]["shotLinks"][8])
+check("통합 박스 영상 4편 — 카드 6~9에 붙고, 도착 영상만 임베드 없이 커버만",
+      [v["thumb"] for v in GW[0]["videos"]] == tl(GW[0])[5:] and
+      all(v.get("dur") for v in GW[0]["videos"]) and
+      len([v for v in GW[0]["videos"] if v.get("embed")]) == 3 and
+      not GW[0]["videos"][3].get("embed") and not GW[0]["videos"][3].get("videoUrl"),
+      [(v["thumb"], bool(v.get("embed"))) for v in GW[0]["videos"]])
+check("통합 박스는 12-11 달력 라벨을 늘리지 않음 (noCal) ",
+      GW[0].get("noCal") is True and
+      [s["calLabel"] for s in DATA["schedule"] if s["date"] == "2026-12-11"] == ["광저우출국"])
 COSMO = [st for st in RST if st["name"] == "코스모폴리탄 맨 9월호"][0]
 COSMO_ROWS = route_rows(COSMO)
 COSMO_GROUPS = media_groups(COSMO_ROWS)
@@ -1407,18 +1435,19 @@ check("코스모폴리탄 인터뷰 호수 = 2026년 9월호",
        if it["id"] == "iv-2026-09-11-cosmopolitan"] == ["2026년 9월호 · 코스모폴리탄 맨"],
       [it["issue"] for it in (DATA.get("interviews") or [])
        if it["id"] == "iv-2026-09-11-cosmopolitan"])
-ARR = [e for e in ALL if e["id"] == "2026-12-11-xhs-6b1bdc3c"][0]
+GW_BOX = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"][0]
+ARR_I = len(tl(GW_BOX)) - 1          # 도착 영상 = 마지막 카드(9번째)
+ARR = GW_BOX
 check("도착 영상은 Drive 백업을 두지 않고 샤오홍슈 원문만 (링크·임베드 비움)",
-      [l["url"] for l in ARR["links"]] == ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
+      [l["url"] for l in ARR["shotLinks"][ARR_I]] == ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
                                            "http://xhslink.com/o/7l2mGMAOmlZ"] and
-      not ARR.get("embed") and not ARR.get("videoUrl") and
-      len(ARR.get("videos") or []) == 1 and ARR["videos"][0].get("thumb") == ARR["thumb"] and
-      not ARR["videos"][0].get("embed") and not ARR["videos"][0].get("videoUrl") and
+      not ARR["videos"][-1].get("embed") and not ARR["videos"][-1].get("videoUrl") and
+      ARR["videos"][-1].get("thumb") == ARR["thumbs"][ARR_I] and
       "1nX--MW77JE57BhepJal0f2igEz76xO4R" not in json.dumps(ARR, ensure_ascii=False),
-      ARR["links"])
+      ARR["shotLinks"][ARR_I])
 check("도착 영상 카드는 커버와 함께 영상 칸으로 남는다 (재생 표시용)",
-      video_of_thumb(ARR, 0) is not None and any(l.get("url") for l in ARR["links"]),
-      ARR.get("thumb"))
+      video_of_thumb(ARR, ARR_I) is not None and any(l.get("url") for l in ARR["shotLinks"][ARR_I]),
+      ARR["thumbs"][ARR_I])
 YT = plat_list(POSTS, "youtube")
 
 def yt_id(e):
@@ -1484,7 +1513,8 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬�
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건 (기존 31 + 『검사실의 제안』 팬미팅 풀버전 9편)" % len(FM), len(FM) == 40, len(FM))
+check("팬미팅 %d건 (기존 31 + 『검사실의 제안』 팬미팅 풀버전 9편 − 광저우 5건은 1박스로)" % len(FM),
+      len(FM) == 36, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -1959,7 +1989,7 @@ check("12/11 칸 = 광저우출국 한 줄",
       cell1211[:220])
 check("12/11 상세 — 인천 → 광저우 출국 일정·메모",
       "인천 → 광저우 출국" in result["detDec11"] and "12-12 MLB China 팬미팅" in result["detDec11"]
-      and "기록 5건" in result["detDec11"],
+      and "기록 1건" in result["detDec11"],
       result["detDec11"][:300])
 cell1215 = cal_cell(result["calHTML"], "2026-12-15")
 check("일정 1개인 날은 예전 그대로 한 줄",
@@ -2118,10 +2148,10 @@ check("도착 영상 뷰어 — 빈 임베드 없이 커버 사진이 열린다"
       result["arrLb"]["lbOpen"] is True and result["arrLb"]["frameSrc"] == "" and
       result["arrLb"]["frameHidden"] is True and
       result["arrLb"]["img"].startswith("assets/2026-12-11-xhs-6b1bdc3c"), result["arrLb"])
-check("도착 영상 뷰어 — 샤오홍슈 원문 바로가기 버튼",
+check("도착 영상 뷰어 — 샤오홍슈 원문 바로가기 버튼만 (엉뚱한 영상 재생 버튼 없음)",
       "샤오홍슈 원문" in result["arrLb"]["links"] and "xhslink" in result["arrLb"]["links"] and
       "drive.google.com" not in result["arrLb"]["links"] and
-      'data-play="2026-12-11-xhs-6b1bdc3c"' in result["arrLb"]["links"],
+      "data-play=" not in result["arrLb"]["links"],
       result["arrLb"]["links"])
 check("카드 순서 = 섹션 순서 (0부터 빈틈없이)",
       result["routeStationShotSeq"] == list(range(sum(exp_section_shots))), result["routeStationShotSeq"][:6])

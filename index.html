@@ -4746,7 +4746,10 @@
     st.i = i;
     if ($("postname")) $("postname").textContent = authorOf(e);
     if ($("posthandle")) $("posthandle").textContent = handleOf(e);
-    if ($("postdate")) $("postdate").textContent = dotDate(e.date) + (e.time ? " " + e.time : "");
+    /* 게시물 상세 날짜도 카드마다 그 게시물 것 (합친 박스는 thumbDates·thumbTimes) */
+    var pd = (e.thumbDates && e.thumbDates[i]) ? e.thumbDates[i] : e.date;
+    var pt = (e.thumbTimes && e.thumbTimes[i] !== undefined) ? String(e.thumbTimes[i] || "") : String(e.time || "");
+    if ($("postdate")) $("postdate").textContent = dotDate(pd) + (pt ? " " + pt : "");
     var img = $("postimg"), ph = $("postph"), play = $("postplay");
     var v = t.length ? videoOfThumb(e, i) : null;
     var isVid = isVideoShot(e, i);   /* 이 칸이 영상인지 — 사진 칸에는 영상 링크를 붙이지 않는다 */

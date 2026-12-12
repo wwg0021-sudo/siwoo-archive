@@ -502,6 +502,15 @@ out.ambDescNames = boxNames(view.innerHTML);
       __registry["lbclose"]._h["click"]({ stopPropagation: function(){} });
     }
   }
+  /* 게시물 상세로도 열어 카드를 넘길 때 날짜·원문 링크가 그 카드 것으로 바뀌는지 */
+  __registry["view"]._h["click"](fake("[data-post]", "2026-12-09-bioe-ambassador-all"));
+  out.bioePostOpen = __registry["post"].hidden === false;
+  out.bioePostDate1 = String(__registry["postdate"].textContent || "");
+  out.bioePostLinks1 = String(__registry["postlinks"].innerHTML || "");
+  __registry["post"]._h["click"](fake("[data-pnav]", "1"));
+  out.bioePostDate2 = String(__registry["postdate"].textContent || "");
+  out.bioePostLinks2 = String(__registry["postlinks"].innerHTML || "");
+  __registry["post"]._h["click"](fake("[data-pclose]", "1"));
 })();
 /* 전체보기로 돌아가도 앰배서더 기록이 그대로 나온다 */
 chip("all");
@@ -2558,6 +2567,13 @@ check("카드마다 작성 시각도 남아 있음 (Bio-E 2번째 카드 = 12-09
 check("Bio-E 박스 2번째 카드 크게 보기 — 머리 날짜가 박스 날짜가 아니라 그 카드의 11:00 으로",
       "11:00" in result.get("bioeLbCap2", "") and "14:00" not in result.get("bioeLbCap2", "") and
       "轻养" in result.get("bioeLbSum2", ""), (result.get("bioeLbCap2"), result.get("bioeLbSum2", "")[:40]))
+check("Bio-E 박스 게시물 상세 — 카드를 넘기면 날짜·원문 링크도 그 카드 것 (1번 14:00 → 2번 11:00)",
+      result["bioePostOpen"] is True and "14:00" in result["bioePostDate1"] and
+      "11:00" in result["bioePostDate2"] and
+      "6b17c8e9" in result["bioePostLinks1"] and "6b17c7e4" in result["bioePostLinks2"] and
+      "6b17c7e4" not in result["bioePostLinks1"] and "6b17c8e9" not in result["bioePostLinks2"],
+      (result["bioePostDate1"], result["bioePostDate2"],
+       result["bioePostLinks1"][-160:], result["bioePostLinks2"][-160:]))
 check("Bio-E 박스 기간 = 2026.10.22 ~ 2026.12.09 (머리) — dateFrom 마감일까지",
       "2026.10.22 ~ 2026.12.09" in result["ambHtml"], result["ambHtml"][:0])
 check("타임라인 정거장 연결 유지 — Bio-E는 25·36, MLB는 23·30·33, OKSY는 38",

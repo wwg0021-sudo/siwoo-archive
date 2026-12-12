@@ -1362,7 +1362,7 @@ check("inuffcompany에 사진전·쇼룸·Behind Film이 남아 있음 (팬미�
       any("Re:birth" in e["title"] for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
 check("홍보는 다른 계정 게시물만 (%d건)" % len(PROMO),
-      len(PROMO) == 9 and all(e.get("author") for e in PROMO), len(PROMO))
+      len(PROMO) == 10 and all(e.get("author") for e in PROMO), len(PROMO))
 QR = [e for e in PROMO if e["id"] == "2026-12-03-hwabojip-qr-docent"]
 check("홍보에 화보집 QR 도슨트는 1박스 (인턴 계정 · 카드 7장 · 두두두 사진전 태그)",
       len(QR) == 1 and len(QR[0]["thumbs"]) == 7 and len(QR[0].get("videos") or []) == 7 and
@@ -1396,8 +1396,8 @@ check("광저우 팬미팅 정거장은 '팬캠'(영상 10편) · '팬 사진'(�
       ST36_GROUPS[0]["videos"] == 10 and ST36_GROUPS[1]["photos"] == 5,
       [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
 GW = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"]
-check("광저우 출국·도착·12-12 현장 11건은 팬미팅 탭 한 박스 (통합 기록 1건 · 카드 15장)",
-      len(GW) == 1 and GW[0]["platform"] == "fanmeeting" and GW[0].get("merged") is True and
+check("광저우 출국·도착·12-12 현장 11건은 행사 탭 한 박스 (통합 기록 1건 · 카드 15장)",
+      len(GW) == 1 and GW[0]["platform"] == "promo" and GW[0].get("merged") is True and
       len(tl(GW[0])) == 15 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL),
       len(GW))
 check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 10)",
@@ -1528,8 +1528,8 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬�
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건" % len(MAG), len(MAG) == 20, len(MAG))
-check("팬미팅 %d건 (기존 31 + 『검사실의 제안』 팬미팅 풀버전 9편 − 광저우 5건은 1박스로)" % len(FM),
-      len(FM) == 36, len(FM))
+check("팬미팅 %d건 (기존 31 + 『검사실의 제안』 팬미팅 풀버전 9편 − 광저우 박스는 행사 탭으로)" % len(FM),
+      len(FM) == 35, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -1748,7 +1748,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 9 and
+      len(plat_list(POSTS, "promo")) == 10 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 
@@ -2426,8 +2426,8 @@ print("[21] 📢 행사 탭 — 같은 주제·같은 날짜는 1박스로 (2026
 MERGED = [e for e in PROMO if e.get("merged")]
 WANT_MERGED = {"2026-12-08-mlb-myeongdong-reels": 7, "2026-12-03-hwabojip-qr-docent": 7,
                "2026-12-03-rebirth-exhibit-opening": 7, "2026-12-02-rebirth-exhibit-media-day": 24,
-               "2026-12-05-mtn-star-jikcam-shorts": 2}
-check("행사 탭에 합친 박스 %d개 — 12.08 MLB·12.03 QR 도슨트·12.03 사진전·12.02 사진전·12.05 MTN" % len(MERGED),
+               "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 15}
+check("행사 탭에 합친 박스 %d개 — 12.08 MLB·12.03 QR 도슨트·12.03 사진전·12.02 사진전·12.05 MTN·12.11 광저우" % len(MERGED),
       {e["id"] for e in MERGED} == set(WANT_MERGED), sorted(e["id"] for e in MERGED))
 check("합친 박스마다 카드 수 = 원본 게시물의 사진·영상 합",
       {e["id"]: len(tl(e)) for e in MERGED} == WANT_MERGED,

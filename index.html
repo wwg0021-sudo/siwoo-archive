@@ -5286,7 +5286,7 @@
   function ivBoardHTML(list){
     var rows = list.map(function(it){
       var kind = ivKind(it);
-      var qn = kind === "video" ? (it.dur ? "영상 " + it.dur : "영상") : "Q&amp;A " + (it.qa || []).length;
+      var qn = kind === "video" ? (it.dur || (it.embed ? "영상" : "릴스")) : "Q&amp;A " + (it.qa || []).length;
       return '<li class="ivrow" data-iv="' + esc(it.id) + '" role="button" tabindex="0" aria-label="' +
         esc(it.outlet + " " + (it.issue || "") + " 인터뷰 열기") + '">' +
         '<span class="ivdate">' + esc(dotDate(it.date)) + '</span>' +
@@ -5300,7 +5300,9 @@
     }).join("");
     return '<section class="ivboard">' +
       '<div class="ivbhead"><h2>인터뷰<span class="n">' + list.length + '</span></h2>' +
-      '<p>매체를 누르면 질문과 답변이 게시글처럼 열립니다</p></div>' +
+      '<p>' + (list.length && list.every(function(it){ return ivKind(it) === "video"; })
+        ? '매체를 누르면 영상이 열립니다'
+        : '매체를 누르면 질문과 답변이 게시글처럼 열립니다') + '</p></div>' +
       '<ul class="ivlist">' + rows + '</ul></section>';
   }
   function renderInterview(){
@@ -5384,7 +5386,8 @@
       info = '<b>' + rs.stations + '</b>개 정거장 · 기록 <b>' + fmtNum(rs.records) + '</b>건 연결';
     } else if (state.platform === INTERVIEW){
       var ivl = ivList();
-      info = '<b>' + ivl.length + '</b>편 인터뷰 · 질문 <b>' + ivl.reduce(function(n, it){ return n + (it.qa || []).length; }, 0) + '</b>개';
+      var ivq = ivl.reduce(function(n, it){ return n + (it.qa || []).length; }, 0);
+      info = '<b>' + ivl.length + '</b>편 인터뷰' + (ivq ? ' · 질문 <b>' + ivq + '</b>개' : ' · 영상으로 보는 인터뷰');
     } else if (state.platform === BEHIND){
       var bl = entries().filter(function(e){ return !!e.behind; });
       info = '<b>' + bl.length + '</b>건 브이로그 · 촬영 현장';

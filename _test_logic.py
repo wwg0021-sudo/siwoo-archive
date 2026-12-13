@@ -60,7 +60,7 @@ def asset_ok(path):
 RST = [st for p in ROUTE.get("periods") or [] for st in p.get("stations") or []]
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
 CATS = ["all", "instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "weidian", "live", "youtube",
-        "magazine", "fanmeeting", "poca", "fan", "press"]
+        "magazine", "fanmeeting", "poca", "fan", "bolppalmuk", "press"]
 YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu\.be/)([\w-]{6,})", re.I)
 
 
@@ -1338,6 +1338,34 @@ out.hideStoreAll = hideDB();
 __registry["hideundo"]._h["click"]({ stopPropagation: function(){} });
 out.hideCardBack = view.innerHTML.indexOf('data-post="' + HIDE_ID + '"') !== -1;
 out.hideBadgeOff = __registry["hidebar"].hidden === true;
+/* 27. 🍑 볼빨묵시우 — 칸 자체가 도는 격자 (2026-12-14 사용자: “격자식으로 자동재생으로 올려 누르면 재생되게 말고”) */
+chip("bolppalmuk");
+out.bolPressed = __registry["chips"].innerHTML.indexOf('data-platform="bolppalmuk" aria-pressed="true"') !== -1;
+out.bolHtml = String(view.innerHTML);
+out.bolVideos = count(view.innerHTML, "<video autoplay loop muted playsinline");
+out.bolTiles = count(view.innerHTML, 'class="boltile');
+out.bolLoop = 0;
+BOL_LOOPS.forEach(function(src){ if (view.innerHTML.indexOf('src="' + src + '"') !== -1) out.bolLoop++; });
+out.bolPoster = count(view.innerHTML, 'poster="assets/');
+out.bolNoPlayBtn = view.innerHTML.indexOf("igplay") === -1 && view.innerHTML.indexOf("playbig") === -1;
+out.bolInfo = String(__registry["info"].innerHTML || "");
+out.bolCalHidden = __registry["cal"].hidden;
+out.bolHero = view.innerHTML.indexOf("볼빨묵시우") !== -1;
+out.bolBadHtml = view.innerHTML.indexOf("undefined") !== -1 || view.innerHTML.indexOf("NaN") !== -1;
+out.bolOnly = 0;
+BOL_IDS.forEach(function(id){ if (view.innerHTML.indexOf('data-shot="') !== -1 && out.bolHtml.indexOf(id) === -1) out.bolOnly++; });
+out.bolFeedClean = true;
+BOL_IDS.forEach(function(id){ if (view.innerHTML.indexOf('data-post="' + id + '"') !== -1) out.bolFeedClean = false; });
+/* 칸을 누르면 크게 보기에서 그 칸의 경량 mp4 가 바로 재생된다 (Drive iframe 아님) */
+view._h["click"](fake("[data-shot]", "1"));
+out.bolLbHidden = __registry["lb"].hidden;
+out.bolLbTag = lbFrame() ? String(lbFrame().tagName || "") : "";
+out.bolLbSrc = lbFrameSrc();
+out.bolLbControls = !!(lbFrame() && lbFrame().attrs && lbFrame().attrs["controls"] !== undefined);
+out.bolLbTitle = String(__registry["lbtitle"].textContent || "");
+out.bolLbLinks = String(__registry["lblinks"].innerHTML || "");
+userBack();
+out.bolLbClosed = __registry["lb"].hidden === true;
 chip("all");
 
 JSON.stringify(out);
@@ -1439,6 +1467,8 @@ harness = harness.replace("HIDE_ID", json.dumps(HIDE["id"]))
 harness = harness.replace("HIDE_ASSET", json.dumps(HIDE_ASSET))
 harness = harness.replace("HIDE_COUNT", json.dumps(HIDE_COUNT))
 
+harness = harness.replace("BOL_IDS", json.dumps([e["id"] for e in ALL if e["platform"] == "bolppalmuk"]))
+harness = harness.replace("BOL_LOOPS", json.dumps([v["loopSrc"] for e in ALL if e["platform"] == "bolppalmuk" for v in (e.get("videos") or [])]))
 ctx = quickjs.Context()
 pathlib.Path("/workspace/work/_harness_dump.js").write_text(harness, encoding="utf-8")
 result = json.loads(ctx.eval(harness))
@@ -1453,7 +1483,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-13 광저우 귀국길 팬캠 2편을 광저우 통합 박스로 합친 뒤)" % len(ALL), len(ALL) == 387, len(ALL))
+check("기록 %d건 (12-13 광저우 귀국길 팬캠 2편 통합 + 12-14 볼빨묵시우 X 영상 2편)" % len(ALL), len(ALL) == 389, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1725,7 +1755,7 @@ OC = plat_list(POSTS, "officecrush")
 check("platforms: magazine=잡지(📖) / fanmeeting=팬미팅(🎤)",
       PLABEL.get("magazine") == "잡지" and PLABEL.get("fanmeeting") == "팬미팅",
       (PLABEL.get("magazine"), PLABEL.get("fanmeeting")))
-check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬캠 → 기사 → 구매품",
+check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬캠 → 볼빨묵시우 → 기사 → 구매품",
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건 (같은 잡지·호수끼리 1박스로 합친 뒤)" % len(MAG), len(MAG) == 11, len(MAG))
@@ -2015,7 +2045,7 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 18개 (웨이디안 탭 추가)", result["chips"] == 18, result["chips"])
+check("칩 19개 (볼빨묵시우 탭 추가)", result["chips"] == 19, result["chips"])
 check("🎬 비하인드 칩이 선택 표시", result["behindPressed"] is True)
 check("비하인드 탭 = 비하인드 기록 %d건 전부" % len(BEHIND), result["behindTiles"] == len(BEHIND),
       "%s vs %s" % (result["behindTiles"], len(BEHIND)))
@@ -2035,9 +2065,9 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 378)
-check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 380)
+check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·볼빨묵시우·기사",
+      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "볼빨묵시우", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
@@ -2978,6 +3008,41 @@ check("사진을 다 숨기면 게시물 카드도 사라짐 (숨긴 %d건 · �
 check("되돌리면 카드도 배지도 원래대로",
       result["hideCardBack"] is True and result["hideBadgeOff"] is True)
 
+
+print()
+print("[27] 🍑 볼빨묵시우 탭 — 칸 자체가 도는 격자 (2026-12-14)")
+BOL = plat_list(ALL, "bolppalmuk")
+check("볼빨묵시우 = X 영상 %d편" % len(BOL), len(BOL) == 2, [e["id"] for e in BOL])
+check("platforms: bolppalmuk=볼빨묵시우(🍑), 팬캠과 기사 사이",
+      PLABEL.get("bolppalmuk") == "볼빨묵시우" and
+      [p["id"] for p in DATA["platforms"]][13:16] == ["fan", "bolppalmuk", "press"],
+      [p["id"] for p in DATA["platforms"]][:16])
+check("볼빨묵시우 기록은 전체보기에 섞이지 않음 (feed:false)",
+      all(e.get("feed") is False for e in BOL) and
+      all(e["platform"] != "bolppalmuk" for e in FEED),
+      [(e["id"], e.get("feed")) for e in BOL])
+check("칸마다 <video autoplay loop muted playsinline> — 정지 썸네일이 아님",
+      result["bolVideos"] == len(BOL) and result["bolTiles"] == len(BOL), (result["bolVideos"], result["bolTiles"]))
+check("칸이 물고 있는 파일 = GitHub Pages 에 올린 경량 mp4 (assets/)",
+      result["bolLoop"] == len(BOL), result["bolLoop"])
+check("포스터 그림을 깔아 두어 로딩 중에도 빈칸이 아님", result["bolPoster"] == len(BOL), result["bolPoster"])
+check("누르기 전 ‘▶ 재생’ 버튼이 없음 (자동재생 격자)", result["bolNoPlayBtn"] is True)
+check("칸을 누르면 크게 보기에서 그 칸의 mp4 를 재생 (Drive iframe 아님)",
+      result["bolLbTag"] == "VIDEO" and str(result["bolLbSrc"]).startswith("assets/") and
+      str(result["bolLbSrc"]).endswith(".mp4") and result["bolLbControls"] is True,
+      (result["bolLbTag"], result["bolLbSrc"], result["bolLbControls"]))
+check("크게 보기에 원문(X)·Drive 원본 링크가 붙음",
+      "x.com/" in result["bolLbLinks"] and "drive.google.com" in result["bolLbLinks"], result["bolLbLinks"][:200])
+check("볼빨묵시우 탭에서는 달력 숨김", result["bolCalHidden"] is True or result["bolCalHidden"] == "true",
+      result["bolCalHidden"])
+check("볼빨묵시우 탭 정보줄 = 2건", "<b>2</b>건" in result["bolInfo"], result["bolInfo"])
+check("볼빨묵시우 화면에 undefined/NaN 없음", result["bolBadHtml"] is False)
+check("볼빨묵시우 칸 = data-shot (크게 보기로 이어짐)", 'data-shot="' in result["bolHtml"] and "boltile" in result["bolHtml"])
+check("경량 mp4·포스터가 저장소 assets 에 있음",
+      all(asset_ok(p) for e in BOL for p in ([e["thumb"]] + [v.get("loopSrc") for v in (e.get("videos") or [])])))
+check("볼빨묵시우 기록마다 Drive 원본 링크 + X 원문",
+      all(any("drive.google.com/file/d/" in l["url"] for l in e["links"]) and
+          any("x.com/" in l["url"] for l in e["links"]) for e in BOL))
 
 print()
 if fails:

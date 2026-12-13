@@ -894,6 +894,36 @@ userBack();
 out.routePostBackToList = count(view.innerHTML, 'data-station="');
 out.routePostBackNav = __hist.i - routeBase;
 
+/* 10d-2. 타임라인 1번(검사실의 제안) — STUDIO OAK 유튜브 6박스 */
+__registry["view"]._h["click"](fake("[data-station]", "1"));
+out.oakStOpen = count(view.innerHTML, 'class="ronehead"') === 1;
+out.oakStMeta = String((view.innerHTML.match(/class="rmeta">([^<]*)</) || ["", ""])[1]);
+out.oakStGroups = (function(){
+  var re = /<section class="rmsect" data-media="([^"]*)" data-mcount="(\d+)"/g, m, a = [];
+  while ((m = re.exec(view.innerHTML))) a.push([m[1], Number(m[2])]);
+  return a;
+})();
+out.oakStYtCards = count(view.innerHTML, 'src="assets/youtube/');
+out.oakStTitles = (function(){
+  var re = /<section class="rmsect" data-media="STUDIO OAK[^"]*"[\s\S]*?<\/section>/g, m, a = [];
+  while ((m = re.exec(view.innerHTML))) a.push(m[0]);
+  return a;
+})();
+out.oakStBadHtml = view.innerHTML.indexOf("undefined") !== -1;
+out.oakStFirstVid = (function(){
+  var mm = /<button class="rmcard vid"[^>]*data-shot="(\d+)"/.exec(view.innerHTML);
+  if (!mm) return "";
+  __registry["view"]._h["click"](fake("[data-shot]", mm[1]));
+  out.oakLbOpen = __registry["lb"].hidden === false;
+  out.oakLbFrame = lbFrameSrc();
+  out.oakLbTitle = String(__registry["lbtitle"].textContent || "");
+  out.oakLbLinks = String(__registry["lblinks"].innerHTML || "");
+  userBack();
+  return mm[1];
+})();
+userBack();
+out.oakStBack = count(view.innerHTML, 'data-station="');
+
 /* 10e. 정거장을 연 채 다른 탭으로 넘어가면 쌓아 둔 칸도 걷힌다 */
 __registry["view"]._h["click"](fake("[data-station]", STATION_N));
 tab("gallery")._h["click"]();
@@ -1483,7 +1513,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편)" % len(ALL), len(ALL) == 398, len(ALL))
+check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 6박스)" % len(ALL), len(ALL) == 404, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1699,13 +1729,50 @@ YT = plat_list(POSTS, "youtube")
 def yt_id(e):
     return re.search(r"-youtube-(.+)$", e["id"]).group(1)
 
-check("유튜브 25건 — 이너프컴퍼니 공식 채널 (롱폼 19 · 쇼츠 6)",
-      len(YT) == 25 and all(e.get("author") == "이너프컴퍼니" for e in YT) and
-      len([e for e in YT if "(쇼츠 " in e["title"]]) == 6, len(YT))
-check("유튜브마다 썸네일 assets/youtube/{영상ID}.jpg+유튜브 임베드",
+OAK = [e for e in YT if e.get("author") == "STUDIO OAK"]
+OAK_IDS = {e["id"] for e in OAK}
+YT_SINGLE = [e for e in YT if re.search(r"-youtube-(.+)$", e["id"])]
+OAK_BOXES = {"2026-06-12-oak-teaser": ("STUDIO OAK · 예고·티저", 7),
+             "2026-06-30-oak-commentary": ("STUDIO OAK · 코멘터리", 5),
+             "2026-06-27-oak-behind": ("STUDIO OAK · 비하인드", 5),
+             "2026-06-28-oak-content": ("STUDIO OAK · 채널 콘텐츠", 5),
+             "2026-06-14-oak-shorts-june": ("STUDIO OAK · 쇼츠 6월", 14),
+             "2026-07-01-oak-shorts-july": ("STUDIO OAK · 쇼츠 7월", 43)}
+
+check("유튜브 %d건 — 이너프컴퍼니 공식 채널 25(롱폼 19 · 쇼츠 6) + STUDIO OAK 검사실의 제안 6박스" % len(YT),
+      len(YT) == 31 and len(YT_SINGLE) == 25 and len(OAK) == 6 and
+      all(e.get("author") == "이너프컴퍼니" for e in YT_SINGLE) and
+      len([e for e in YT_SINGLE if "(쇼츠 " in e["title"]]) == 6, len(YT))
+check("이너프컴퍼니 유튜브마다 썸네일 assets/youtube/{영상ID}.jpg+유튜브 임베드",
       all(tl(e) == ["assets/youtube/%s.jpg" % yt_id(e)] and
           e.get("embed") == "https://www.youtube.com/embed/" + yt_id(e)
-          for e in YT), [e["id"] for e in YT][:1])
+          for e in YT_SINGLE), [e["id"] for e in YT_SINGLE][:1])
+check("STUDIO OAK 6박스 = 예고·티저 7 · 코멘터리 5 · 비하인드 5 · 채널 콘텐츠 5 · 쇼츠 14·43 (79장)",
+      len(OAK) == 6 and
+      {e["id"]: (e["thumbMedia"][0], len(tl(e))) for e in OAK} == OAK_BOXES and
+      sum(len(tl(e)) for e in OAK) == 79,
+      {e["id"]: len(tl(e)) for e in OAK})
+check("OAK 카드마다 assets/youtube/{영상ID}.jpg 썸네일 + 같은 영상의 유튜브 원문 링크",
+      all(re.match(r"assets/youtube/[\w-]{6,}\.jpg$", src) and
+          any(re.search(r"/([\w-]{6,})\.jpg$", src).group(1) in l["url"] for l in e["shotLinks"][i]) and
+          (video_of_thumb(e, i) or {}).get("name") == re.search(r"/([\w-]{6,})\.jpg$", src).group(1)
+          for e in OAK for i, src in enumerate(tl(e))),
+      [e["id"] for e in OAK if not all(re.match(r"assets/youtube/", s) for s in tl(e))])
+check("OAK 카드마다 제목·촬영일·설명·원문 링크가 있고 날짜는 06-12~07-31",
+      all(len(e["thumbTitles"]) == len(e["thumbDates"]) == len(e["thumbNotes"]) ==
+          len(e["shotLinks"]) == len(tl(e)) and
+          all("유튜브" in l["label"] and "youtube.com/" in l["url"] for g in e["shotLinks"] for l in g)
+          for e in OAK) and
+      min(e["dateFrom"] for e in OAK) == "2026-06-12" and max(e["date"] for e in OAK) == "2026-07-31",
+      [(e["id"], e["dateFrom"], e["date"]) for e in OAK])
+check("OAK 6박스는 타임라인 1번(검사실의 제안) 정거장에만 붙음",
+      sorted({st["n"] for st in RST for e in route_rows(st) if e["id"] in OAK_IDS}) == [1],
+      sorted({st["n"] for st in RST for e in route_rows(st) if e["id"] in OAK_IDS}))
+OAK_ST = [st for st in RST if st["n"] == 1][0]
+OAK_SECT = {g["name"]: g["cards"] for g in media_groups(route_rows(OAK_ST)) if g["name"].startswith("STUDIO OAK")}
+check("1번 정거장 매체 섹션에 STUDIO OAK 6줄 (7·5·5·5·14·43장)",
+      OAK_SECT == {"STUDIO OAK · 예고·티저": 7, "STUDIO OAK · 코멘터리": 5, "STUDIO OAK · 비하인드": 5,
+                   "STUDIO OAK · 채널 콘텐츠": 5, "STUDIO OAK · 쇼츠 6월": 14, "STUDIO OAK · 쇼츠 7월": 43}, OAK_SECT)
 check("라이브 17건 (인스타그램 라이브 15 · 웨이디안 라이브방송 2)",
       len(LIVE) == 17 and
       len([e for e in LIVE if e["id"].endswith("-weidian-live")]) == 2 and
@@ -2065,7 +2132,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 389)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 395)
 check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "도우인", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2451,6 +2518,28 @@ check("정거장 카드를 넘기면 정거장 전체(%d장)를 이어서 봄" %
 check("정거장 사진 카드 → 그 사진 크게 보기",
       result["routePhotoImg"].startswith("assets/") and result["routePhotoEntry"] in {e["id"] for e in STATION_ROWS},
       "%s / %s" % (result["routePhotoEntry"], result["routePhotoImg"]))
+
+print()
+print("[10c-2] 타임라인 1번 『검사실의 제안』 — STUDIO OAK 유튜브 6박스 79편")
+check("1번 정거장이 열림 (제목·머리글 하나)", result["oakStOpen"] is True, result["oakStMeta"])
+OAK_SEC = {g[0].split(" · ", 1)[1]: g[1] for g in result["oakStGroups"] if "STUDIO OAK" in g[0]}
+check("1번 정거장 화면에 STUDIO OAK 6줄이 각각 따로",
+      OAK_SEC == {"STUDIO OAK · 예고·티저": 7, "STUDIO OAK · 코멘터리": 5, "STUDIO OAK · 비하인드": 5,
+                  "STUDIO OAK · 채널 콘텐츠": 5, "STUDIO OAK · 쇼츠 6월": 14, "STUDIO OAK · 쇼츠 7월": 43},
+      result["oakStGroups"])
+check("줄마다 카드 수 = 7·5·5·5·14·43 (합 79장)", sum(OAK_SEC.values()) == 79, sum(OAK_SEC.values()))
+check("STUDIO OAK 줄 머리에 '영상 N편'과 유튜브 배지",
+      all("영상 " in s and "유튜브" in s and "rmpill" in s for s in result["oakStTitles"]),
+      len(result["oakStTitles"]))
+check("1번 정거장 화면에 undefined 없음", result["oakStBadHtml"] is False)
+check("첫 영상 카드를 누르면 유튜브 임베드가 그 자리에서 열림",
+      result["oakLbOpen"] is True and "youtube.com/embed/" in result["oakLbFrame"],
+      result["oakLbFrame"][:120])
+check("크게 보기 카드마다 제목·유튜브 원문 링크",
+      result["oakLbTitle"].strip() != "" and "유튜브 원문" in result["oakLbLinks"] and
+      "youtube.com/" in result["oakLbLinks"],
+      (result["oakLbTitle"], result["oakLbLinks"][:120]))
+check("뒤로 가면 타임라인 목록", result["oakStBack"] > 0, result["oakStBack"])
 check("뒤로가기 → 크게 보기만 닫히고 정거장 유지",
       result["routePostClosed"] is True and result["routePostBackKeepsStation"] is True,
       "%s / %s" % (result["routePostClosed"], result["routePostBackKeepsStation"]))

@@ -1513,7 +1513,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스)" % len(ALL), len(ALL) == 402, len(ALL))
+check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스 + 팬미팅 착장샷 20장)" % len(ALL), len(ALL) == 403, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1825,7 +1825,7 @@ check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬�
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건 (같은 잡지·호수끼리 1박스로 합친 뒤)" % len(MAG), len(MAG) == 11, len(MAG))
 check("팬미팅 %d건 (팬사인회 4건·애플우드 2건을 각 1박스로 합친 뒤)" % len(FM),
-      len(FM) == 30, len(FM))
+      len(FM) == 31, len(FM))
 check("잡지 = 매거진 커버·화보·인터뷰·Behind Film",
       all(e.get("author") for e in MAG) and
       any("ELLEMEN" in e["title"] or "ELLEMEN" in (e.get("author") or "") for e in MAG) and
@@ -2130,7 +2130,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 393)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 394)
 check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "도우인", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])

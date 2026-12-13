@@ -59,8 +59,8 @@ def asset_ok(path):
     return (ROOT / path).is_file() or (path in TRACKED_ASSETS)
 RST = [st for p in ROUTE.get("periods") or [] for st in p.get("stations") or []]
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
-CATS = ["all", "instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "weidian", "live", "youtube",
-        "magazine", "fanmeeting", "poca", "fan", "bolppalmuk", "press"]
+CATS = ["all", "bolppalmuk", "instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "weidian", "live", "youtube",
+        "magazine", "fanmeeting", "poca", "fan", "press"]
 YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu\.be/)([\w-]{6,})", re.I)
 
 
@@ -1483,7 +1483,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-13 광저우 귀국길 팬캠 2편 통합 + 12-14 볼빨묵시우 X 영상 2편)" % len(ALL), len(ALL) == 389, len(ALL))
+check("기록 %d건 (12-13 광저우 귀국길 팬캠 2편 통합 + 12-14 볼빨묵시우 X 영상 2편 − 12-14 정리 1건)" % len(ALL), len(ALL) == 388, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1531,7 +1531,7 @@ check("captionKo 에 중국어 원문 요약 문구 없음",
       not any("원문 '" in e["captionKo"] for e in KO_WEIBO))
 check("웨이보 태그 1개씩", all(len(e.get("tags") or []) == 1 for e in WB))
 check("inuffcompany에 소속사 글만 (%d건 — 시리즈별 1박스로 합친 뒤 · OFFICE CRUSH 공식물은 전용 탭)" % len(INUFF),
-      len(INUFF) == 31 and all(e.get("author") for e in INUFF), len(INUFF))
+      len(INUFF) == 30 and all(e.get("author") for e in INUFF), len(INUFF))
 check("inuffcompany에 인턴 계정(Siwoo_goodluck) 기록 없음 — 화보집 QR 도슨트 7편은 홍보(두두두)로 옮김",
       not any("Siwoo_goodluck" in (e.get("handle") or "") for e in INUFF))
 check("inuffcompany에 사진전·쇼룸 기록이 남아 있음 (화보집·사진전 1박스 + 일정 릴스, 팬미팅·잡지로 옮긴 것만 빠짐)",
@@ -2065,9 +2065,9 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 380)
-check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·볼빨묵시우·기사",
-      result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "볼빨묵시우", "기사"],
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 379)
+check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
@@ -2835,7 +2835,7 @@ AMB_WANT = {
     "2026-12-04-vaseline-ambassador-photo-2": ("바세린", 9, 0),
     "2026-12-04-vaseline-ambassador-video": ("바세린", 9, 9),
     "2026-08-26-kimtrue-ambassador-photo-1": ("KIMTRUE且初", 15, 0),
-    "2026-08-26-kimtrue-ambassador-photo-2": ("KIMTRUE且初", 15, 0),
+    "2026-08-26-kimtrue-ambassador-photo-2": ("KIMTRUE且初", 14, 0),
     "2026-08-26-kimtrue-ambassador-photo-3": ("KIMTRUE且初", 5, 0),
     "2026-08-26-kimtrue-ambassador-video": ("KIMTRUE且初", 7, 7),
     "2026-12-13-ongredients-ambassador-photo-1": ("Ongredients", 15, 0),
@@ -2866,7 +2866,7 @@ check("사진 박스는 모두 15장 이하 · 영상 카드 없음 / 영상 박
       {k: (len(tl(AMB_MERGED[k])), sum(1 for i in range(len(tl(AMB_MERGED[k]))) if video_of_thumb(AMB_MERGED[k], i)))
        for k in AMB_WANT if k in AMB_MERGED})
 BRAND_WANT = {"Bio-E": (50, 12), "MLB Korea": (9, 1), "MLB China": (23, 3), "OKSY": (11, 3), "DPDP": (49, 8),
-              "INTO YOU": (33, 5), "바세린": (33, 9), "KIMTRUE且初": (42, 7), "SnackPaper": (58, 0),
+              "INTO YOU": (33, 5), "바세린": (33, 9), "KIMTRUE且初": (41, 7), "SnackPaper": (58, 0),
               "Ongredients": (40, 5), "PLUG-IN PET": (18, 2), "SEROVA": (11, 4), "Sisley Paris": (2, 2)}
 _got = {}
 for e in AMB:
@@ -2961,7 +2961,7 @@ check("웨이디안 탭 = 콜라보 박스 1개 · 카드 5장 (앰배서더에�
       len(tl(WEI[0])) == 5 and
       not any(e.get("brand") == "웨이디안" for e in AMB), [e["id"] for e in WEI])
 check("platforms 순서 = 앰배서더 다음·라이브 앞에 웨이디안(🏮)",
-      [p["id"] for p in DATA["platforms"]][6:9] == ["ambassador", "weidian", "live"] and
+      [p["id"] for p in DATA["platforms"]][7:10] == ["ambassador", "weidian", "live"] and
       PLABEL.get("weidian") == "웨이디안" and
       [p for p in DATA["platforms"] if p["id"] == "weidian"][0].get("emoji") == "🏮",
       [p["id"] for p in DATA["platforms"]][:10])
@@ -3013,9 +3013,10 @@ print()
 print("[27] 🍑 볼빨묵시우 탭 — 칸 자체가 도는 격자 (2026-12-14)")
 BOL = plat_list(ALL, "bolppalmuk")
 check("볼빨묵시우 = X 영상 %d편" % len(BOL), len(BOL) == 2, [e["id"] for e in BOL])
-check("platforms: bolppalmuk=볼빨묵시우(🍑), 팬캠과 기사 사이",
+check("platforms: bolppalmuk=볼빨묵시우(🍑), 전체보기 바로 다음(인스타 앞)",
       PLABEL.get("bolppalmuk") == "볼빨묵시우" and
-      [p["id"] for p in DATA["platforms"]][13:16] == ["fan", "bolppalmuk", "press"],
+      [p["id"] for p in DATA["platforms"]][:2] == ["bolppalmuk", "instagram"] and
+      [p["id"] for p in DATA["platforms"]][14:16] == ["fan", "press"],
       [p["id"] for p in DATA["platforms"]][:16])
 check("볼빨묵시우 기록은 전체보기에 섞이지 않음 (feed:false)",
       all(e.get("feed") is False for e in BOL) and

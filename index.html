@@ -3297,6 +3297,32 @@
   .boltile .bname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
     padding:7px 9px 8px;color:var(--ink);font-size:10.8px;font-weight:800;line-height:1.4;letter-spacing:-.2px}
   .bolwrap .bolnote{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
+
+  /* =======================================================================
+     2026-12-14 탭 바 줄바꿈 — 탭이 많아져 옆으로 밀어 찾으면 너무 오래 걸린다.
+     대분류 칩을 가로 스크롤 대신 줄바꿈으로 접어, 폰(390px)에서 네 줄 안에 다 보이게 한다.
+     ======================================================================= */
+  .chips{
+    flex-wrap:wrap;overflow:visible;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .tabsbar .chips{align-content:flex-start;row-gap:5px;padding-left:16px;padding-right:16px}
+  @media (min-width:481px){
+    /* 넓은 화면 — 글자는 조금 키우고 두세 줄로 접는다 */
+    .tabsbar .chips{gap:5px}
+    .tabsbar .chips .chip{padding:5px 9px;font-size:12.5px;gap:3px}
+    .tabsbar .chips .chip .em{font-size:12px;width:12.5px;height:12.5px}
+    .tabsbar .chips .chip .em svg{width:12.5px;height:12.5px}
+  }
+  @media (max-width:480px){
+    /* 한 줄에 더 많이 담으려고 좁은 화면에서만 여백·글자를 줄이고 건수는 뺀다 */
+    .tabsbar{padding:6px 0 5px}
+    .tabsbar .chips{padding:0 9px;gap:3px}
+    .tabsbar .chips .chip{padding:3px 5px;font-size:11.3px;gap:2px}
+    .tabsbar .chips .chip .n{display:none}
+    .tabsbar .chips .chip .em{font-size:10.5px;width:11px;height:11px}
+    .tabsbar .chips .chip .em svg{width:11px;height:11px}
+  }
 </style>
 </head>
 <body>

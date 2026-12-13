@@ -1453,7 +1453,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (2026-12-13 파리 매체 릴스 박스·영상 인터뷰 반영 뒤)" % len(ALL), len(ALL) == 387, len(ALL))
+check("기록 %d건 (2026-12-13 광저우 귀국길 팬캠 반영 뒤)" % len(ALL), len(ALL) == 388, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1508,8 +1508,8 @@ check("inuffcompany에 사진전·쇼룸 기록이 남아 있음 (화보집·사
       any(e["id"] == "2026-12-05-inuff-rebirth" for e in INUFF) and
       any(e["id"] == "2026-11-25-inuff-reel-dgkkg3tsowc" for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
-check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로 · 파리 매체 릴스 1박스)" % len(PROMO),
-      len(PROMO) == 11 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로 · 파리 매체 릴스 1박스 · 12-13 광저우 귀국길 팬캠)" % len(PROMO),
+      len(PROMO) == 12 and all(e.get("author") for e in PROMO), len(PROMO))
 QR = [e for e in PROMO if e["id"] == "2026-12-03-promo-rebirth-exhibition"]
 QR_TITLES = [t for t in (QR[0]["thumbTitles"] if QR else []) if t.startswith("화보집 QR 도슨트")]
 QR_MEDIA = [m for t, m in zip(QR[0]["thumbTitles"], QR[0]["thumbMedia"]) if t.startswith("화보집 QR 도슨트")] if QR else []
@@ -1558,9 +1558,9 @@ check("타임라인 두두두 사진전 정거장에 사진전 박스가 예약�
       {"2026-12-03-promo-rebirth-exhibition", "2026-11-16-exhibition-reservation"} <= ST34_IDS)
 ST36 = [st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
-check("광저우 팬미팅 정거장은 '팬캠'(영상 13편) · '팬 사진'(사진 8장) 두 줄 — 카드 많은 순",
+check("광저우 팬미팅 정거장은 '팬캠'(영상 14편 — 12-13 귀국길 포함) · '팬 사진'(사진 8장) 두 줄 — 카드 많은 순",
       [g["name"] for g in ST36_GROUPS] == ["팬캠", "팬 사진"] and
-      ST36_GROUPS[0]["videos"] == 13 and ST36_GROUPS[1]["photos"] == 8,
+      ST36_GROUPS[0]["videos"] == 14 and ST36_GROUPS[1]["photos"] == 8,
       [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
 GW = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"]
 check("광저우 출국·도착·12-12 현장·하이바이·12-13 토끼귀 16건은 행사 탭 한 박스 (통합 기록 1건 · 카드 21장)",
@@ -1959,7 +1959,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 11 and
+      len(plat_list(POSTS, "promo")) == 12 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 INSIL = [e for e in plat_list(POSTS, "promo") if e["id"] == "2026-12-07-insilence-taipei-store-manager-dgpxewlex2n"]
@@ -2015,7 +2015,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 378)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 379)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])

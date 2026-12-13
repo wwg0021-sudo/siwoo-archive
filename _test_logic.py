@@ -59,7 +59,7 @@ def asset_ok(path):
     return (ROOT / path).is_file() or (path in TRACKED_ASSETS)
 RST = [st for p in ROUTE.get("periods") or [] for st in p.get("stations") or []]
 PLABEL = {p["id"]: p["label"] for p in DATA["platforms"]}
-CATS = ["all", "bolppalmuk", "instagram", "officecrush", "xiaohongshu", "weibo", "inuff", "promo", "ambassador", "weidian", "live", "youtube",
+CATS = ["all", "bolppalmuk", "instagram", "officecrush", "xiaohongshu", "weibo", "douyin", "inuff", "promo", "ambassador", "weidian", "live", "youtube",
         "magazine", "fanmeeting", "poca", "fan", "press"]
 YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu\.be/)([\w-]{6,})", re.I)
 
@@ -157,7 +157,7 @@ def media_name(e):
     """매체 이름 — 앱의 mediaNameOf 와 같은 규칙."""
     actor = (DATA.get("profile") or {}).get("name") or ""
     a = str(e.get("author") or "").strip()
-    if e["platform"] in ("instagram", "xiaohongshu", "weibo") and (not a or a == actor or a.startswith(actor)):
+    if e["platform"] in ("instagram", "xiaohongshu", "weibo", "douyin") and (not a or a == actor or a.startswith(actor)):
         return actor + " 본인"
     if a:
         i = a.find(" · ")
@@ -1483,7 +1483,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-13 광저우 귀국길 팬캠 2편 통합 + 12-14 볼빨묵시우 X 영상 2편 − 12-14 정리 1건)" % len(ALL), len(ALL) == 388, len(ALL))
+check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편)" % len(ALL), len(ALL) == 398, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -2045,7 +2045,7 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 19개 (볼빨묵시우 탭 추가)", result["chips"] == 19, result["chips"])
+check("칩 20개 (볼빨묵시우·도우인 탭 추가)", result["chips"] == 20, result["chips"])
 check("🎬 비하인드 칩이 선택 표시", result["behindPressed"] is True)
 check("비하인드 탭 = 비하인드 기록 %d건 전부" % len(BEHIND), result["behindTiles"] == len(BEHIND),
       "%s vs %s" % (result["behindTiles"], len(BEHIND)))
@@ -2065,9 +2065,9 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 379)
-check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 389)
+check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "도우인", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
@@ -2961,7 +2961,7 @@ check("웨이디안 탭 = 콜라보 박스 1개 · 카드 5장 (앰배서더에�
       len(tl(WEI[0])) == 5 and
       not any(e.get("brand") == "웨이디안" for e in AMB), [e["id"] for e in WEI])
 check("platforms 순서 = 앰배서더 다음·라이브 앞에 웨이디안(🏮)",
-      [p["id"] for p in DATA["platforms"]][7:10] == ["ambassador", "weidian", "live"] and
+      [p["id"] for p in DATA["platforms"]][8:11] == ["ambassador", "weidian", "live"] and
       PLABEL.get("weidian") == "웨이디안" and
       [p for p in DATA["platforms"] if p["id"] == "weidian"][0].get("emoji") == "🏮",
       [p["id"] for p in DATA["platforms"]][:10])
@@ -3016,7 +3016,7 @@ check("볼빨묵시우 = X 영상 %d편" % len(BOL), len(BOL) == 2, [e["id"] for
 check("platforms: bolppalmuk=볼빨묵시우(🍑), 전체보기 바로 다음(인스타 앞)",
       PLABEL.get("bolppalmuk") == "볼빨묵시우" and
       [p["id"] for p in DATA["platforms"]][:2] == ["bolppalmuk", "instagram"] and
-      [p["id"] for p in DATA["platforms"]][14:16] == ["fan", "press"],
+      [p["id"] for p in DATA["platforms"]][15:17] == ["fan", "press"],
       [p["id"] for p in DATA["platforms"]][:16])
 check("볼빨묵시우 기록은 전체보기에 섞이지 않음 (feed:false)",
       all(e.get("feed") is False for e in BOL) and

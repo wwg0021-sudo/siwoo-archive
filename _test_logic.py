@@ -1453,7 +1453,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (2026-12-13 광저우 귀국길 팬캠 반영 뒤)" % len(ALL), len(ALL) == 388, len(ALL))
+check("기록 %d건 (12-13 광저우 귀국길 팬캠 2편을 광저우 통합 박스로 합친 뒤)" % len(ALL), len(ALL) == 387, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1508,8 +1508,8 @@ check("inuffcompany에 사진전·쇼룸 기록이 남아 있음 (화보집·사
       any(e["id"] == "2026-12-05-inuff-rebirth" for e in INUFF) and
       any(e["id"] == "2026-11-25-inuff-reel-dgkkg3tsowc" for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
-check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로 · 파리 매체 릴스 1박스 · 12-13 광저우 귀국길 팬캠)" % len(PROMO),
-      len(PROMO) == 12 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로 · 파리 매체 릴스 1박스 · 광저우 귀국길은 통합 박스 안)" % len(PROMO),
+      len(PROMO) == 11 and all(e.get("author") for e in PROMO), len(PROMO))
 QR = [e for e in PROMO if e["id"] == "2026-12-03-promo-rebirth-exhibition"]
 QR_TITLES = [t for t in (QR[0]["thumbTitles"] if QR else []) if t.startswith("화보집 QR 도슨트")]
 QR_MEDIA = [m for t, m in zip(QR[0]["thumbTitles"], QR[0]["thumbMedia"]) if t.startswith("화보집 QR 도슨트")] if QR else []
@@ -1558,53 +1558,73 @@ check("타임라인 두두두 사진전 정거장에 사진전 박스가 예약�
       {"2026-12-03-promo-rebirth-exhibition", "2026-11-16-exhibition-reservation"} <= ST34_IDS)
 ST36 = [st for st in RST if st["name"] == "MLB China 광저우 팬미팅"][0]
 ST36_GROUPS = media_groups(route_rows(ST36))
-check("광저우 팬미팅 정거장은 '팬캠'(영상 14편 — 12-13 귀국길 포함) · '팬 사진'(사진 8장) 두 줄 — 카드 많은 순",
+check("광저우 팬미팅 정거장은 '팬캠'(영상 15편 — 12-13 귀국길 2편 포함) · '팬 사진'(사진 8장) 두 줄 — 카드 많은 순",
       [g["name"] for g in ST36_GROUPS] == ["팬캠", "팬 사진"] and
-      ST36_GROUPS[0]["videos"] == 14 and ST36_GROUPS[1]["photos"] == 8,
+      ST36_GROUPS[0]["videos"] == 15 and ST36_GROUPS[1]["photos"] == 8,
       [(g["name"], g["photos"], g["videos"]) for g in ST36_GROUPS])
 GW = [e for e in ALL if e["id"] == "2026-12-11-guangzhou-fansign"]
-check("광저우 출국·도착·12-12 현장·하이바이·12-13 토끼귀 16건은 행사 탭 한 박스 (통합 기록 1건 · 카드 21장)",
+check("광저우 출국·도착·12-12 현장·하이바이·12-13 토끼귀·귀국길 18건은 행사 탭 한 박스 (통합 기록 1건 · 카드 23장)",
       len(GW) == 1 and GW[0]["platform"] == "promo" and GW[0].get("merged") is True and
-      len(tl(GW[0])) == 21 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL),
+      len(tl(GW[0])) == 23 and not any(e["id"].startswith("2026-12-11-xhs-") for e in ALL)
+      and not any(e["id"] == "2026-12-13-xhs-6b1e0328" for e in ALL),
       len(GW))
-check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 10 + 하이바이 영상 3·꽃 사진 1 + 12-13 사진 2)",
+check("통합 박스 기간 = 12.11~13 (dateFrom·dateTo · 스무 날짜 12-11)",
+      GW[0]["date"] == "2026-12-11" and GW[0].get("dateFrom") == "2026-12-11" and
+      GW[0].get("dateTo") == "2026-12-13",
+      (GW[0]["date"], GW[0].get("dateFrom"), GW[0].get("dateTo")))
+check("통합 박스 글쓴이 = 팬 사진 · 팬캠 / 카드마다 매체 이름 (팬 사진 5 · 팬캠 13 + 꽃 사진 1 + 12-13 사진 2 + 귀국길 영상 2)",
       GW[0].get("author") == "팬 사진 · 팬캠" and
-      GW[0]["thumbMedia"] == ["팬 사진"] * 5 + ["팬캠"] * 10 + ["팬캠", "팬캠", "팬캠", "팬 사진"] + ["팬 사진"] * 2,
+      GW[0]["thumbMedia"] == ["팬 사진"] * 5 + ["팬캠"] * 13 + ["팬 사진"] * 3 + ["팬캠"] * 2,
       GW[0].get("thumbMedia"))
-check("통합 박스 카드마다 제목·원문 링크 (12-11 9장·12-12 10장·12-13 2장, 도착 카드는 Drive 없이 원문만)",
-      len(GW[0]["thumbTitles"]) == 21 and len(GW[0]["shotLinks"]) == 21 and
+check("통합 박스 카드마다 제목·원문 링크 (12-11 9장·12-12 10장·12-13 4장, 도착 카드는 Drive 없이 원문만)",
+      len(GW[0]["thumbTitles"]) == 23 and len(GW[0]["shotLinks"]) == 23 and
       all(g and g[0]["url"].startswith("https://www.rednote.com/discovery/item/6b1b")
           for g in GW[0]["shotLinks"][:9]) and
       all(g[0]["url"].startswith("https://www.rednote.com/discovery/item/6b1d")
-          for g in GW[0]["shotLinks"][9:]) and
+          for g in GW[0]["shotLinks"][9:21]) and
+      GW[0]["shotLinks"][21][0]["url"] == "https://www.rednote.com/discovery/item/6b1e0328000000001203ef33" and
+      "1KjZ4VlHL7l779B5wtLlell6xCYxZ-Gnp" in json.dumps(GW[0]["shotLinks"][21]) and
+      "1O2mzH24TFP05d3GfAS52zdv5VsFA7w1R" in json.dumps(GW[0]["shotLinks"][22]) and
       [l["url"] for l in GW[0]["shotLinks"][8]] ==
       ["https://www.rednote.com/discovery/item/6b1bdc3c000000000401dc2f",
        "http://xhslink.com/o/7l2mGMAOmlZ"] and
       sum(1 for l in GW[0]["shotLinks"][8] if "drive.google.com" in l["url"]) == 0,
       GW[0]["shotLinks"][8])
-check("통합 박스 영상 13편 — 카드 6~15·16~18에 붙고, 도착 영상만 임베드 없이 커버만",
-      [v["thumb"] for v in GW[0]["videos"]] == tl(GW[0])[5:18] and
+check("통합 박스 영상 15편 — 카드 6~18과 끝 2칸(귀국길)에 붙고, 도착 영상만 임베드 없이 커버만",
+      [v["thumb"] for v in GW[0]["videos"]] == tl(GW[0])[5:18] + tl(GW[0])[21:23] and
       all(v.get("dur") for v in GW[0]["videos"]) and
-      len([v for v in GW[0]["videos"] if v.get("embed")]) == 12 and
+      len([v for v in GW[0]["videos"] if v.get("embed")]) == 14 and
       not GW[0]["videos"][3].get("embed") and not GW[0]["videos"][3].get("videoUrl"),
       [(v["thumb"], bool(v.get("embed"))) for v in GW[0]["videos"]])
 check("통합 박스는 12-11 달력 라벨을 늘리지 않음 (noCal) ",
       GW[0].get("noCal") is True and
       [s["calLabel"] for s in DATA["schedule"] if s["date"] == "2026-12-11"] == ["광저우출국"])
-check("12-13 토끼귀·꽃받침 사진 2장이 박스 끝 카드 20·21로 붙고 800px 썸네일·원문 링크를 가짐",
-      tl(GW[0])[19:] == ["assets/2026-12-13-xhs-6b1d8d3c-01.jpg",
-                         "assets/2026-12-13-xhs-6b1d8d3c-02.jpg"] and
-      GW[0]["thumbDates"][19:] == ["2026-12-13", "2026-12-13"] and
-      GW[0]["thumbMedia"][19:] == ["팬 사진", "팬 사진"] and
-      all("토끼귀" in t or "꽃받침" in t for t in GW[0]["thumbTitles"][19:]) and
-      all("哈哈哈拖鞋女士" in t for t in GW[0]["thumbTitles"][19:]) and
-      [g[0]["url"] for g in GW[0]["shotLinks"][19:]] ==
+check("12-13 토끼귀·꽃받침 사진 2장이 카드 20·21로 붙고 800px 썸네일·원문 링크를 가짐",
+      tl(GW[0])[19:21] == ["assets/2026-12-13-xhs-6b1d8d3c-01.jpg",
+                           "assets/2026-12-13-xhs-6b1d8d3c-02.jpg"] and
+      GW[0]["thumbDates"][19:21] == ["2026-12-13", "2026-12-13"] and
+      GW[0]["thumbMedia"][19:21] == ["팬 사진", "팬 사진"] and
+      all("토끼귀" in t or "꽃받침" in t for t in GW[0]["thumbTitles"][19:21]) and
+      all("哈哈哈拖鞋女士" in t for t in GW[0]["thumbTitles"][19:21]) and
+      [g[0]["url"] for g in GW[0]["shotLinks"][19:21]] ==
       ["https://www.rednote.com/discovery/item/6b1d8d3c000000000d03b3ac"] * 2 and
-      not any("drive.google.com" in l["url"] for g in GW[0]["shotLinks"][19:] for l in g),
-      (tl(GW[0])[19:], GW[0]["thumbTitles"][19:]))
-check("12-13 사진 카드는 영상 칸에 들어가지 않음 (영상 13편 그대로)",
-      len(GW[0]["videos"]) == 13 and
-      not any("2026-12-13" in json.dumps(v, ensure_ascii=False) for v in GW[0]["videos"]))
+      not any("drive.google.com" in l["url"] for g in GW[0]["shotLinks"][19:21] for l in g),
+      (tl(GW[0])[19:21], GW[0]["thumbTitles"][19:21]))
+check("12-13 귀국길 영상 2편이 박스 끝 카드 22·23으로 붙고 앱 안에서 재생 (Drive 임베드)",
+      tl(GW[0])[21:] == ["assets/2026-12-13-xhs-6b1e0328.jpg",
+                         "assets/2026-12-13-guangzhou-airport-fancam-2.jpg"] and
+      GW[0]["thumbDates"][21:] == ["2026-12-13", "2026-12-13"] and
+      GW[0]["thumbMedia"][21:] == ["팬캠", "팬캠"] and
+      all("귀국길" in t for t in GW[0]["thumbTitles"][21:]) and
+      all(v.get("embed", "").endswith("/preview") for v in GW[0]["videos"][-2:]) and
+      [v["name"] for v in GW[0]["videos"][-2:]] ==
+      ["2026-12-13-xhs-6b1e0328.mp4", "2026-12-13-guangzhou-airport-fancam-2.mp4"] and
+      all(asset_ok(t) for t in tl(GW[0])[21:]),
+      (tl(GW[0])[21:], GW[0]["thumbTitles"][21:]))
+check("12-13 사진 카드는 영상 칸에 들어가지 않음 (영상 15편 · 사진 카드 20·21은 영상 아님)",
+      len(GW[0]["videos"]) == 15 and
+      "assets/2026-12-13-xhs-6b1d8d3c-01.jpg" not in [v["thumb"] for v in GW[0]["videos"]] and
+      "assets/2026-12-13-xhs-6b1d8d3c-02.jpg" not in [v["thumb"] for v in GW[0]["videos"]])
 COSMO = [st for st in RST if st["name"] == "코스모폴리탄 맨 9월호"][0]
 COSMO_ROWS = route_rows(COSMO)
 COSMO_GROUPS = media_groups(COSMO_ROWS)
@@ -1959,7 +1979,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 12 and
+      len(plat_list(POSTS, "promo")) == 11 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 INSIL = [e for e in plat_list(POSTS, "promo") if e["id"] == "2026-12-07-insilence-taipei-store-manager-dgpxewlex2n"]
@@ -2015,7 +2035,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 379)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 378)
 check("칩 이름 = 전체보기·인스타·OFFICE CRUSH·샤오홍슈·웨이보·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2715,7 +2735,7 @@ print("[21] 📢 행사 탭 — 같은 주제·같은 날짜는 1박스로 (2026
 MERGED = [e for e in PROMO if e.get("merged")]
 WANT_MERGED = {"2026-10-04-paris-press-reels": 2, "2026-12-08-mlb-myeongdong-reels": 7,
                "2026-12-03-promo-rebirth-exhibition": 38,
-               "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 21,
+               "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 23,
                "2026-11-15-dpdp-yangzhou-event": 8}
 check("행사 탭에 합친 박스 %d개 — 10.04 파리 매체 릴스·12.08 MLB·12.02~03 사진전(미디어데이·개막·QR)·12.05 MTN·12.11 광저우" % len(MERGED),
       {e["id"] for e in MERGED} == set(WANT_MERGED), sorted(e["id"] for e in MERGED))
@@ -2745,6 +2765,11 @@ check("12.08 MLB 박스 머리 = [행사] 12.08 · MLB 명동 플래그십 스�
       '<i class="pboxdate">12.08</i>' in result["promoHtml"] and
       result["promoHtml"].count("영상 7편 · 옆으로 →") >= 1,
       (result["promoHtml"].count("영상 7편 · 옆으로 →"),))
+check("광저우 통합 박스 머리 = 12.11~13 · 출국·현장·귀국 · 사진 8장 · 영상 15편 (폰에서 한 줄)",
+      '<i class="pboxdate">12.11~13</i>' in result["promoHtml"] and
+      "MLB China 광저우 팬미팅 — 출국 · 현장 · 귀국" in result["promoHtml"] and
+      result["promoHtml"].count("사진 8장 · 영상 15편 · 옆으로 →") >= 1,
+      (result["promoHtml"].count("12.11~13"), result["promoHtml"].count("영상 15편")))
 check("행사 탭 = 1열 풀폭 박스 %d개 (합친 박스 포함, 다른 플랫폼 안 섞임)" % len(PROMO),
       result["promoTiles"] == len(PROMO) and result["promoViolations"] == 0,
       (result["promoTiles"], len(PROMO)))

@@ -362,7 +362,7 @@ def main():
     if "--check" not in sys.argv:
         inject(data)
     links = sum(len(e.get("links", [])) for e in data["entries"])
-    dates = [e["date"] for e in data["entries"]]
+    dates = [e["date"] for e in data["entries"]] + [e["dateTo"] for e in data["entries"] if e.get("dateTo")]
     nstations = len([st for p in (data.get("route") or {}).get("periods", []) for st in p.get("stations", [])])
     print(
         "archive.json OK — 기록 %d건 · 링크 %d개 · 일정 %d건 · 공식링크 %d개 · 전신샷 %d착장 · 타임라인 %d정거장 · 기간 %s ~ %s"

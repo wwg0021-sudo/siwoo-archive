@@ -1513,7 +1513,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스 + 팬미팅 착장샷 20장 + 12-14 파리 패션위크 공식 영상 박스 2개)" % len(ALL), len(ALL) == 405, len(ALL))
+check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스 + 팬미팅 착장샷 20장 + 12-14 파리 패션위크 공식 영상 박스 2개)" % len(ALL), len(ALL) == 406, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1528,7 +1528,7 @@ PROMO = plat_list(POSTS, "promo")
 AMB = plat_list(POSTS, "ambassador")
 LIVE = plat_list(POSTS, "live")
 check("인스타는 시우 본인 계정만 (%d건)" % len(IG),
-      all(not e.get("author") for e in IG) and len(IG) == 74, len(IG))
+      all(not e.get("author") for e in IG) and len(IG) == 75, len(IG))
 check("샤오홍슈는 시우 본인 계정만 (%d건 — 앰배서더에 잘못 있던 08-22 개인 글 1건 포함)" % len(XHS),
       all(not e.get("author") for e in XHS) and len(XHS) == 41, len(XHS))
 WB = plat_list(POSTS, "weibo")
@@ -1874,8 +1874,8 @@ check("OFFICE CRUSH 1박스 안에 11-30 티저·포스터 + 12-05·12-08 홍콩
       [t[:22] for t in (OC[0]["thumbTitles"] if OC else [])])
 check("OFFICE CRUSH 탭 이미지 = 포스터 5장 + 칭다오 2장 + 릴스 커버 2장",
       sum(len(tl(e)) for e in OC) == 9, sum(len(tl(e)) for e in OC))
-check("시우 본인 계정 탭 (인스타 74 · 샤오홍슈 41 · 웨이보 30)",
-      len(IG) == 74 and len(XHS) == 41 and len(WB) == 30 and
+check("시우 본인 계정 탭 (인스타 75 · 샤오홍슈 41 · 웨이보 30)",
+      len(IG) == 75 and len(XHS) == 41 and len(WB) == 30 and
       not any(e["platform"] in ("instagram", "xiaohongshu", "weibo") for e in MAG + FM))
 check("매체·팬 저장분에서 옮긴 기록은 feed:false (전체보기 제외)",
       all(e.get("feed") is False for e in MAG + FM if e["id"] in FEED_HIDDEN_IDS))
@@ -2130,7 +2130,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 396)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 397)
 check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "도우인", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])

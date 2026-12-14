@@ -25,8 +25,9 @@ YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu
 # 게시글 하나에 유튜브 영상은 본체 한 편만 — 다른 날·다른 상황 영상(쇼츠)을 연관으로 붙이지 않는다.
 # 그 게시글 자체가 여러 편짜리 시리즈인 기록만 예외로 적어 둔다 (MTN STAR 출국길 1·2편).
 # 2026-12-12: 행사 탭에서 주제별로 한 박스에 합친 기록은 그 박스가 곧 여러 편짜리 시리즈다.
+# 2026-12-14: 파리 패션위크 출국 박스 — 방송 3사(디스패치·티브이데일리·MTN) 영상을 한 박스로 합쳤다.
 SERIES_OK = {"2026-11-20-mtn-airport", "2026-12-02-rebirth-exhibit-media-day",
-             "2026-12-05-mtn-star-jikcam-shorts"}
+             "2026-12-05-mtn-star-jikcam-shorts", "2026-09-30-paris-departure-videos"}
 
 
 def fail(msg):

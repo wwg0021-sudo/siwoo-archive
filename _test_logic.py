@@ -1513,7 +1513,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스 + 팬미팅 착장샷 20장)" % len(ALL), len(ALL) == 403, len(ALL))
+check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스 + 팬미팅 착장샷 20장 + 12-14 파리 패션위크 공식 영상 박스 2개)" % len(ALL), len(ALL) == 405, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1568,8 +1568,8 @@ check("inuffcompany에 사진전·쇼룸 기록이 남아 있음 (화보집·사
       any(e["id"] == "2026-12-05-inuff-rebirth" for e in INUFF) and
       any(e["id"] == "2026-11-25-inuff-reel-dgkkg3tsowc" for e in INUFF) and
       any(e["author"] == "이너프컴퍼니" and "Behind Film" not in e["title"] for e in INUFF))
-check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로 · 파리 매체 릴스 1박스 · 광저우 귀국길은 통합 박스 안)" % len(PROMO),
-      len(PROMO) == 11 and all(e.get("author") for e in PROMO), len(PROMO))
+check("홍보는 다른 계정 게시물만 (%d건 — 사진전 1박스로 합친 뒤 · 인사일런스 공지는 앰배서더에서 행사로 · 파리 패션위크 박스 3개(10.02 랑방·10.04 발렌티노·09.30 출국) · 광저우 귀국길은 통합 박스 안)" % len(PROMO),
+      len(PROMO) == 13 and all(e.get("author") for e in PROMO), len(PROMO))
 QR = [e for e in PROMO if e["id"] == "2026-12-03-promo-rebirth-exhibition"]
 QR_TITLES = [t for t in (QR[0]["thumbTitles"] if QR else []) if t.startswith("화보집 QR 도슨트")]
 QR_MEDIA = [m for t, m in zip(QR[0]["thumbTitles"], QR[0]["thumbMedia"]) if t.startswith("화보집 QR 도슨트")] if QR else []
@@ -1601,8 +1601,8 @@ def all_yt_ids(e):
 
 
 YTP = [i for e in PROMO for i in all_yt_ids(e)]
-check("홍보에 유튜브 매체 영상이 합친 박스 안에 그대로 (카드 원문 링크까지 · 8편)",
-      len(YTP) == len(set(YTP)) == 8, YTP)
+check("홍보에 유튜브 매체 영상이 합친 박스 안에 그대로 (카드 원문 링크까지 · 13편)",
+      len(YTP) == len(set(YTP)) == 13, YTP)
 ST29 = [st for st in RST if st["name"] == "MLB China 2.0 광고"][0]
 ST29_IDS = {e["id"] for e in route_rows(ST29)}
 check("타임라인 MLB China 2.0 정거장에 MLB 차이나 박스가 그대로 연결 (12-08 MLB品牌 카드 포함)",
@@ -2074,7 +2074,7 @@ check("전체보기(all)에 앰배서더 기록이 그대로 (%d건)" % result["
       result["allHasAmb"] == result["allAmbWant"] and result["allAmbWant"] > 0,
       (result["allHasAmb"], result["allAmbWant"]))
 check("행사(promo) 탭에는 행사·매체 게시물만 — 브랜드 공식 광고 없음",
-      len(plat_list(POSTS, "promo")) == 11 and
+      len(plat_list(POSTS, "promo")) == 13 and
       not any("brand" in e for e in plat_list(POSTS, "promo")),
       len(plat_list(POSTS, "promo")))
 INSIL = [e for e in plat_list(POSTS, "promo") if e["id"] == "2026-12-07-insilence-taipei-store-manager-dgpxewlex2n"]
@@ -2130,7 +2130,7 @@ check("behind 는 true 만 (형식)", all(e["behind"] is True for e in ALL if "b
 check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
-check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 394)
+check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 396)
 check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
       result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "도우인", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
@@ -2822,7 +2822,8 @@ check("테스트 끝 상태 = 모든 창 닫힘", result.get("endPostClosed") is
 print()
 print("[20] 게시글마다 본체 영상 한 편 — 연관 영상 붙이지 않음 (2026-12-09)")
 SERIES_OK = {"2026-11-20-mtn-airport", "2026-12-02-rebirth-exhibit-media-day",
-             "2026-12-05-mtn-star-jikcam-shorts"}   # 출국길 1·2편, 행사 탭에서 주제별로 합친 박스
+             "2026-12-05-mtn-star-jikcam-shorts",
+             "2026-09-30-paris-departure-videos"}   # 출국길 1·2편, 행사 탭에서 주제별로 합친 박스
 multi_vid = [e["id"] for e in ALL if len(set(yt_ids(e))) > 1 and e["id"] not in SERIES_OK]
 check("유튜브 영상이 2편 이상 달린 게시글 0건 (시리즈 기록 제외)", multi_vid == [], multi_vid[:6])
 ma = [e for e in ALL if e["id"] == "2026-11-20-mtn-airport"]
@@ -2835,14 +2836,27 @@ ST18 = [st for st in RST if st["n"] == 18][0]
 check("18번 정거장 대표 사진 = 발렌티노 현장 컷", ST18.get("thumb") == "assets/2026-10-04-paris-press-reels-02.jpg"
       and asset_ok(ST18["thumb"]), ST18.get("thumb"))
 PARIS = [e for e in ALL if e["id"] == "2026-10-04-paris-press-reels"]
-check("파리 매체 릴스 박스가 18번 정거장에 붙음",
+check("파리 매체 박스가 18번 정거장에 붙음 (랑방·발렌티노·출국 3박스)",
       len(PARIS) == 1 and 18 in (PARIS[0].get("stations") or []) and PARIS[0]["platform"] == "promo"
-      and len(PARIS[0]["thumbs"]) == 2 and all(asset_ok(t) for t in PARIS[0]["thumbs"]),
+      and len(PARIS[0]["thumbs"]) == 3 and all(asset_ok(t) for t in PARIS[0]["thumbs"]),
       PARIS and PARIS[0].get("stations"))
-check("매체 릴스 카드마다 원문 링크·작성일·설명",
-      len(PARIS[0]["shotLinks"]) == 2 and len(PARIS[0]["thumbDates"]) == 2 and
-      len(PARIS[0]["thumbNotes"]) == 2 and
-      all(g[0]["url"].startswith("https://www.instagram.com/reel/") for g in PARIS[0]["shotLinks"]))
+check("매체 카드마다 원문 링크·작성일·설명",
+      len(PARIS[0]["shotLinks"]) == 3 and len(PARIS[0]["thumbDates"]) == 3 and
+      len(PARIS[0]["thumbNotes"]) == 3 and
+      all(g[0]["url"].startswith("https://www.instagram.com/reel/") for g in PARIS[0]["shotLinks"][:2]) and
+      PARIS[0]["shotLinks"][2][0]["url"].startswith("https://www.youtube.com/watch?v="))
+# 2026-12-14: 파리 패션위크 공식 영상 — 랑방·출국 박스가 18번 정거장에 함께 붙는다.
+LANVIN = [e for e in ALL if e["id"] == "2026-10-02-lanvin-pfw-videos"]
+DEPART = [e for e in ALL if e["id"] == "2026-09-30-paris-departure-videos"]
+check("파리 패션위크 랑방 박스 — 영상 2편·18번 정거장",
+      len(LANVIN) == 1 and LANVIN[0]["platform"] == "promo" and LANVIN[0].get("merged") is True
+      and len(tl(LANVIN[0])) == 2 and 18 in (LANVIN[0].get("stations") or []),
+      LANVIN and LANVIN[0].get("stations"))
+check("파리 패션위크 출국 박스 — 방송 3사+뉴소스 영상 4편·18번 정거장·포스터 assets",
+      len(DEPART) == 1 and DEPART[0]["platform"] == "promo" and DEPART[0].get("merged") is True
+      and len(tl(DEPART[0])) == 4 and 18 in (DEPART[0].get("stations") or [])
+      and all(asset_ok(t) for t in DEPART[0]["thumbs"]),
+      (DEPART and len(tl(DEPART[0])), DEPART and DEPART[0].get("stations")))
 PLACES = ("서울", "마카오", "방콕", "홍콩", "호찌민", "아시아")
 no_place = [e["title"] for e in BEHIND if not any(p in e["title"] for p in PLACES)]
 check("브이로그 %d건 모두 제목에 나라·팬미팅명이 있음" % len(BEHIND), no_place == [], no_place)
@@ -2850,11 +2864,12 @@ check("브이로그 %d건 모두 제목에 나라·팬미팅명이 있음" % len
 print()
 print("[21] 📢 행사 탭 — 같은 주제·같은 날짜는 1박스로 (2026-12-12)")
 MERGED = [e for e in PROMO if e.get("merged")]
-WANT_MERGED = {"2026-10-04-paris-press-reels": 2, "2026-12-08-mlb-myeongdong-reels": 7,
+WANT_MERGED = {"2026-10-02-lanvin-pfw-videos": 2, "2026-09-30-paris-departure-videos": 4,
+               "2026-10-04-paris-press-reels": 3, "2026-12-08-mlb-myeongdong-reels": 7,
                "2026-12-03-promo-rebirth-exhibition": 38,
                "2026-12-05-mtn-star-jikcam-shorts": 2, "2026-12-11-guangzhou-fansign": 23,
                "2026-11-15-dpdp-yangzhou-event": 8}
-check("행사 탭에 합친 박스 %d개 — 10.04 파리 매체 릴스·12.08 MLB·12.02~03 사진전(미디어데이·개막·QR)·12.05 MTN·12.11 광저우" % len(MERGED),
+check("행사 탭에 합친 박스 %d개 — 10.02 랑방·09.30 파리 출국·10.04 발렌티노·12.08 MLB·12.02~03 사진전(미디어데이·개막·QR)·12.05 MTN·12.11 광저우·11.15 DPDP" % len(MERGED),
       {e["id"] for e in MERGED} == set(WANT_MERGED), sorted(e["id"] for e in MERGED))
 check("합친 박스마다 카드 수 = 원본 게시물의 사진·영상 합",
       {e["id"]: len(tl(e)) for e in MERGED} == WANT_MERGED,
@@ -3126,6 +3141,9 @@ check("볼빨묵시우 탭에서는 달력 숨김", result["bolCalHidden"] is Tr
 check("볼빨묵시우 탭 정보줄 = 2건", "<b>2</b>건" in result["bolInfo"], result["bolInfo"])
 check("볼빨묵시우 화면에 undefined/NaN 없음", result["bolBadHtml"] is False)
 check("볼빨묵시우 칸 = data-shot (크게 보기로 이어짐)", 'data-shot="' in result["bolHtml"] and "boltile" in result["bolHtml"])
+check("칸 아래에 제목 글자를 두지 않음 — 목록은 영상만 (2026-12-14 사용자: “제목은 안보였으면 좋겠는데.. 볼빨묵”)",
+      "bname" not in result["bolHtml"] and bool(result["bolLbTitle"]),
+      ("bname 남음" if "bname" in result["bolHtml"] else "ok", result["bolLbTitle"]))
 check("경량 mp4·포스터가 저장소 assets 에 있음",
       all(asset_ok(p) for e in BOL for p in ([e["thumb"]] + [v.get("loopSrc") for v in (e.get("videos") or [])])))
 check("볼빨묵시우 기록마다 Drive 원본 링크 + X 원문",

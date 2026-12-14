@@ -19433,13 +19433,15 @@
   {
    "id": "2026-10-08-live-0pLLSKZxGHM",
    "date": "2026-10-08",
-   "platform": "live",
+   "platform": "ambassador",
+   "brand": "SEROVA",
    "kind": "video",
    "media": true,
-   "title": "인스타그램 라이브 — 10/8 김윤식·박시우·Serova (30분 37초)",
+   "title": "SEROVA 라이브 방송 — 10/8 김윤식·박시우 (30분 37초)",
    "summary": "유튜브 @yomizzing(요미) 원본 — 영상 주인이 외부 사이트 재생을 막아 유튜브에서 보기로 연결 · 원제 '(multi sub)261008 [김윤식박시우 x Serova]' · 30분 37초",
    "tags": [
-    "인스타 라이브"
+    "SEROVA",
+    "앰배서더"
    ],
    "links": [
     {
@@ -19459,6 +19461,11 @@
      "videoUrl": "",
      "embed": ""
     }
+   ],
+   "author": "요미",
+   "handle": "유튜브 @yomizzing",
+   "stations": [
+    19
    ]
   },
   {

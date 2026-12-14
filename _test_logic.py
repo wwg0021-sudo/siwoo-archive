@@ -1771,14 +1771,14 @@ OAK_SECT = {g["name"]: g["cards"] for g in media_groups(route_rows(OAK_ST)) if g
 check("1번 정거장 매체 섹션에 STUDIO OAK 4줄 (4·5·5·5장)",
       OAK_SECT == {"STUDIO OAK · 인사·대본리딩": 4, "STUDIO OAK · 코멘터리": 5,
                    "STUDIO OAK · 비하인드": 5, "STUDIO OAK · 채널 콘텐츠": 5}, OAK_SECT)
-check("라이브 17건 (인스타그램 라이브 15 · 웨이디안 라이브방송 2)",
-      len(LIVE) == 17 and
+check("라이브 16건 (인스타그램 라이브 14 · 웨이디안 라이브방송 2) — 10-08 SEROVA 라이브는 앰배서더 SEROVA 박스로 옮김",
+      len(LIVE) == 16 and
       len([e for e in LIVE if e["id"].endswith("-weidian-live")]) == 2 and
-      len([e for e in LIVE if "-live-" in e["id"] and e["id"] != "2026-11-29-instagram-live"]) == 14,
+      len([e for e in LIVE if "-live-" in e["id"] and e["id"] != "2026-11-29-instagram-live"]) == 13,
       len(LIVE))
 IGLIVE = [e for e in LIVE if e["id"] == "2026-11-29-instagram-live" or "-live-" in e["id"]]
-check("인스타그램 라이브 15건 모두 유튜브 @yomizzing 원본으로 연결",
-      len(IGLIVE) == 15 and
+check("인스타그램 라이브 14건 모두 유튜브 @yomizzing 원본으로 연결",
+      len(IGLIVE) == 14 and
       all(e.get("kind") == "video" and
           "youtube.com/watch?v=" in (e.get("sourceUrl") or "") and
           len(tl(e)) == 1 and tl(e)[0] == e.get("thumb") and
@@ -1793,8 +1793,8 @@ check("임베드 되는 5건은 페이지 안에서 재생 (assets/youtube + emb
           IGLIVE_BY_VID[v].get("embed") == "https://www.youtube.com/embed/" + v and
           tl(IGLIVE_BY_VID[v]) == ["assets/youtube/%s.jpg" % v] for v in EMBED_OK),
       EMBED_OK)
-check("외부 재생이 막힌 10건은 임베드 없이 유튜브에서 보기 (videos 스텁 · 재생 표시만)",
-      len([e for e in IGLIVE if not e.get("embed")]) == 10 and
+check("외부 재생이 막힌 9건은 임베드 없이 유튜브에서 보기 (videos 스텁 · 재생 표시만)",
+      len([e for e in IGLIVE if not e.get("embed")]) == 9 and
       all(not e.get("videoUrl") and len(e.get("videos") or []) == 1 and
           e["videos"][0].get("thumb") == e["thumb"] and not e["videos"][0].get("embed") and
           not e["videos"][0].get("videoUrl")
@@ -2015,7 +2015,7 @@ check("잡지 탭에 다른 플랫폼 안 섞임", result["magViolations"] == 0,
 check("박스 낱장 영상 배지 = 글자 없는 원형 재생 아이콘 (vtag)",
       ".rmcard .vtag{" in HTML and ".rmcard .vtag svg{width:12px" in HTML)
 check("앰배서더 %d건 — 브랜드 %d곳 박스 (브랜드 안에서 사진·영상 박스로 나눔)" % (len(AMB), len(AMB_BRANDS)),
-      len(AMB) == 38 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 13, AMB_BRANDS)
+      len(AMB) == 39 and all(e.get("brand") for e in AMB) and len(AMB_BRANDS) == 13, AMB_BRANDS)
 check("앰배서더 브랜드 13곳 = Bio-E·DPDP·INTO YOU·OKSY·KIMTRUE·MLB Korea·MLB China·SnackPaper·바세린 + Ongredients·PLUG-IN PET·SEROVA·Sisley Paris (웨이디안은 전용 탭 · 인사일런스는 행사 탭)",
       {"Bio-E", "DPDP", "INTO YOU", "OKSY", "KIMTRUE且初", "MLB Korea", "MLB China", "SnackPaper", "바세린",
        "Ongredients", "PLUG-IN PET", "SEROVA", "Sisley Paris"} == set(AMB_BRANDS),
@@ -2969,14 +2969,24 @@ check("사진 박스는 모두 15장 이하 · 영상 카드 없음 / 영상 박
        for k in AMB_WANT if k in AMB_MERGED})
 BRAND_WANT = {"Bio-E": (50, 12), "MLB Korea": (9, 1), "MLB China": (23, 3), "OKSY": (11, 3), "DPDP": (49, 8),
               "INTO YOU": (33, 5), "바세린": (33, 9), "KIMTRUE且初": (41, 7), "SnackPaper": (58, 0),
-              "Ongredients": (40, 5), "PLUG-IN PET": (18, 2), "SEROVA": (11, 4), "Sisley Paris": (2, 2)}
+              "Ongredients": (40, 5), "PLUG-IN PET": (18, 2), "SEROVA": (12, 5), "Sisley Paris": (2, 2)}
 _got = {}
 for e in AMB:
     g = _got.setdefault(e["brand"], [0, 0])
     g[0] += len(tl(e))
     g[1] += len(e.get("videos") or [])
-check("브랜드별 카드·영상 합 = 원본 게시물 합 (Bio-E 50·12, MLB Korea/China 9·1 + 23·3, 바세린 33·9, 킴트루 42·7, INTO YOU 33·5, DPDP 49·8)",
+check("브랜드별 카드·영상 합 = 원본 게시물 합 (Bio-E 50·12, MLB Korea/China 9·1 + 23·3, 바세린 33·9, 킴트루 42·7, INTO YOU 33·5, DPDP 49·8 · SEROVA 12·5)",
       {k: tuple(v) for k, v in _got.items()} == BRAND_WANT, _got)
+SEROVA_LIVE = [e for e in AMB if e["id"] == "2026-10-08-live-0pLLSKZxGHM"]
+ST19 = [st for st in RST if st["n"] == 19][0]
+check("10-08 SEROVA 라이브(0pLLSKZxGHM)는 ✨ 앰배서더 SEROVA 박스로 — 🔴 라이브 탭엔 없음 · 타임라인 19번(SEROVA 2.0 안경 광고)에 붙음",
+      len(SEROVA_LIVE) == 1 and
+      SEROVA_LIVE[0].get("brand") == "SEROVA" and SEROVA_LIVE[0].get("stations") == [19] and
+      SEROVA_LIVE[0].get("tags") == ["SEROVA", "앰배서더"] and
+      SEROVA_LIVE[0]["title"] == "SEROVA 라이브 방송 — 10/8 김윤식·박시우 (30분 37초)" and
+      not any(e["id"] == "2026-10-08-live-0pLLSKZxGHM" for e in LIVE) and
+      "2026-10-08-live-0pLLSKZxGHM" in {x["id"] for x in route_rows(ST19)},
+      [e["id"] for e in LIVE][:2])
 check("박스마다 브랜드·카드·영상 수", 
       {k: (AMB_MERGED[k].get("brand"), len(tl(AMB_MERGED[k])), len(AMB_MERGED[k].get("videos") or []))
        for k in AMB_WANT} == {k: (b, c, v) for k, (b, c, v) in AMB_WANT.items()},

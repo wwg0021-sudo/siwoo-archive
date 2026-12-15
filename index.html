@@ -3245,6 +3245,15 @@
     font-variant-numeric:tabular-nums;margin-right:5px}
   .pboxlink{display:inline-flex;align-items:center;gap:3px;margin:7px 13px 0;font-size:10.5px;font-weight:800;
     color:var(--lilac-d);text-decoration:none}
+  /* 🧱 공식계정 탭 — 3열 격자 (2026-12-15 사용자 지시)
+     "한 게시물당 겹쳐놓지말고 다 풀어서 격자무늬로 다시 가자 한번에 보고싶다.. 공식계정은 다시 격자무늬로"
+     인스타·샤오홍슈·웨이보·도우인·웨이디안·inuffcompany·OFFICE CRUSH 처럼 배우·소속사 공식 계정이
+     직접 올린 게시물 탭은, 박스 몸통을 가로 슬라이드(.rmrail) 대신 3열 격자(.pboxmedia)로 두어
+     게시물 한 건의 사진을 옆으로 넘기지 않고 한 번에 다 펼쳐 보여 준다. 칸은 정사각(1/1)이고,
+     사진 위 날짜 배지는 게시물의 첫 사진(index 0)에만 붙는다 — 같은 게시물은 날짜가 하나다. */
+  .pboxmedia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 9px 2px}
+  .pboxmedia .rmcard{width:auto;max-width:none;aspect-ratio:1/1;border-radius:8px;scroll-snap-align:none}
+  @media (min-width:520px){ .pboxmedia{gap:6px;padding:0 13px 2px} }
   /* 🎤 섹션 묶음 — 유튜브 풀버전처럼 16:9 영상은 3:4 카드에 넣으면 위아래가 잘리므로
      3열 16:9 칸에 담아 한눈에 보게 한다 (2026-12-12).
      머리: [🎤 풀버전] 『검사실의 제안』 팬미팅 풀버전 / 영상 9편 · 유튜브
@@ -4173,12 +4182,9 @@
     }
     if (isBoxPlatform(state.platform)) return boxesHTML(rows);
     if (state.platform === POCA) return pocaHTML(rows);
-    /* 💬 웨이보만 12-11 이전의 3열 사진 격자 그대로 (2026-12-13 사용자 지시 — "웨이보는 전 형식으로
-       하자 거기는 사진을 많이 안올리니까"). 한 게시물에 사진을 많이 올리지 않아 1열 박스보다 격자가 낫다.
-       칸에 사진 여러 장 수(igmulti)·재생 표시·날짜가 붙고, 누르면 게시물 상세가 열려 크게 보기·영상 재생·
-       원문 링크로 이어진다. 다른 플랫폼 탭은 그대로 1열 풀폭 박스. */
-    if (state.platform === WEIBO) return '<div class="iggrid view-enter">' + rows.map(feedTileHTML).join("") + '</div>';
-    /* 나머지 개별 플랫폼 탭은 정거장 상세와 같은 1열 풀폭 박스, 전체보기(all)는 3열 격자 그대로 */
+    /* 개별 플랫폼 탭은 정거장 상세와 같은 1열 풀폭 박스 — 공식계정 탭(인스타·샤오홍슈·웨이보·도우인·
+       웨이디안·inuffcompany·OFFICE CRUSH)은 그 박스 안 사진을 3열 격자로 다 펼친다(postBoxHTML 의
+       isOfficialGrid — 2026-12-15 사용자 지시). 전체보기(all)는 3열 격자 그대로. */
     if (state.platform !== "all") return postBoxListHTML(rows);
     return '<div class="iggrid view-enter">' + rows.map(feedTileHTML).join("") + '</div>';
   }
@@ -4300,7 +4306,13 @@
     var p = end.split("-");
     return d + "~" + (p[2] || "");
   }
-  /* 오른쪽 안내 — 사진 N장 · 영상 M편, 3장을 넘어 옆으로 넘겨야 할 때만 '옆으로 →' */
+  /* 🧱 공식계정 탭 — 배우·소속사 계정이 직접 올린 게시물만 모은 탭 (2026-12-15 사용자 지시로 3열 격자).
+     웨이보도 같은 기준으로 격자에 넣는다("공식계정은 다시 격자무늬로"). 전체보기·행사·앰배서더·잡지·
+     팬미팅·팬캠 같은 기획 탭은 그대로 1열 박스 + 가로 슬라이드다. */
+  var OFFICIAL_GRID = { instagram: 1, xiaohongshu: 1, weibo: 1, douyin: 1, weidian: 1, inuff: 1, officecrush: 1 };
+  function isOfficialGrid(){ return !!OFFICIAL_GRID[state.platform]; }
+  /* 오른쪽 안내 — 사진 N장 · 영상 M편, 3장을 넘어 옆으로 넘겨야 할 때만 '옆으로 →'
+     (3열 격자로 다 펼치는 공식계정 탭에서는 넘길 것이 없으니 붙이지 않는다) */
   function postBoxCountText(e){
     var t = thumbsOf(e), photos = 0, videos = 0;
     t.forEach(function(_, i){ if (videoOfThumb(e, i)) videos++; else photos++; });
@@ -4308,7 +4320,7 @@
     if (photos) bits.push("사진 " + photos + "장");
     if (videos) bits.push("영상 " + videos + "편");
     if (!bits.length) bits.push("사진 없음");
-    return bits.join(" · ") + (t.length > 3 ? " · 옆으로 →" : "");
+    return bits.join(" · ") + (t.length > 3 && !isOfficialGrid() ? " · 옆으로 →" : "");
   }
   /* 게시물 하나 = 1열 풀폭 박스 하나 (정거장 상세와 같은 모양).
      머리: [플랫폼 배지] 날짜 · 제목 → 누르면 게시물 상세(openPost)
@@ -4333,11 +4345,14 @@
         var v = videoOfThumb(e, i), k = shots.length;
         shots.push({ e: e, src: src, n: t.length, i: i });
         var ct = shotTitleOf(e, i);
+        /* 3열 격자(공식계정 탭)에서는 게시물 첫 사진에만 날짜 배지를 얹는다 — 2026-12-15
+           "게시물 첫 사진만 사진 위에 날짜 써있게". 두 번째 사진부터는 사진만 보이게 둔다. */
+        var badge = isOfficialGrid() ? (i === 0 ? thumbDateBadge(e, i) : "") : thumbDateBadge(e, i);
         cards.push('<button class="rmcard' + (v ? " vid" : "") + '" type="button" data-shot="' + k + '"' +
           ' aria-label="' + esc(ct) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(ct) + '">' +
           '<img src="' + esc(src) + '" alt="' + esc(ct) + '" loading="lazy" decoding="async">' +
           (v ? '<span class="vtag" aria-hidden="true">' + playIcon() + '</span>' : '') +
-          thumbDateBadge(e, i) + thumbLabelChip(e, i) +
+          badge + thumbLabelChip(e, i) +
         '</button>');
       });
     }
@@ -4347,8 +4362,9 @@
       var l = safeUrl(e.sourceUrl || (linksOf(e)[0] || {}).url || "");
       if (l !== "#") link = '<a class="pboxlink" href="' + esc(l) + '" target="_blank" rel="noopener noreferrer">원문 ↗</a>';
     }
+    var body = isOfficialGrid() ? "pboxmedia" : "rmrail";
     return '<section class="rmsect pbox"' + (e.merged ? ' data-merged="1"' : '') + ' aria-label="' + esc(e.title) + '">' + head +
-      '<div class="rmrail" role="list">' + cards.join("") + '</div>' + link + '</section>';
+      '<div class="' + body + '" role="list">' + cards.join("") + '</div>' + link + '</section>';
   }
   /* 플랫폼 탭 — 게시물을 1열 풀폭 박스로 세로로 쌓는다 (정렬은 filtered() 가 이미 맞춰 둔 순서)
      section 이 적힌 기록(지금은 팬미팅 탭의 『검사실의 제안』 팬미팅 풀버전 9편)은 탭 맨 위에

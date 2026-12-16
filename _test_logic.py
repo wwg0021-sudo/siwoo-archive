@@ -1368,7 +1368,7 @@ out.hideStoreAll = hideDB();
 __registry["hideundo"]._h["click"]({ stopPropagation: function(){} });
 out.hideCardBack = view.innerHTML.indexOf('data-post="' + HIDE_ID + '"') !== -1;
 out.hideBadgeOff = __registry["hidebar"].hidden === true;
-/* 27. 🍑 볼빨묵시우 — 칸 자체가 도는 격자 (2026-12-14 사용자: “격자식으로 자동재생으로 올려 누르면 재생되게 말고”) */
+/* 27. 🍑 말랑콩떡시우 — 칸 자체가 도는 격자 (2026-12-14 사용자: “격자식으로 자동재생으로 올려 누르면 재생되게 말고”) */
 chip("bolppalmuk");
 out.bolPressed = __registry["chips"].innerHTML.indexOf('data-platform="bolppalmuk" aria-pressed="true"') !== -1;
 out.bolHtml = String(view.innerHTML);
@@ -1380,7 +1380,7 @@ out.bolPoster = count(view.innerHTML, 'poster="assets/');
 out.bolNoPlayBtn = view.innerHTML.indexOf("igplay") === -1 && view.innerHTML.indexOf("playbig") === -1;
 out.bolInfo = String(__registry["info"].innerHTML || "");
 out.bolCalHidden = __registry["cal"].hidden;
-out.bolHero = view.innerHTML.indexOf("볼빨묵시우") !== -1;
+out.bolHero = view.innerHTML.indexOf("말랑콩떡시우") !== -1;
 out.bolBadHtml = view.innerHTML.indexOf("undefined") !== -1 || view.innerHTML.indexOf("NaN") !== -1;
 out.bolOnly = 0;
 BOL_IDS.forEach(function(id){ if (view.innerHTML.indexOf('data-shot="') !== -1 && out.bolHtml.indexOf(id) === -1) out.bolOnly++; });
@@ -1513,7 +1513,7 @@ def check(name, cond, extra=""):
 
 
 print("[0] 데이터 분류")
-check("기록 %d건 (12-14 볼빨묵시우 X 영상 2편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스 + 팬미팅 착장샷 20장 + 12-14 파리 패션위크 공식 영상 박스 2개)" % len(ALL), len(ALL) == 406, len(ALL))
+check("기록 %d건 (말랑콩떡시우 짧은 영상 3편 + 도우인 공식 영상 10편 + STUDIO OAK 검사실의 제안 4박스 + 팬미팅 착장샷 20장 + 12-14 파리 패션위크 공식 영상 박스 2개)" % len(ALL), len(ALL) == 409, len(ALL))
 check("platforms: press=기사 / fan=팬캠",
       PLABEL["press"] == "기사" and PLABEL["fan"] == "팬캠", (PLABEL["press"], PLABEL["fan"]))
 check("platforms: inuff=inuffcompany / promo=행사 / live=라이브 / youtube=유튜브",
@@ -1820,7 +1820,7 @@ OC = plat_list(POSTS, "officecrush")
 check("platforms: magazine=잡지(📖) / fanmeeting=팬미팅(🎤)",
       PLABEL.get("magazine") == "잡지" and PLABEL.get("fanmeeting") == "팬미팅",
       (PLABEL.get("magazine"), PLABEL.get("fanmeeting")))
-check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬캠 → 볼빨묵시우 → 기사 → 구매품",
+check("platforms 순서: 유튜브 → 잡지 → 팬미팅 → 포카 → 팬캠 → 말랑콩떡시우 → 기사 → 구매품",
       [p["id"] for p in DATA["platforms"]] == CATS[1:] + ["goods"],
       [p["id"] for p in DATA["platforms"]])
 check("잡지 %d건 (같은 잡지·호수끼리 1박스로 합친 뒤)" % len(MAG), len(MAG) == 11, len(MAG))
@@ -2110,7 +2110,7 @@ check("정보줄 기록·사진 수", ("<b>%d</b> 기록" % len(POSTS)) in resul
 
 print()
 print("[1b] 대분류 칩")
-check("칩 20개 (볼빨묵시우·도우인 탭 추가)", result["chips"] == 20, result["chips"])
+check("칩 20개 (말랑콩떡시우·도우인 탭 추가)", result["chips"] == 20, result["chips"])
 check("🎬 비하인드 칩이 선택 표시", result["behindPressed"] is True)
 check("비하인드 탭 = 비하인드 기록 %d건 전부" % len(BEHIND), result["behindTiles"] == len(BEHIND),
       "%s vs %s" % (result["behindTiles"], len(BEHIND)))
@@ -2131,8 +2131,8 @@ check("비하인드는 전부 팬미팅 비하인드 영상",
       {e["platform"] for e in BEHIND} == {"fanmeeting"} and all(e.get("kind") == "video" for e in BEHIND),
       sorted({e["platform"] for e in BEHIND}))
 check("behind 를 뺀 %d건은 원래 탭에 그대로" % (len(ALL) - len(BEHIND)), len(ALL) - len(BEHIND) == 397)
-check("칩 이름 = 전체보기·볼빨묵시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
-      result["chipLabels"] == ["전체보기", "볼빨묵시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "도우인", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
+check("칩 이름 = 전체보기·말랑콩떡시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브·유튜브·잡지·브이로그·인터뷰·팬미팅·포카·스캔본·팬캠·기사",
+      result["chipLabels"] == ["전체보기", "말랑콩떡시우", "인스타", "OFFICE CRUSH", "샤오홍슈", "웨이보", "도우인", "inuffcompany", "행사", "앰배서더", "웨이디안", "라이브", "유튜브", "잡지", "브이로그", "인터뷰", "팬미팅", "포카·스캔본", "팬캠", "기사"],
       result["chipLabels"])
 check("전체보기 칩이 선택 상태", result["chipAllPressed"] is True)
 check("웨이보 칩 아이콘 = 작은 눈 로고 SVG (💬 아님)",
@@ -3122,15 +3122,15 @@ check("되돌리면 카드도 배지도 원래대로",
 
 
 print()
-print("[27] 🍑 볼빨묵시우 탭 — 칸 자체가 도는 격자 (2026-12-14)")
+print("[27] 🍑 말랑콩떡시우 탭 — 칸 자체가 도는 격자 (2026-12-14)")
 BOL = plat_list(ALL, "bolppalmuk")
-check("볼빨묵시우 = X 영상 %d편" % len(BOL), len(BOL) == 2, [e["id"] for e in BOL])
-check("platforms: bolppalmuk=볼빨묵시우(🍑), 전체보기 바로 다음(인스타 앞)",
-      PLABEL.get("bolppalmuk") == "볼빨묵시우" and
+check("말랑콩떡시우 = 짧은 영상 %d편 (X 2 + 샤오홍슈 1)" % len(BOL), len(BOL) == 3, [e["id"] for e in BOL])
+check("platforms: bolppalmuk=말랑콩떡시우(🍑), 전체보기 바로 다음(인스타 앞)",
+      PLABEL.get("bolppalmuk") == "말랑콩떡시우" and
       [p["id"] for p in DATA["platforms"]][:2] == ["bolppalmuk", "instagram"] and
       [p["id"] for p in DATA["platforms"]][15:17] == ["fan", "press"],
       [p["id"] for p in DATA["platforms"]][:16])
-check("볼빨묵시우 기록은 전체보기에 섞이지 않음 (feed:false)",
+check("말랑콩떡시우 기록은 전체보기에 섞이지 않음 (feed:false)",
       all(e.get("feed") is False for e in BOL) and
       all(e["platform"] != "bolppalmuk" for e in FEED),
       [(e["id"], e.get("feed")) for e in BOL])
@@ -3146,19 +3146,20 @@ check("칸을 누르면 크게 보기에서 그 칸의 mp4 를 재생 (Drive ifr
       (result["bolLbTag"], result["bolLbSrc"], result["bolLbControls"]))
 check("크게 보기에 원문(X)·Drive 원본 링크가 붙음",
       "x.com/" in result["bolLbLinks"] and "drive.google.com" in result["bolLbLinks"], result["bolLbLinks"][:200])
-check("볼빨묵시우 탭에서는 달력 숨김", result["bolCalHidden"] is True or result["bolCalHidden"] == "true",
+check("말랑콩떡시우 탭에서는 달력 숨김", result["bolCalHidden"] is True or result["bolCalHidden"] == "true",
       result["bolCalHidden"])
-check("볼빨묵시우 탭 정보줄 = 2건", "<b>2</b>건" in result["bolInfo"], result["bolInfo"])
-check("볼빨묵시우 화면에 undefined/NaN 없음", result["bolBadHtml"] is False)
-check("볼빨묵시우 칸 = data-shot (크게 보기로 이어짐)", 'data-shot="' in result["bolHtml"] and "boltile" in result["bolHtml"])
+check("말랑콩떡시우 탭 정보줄 = 3건", "<b>3</b>건" in result["bolInfo"], result["bolInfo"])
+check("말랑콩떡시우 화면에 undefined/NaN 없음", result["bolBadHtml"] is False)
+check("말랑콩떡시우 칸 = data-shot (크게 보기로 이어짐)", 'data-shot="' in result["bolHtml"] and "boltile" in result["bolHtml"])
 check("칸 아래에 제목 글자를 두지 않음 — 목록은 영상만 (2026-12-14 사용자: “제목은 안보였으면 좋겠는데.. 볼빨묵”)",
       "bname" not in result["bolHtml"] and bool(result["bolLbTitle"]),
       ("bname 남음" if "bname" in result["bolHtml"] else "ok", result["bolLbTitle"]))
 check("경량 mp4·포스터가 저장소 assets 에 있음",
       all(asset_ok(p) for e in BOL for p in ([e["thumb"]] + [v.get("loopSrc") for v in (e.get("videos") or [])])))
-check("볼빨묵시우 기록마다 Drive 원본 링크 + X 원문",
+check("말랑콩떡시우 기록마다 Drive 원본 링크 + 올린 곳 원문(X·샤오홍슈)",
       all(any("drive.google.com/file/d/" in l["url"] for l in e["links"]) and
-          any("x.com/" in l["url"] for l in e["links"]) for e in BOL))
+          any("x.com/" in l["url"] or "rednote.com/" in l["url"] or "xhslink.com/" in l["url"] for l in e["links"])
+          for e in BOL))
 
 print()
 if fails:

@@ -31517,6 +31517,99 @@
    "stations": [
     3
    ]
+  },
+  {
+   "id": "2026-08-02-youtube-figaro-preview",
+   "date": "2026-08-02",
+   "platform": "magazine",
+   "kind": "video",
+   "media": true,
+   "title": "MADAME FIGARO — 프리뷰 (김윤식·박시우)",
+   "summary": "유튜브 '안고독한 김윤식'이 2026-08-02에 올린 Madame Figaro 프리뷰 클립. 김윤식·박시우 두 사람 이름으로 올라온 짧은 영상.",
+   "tags": [
+    "피가로"
+   ],
+   "links": [
+    {
+     "label": "유튜브 원본",
+     "url": "https://www.youtube.com/watch?v=YZuuc-EmcVE"
+    }
+   ],
+   "sourceUrl": "https://www.youtube.com/watch?v=YZuuc-EmcVE",
+   "videoUrl": "https://www.youtube.com/watch?v=YZuuc-EmcVE",
+   "embed": "https://www.youtube.com/embed/YZuuc-EmcVE",
+   "thumbs": [
+    "assets/youtube/YZuuc-EmcVE.jpg"
+   ],
+   "thumb": "assets/youtube/YZuuc-EmcVE.jpg",
+   "author": "비하인드&인터뷰",
+   "handle": "유튜브 · 안고독한 김윤식",
+   "magazine": "마담 피가로",
+   "stations": [
+    2
+   ]
+  },
+  {
+   "id": "2026-08-03-youtube-figaro-interview-1",
+   "date": "2026-08-03",
+   "platform": "magazine",
+   "kind": "video",
+   "media": true,
+   "title": "MADAME FIGARO Hommes — 인터뷰 1 (김윤식·박시우)",
+   "summary": "유튜브 '안고독한 김윤식'이 2026-08-03에 올린 Madame Figaro Hommes China 2026년 8월호 인터뷰 1편.",
+   "tags": [
+    "피가로"
+   ],
+   "links": [
+    {
+     "label": "유튜브 원본",
+     "url": "https://www.youtube.com/watch?v=iQOdQJS9rBg"
+    }
+   ],
+   "sourceUrl": "https://www.youtube.com/watch?v=iQOdQJS9rBg",
+   "videoUrl": "https://www.youtube.com/watch?v=iQOdQJS9rBg",
+   "embed": "https://www.youtube.com/embed/iQOdQJS9rBg",
+   "thumbs": [
+    "assets/youtube/iQOdQJS9rBg.jpg"
+   ],
+   "thumb": "assets/youtube/iQOdQJS9rBg.jpg",
+   "author": "비하인드&인터뷰",
+   "handle": "유튜브 · 안고독한 김윤식",
+   "magazine": "마담 피가로",
+   "stations": [
+    2
+   ]
+  },
+  {
+   "id": "2026-08-04-youtube-figaro-interview-2",
+   "date": "2026-08-04",
+   "platform": "magazine",
+   "kind": "video",
+   "media": true,
+   "title": "MADAME FIGARO Hommes — 인터뷰 2 (김윤식·박시우)",
+   "summary": "유튜브 '안고독한 김윤식'이 2026-08-04에 올린 Madame Figaro Hommes China 2026년 8월호 인터뷰 2편.",
+   "tags": [
+    "피가로"
+   ],
+   "links": [
+    {
+     "label": "유튜브 원본",
+     "url": "https://www.youtube.com/watch?v=nwyE8IED6zM"
+    }
+   ],
+   "sourceUrl": "https://www.youtube.com/watch?v=nwyE8IED6zM",
+   "videoUrl": "https://www.youtube.com/watch?v=nwyE8IED6zM",
+   "embed": "https://www.youtube.com/embed/nwyE8IED6zM",
+   "thumbs": [
+    "assets/youtube/nwyE8IED6zM.jpg"
+   ],
+   "thumb": "assets/youtube/nwyE8IED6zM.jpg",
+   "author": "비하인드&인터뷰",
+   "handle": "유튜브 · 안고독한 김윤식",
+   "magazine": "마담 피가로",
+   "stations": [
+    2
+   ]
   }
  ],
  "trips": [

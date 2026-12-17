@@ -34,6 +34,114 @@ def fail(msg):
     sys.exit("✗ " + msg)
 
 
+# 🧩 정거장 고정 박스("boxes") 검사 — 2026-12-18 사용자 지시
+#   정거장 안을 ① 개인 인스타 사진 ② 공식 계정·소속사 사진 ③ 영상 세 칸으로 고정한다.
+#   박스는 3칸을 넘기지 않고, 정거장에 붙은 기록은 반드시 어느 한 박스에 들어가야 한다
+#   (들어가지 않은 기록이 있으면 화면 맨 끝에 '그 밖의 기록' 칸이 하나 더 생겨 4칸이 된다).
+KIND_VALUES = ("photo", "video")
+RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl")
+
+
+def _bx_norm(s):
+    return str("" if s is None else s).lower()
+
+
+def _bx_hay(e, plat_label=""):
+    tags = [str(t) for t in (e.get("tags") or [])]
+    parts = [e.get("title"), e.get("summary"), e.get("caption"), e.get("captionKo"), e.get("date"),
+             " ".join(tags), plat_label, e.get("author"), e.get("handle"), e.get("bundleTitle")]
+    return _bx_norm(" ".join(str(x) for x in parts if x))
+
+
+def _bx_hit(r, e, labels):
+    if not isinstance(r, dict) or not e:
+        return False
+    if r.get("platforms") and e.get("platform") not in r["platforms"]:
+        return False
+    kind = e.get("kind") or "photo"
+    if r.get("kinds") and kind not in r["kinds"]:
+        return False
+    if r.get("notKinds") and kind in r["notKinds"]:
+        return False
+    day = str(e.get("date") or "")
+    if r.get("from") and day < r["from"]:
+        return False
+    if r.get("to") and day > r["to"]:
+        return False
+    if r.get("dates") and day not in r["dates"]:
+        return False
+    if r.get("tags"):
+        tg = [str(t) for t in (e.get("tags") or [])]
+        if not any(t in tg for t in r["tags"]):
+            return False
+    hay = _bx_hay(e, labels.get(e.get("platform"), ""))
+    if r.get("kw"):
+        hit = False
+        for k in r["kw"]:
+            try:
+                if re.search(k, hay, re.I):
+                    hit = True
+                    break
+            except re.error:
+                pass
+        if not hit:
+            return False
+    for x in r.get("excl") or []:
+        try:
+            if re.search(x, hay, re.I):
+                return False
+        except re.error:
+            pass
+    return True
+
+
+def check_station_boxes(data, fail):
+    labels = {p.get("id"): p.get("label", "") for p in data.get("platforms") or []}
+    for per in (data.get("route") or {}).get("periods", []):
+        for st in per.get("stations", []):
+            boxes = st.get("boxes")
+            if boxes is None:
+                continue
+            if not isinstance(boxes, list) or not boxes:
+                fail("정거장 %s(%s)의 boxes 는 비어 있지 않은 배열이어야 합니다" % (st.get("n"), st.get("name")))
+            if len(boxes) > 3:
+                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 3칸까지만 둡니다"
+                     % (st.get("n"), st.get("name"), len(boxes)))
+            titles = []
+            for b in boxes:
+                if not isinstance(b, dict):
+                    fail("정거장 %s(%s)의 boxes 항목은 객체여야 합니다" % (st.get("n"), st.get("name")))
+                title = b.get("title")
+                if not isinstance(title, str) or not title.strip():
+                    fail("정거장 %s(%s)의 박스에 title 이 없습니다" % (st.get("n"), st.get("name")))
+                if title in titles:
+                    fail("정거장 %s(%s)의 박스 이름이 겹칩니다: %r" % (st.get("n"), st.get("name"), title))
+                titles.append(title)
+                rules = b.get("rules")
+                if not isinstance(rules, list) or not rules:
+                    fail("정거장 %s(%s)의 박스 %r 에 rules 가 없습니다" % (st.get("n"), st.get("name"), title))
+                for r in rules:
+                    if not isinstance(r, dict) or not any(k in r for k in RULE_KEYS):
+                        fail("정거장 %s(%s)의 박스 %r rule 이 비었습니다" % (st.get("n"), st.get("name"), title))
+                    for k in ("kinds", "notKinds"):
+                        for v in r.get(k) or []:
+                            if v not in KIND_VALUES:
+                                fail("정거장 %s(%s)의 %s 값은 photo·video 만: %r"
+                                     % (st.get("n"), st.get("name"), k, v))
+            rows = [e for e in data.get("entries") or []
+                    if st.get("n") in (e.get("stations") or [])
+                    or any(_bx_hit(r, e, labels) for r in st.get("rules") or [])]
+            loose = [e.get("id") for e in rows
+                     if not any(_bx_hit(r, e, labels) for b in boxes for r in b.get("rules") or [])]
+            if loose:
+                fail("정거장 %s(%s)에서 어느 박스에도 들어가지 않은 기록 %d건: %r — 박스 규칙을 넓히거나 기록을 빼세요"
+                     % (st.get("n"), st.get("name"), len(loose), loose[:6]))
+            if not rows:
+                fail("정거장 %s(%s)에 붙는 기록이 없습니다" % (st.get("n"), st.get("name")))
+            print("  정거장 %s(%s) — 박스 %d칸 · 기록 %d건"
+                  % (st.get("n"), st.get("name"), len(boxes), len(rows)))
+
+
 def load():
     if not DATA.exists():
         fail("archive.json 이 없습니다")
@@ -340,6 +448,9 @@ def load():
             if len(s["calLabel"]) > 6:
                 fail("schedule calLabel 은 6자 이내(%s): %r" % (s["date"], s["calLabel"]))
 
+
+    # 🧩 정거장 고정 박스 — 3칸 규칙과 '빠진 기록 없음' 검사
+    check_station_boxes(data, fail)
     return data
 
 

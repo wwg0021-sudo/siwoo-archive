@@ -452,7 +452,7 @@
   }
  ],
  "route": {
-  "note": "6월 26일 〈검사실의 제안〉 첫 방송부터 12월 26일 단독 투어 홍콩 공연까지 41개 정거장. 타임라인의 정거장을 누르면 그 자리의 기록이 열립니다.",
+  "note": "6월 26일 〈검사실의 제안〉 첫 방송부터 12월 26일 단독 투어 홍콩 공연까지 42개 정거장. 타임라인의 정거장을 누르면 그 자리의 기록이 열립니다.",
   "ruleNote": "정거장 기록은 행사 날짜와 그 전후에 올라온 비하인드·화보 공개 게시물을 날짜·태그·키워드로 묶었습니다. 날짜만 남은 팬캠 저장분과 구매품은 타임라인에 넣지 않았고, 타임라인에 붙지 않은 나머지 기록(개인 일상 게시물·다른 매거진 화보 등)은 전체보기·사진 전체 탭에 그대로 있습니다. 정거장에 \"boxes\" 를 적어 두면 그 정거장만 매체(올린 곳)별로 쪼개지 않고 적힌 순서대로 세 칸(① 개인 인스타 사진 ② 공식 계정·소속사 사진 ③ 영상)으로 고정해 보여 줍니다.",
   "periods": [
    {
@@ -1408,6 +1408,22 @@
      },
      {
       "n": 40,
+      "name": "훠궈 팬미팅 〈12월에 저랑 훠궈 먹을래요?〉",
+      "date": "2026-12-18",
+      "type": "팬미팅",
+      "sub": "fromm 멤버십 훠궈 식사 이벤트 · 12.18",
+      "item": "팬미팅 · 서울",
+      "thumb": "assets/2026-12-18-hotpot-fm-01.jpg",
+      "rules": [
+       {
+        "tags": [
+         "훠궈 팬미팅"
+        ]
+       }
+      ]
+     },
+     {
+      "n": 41,
       "name": "인사일런스 대만 행사",
       "date": "2026-12-20",
       "type": "행사",
@@ -1427,7 +1443,7 @@
       ]
      },
      {
-      "n": 41,
+      "n": 42,
       "name": "박시우 홍콩 팬미팅",
       "date": "2026-12-26",
       "type": "투어",
@@ -1695,6 +1711,371 @@
   }
  ],
  "entries": [
+  {
+   "id": "2026-12-18-hotpot-fm",
+   "date": "2026-12-18",
+   "time": "17:00",
+   "platform": "fanmeeting",
+   "kind": "video",
+   "media": true,
+   "merged": true,
+   "title": "훠궈 팬미팅 〈12월에 저랑 훠궈 먹을래요?〉 — 영상 13편",
+   "summary": "오늘(2026-12-18) 열린 박시우 〈12월에 저랑 훠궈 먹을래요?〉 팬미팅(훠궈 식사 이벤트) 영상 13편을 사용자가 정한 순서대로 한 박스에 모았다. 1~11번은 사용자가 직접 보낸 MP4 11개(14.7·105.7·30.5·62.2·10.3·5.6·92.1·6.8·83.6·74.2·46.7초), 12~13번은 샤오홍슈 링크 2개(行舟 20.2초, 普通洋葱大王 7.6초)에서 워터마크 없는 원본 영상을 받아 이었다. 13편 모두 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 백업해 링크 공개로 두었고, 카드를 누르면 Drive 미리보기로 바로 재생된다. 표지는 각 영상 프레임을 가로 800px JPEG로 줄여 넣었다.",
+   "tags": [
+    "훠궈 팬미팅",
+    "팬미팅",
+    "훠궈"
+   ],
+   "links": [
+    {
+     "label": "Drive 폴더 · 시우/영상/2026-12-18 훠궈 팬미팅",
+     "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    },
+    {
+     "label": "샤오홍슈 원문 (行舟, 2026-12-18)",
+     "url": "https://www.rednote.com/discovery/item/6b250d4500000000280115de"
+    },
+    {
+     "label": "샤오홍슈 원문 (普通洋葱大王, 2026-12-18)",
+     "url": "https://www.rednote.com/discovery/item/6b25181c000000000b03b97d"
+    }
+   ],
+   "thumb": "assets/2026-12-18-hotpot-fm-01.jpg",
+   "thumbs": [
+    "assets/2026-12-18-hotpot-fm-01.jpg",
+    "assets/2026-12-18-hotpot-fm-02.jpg",
+    "assets/2026-12-18-hotpot-fm-03.jpg",
+    "assets/2026-12-18-hotpot-fm-04.jpg",
+    "assets/2026-12-18-hotpot-fm-05.jpg",
+    "assets/2026-12-18-hotpot-fm-06.jpg",
+    "assets/2026-12-18-hotpot-fm-07.jpg",
+    "assets/2026-12-18-hotpot-fm-08.jpg",
+    "assets/2026-12-18-hotpot-fm-09.jpg",
+    "assets/2026-12-18-hotpot-fm-10.jpg",
+    "assets/2026-12-18-hotpot-fm-11.jpg",
+    "assets/2026-12-18-hotpot-fm-12.jpg",
+    "assets/2026-12-18-hotpot-fm-13.jpg"
+   ],
+   "thumbMedia": [
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅"
+   ],
+   "thumbTitles": [
+    "훠궈 팬미팅 영상 01 — 14.7초",
+    "훠궈 팬미팅 영상 02 — 105.7초",
+    "훠궈 팬미팅 영상 03 — 30.5초",
+    "훠궈 팬미팅 영상 04 — 62.2초",
+    "훠궈 팬미팅 영상 05 — 10.3초",
+    "훠궈 팬미팅 영상 06 — 5.6초",
+    "훠궈 팬미팅 영상 07 — 92.1초",
+    "훠궈 팬미팅 영상 08 — 6.8초",
+    "훠궈 팬미팅 영상 09 — 83.6초",
+    "훠궈 팬미팅 영상 10 — 74.2초",
+    "훠궈 팬미팅 영상 11 — 46.7초",
+    "샤오홍슈 行舟 — ‘时宇啊，你要不要看看欧尼的表情’ (20.2초)",
+    "샤오홍슈 普通洋葱大王 — ‘打卡TOOK又遇到欧妈了🥺’ (7.6초)"
+   ],
+   "thumbDates": [
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18"
+   ],
+   "thumbTimes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "thumbNotes": [
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 1번째. 길이 14.7초, 720×1280. 사용자가 정한 순서 1번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-01.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 2번째. 길이 105.7초 (1분 45.7초), 342×720. 사용자가 정한 순서 2번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-02.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 3번째. 길이 30.5초, 720×1280. 사용자가 정한 순서 3번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-03.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 4번째. 길이 62.2초 (1분 2.2초), 720×1280. 사용자가 정한 순서 4번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-04.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 5번째 (소리 없음). 길이 10.3초, 592×1280. 사용자가 정한 순서 5번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-05.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 6번째. 길이 5.6초, 720×1280. 사용자가 정한 순서 6번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-06.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 7번째. 길이 92.1초 (1분 32.1초), 720×1280. 사용자가 정한 순서 7번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-07.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 8번째. 길이 6.8초, 720×1280. 사용자가 정한 순서 8번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-08.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 9번째. 길이 83.6초 (1분 23.6초), 720×1280. 사용자가 정한 순서 9번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-09.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 10번째. 길이 74.2초 (1분 14.2초), 720×1280. 사용자가 정한 순서 10번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-10.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 11번째. 길이 46.7초, 720×1280. 사용자가 정한 순서 11번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-11.mp4로 백업했다.",
+    "샤오홍슈 行舟(@行舟)가 2026-12-18에 올린 20.2초 영상. 제목은 ‘时宇啊，你要不要看看欧尼的表情’(시우야, 언니 표정 좀 봐). 워터마크 없는 원본 스트림을 받아 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-xhs-6b250d45.mp4로 백업했다. 확인 시점 좋아요 1.7천·댓글 89.",
+    "샤오홍슈 普通洋葱大王이 2026-12-18에 올린 7.6초 영상. 제목은 ‘打卡TOOK又遇到欧妈了🥺’(TOOK에 들렀다가 또 시우 엄마를 만났다), 해시태그 #845 #朴时宇. 워터마크 없는 원본 스트림을 받아 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-xhs-6b25181c.mp4로 백업했다. 확인 시점 좋아요 2.4천·댓글 80."
+   ],
+   "shotLinks": [
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-01.mp4 (720×1280, 14.7초, 5.4MB)",
+      "url": "https://drive.google.com/file/d/1J9Mo8qRv8XobcTZLF5U8n1i5SLUlAR_p/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-02.mp4 (342×720, 105.7초, 11.7MB)",
+      "url": "https://drive.google.com/file/d/1ootyZhGclJ1Yn0ZLy09jdz46ohPVIB5h/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-03.mp4 (720×1280, 30.5초, 9.1MB)",
+      "url": "https://drive.google.com/file/d/1YBhJi8hIkjkrapeeMwvzwPZfA9snvWTy/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-04.mp4 (720×1280, 62.2초, 18.0MB)",
+      "url": "https://drive.google.com/file/d/1ZpXWe9-lSwPyE7bkHGmIjH8woa7rfp9K/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-05.mp4 (592×1280, 10.3초, 3.6MB)",
+      "url": "https://drive.google.com/file/d/12loPjT-HdZyiQQk_nu4D25GetsPL9C0p/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-06.mp4 (720×1280, 5.6초, 2.3MB)",
+      "url": "https://drive.google.com/file/d/1j6rpXdqB02kwba45jMZNHwOo8i0qLJ6Q/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-07.mp4 (720×1280, 92.1초, 30.9MB)",
+      "url": "https://drive.google.com/file/d/1KcQRWC5LQA3REni8dIrmAN1iiYVk0mvF/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-08.mp4 (720×1280, 6.8초, 2.8MB)",
+      "url": "https://drive.google.com/file/d/1TAn3RrSUp9KbtLb8CqGz8p7tXVgCEOB-/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-09.mp4 (720×1280, 83.6초, 10.9MB)",
+      "url": "https://drive.google.com/file/d/14vbkq5fgg1IcGCAt4ALPa2EFXtth1dk8/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-10.mp4 (720×1280, 74.2초, 9.4MB)",
+      "url": "https://drive.google.com/file/d/1eR4GegPyxIrXL3DvIGhpwJP6eXoaJC2U/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-11.mp4 (720×1280, 46.7초, 6.1MB)",
+      "url": "https://drive.google.com/file/d/1chEQG6RNc8-kkXVf6NNZM7FsLGBhYPTV/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문 (行舟, 2026-12-18)",
+      "url": "https://www.rednote.com/discovery/item/6b250d4500000000280115de"
+     },
+     {
+      "label": "Drive 원본 · 2026-12-18-xhs-6b250d45.mp4 (720×1280, 20.2초, 7.8MB)",
+      "url": "https://drive.google.com/file/d/1hWfthrz-C_XYr951VowAQXgExw9SZjJb/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문 (普通洋葱大王, 2026-12-18)",
+      "url": "https://www.rednote.com/discovery/item/6b25181c000000000b03b97d"
+     },
+     {
+      "label": "Drive 원본 · 2026-12-18-xhs-6b25181c.mp4 (720×1280, 7.6초, 2.4MB)",
+      "url": "https://drive.google.com/file/d/1--NpDPYp4ePaQBA7OQLUXfzhNrwai3Kv/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ]
+   ],
+   "author": "훠궈 팬미팅",
+   "handle": "팬 공유 · 샤오홍슈 行舟 · 普通洋葱大王",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-01.jpg",
+     "name": "2026-12-18-hotpot-fm-01.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1J9Mo8qRv8XobcTZLF5U8n1i5SLUlAR_p/view",
+     "embed": "https://drive.google.com/file/d/1J9Mo8qRv8XobcTZLF5U8n1i5SLUlAR_p/preview",
+     "dur": 14.7
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-02.jpg",
+     "name": "2026-12-18-hotpot-fm-02.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1ootyZhGclJ1Yn0ZLy09jdz46ohPVIB5h/view",
+     "embed": "https://drive.google.com/file/d/1ootyZhGclJ1Yn0ZLy09jdz46ohPVIB5h/preview",
+     "dur": 105.7
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-03.jpg",
+     "name": "2026-12-18-hotpot-fm-03.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1YBhJi8hIkjkrapeeMwvzwPZfA9snvWTy/view",
+     "embed": "https://drive.google.com/file/d/1YBhJi8hIkjkrapeeMwvzwPZfA9snvWTy/preview",
+     "dur": 30.5
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-04.jpg",
+     "name": "2026-12-18-hotpot-fm-04.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1ZpXWe9-lSwPyE7bkHGmIjH8woa7rfp9K/view",
+     "embed": "https://drive.google.com/file/d/1ZpXWe9-lSwPyE7bkHGmIjH8woa7rfp9K/preview",
+     "dur": 62.2
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-05.jpg",
+     "name": "2026-12-18-hotpot-fm-05.mp4",
+     "videoUrl": "https://drive.google.com/file/d/12loPjT-HdZyiQQk_nu4D25GetsPL9C0p/view",
+     "embed": "https://drive.google.com/file/d/12loPjT-HdZyiQQk_nu4D25GetsPL9C0p/preview",
+     "dur": 10.3
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-06.jpg",
+     "name": "2026-12-18-hotpot-fm-06.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1j6rpXdqB02kwba45jMZNHwOo8i0qLJ6Q/view",
+     "embed": "https://drive.google.com/file/d/1j6rpXdqB02kwba45jMZNHwOo8i0qLJ6Q/preview",
+     "dur": 5.6
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-07.jpg",
+     "name": "2026-12-18-hotpot-fm-07.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1KcQRWC5LQA3REni8dIrmAN1iiYVk0mvF/view",
+     "embed": "https://drive.google.com/file/d/1KcQRWC5LQA3REni8dIrmAN1iiYVk0mvF/preview",
+     "dur": 92.1
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-08.jpg",
+     "name": "2026-12-18-hotpot-fm-08.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1TAn3RrSUp9KbtLb8CqGz8p7tXVgCEOB-/view",
+     "embed": "https://drive.google.com/file/d/1TAn3RrSUp9KbtLb8CqGz8p7tXVgCEOB-/preview",
+     "dur": 6.8
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-09.jpg",
+     "name": "2026-12-18-hotpot-fm-09.mp4",
+     "videoUrl": "https://drive.google.com/file/d/14vbkq5fgg1IcGCAt4ALPa2EFXtth1dk8/view",
+     "embed": "https://drive.google.com/file/d/14vbkq5fgg1IcGCAt4ALPa2EFXtth1dk8/preview",
+     "dur": 83.6
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-10.jpg",
+     "name": "2026-12-18-hotpot-fm-10.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1eR4GegPyxIrXL3DvIGhpwJP6eXoaJC2U/view",
+     "embed": "https://drive.google.com/file/d/1eR4GegPyxIrXL3DvIGhpwJP6eXoaJC2U/preview",
+     "dur": 74.2
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-11.jpg",
+     "name": "2026-12-18-hotpot-fm-11.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1chEQG6RNc8-kkXVf6NNZM7FsLGBhYPTV/view",
+     "embed": "https://drive.google.com/file/d/1chEQG6RNc8-kkXVf6NNZM7FsLGBhYPTV/preview",
+     "dur": 46.7
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-12.jpg",
+     "name": "2026-12-18-xhs-6b250d45.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1hWfthrz-C_XYr951VowAQXgExw9SZjJb/view",
+     "embed": "https://drive.google.com/file/d/1hWfthrz-C_XYr951VowAQXgExw9SZjJb/preview",
+     "dur": 20.2,
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b250d4500000000280115de"
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-13.jpg",
+     "name": "2026-12-18-xhs-6b25181c.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1--NpDPYp4ePaQBA7OQLUXfzhNrwai3Kv/view",
+     "embed": "https://drive.google.com/file/d/1--NpDPYp4ePaQBA7OQLUXfzhNrwai3Kv/preview",
+     "dur": 7.6,
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b25181c000000000b03b97d"
+    }
+   ],
+   "stations": [
+    40
+   ]
+  },
   {
    "id": "2026-12-18-inuff-membershipkit",
    "date": "2026-12-18",
@@ -8983,7 +9364,7 @@
    ],
    "stations": [
     35,
-    41
+    42
    ]
   },
   {

@@ -452,7 +452,7 @@
   }
  ],
  "route": {
-  "note": "6월 26일 〈검사실의 제안〉 첫 방송부터 12월 26일 단독 투어 홍콩 공연까지 41개 정거장. 타임라인의 정거장을 누르면 그 자리의 기록이 열립니다.",
+  "note": "6월 26일 〈검사실의 제안〉 첫 방송부터 12월 26일 단독 투어 홍콩 공연까지 43개 정거장. 타임라인의 정거장을 누르면 그 자리의 기록이 열립니다.",
   "ruleNote": "정거장 기록은 행사 날짜와 그 전후에 올라온 비하인드·화보 공개 게시물을 날짜·태그·키워드로 묶었습니다. 날짜만 남은 팬캠 저장분과 구매품은 타임라인에 넣지 않았고, 타임라인에 붙지 않은 나머지 기록(개인 일상 게시물·다른 매거진 화보 등)은 전체보기·사진 전체 탭에 그대로 있습니다. 정거장에 \"boxes\" 를 적어 두면 그 정거장만 매체(올린 곳)별로 쪼개지 않고 적힌 순서대로 세 칸(① 개인 인스타 사진 ② 공식 계정·소속사 사진 ③ 영상)으로 고정해 보여 줍니다.",
   "periods": [
    {
@@ -1408,6 +1408,47 @@
      },
      {
       "n": 40,
+      "name": "훠궈 팬미팅 〈12월에 저랑 훠궈 먹을래요?〉",
+      "date": "2026-12-18",
+      "type": "팬미팅",
+      "sub": "fromm 멤버십 훠궈 식사 이벤트 · 12.18",
+      "item": "첫 인턴십 이벤트",
+      "thumb": "assets/2026-12-18-hotpot-fm-01.jpg",
+      "rules": [
+       {
+        "tags": [
+         "훠궈 팬미팅"
+        ]
+       }
+      ]
+     },
+     {
+      "n": 41,
+      "name": "Bio-E 팬미팅 〈Timeless with Siwoo〉",
+      "date": "2026-12-19",
+      "type": "팬미팅",
+      "sub": "Bio-E × 박시우 · 중국 저장성 · 12.19",
+      "item": "이너뷰티 · 브랜드 팬미팅",
+      "thumb": "assets/2026-12-19-bioe-fm-01.jpg",
+      "upcoming": true,
+      "rules": [
+       {
+        "from": "2026-12-18",
+        "to": "2026-12-20",
+        "kw": [
+         "Bio-E",
+         "바이오이"
+        ]
+       },
+       {
+        "tags": [
+         "Bio-E 행사"
+        ]
+       }
+      ]
+     },
+     {
+      "n": 42,
       "name": "인사일런스 대만 행사",
       "date": "2026-12-20",
       "type": "행사",
@@ -1427,7 +1468,7 @@
       ]
      },
      {
-      "n": 41,
+      "n": 43,
       "name": "박시우 홍콩 팬미팅",
       "date": "2026-12-26",
       "type": "투어",
@@ -1812,6 +1853,653 @@
     "assets/2026-12-18-instagram-dhfvck8krxu-18.jpg"
    ],
    "thumb": "assets/2026-12-18-instagram-dhfvck8krxu-01.jpg"
+  },
+  {
+   "id": "2026-12-19-bioe-fm",
+   "date": "2026-12-18",
+   "time": "22:27",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "샤오홍슈 팬 계정 yuriamnot — ‘好忙碌的siwoo🥲’ (12-19 Bio-E 행사 가는 길 · 22.8초)",
+   "summary": "샤오홍슈 팬 계정 yuriamnot이 2026-12-18 22:27 KST(중국 시각 21:27)에 올린 세로 영상 한 편(22.8초, 720×1280, H.264/AAC, 8.6MB). 제목 ‘好忙碌的siwoo🥲’(바쁜 시우), 본문은 해시태그 #朴时宇 #845 #parksiwoo뿐이고 게시 위치는 ‘韩国’. 밤의 공항 터미널 앞 차량 통행로에서 남색 토글 패딩 조끼에 검은 후드를 입은 시우가 팬들에게 둘러싸여 걷는 모습이 담겨 있고, 화면 가운데에 계정 워터마크 ‘yuriamnot’이 박혀 있다. 댓글에는 ‘这是要飞哪嘞’(어디로 가는 비행기야), ‘宁波’(닝보), ‘下午才在海底捞当服务员。结果吃了个饭，又要飞了太忙碌了’(오후에 하이디라오에서 웨이터를 하더니 밥 한 끼 먹고 또 비행기를 타야 하다니 너무 바쁘다) 같은 반응이 달렸는데, 같은 날 17시 훠궈 식사 이벤트를 마치고 다음 날 12-19 Bio-E 오프라인 팬미팅(중국 저장성)을 향해 공항으로 가는 것으로 팬들이 보고 있다(영상만으로 목적지·촬영 장소는 확인되지 않음). 확인 시점(12-18 22:54 KST) 좋아요 769 · 수집 87 · 댓글 33 · 공유 133. 원본 MP4는 보정 없이 Drive ‘시우/영상/2026-12-19 Bio-E 행사’에 2026-12-19-bioe-fm-01.mp4로 백업해 링크 공개로 두었고, 표지는 영상 프레임을 가로 800px JPEG로 줄였다.",
+   "caption": "好忙碌的siwoo🥲\n\n#朴时宇[话题]# #845[话题]# #parksiwoo[话题]#",
+   "captionKo": "바쁜 시우🥲\n\n#박시우 #845 #parksiwoo",
+   "tags": [
+    "Bio-E",
+    "Bio-E 행사",
+    "팬캠"
+   ],
+   "author": "yuriamnot",
+   "handle": "샤오홍슈 팬 계정 @yuriamnot",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2534c10000000014022292",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (yuriamnot, 2026-12-18 22:27 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2534c10000000014022292"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-19-bioe-fm-01.mp4 (720×1280, 22.8초, 8.6MB)",
+     "url": "https://drive.google.com/file/d/17OGYOl9vSE5TomBxIRh1u7P4E7jHzFh_/view"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상/2026-12-19 Bio-E 행사",
+     "url": "https://drive.google.com/drive/folders/1NkwPe1Q-LTGfKpKAZsgdPJZeksMvHp1T"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-19-bioe-fm-01.jpg"
+   ],
+   "thumb": "assets/2026-12-19-bioe-fm-01.jpg",
+   "videoUrl": "https://drive.google.com/file/d/17OGYOl9vSE5TomBxIRh1u7P4E7jHzFh_/view",
+   "embed": "https://drive.google.com/file/d/17OGYOl9vSE5TomBxIRh1u7P4E7jHzFh_/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-19-bioe-fm-01.jpg",
+     "name": "2026-12-19-bioe-fm-01.mp4",
+     "videoUrl": "https://drive.google.com/file/d/17OGYOl9vSE5TomBxIRh1u7P4E7jHzFh_/view",
+     "embed": "https://drive.google.com/file/d/17OGYOl9vSE5TomBxIRh1u7P4E7jHzFh_/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2534c10000000014022292",
+     "dur": 22.8
+    }
+   ],
+   "stations": [
+    41
+   ]
+  },
+  {
+   "id": "2026-12-19-bioe-fm-02",
+   "date": "2026-12-18",
+   "time": "22:56",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "샤오홍슈 팬 계정 是喝喝hehe — ‘这套太帅了哇’ (12-19 Bio-E 행사 가는 길 · 26.8초)",
+   "summary": "샤오홍슈 팬 계정 是喝喝hehe가 2026-12-18 22:56 KST(중국 시각 21:56)에 올린 세로 영상 한 편(26.8초, 720×1280, H.264/AAC, 7.7MB). 제목 ‘这套太帅了哇’(이 옷차림 너무 멋지다), 본문은 해시태그 #朴时宇 #845 #帅哥뿐이고 게시 위치는 ‘韩国’. 공항 터미널 안에서 남색 토글 패딩 조끼에 검은 후드, 무릎이 찢어진 연청바지, 갈색 부츠 차림으로 걸어 나와 사람들 사이에서 이야기하고, 의자에 앉아 양손으로 휴대폰을 보는 모습까지 담겼다. 화면 아래쪽에 계정 워터마크 ‘@是喝喝hehe’가 박혀 있다. 댓글에는 ‘这行程是不是有点太匆忙了感觉上一个是在海底捞，下一个是在公司，怎么现在就机场了？？？’(일정이 너무 급한 거 아냐, 방금 전까지 하이디라오였고 다음은 회사인데 어느새 공항이야), ‘宝贝上面马甲下面破洞裤是一个季节吗’(위는 패딩 조끼, 아래는 찢어진 바지는 같은 계절이야?), ‘好帅！！’(너무 잘생겼어) 같은 반응이 달렸다. 같은 날 17시 훠궈 식사 이벤트를 마치고 다음 날 12-19 Bio-E 오프라인 팬미팅(중국 저장성)을 향해 공항으로 가는 모습을 팬들이 찍은 것으로 보고 있다(영상과 위치 표시만으로 목적지·촬영 공항은 확인되지 않음). 확인 시점(12-18 23:20 KST) 좋아요 744 · 수집 92 · 댓글 32 · 공유 113. 원본 MP4는 보정 없이 Drive ‘시우/영상/2026-12-19 Bio-E 행사’에 2026-12-19-bioe-fm-02.mp4로 백업해 링크 공개로 두었고, 표지는 영상 프레임을 가로 800px JPEG로 줄였다.",
+   "caption": "#朴时宇[话题]# #845[话题]# #帅哥[话题]#",
+   "captionKo": "#박시우 #845 #잘생긴 남자",
+   "tags": [
+    "Bio-E",
+    "Bio-E 행사",
+    "팬캠"
+   ],
+   "author": "是喝喝hehe",
+   "handle": "샤오홍슈 팬 계정 @是喝喝hehe",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b253b72000000000e002495",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (是喝喝hehe, 2026-12-18 22:56 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b253b72000000000e002495"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-19-bioe-fm-02.mp4 (720×1280, 26.8초, 7.7MB)",
+     "url": "https://drive.google.com/file/d/1TXx5soNm1OFnPSFjVGRJpiI5ZxSa0brd/view"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상/2026-12-19 Bio-E 행사",
+     "url": "https://drive.google.com/drive/folders/1NkwPe1Q-LTGfKpKAZsgdPJZeksMvHp1T"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-19-bioe-fm-02.jpg"
+   ],
+   "thumb": "assets/2026-12-19-bioe-fm-02.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1TXx5soNm1OFnPSFjVGRJpiI5ZxSa0brd/view",
+   "embed": "https://drive.google.com/file/d/1TXx5soNm1OFnPSFjVGRJpiI5ZxSa0brd/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-19-bioe-fm-02.jpg",
+     "name": "2026-12-19-bioe-fm-02.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1TXx5soNm1OFnPSFjVGRJpiI5ZxSa0brd/view",
+     "embed": "https://drive.google.com/file/d/1TXx5soNm1OFnPSFjVGRJpiI5ZxSa0brd/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b253b72000000000e002495",
+     "dur": 26.8
+    }
+   ],
+   "stations": [
+    41
+   ]
+  },
+  {
+   "id": "2026-12-19-bioe-fm-03",
+   "date": "2026-12-18",
+   "time": "22:59",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "샤오홍슈 팬 계정 落叶的银杏树 — ‘kissmemore.’ (12-19 Bio-E 행사 가는 길 · 11.5초)",
+   "summary": "샤오홍슈 팬 계정 落叶的银杏树가 2026-12-18 22:59 KST(중국 시각 21:59, 편집 시각 23:00 KST)에 올린 세로 영상 한 편(11.5초, 720×1280, H.264/AAC, 1.5MB). 제목 ‘kissmemore.’, 본문은 ‘欧妈太嫩了.#朴时宇 #植时’(‘시우 엄마 너무 어리시다’ — ‘欧妈’는 팬들이 시우 엄마를 이르는 말)이고 게시 위치는 ‘广东’. 공항 카운터 앞에서 남색 토글 패딩 조끼 차림의 시우가 옆에 선 여성과 환하게 웃으며 이야기하고, 이어서 카운터 앞에 서서 휴대폰을 내려다보는 모습이 담겼다. 게시자는 본문에서 이 여성을 ‘欧妈’(시우 엄마)로 소개했지만 인물 자체는 영상만으로 확인되지 않는다. 화면 아래에는 꽃무늬와 함께 계정 이름 ‘落叶的银杏树’ 워터마크가 박혀 있다. 댓글에는 ‘笑得好开心’(웃는 얼굴이 정말 행복해 보인다), ‘这件马甲好好看’(이 조끼 너무 예쁘다) 같은 반응이 달렸다. 같은 날 17시 훠궈 식사 이벤트를 마치고 다음 날 12-19 Bio-E 오프라인 팬미팅(중국 저장성)을 향해 공항으로 가는 길에 찍은 것으로 보고 있다(영상만으로 목적지·촬영 공항은 확인되지 않음). 확인 시점(12-18 23:20 KST) 좋아요 223 · 수집 21 · 댓글 2 · 공유 12. 원본 MP4는 보정 없이 Drive ‘시우/영상/2026-12-19 Bio-E 행사’에 2026-12-19-bioe-fm-03.mp4로 백업해 링크 공개로 두었고, 표지는 영상 프레임을 가로 800px JPEG로 줄였다.",
+   "caption": "欧妈太嫩了.#朴时宇[话题]# #植时[话题]#",
+   "captionKo": "시우 엄마 너무 어리시다.#박시우 #植时",
+   "tags": [
+    "Bio-E",
+    "Bio-E 행사",
+    "팬캠"
+   ],
+   "author": "落叶的银杏树",
+   "handle": "샤오홍슈 팬 계정 @落叶的银杏树",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b253c3d000000000902c223",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (落叶的银杏树, 2026-12-18 22:59 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b253c3d000000000902c223"
+    },
+    {
+     "label": "Drive 원본 · 2026-12-19-bioe-fm-03.mp4 (720×1280, 11.5초, 1.5MB)",
+     "url": "https://drive.google.com/file/d/10J03Qi4jeWWSyg2uUIVf4GkM-do6WGcX/view"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상/2026-12-19 Bio-E 행사",
+     "url": "https://drive.google.com/drive/folders/1NkwPe1Q-LTGfKpKAZsgdPJZeksMvHp1T"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-19-bioe-fm-03.jpg"
+   ],
+   "thumb": "assets/2026-12-19-bioe-fm-03.jpg",
+   "videoUrl": "https://drive.google.com/file/d/10J03Qi4jeWWSyg2uUIVf4GkM-do6WGcX/view",
+   "embed": "https://drive.google.com/file/d/10J03Qi4jeWWSyg2uUIVf4GkM-do6WGcX/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-19-bioe-fm-03.jpg",
+     "name": "2026-12-19-bioe-fm-03.mp4",
+     "videoUrl": "https://drive.google.com/file/d/10J03Qi4jeWWSyg2uUIVf4GkM-do6WGcX/view",
+     "embed": "https://drive.google.com/file/d/10J03Qi4jeWWSyg2uUIVf4GkM-do6WGcX/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b253c3d000000000902c223",
+     "dur": 11.5
+    }
+   ],
+   "stations": [
+    41
+   ]
+  },
+  {
+   "id": "2026-12-18-hotpot-fm",
+   "date": "2026-12-18",
+   "time": "17:00",
+   "platform": "fanmeeting",
+   "kind": "video",
+   "media": true,
+   "merged": true,
+   "title": "훠궈 팬미팅 〈12월에 저랑 훠궈 먹을래요?〉 — 영상 13편",
+   "summary": "오늘(2026-12-18) 열린 박시우 〈12월에 저랑 훠궈 먹을래요?〉 팬미팅(훠궈 식사 이벤트) 영상 13편을 사용자가 정한 순서대로 한 박스에 모았다. 1~11번은 사용자가 직접 보낸 MP4 11개(14.7·105.7·30.5·62.2·10.3·5.6·92.1·6.8·83.6·74.2·46.7초), 12~13번은 샤오홍슈 링크 2개(行舟 20.2초, 普通洋葱大王 7.6초)에서 워터마크 없는 원본 영상을 받아 이었다. 13편 모두 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 백업해 링크 공개로 두었고, 카드를 누르면 Drive 미리보기로 바로 재생된다. 표지는 각 영상 프레임을 가로 800px JPEG로 줄여 넣었다.",
+   "tags": [
+    "훠궈 팬미팅",
+    "팬미팅",
+    "훠궈"
+   ],
+   "links": [
+    {
+     "label": "Drive 폴더 · 시우/영상/2026-12-18 훠궈 팬미팅",
+     "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+    },
+    {
+     "label": "Drive 폴더 · 시우/영상",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    },
+    {
+     "label": "샤오홍슈 원문 (行舟, 2026-12-18)",
+     "url": "https://www.rednote.com/discovery/item/6b250d4500000000280115de"
+    },
+    {
+     "label": "샤오홍슈 원문 (普通洋葱大王, 2026-12-18)",
+     "url": "https://www.rednote.com/discovery/item/6b25181c000000000b03b97d"
+    }
+   ],
+   "thumb": "assets/2026-12-18-hotpot-fm-01.jpg",
+   "thumbs": [
+    "assets/2026-12-18-hotpot-fm-01.jpg",
+    "assets/2026-12-18-hotpot-fm-02.jpg",
+    "assets/2026-12-18-hotpot-fm-03.jpg",
+    "assets/2026-12-18-hotpot-fm-04.jpg",
+    "assets/2026-12-18-hotpot-fm-05.jpg",
+    "assets/2026-12-18-hotpot-fm-06.jpg",
+    "assets/2026-12-18-hotpot-fm-07.jpg",
+    "assets/2026-12-18-hotpot-fm-08.jpg",
+    "assets/2026-12-18-hotpot-fm-09.jpg",
+    "assets/2026-12-18-hotpot-fm-10.jpg",
+    "assets/2026-12-18-hotpot-fm-11.jpg",
+    "assets/2026-12-18-hotpot-fm-12.jpg",
+    "assets/2026-12-18-hotpot-fm-13.jpg"
+   ],
+   "thumbMedia": [
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅",
+    "훠궈 팬미팅"
+   ],
+   "thumbTitles": [
+    "훠궈 팬미팅 영상 01 — 14.7초",
+    "훠궈 팬미팅 영상 02 — 105.7초",
+    "훠궈 팬미팅 영상 03 — 30.5초",
+    "훠궈 팬미팅 영상 04 — 62.2초",
+    "훠궈 팬미팅 영상 05 — 10.3초",
+    "훠궈 팬미팅 영상 06 — 5.6초",
+    "훠궈 팬미팅 영상 07 — 92.1초",
+    "훠궈 팬미팅 영상 08 — 6.8초",
+    "훠궈 팬미팅 영상 09 — 83.6초",
+    "훠궈 팬미팅 영상 10 — 74.2초",
+    "훠궈 팬미팅 영상 11 — 46.7초",
+    "샤오홍슈 行舟 — ‘时宇啊，你要不要看看欧尼的表情’ (20.2초)",
+    "샤오홍슈 普通洋葱大王 — ‘打卡TOOK又遇到欧妈了🥺’ (7.6초)"
+   ],
+   "thumbDates": [
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18",
+    "2026-12-18"
+   ],
+   "thumbTimes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "thumbNotes": [
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 1번째. 길이 14.7초, 720×1280. 사용자가 정한 순서 1번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-01.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 2번째. 길이 105.7초 (1분 45.7초), 342×720. 사용자가 정한 순서 2번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-02.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 3번째. 길이 30.5초, 720×1280. 사용자가 정한 순서 3번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-03.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 4번째. 길이 62.2초 (1분 2.2초), 720×1280. 사용자가 정한 순서 4번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-04.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 5번째 (소리 없음). 길이 10.3초, 592×1280. 사용자가 정한 순서 5번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-05.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 6번째. 길이 5.6초, 720×1280. 사용자가 정한 순서 6번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-06.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 7번째. 길이 92.1초 (1분 32.1초), 720×1280. 사용자가 정한 순서 7번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-07.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 8번째. 길이 6.8초, 720×1280. 사용자가 정한 순서 8번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-08.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 9번째. 길이 83.6초 (1분 23.6초), 720×1280. 사용자가 정한 순서 9번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-09.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 10번째. 길이 74.2초 (1분 14.2초), 720×1280. 사용자가 정한 순서 10번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-10.mp4로 백업했다.",
+    "사용자가 직접 보낸 〈12월에 저랑 훠궈 먹을래요?〉 훠궈 팬미팅 현장 영상 11번째. 길이 46.7초, 720×1280. 사용자가 정한 순서 11번이며, 원본 그대로 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-hotpot-fm-11.mp4로 백업했다.",
+    "샤오홍슈 行舟(@行舟)가 2026-12-18에 올린 20.2초 영상. 제목은 ‘时宇啊，你要不要看看欧尼的表情’(시우야, 언니 표정 좀 봐). 워터마크 없는 원본 스트림을 받아 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-xhs-6b250d45.mp4로 백업했다. 확인 시점 좋아요 1.7천·댓글 89.",
+    "샤오홍슈 普通洋葱大王이 2026-12-18에 올린 7.6초 영상. 제목은 ‘打卡TOOK又遇到欧妈了🥺’(TOOK에 들렀다가 또 시우 엄마를 만났다), 해시태그 #845 #朴时宇. 워터마크 없는 원본 스트림을 받아 Drive ‘시우/영상/2026-12-18 훠궈 팬미팅’에 2026-12-18-xhs-6b25181c.mp4로 백업했다. 확인 시점 좋아요 2.4천·댓글 80."
+   ],
+   "shotLinks": [
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-01.mp4 (720×1280, 14.7초, 5.4MB)",
+      "url": "https://drive.google.com/file/d/1J9Mo8qRv8XobcTZLF5U8n1i5SLUlAR_p/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-02.mp4 (342×720, 105.7초, 11.7MB)",
+      "url": "https://drive.google.com/file/d/1ootyZhGclJ1Yn0ZLy09jdz46ohPVIB5h/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-03.mp4 (720×1280, 30.5초, 9.1MB)",
+      "url": "https://drive.google.com/file/d/1YBhJi8hIkjkrapeeMwvzwPZfA9snvWTy/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-04.mp4 (720×1280, 62.2초, 18.0MB)",
+      "url": "https://drive.google.com/file/d/1ZpXWe9-lSwPyE7bkHGmIjH8woa7rfp9K/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-05.mp4 (592×1280, 10.3초, 3.6MB)",
+      "url": "https://drive.google.com/file/d/12loPjT-HdZyiQQk_nu4D25GetsPL9C0p/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-06.mp4 (720×1280, 5.6초, 2.3MB)",
+      "url": "https://drive.google.com/file/d/1j6rpXdqB02kwba45jMZNHwOo8i0qLJ6Q/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-07.mp4 (720×1280, 92.1초, 30.9MB)",
+      "url": "https://drive.google.com/file/d/1KcQRWC5LQA3REni8dIrmAN1iiYVk0mvF/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-08.mp4 (720×1280, 6.8초, 2.8MB)",
+      "url": "https://drive.google.com/file/d/1TAn3RrSUp9KbtLb8CqGz8p7tXVgCEOB-/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-09.mp4 (720×1280, 83.6초, 10.9MB)",
+      "url": "https://drive.google.com/file/d/14vbkq5fgg1IcGCAt4ALPa2EFXtth1dk8/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-10.mp4 (720×1280, 74.2초, 9.4MB)",
+      "url": "https://drive.google.com/file/d/1eR4GegPyxIrXL3DvIGhpwJP6eXoaJC2U/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "Drive 원본 · 2026-12-18-hotpot-fm-11.mp4 (720×1280, 46.7초, 6.1MB)",
+      "url": "https://drive.google.com/file/d/1chEQG6RNc8-kkXVf6NNZM7FsLGBhYPTV/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문 (行舟, 2026-12-18)",
+      "url": "https://www.rednote.com/discovery/item/6b250d4500000000280115de"
+     },
+     {
+      "label": "Drive 원본 · 2026-12-18-xhs-6b250d45.mp4 (720×1280, 20.2초, 7.8MB)",
+      "url": "https://drive.google.com/file/d/1hWfthrz-C_XYr951VowAQXgExw9SZjJb/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문 (普通洋葱大王, 2026-12-18)",
+      "url": "https://www.rednote.com/discovery/item/6b25181c000000000b03b97d"
+     },
+     {
+      "label": "Drive 원본 · 2026-12-18-xhs-6b25181c.mp4 (720×1280, 7.6초, 2.4MB)",
+      "url": "https://drive.google.com/file/d/1--NpDPYp4ePaQBA7OQLUXfzhNrwai3Kv/view"
+     },
+     {
+      "label": "Drive 폴더 · 2026-12-18 훠궈 팬미팅",
+      "url": "https://drive.google.com/drive/folders/1IoEezGIgtNgRQpP0uUUG1vhEbhidNCPo"
+     }
+    ]
+   ],
+   "author": "훠궈 팬미팅",
+   "handle": "팬 공유 · 샤오홍슈 行舟 · 普通洋葱大王",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-01.jpg",
+     "name": "2026-12-18-hotpot-fm-01.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1J9Mo8qRv8XobcTZLF5U8n1i5SLUlAR_p/view",
+     "embed": "https://drive.google.com/file/d/1J9Mo8qRv8XobcTZLF5U8n1i5SLUlAR_p/preview",
+     "dur": 14.7
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-02.jpg",
+     "name": "2026-12-18-hotpot-fm-02.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1ootyZhGclJ1Yn0ZLy09jdz46ohPVIB5h/view",
+     "embed": "https://drive.google.com/file/d/1ootyZhGclJ1Yn0ZLy09jdz46ohPVIB5h/preview",
+     "dur": 105.7
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-03.jpg",
+     "name": "2026-12-18-hotpot-fm-03.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1YBhJi8hIkjkrapeeMwvzwPZfA9snvWTy/view",
+     "embed": "https://drive.google.com/file/d/1YBhJi8hIkjkrapeeMwvzwPZfA9snvWTy/preview",
+     "dur": 30.5
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-04.jpg",
+     "name": "2026-12-18-hotpot-fm-04.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1ZpXWe9-lSwPyE7bkHGmIjH8woa7rfp9K/view",
+     "embed": "https://drive.google.com/file/d/1ZpXWe9-lSwPyE7bkHGmIjH8woa7rfp9K/preview",
+     "dur": 62.2
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-05.jpg",
+     "name": "2026-12-18-hotpot-fm-05.mp4",
+     "videoUrl": "https://drive.google.com/file/d/12loPjT-HdZyiQQk_nu4D25GetsPL9C0p/view",
+     "embed": "https://drive.google.com/file/d/12loPjT-HdZyiQQk_nu4D25GetsPL9C0p/preview",
+     "dur": 10.3
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-06.jpg",
+     "name": "2026-12-18-hotpot-fm-06.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1j6rpXdqB02kwba45jMZNHwOo8i0qLJ6Q/view",
+     "embed": "https://drive.google.com/file/d/1j6rpXdqB02kwba45jMZNHwOo8i0qLJ6Q/preview",
+     "dur": 5.6
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-07.jpg",
+     "name": "2026-12-18-hotpot-fm-07.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1KcQRWC5LQA3REni8dIrmAN1iiYVk0mvF/view",
+     "embed": "https://drive.google.com/file/d/1KcQRWC5LQA3REni8dIrmAN1iiYVk0mvF/preview",
+     "dur": 92.1
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-08.jpg",
+     "name": "2026-12-18-hotpot-fm-08.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1TAn3RrSUp9KbtLb8CqGz8p7tXVgCEOB-/view",
+     "embed": "https://drive.google.com/file/d/1TAn3RrSUp9KbtLb8CqGz8p7tXVgCEOB-/preview",
+     "dur": 6.8
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-09.jpg",
+     "name": "2026-12-18-hotpot-fm-09.mp4",
+     "videoUrl": "https://drive.google.com/file/d/14vbkq5fgg1IcGCAt4ALPa2EFXtth1dk8/view",
+     "embed": "https://drive.google.com/file/d/14vbkq5fgg1IcGCAt4ALPa2EFXtth1dk8/preview",
+     "dur": 83.6
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-10.jpg",
+     "name": "2026-12-18-hotpot-fm-10.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1eR4GegPyxIrXL3DvIGhpwJP6eXoaJC2U/view",
+     "embed": "https://drive.google.com/file/d/1eR4GegPyxIrXL3DvIGhpwJP6eXoaJC2U/preview",
+     "dur": 74.2
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-11.jpg",
+     "name": "2026-12-18-hotpot-fm-11.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1chEQG6RNc8-kkXVf6NNZM7FsLGBhYPTV/view",
+     "embed": "https://drive.google.com/file/d/1chEQG6RNc8-kkXVf6NNZM7FsLGBhYPTV/preview",
+     "dur": 46.7
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-12.jpg",
+     "name": "2026-12-18-xhs-6b250d45.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1hWfthrz-C_XYr951VowAQXgExw9SZjJb/view",
+     "embed": "https://drive.google.com/file/d/1hWfthrz-C_XYr951VowAQXgExw9SZjJb/preview",
+     "dur": 20.2,
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b250d4500000000280115de"
+    },
+    {
+     "thumb": "assets/2026-12-18-hotpot-fm-13.jpg",
+     "name": "2026-12-18-xhs-6b25181c.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1--NpDPYp4ePaQBA7OQLUXfzhNrwai3Kv/view",
+     "embed": "https://drive.google.com/file/d/1--NpDPYp4ePaQBA7OQLUXfzhNrwai3Kv/preview",
+     "dur": 7.6,
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b25181c000000000b03b97d"
+    }
+   ],
+   "stations": [
+    40
+   ]
+  },
+  {
+   "id": "2026-12-18-inuff-membershipkit",
+   "date": "2026-12-18",
+   "time": "20:00",
+   "platform": "inuff",
+   "kind": "photo",
+   "media": true,
+   "behind": true,
+   "title": "이너프컴퍼니 — 박시우 1st OFFICIAL MEMBERSHIP KIT 비하인드 포토 16컷",
+   "summary": "이너프컴퍼니 인스타그램(@inuffcompany)이 12-18 20:00 KST에 올린 사진 16장 캐러셀. 캡션은 ‘[#INFrame] / PARK SIWOO / 1st OFFICIAL MEMBERSHIP KIT Behind Photo / #PARKSIWOO #박시우 #INUFFCOMPANY #이너프컴퍼니’. 박시우 1st OFFICIAL MEMBERSHIP KIT(첫 공식 멤버십 키트) 비하인드 포토로, 차림이 다른 네 컨셉 16컷이다.\n\n①~⑧은 하늘색 스트라이프 셔츠에 초록 줄무늬 타이를 매고(①·⑤~⑧은 베이지 니트 조끼를 어깨에 걸쳤다) 갈색 팬츠 차림의 사무실 세트 — ① 서류 바인더·파일을 수북이 쌓아 든 위에 올리브색 옛날 전화기를 얹어 들고 카메라를 보는 상반신, ② 복사기 앞에서 얼굴과 셔츠에 파스텔 포스트잇을 붙인 채 정면을 보는 상반신, ③ 복사기 위에 고개를 기대어 누워 카메라를 보는 클로즈업(왼 손목에 노란빛 얼굴의 시계), ④ 책상에 앉아 초록빛 애플 노트북을 앞에 두고 노란 수화기를 귀에 댄 채 아래를 보는 모습, ⑤ 서랍장 옆 연두색 바닥에 기대앉아 팝콘을 입에 넣으며 옆을 올려다보는 컷, ⑥~⑧은 머리에 팝콘 몇 알을 얹은 채 팝콘을 먹는 클로즈업 3컷 — ⑥ 입에 넣으며 카메라를 보는 컷, ⑦ 입에 넣는 순간을 내려다보는 컷, ⑧ 한 줌 들고 카메라를 보는 컷.\n\n⑨~⑩은 그 위에 파란 집업 재킷을 걸친 배달 콘셉트 — ⑨ 테이크아웃 커피잔 6개를 탑처럼 쌓아 든 쟁반과 베이글을 들고 선 상반신, ⑩ 베이글을 입에 물고 커피잔 탑을 든 클로즈업.\n\n⑪~⑫는 검정 정장 재킷에 흰 셔츠·검정 타이 차림 — ⑪ 나무 테이블에 머리를 기대고 팔을 본 클로즈업(검정 가죽 시계, 옆에 물컵), ⑫ 의자에 앉아 한 손으로 턱을 괴고 카메라를 보는 모습.\n\n⑬~⑯은 흰 셔츠에 검정 조끼·얇은 타이·가는 메탈테 안경 차림의 스튜디오 세트 — ⑬ 책상을 양손으로 짚고 선 상반신(뒤로 모니터·스탠드·조명·카메라), ⑭ 서류를 든 채 옆을 보는 클로즈업, ⑮ 서류를 양손에 들고 정면을 보는 모습, ⑯ 검정 블라인드 틈 사이로 얼굴을 내민 비하인드 컷.\n\n원본 16장(3072×4095 12장·3072×4096 2장·4096×2730 2장, 합계 9.43MB)은 ‘시우/사진/2026-12-18 멤버십키트 비하인드 (이너프컴퍼니)’에 두고, 아카이브에는 가로 800px JPEG 16장을 넣었다.",
+   "caption": "[#INFrame]\n\nPARK SIWOO\n1st OFFICIAL MEMBERSHIP KIT Behind Photo\n\n#PARKSIWOO #박시우\n#INUFFCOMPANY #이너프컴퍼니",
+   "tags": [
+    "멤버십 키트"
+   ],
+   "links": [
+    {
+     "label": "인스타 원문 (이너프컴퍼니, 12-18 20:00 KST)",
+     "url": "https://www.instagram.com/p/DhFmJtBkuqi/"
+    },
+    {
+     "label": "Drive 폴더 (시우/사진/2026-12-18 멤버십키트 비하인드 (이너프컴퍼니))",
+     "url": "https://drive.google.com/drive/folders/1WD8-cTHI8ZioHR7AsLjPNspNZecLvJDT"
+    },
+    {
+     "label": "원본 사진 01 · 2026-12-18-inuff-dhfmjtbkuqi-01.jpg (3072×4095 · 0.56MB)",
+     "url": "https://drive.google.com/file/d/15fjwPAQsjMqx2xCflzfB0Dg59gVGAqk5/view"
+    },
+    {
+     "label": "원본 사진 02 · 2026-12-18-inuff-dhfmjtbkuqi-02.jpg (3072×4095 · 0.39MB)",
+     "url": "https://drive.google.com/file/d/1zX2jYNKgBf9RNR_y61Q0zLcF8PGUVCA0/view"
+    },
+    {
+     "label": "원본 사진 03 · 2026-12-18-inuff-dhfmjtbkuqi-03.jpg (3072×4095 · 0.51MB)",
+     "url": "https://drive.google.com/file/d/1Ubl6tGWygDoMj8lgzJCNqFROCwcK0Ox9/view"
+    },
+    {
+     "label": "원본 사진 04 · 2026-12-18-inuff-dhfmjtbkuqi-04.jpg (3072×4095 · 0.50MB)",
+     "url": "https://drive.google.com/file/d/1wATXJN5qX_lRn7XXG4EDI584xy086DA3/view"
+    },
+    {
+     "label": "원본 사진 05 · 2026-12-18-inuff-dhfmjtbkuqi-05.jpg (3072×4095 · 0.63MB)",
+     "url": "https://drive.google.com/file/d/1TS5WSBnotbZgECtYoW9DotflLgIVeH5F/view"
+    },
+    {
+     "label": "원본 사진 06 · 2026-12-18-inuff-dhfmjtbkuqi-06.jpg (3072×4095 · 0.67MB)",
+     "url": "https://drive.google.com/file/d/1pL1SUdmwGhDCZWDweIZ-IylU2c0H88ij/view"
+    },
+    {
+     "label": "원본 사진 07 · 2026-12-18-inuff-dhfmjtbkuqi-07.jpg (3072×4095 · 0.76MB)",
+     "url": "https://drive.google.com/file/d/1ZldcxtX1mVRHHqyINawXmVrBBibFtEug/view"
+    },
+    {
+     "label": "원본 사진 08 · 2026-12-18-inuff-dhfmjtbkuqi-08.jpg (3072×4095 · 0.75MB)",
+     "url": "https://drive.google.com/file/d/1SnezBpO32knN5qfeqWiFhx8kXiSZDJ1U/view"
+    },
+    {
+     "label": "원본 사진 09 · 2026-12-18-inuff-dhfmjtbkuqi-09.jpg (3072×4096 · 0.61MB)",
+     "url": "https://drive.google.com/file/d/1iD3snc36_DhRcKS0PoBlgefgkrFy9WVw/view"
+    },
+    {
+     "label": "원본 사진 10 · 2026-12-18-inuff-dhfmjtbkuqi-10.jpg (3072×4096 · 0.63MB)",
+     "url": "https://drive.google.com/file/d/1W-MC1l2OycRY-eTstplCn2Fg0uzRmcjU/view"
+    },
+    {
+     "label": "원본 사진 11 · 2026-12-18-inuff-dhfmjtbkuqi-11.jpg (3072×4095 · 0.57MB)",
+     "url": "https://drive.google.com/file/d/1NcjU9fnagWhTcwb-BMqyHDCh9PTLNWKQ/view"
+    },
+    {
+     "label": "원본 사진 12 · 2026-12-18-inuff-dhfmjtbkuqi-12.jpg (4096×2730 · 0.46MB)",
+     "url": "https://drive.google.com/file/d/1V4pYbaJgH7Sa_x6MAhUy_Uy5Li_ukASM/view"
+    },
+    {
+     "label": "원본 사진 13 · 2026-12-18-inuff-dhfmjtbkuqi-13.jpg (4096×2730 · 0.37MB)",
+     "url": "https://drive.google.com/file/d/1300DNUmJDWnNq7dVOPSO1PCorU2UeeS_/view"
+    },
+    {
+     "label": "원본 사진 14 · 2026-12-18-inuff-dhfmjtbkuqi-14.jpg (3072×4095 · 0.71MB)",
+     "url": "https://drive.google.com/file/d/1pl9GKOe1Th665iIARYRrw3fLE3UrwzUw/view"
+    },
+    {
+     "label": "원본 사진 15 · 2026-12-18-inuff-dhfmjtbkuqi-15.jpg (3072×4095 · 0.66MB)",
+     "url": "https://drive.google.com/file/d/16P-AZ28faYL2UqkVgemrsgjJ8KgIqV0D/view"
+    },
+    {
+     "label": "원본 사진 16 · 2026-12-18-inuff-dhfmjtbkuqi-16.jpg (3072×4095 · 0.63MB)",
+     "url": "https://drive.google.com/file/d/1YRAFxCFnIvdqR_vImWgkfqvGF6kI2pfL/view"
+    }
+   ],
+   "sourceUrl": "https://www.instagram.com/p/DhFmJtBkuqi/",
+   "thumbs": [
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-01.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-02.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-03.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-04.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-05.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-06.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-07.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-08.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-09.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-10.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-11.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-12.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-13.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-14.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-15.jpg",
+    "assets/2026-12-18-inuff-dhfmjtbkuqi-16.jpg"
+   ],
+   "thumb": "assets/2026-12-18-inuff-dhfmjtbkuqi-01.jpg",
+   "author": "이너프컴퍼니",
+   "handle": "인스타 @inuffcompany"
   },
   {
    "id": "2026-12-15-inuff-pluginpet",
@@ -8990,7 +9678,7 @@
    ],
    "stations": [
     35,
-    41
+    43
    ]
   },
   {

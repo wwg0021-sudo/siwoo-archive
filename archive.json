@@ -1744,8 +1744,8 @@
       "kind": "video",
       "media": true,
       "merged": true,
-      "title": "Bio-E 닝보 오프라인 행사 공식 영상 — 6편",
-      "summary": "2026-12-19 중국 닝보에서 열린 Bio-E 팬미팅 〈Timeless with Siwoo〉 당일 @澳洲Bio-E 공식 웨이보·샤오홍슈에 올라온 현장 영상 6편을 모았다. 1번 무대 세팅 프리뷰부터 2번 순모 토끼 무대 등장, 3번 손그림 토끼 그리기, 4번 통역 틈새 팬서비스, 5번 신제품 현장 시음, 6번 행사 마무리 엔딩 인사까지 모두 원본 MP4 그대로 Drive ‘시우/영상/2026-12-19 Bio-E 행사’에 백업했다.",
+      "title": "Bio-E 닝보 오프라인 행사 공식 영상 — 5편",
+      "summary": "2026-12-19 중국 닝보에서 열린 Bio-E 팬미팅 〈Timeless with Siwoo〉 당일 @澳洲Bio-E 공식 웨이보·샤오홍슈에 올라온 현장 영상 5편을 모았다. 1번 순모 토끼 무대 등장부터 2번 손그림 토끼 그리기, 3번 통역 틈새 팬서비스, 4번 신제품 현장 시음, 5번 행사 마무리 엔딩 인사까지 모두 원본 MP4 그대로 Drive ‘시우/영상/2026-12-19 Bio-E 행사’에 백업했다.",
       "tags": [
         "Bio-E",
         "Bio-E 행사"
@@ -1756,10 +1756,6 @@
         {
           "label": "Drive 폴더 · 2026-12-19 Bio-E 행사",
           "url": "https://drive.google.com/drive/folders/1NkwPe1Q-LTGfKpKAZsgdPJZeksMvHp1T"
-        },
-        {
-          "label": "웨이보 원문 (1번)",
-          "url": "https://weibo.com/6320432649/5377816330767604"
         },
         {
           "label": "웨이보 원문 (2번)",
@@ -1782,9 +1778,8 @@
           "url": "https://video.weibo.com/show?fid=1034:5377937676107871"
         }
       ],
-      "thumb": "assets/2026-12-19-bioe-off-01.jpg",
+      "thumb": "assets/2026-12-19-bioe-off-02.jpg",
       "thumbs": [
-        "assets/2026-12-19-bioe-off-01.jpg",
         "assets/2026-12-19-bioe-off-02.jpg",
         "assets/2026-12-19-bioe-off-03.jpg",
         "assets/2026-12-19-bioe-off-04.jpg",
@@ -1796,11 +1791,9 @@
         "Bio-E",
         "Bio-E",
         "Bio-E",
-        "Bio-E",
         "Bio-E"
       ],
       "thumbTitles": [
-        "행사장 무대 세팅 프리뷰 (23.4초)",
         "무대 등장 신호 — 순모 토끼 (18.2초)",
         "몸으로 말해요/그림 그리기 — 손그림 토끼 (15.2초)",
         "통역 틈새 팬서비스 — 가죽재킷 순모 (9.7초)",
@@ -1812,11 +1805,9 @@
         "2026-12-19",
         "2026-12-19",
         "2026-12-19",
-        "2026-12-19",
         "2026-12-19"
       ],
       "thumbTimes": [
-        "13:33",
         "17:20",
         "17:52",
         "18:03",
@@ -1824,7 +1815,6 @@
         "21:35"
       ],
       "thumbNotes": [
-        "@澳洲Bio-E 공식 웨이보 업로드 (13:33 KST, 1280×720, 23.4초). Drive 백업 완료.",
         "@澳洲Bio-E 공식 웨이보 업로드 (17:20 KST, 720×1280, 18.2초). Drive 백업 완료.",
         "@澳洲Bio-E 공식 웨이보 업로드 (17:52 KST, 720×1280, 15.2초). Drive 백업 완료.",
         "@澳洲Bio-E 공식 웨이보 업로드 (18:03 KST, 720×1280, 9.7초). Drive 백업 완료.",
@@ -1832,16 +1822,6 @@
         "@澳洲Bio-E 공식 엔딩 영상 (21:35 KST, 720×1280, 20.9초). Drive 백업 완료."
       ],
       "shotLinks": [
-        [
-          {
-            "label": "웨이보 원문",
-            "url": "https://weibo.com/6320432649/5377816330767604"
-          },
-          {
-            "label": "Drive 원본 · 20261219_1333_weibo_5377816330767604.mp4",
-            "url": "https://drive.google.com/file/d/1xz3dtAwhlq-68vup7-3qNnMdkdnhY0hm/view"
-          }
-        ],
         [
           {
             "label": "웨이보 원문",
@@ -1894,14 +1874,6 @@
         ]
       ],
       "videos": [
-        {
-          "thumb": "assets/2026-12-19-bioe-off-01.jpg",
-          "name": "20261219_1333_weibo_5377816330767604.mp4",
-          "videoUrl": "https://drive.google.com/file/d/1xz3dtAwhlq-68vup7-3qNnMdkdnhY0hm/view",
-          "embed": "https://drive.google.com/file/d/1xz3dtAwhlq-68vup7-3qNnMdkdnhY0hm/preview",
-          "sourceUrl": "https://weibo.com/6320432649/5377816330767604",
-          "dur": 23.4
-        },
         {
           "thumb": "assets/2026-12-19-bioe-off-02.jpg",
           "name": "20261219_1720_weibo_5377873636754830.mp4",

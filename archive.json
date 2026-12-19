@@ -2107,12 +2107,13 @@
     {
       "id": "2026-12-19-bioe-fancall",
       "date": "2026-12-19",
-      "time": "18:54",
+      "time": "18:48",
       "platform": "fan",
       "kind": "video",
       "media": true,
-      "title": "Bio-E 영통(영상통화) 팬싸 영상 — 37.1초",
-      "summary": "2026-12-19 Bio-E 닝보 오프라인 행사 직후 진행된 1:1 영상통화(视签) 녹화본(37.1초, 720×1580, 6.3MB). 검은 가죽 재킷을 입은 시우가 유행 챌린지를 해 보이자 팬이 김윤식 톤을 따라 하는 모습이 담겼다. 원본 MP4는 Drive ‘시우/영상/2026-12-19 Bio-E 행사’에 백업했다.",
+      "merged": true,
+      "title": "영통",
+      "summary": "2026-12-19 Bio-E 닝보 오프라인 행사 직후 진행된 1:1 영상통화(视签) 녹화본 2편. ① 샤오홍슈 (가민)Asyzkzmduswwn이 18:48 KST에 올린 ‘欧妈cha了我父咆哮：朱检察官？跳的不错🥰’(34.6초, 720×1582, 11.6MB) — 검은 가죽 재킷을 입은 시우가 화면 속 김윤식의 ‘咆哮(Growl)’ 댄스를 보고 ‘朱…检察官?’이라며 같은 동작을 따라 춘다. 화면에는 ‘没有声音呢(소리가 안 들리네)’, ‘🐰: 朱…检察官?’, ‘🐰: 这个有点像咆哮 (我在咖啡厅没法放大声音啊啊 还好老妈看出来了)’ 자막이 붙는다. ② 샤오홍슈 呱唧이 19:38 KST에 올린 ‘朴时宇也完全不想输’(14.7초, 720×1562, 4.3MB) — 상대 화면 속 검은 WE11DONE 티셔츠 인물의 손동작 댄스를 시우가 지기 싫다는 듯 그대로 따라 한 뒤 양손 하트를 그린다. ①은 앞서 X @Landomee_(37.1초, 720×1580)가 올린 영상과 같은 영통을 샤오홍슈 화면으로 녹화한 재업로드여서 샤오홍슈 원본 마스터 MP4로 바꿨다. 두 편 모두 원본 MP4 그대로 Drive ‘시우/영상/2026-12-19 Bio-E 행사’에 백업했다.",
       "tags": [
         "Bio-E",
         "Bio-E 행사",
@@ -2120,35 +2121,91 @@
       ],
       "author": "영통",
       "handle": "X · 샤오홍슈 · 영통",
-      "sourceUrl": "https://x.com/Landomee_/status/2134225960614687031",
       "links": [
-        {
-          "label": "X 원문 (@Landomee_)",
-          "url": "https://x.com/Landomee_/status/2134225960614687031"
-        },
-        {
-          "label": "Drive 원본 · 20261219_x_Landomee_2134225960614687031_fancall.mp4",
-          "url": "https://drive.google.com/file/d/1pJc9I4iVMYdujZzOOh4Kt_diW8FvMgTv/view"
-        },
         {
           "label": "Drive 폴더 · 2026-12-19 Bio-E 행사",
           "url": "https://drive.google.com/drive/folders/1NkwPe1Q-LTGfKpKAZsgdPJZeksMvHp1T"
+        },
+        {
+          "label": "샤오홍슈 원문 (1번 · 咆哮)",
+          "url": "https://www.rednote.com/discovery/item/6b2652d500000000150266f5"
+        },
+        {
+          "label": "샤오홍슈 원문 (2번 · 套娃cha)",
+          "url": "https://www.rednote.com/discovery/item/6b265e8c000000000401dd17"
+        },
+        {
+          "label": "X 원문 (@Landomee_ · 같은 영통 재업로드)",
+          "url": "https://x.com/Landomee_/status/2134225960614687031"
         }
       ],
-      "thumbs": [
-        "assets/2026-12-19-bioe-fancall-01.jpg"
-      ],
       "thumb": "assets/2026-12-19-bioe-fancall-01.jpg",
-      "videoUrl": "https://drive.google.com/file/d/1pJc9I4iVMYdujZzOOh4Kt_diW8FvMgTv/view",
-      "embed": "https://drive.google.com/file/d/1pJc9I4iVMYdujZzOOh4Kt_diW8FvMgTv/preview",
+      "thumbs": [
+        "assets/2026-12-19-bioe-fancall-01.jpg",
+        "assets/2026-12-19-bioe-fancall-02.jpg"
+      ],
+      "thumbMedia": [
+        "샤오홍슈",
+        "샤오홍슈"
+      ],
+      "thumbTitles": [
+        "영통 팬싸 녹화본 1 — ‘咆哮(Growl)’ 따라 춤 (34.6초)",
+        "영통 팬싸 녹화본 2 — 댄스 챌린지·양손 하트 (14.7초)"
+      ],
+      "thumbDates": [
+        "2026-12-19",
+        "2026-12-19"
+      ],
+      "thumbTimes": [
+        "18:48",
+        "19:38"
+      ],
+      "thumbNotes": [
+        "샤오홍슈 (가민)Asyzkzmduswwn · 2026-12-19 18:48 KST (中国香港) · 720×1582 · 34.6초 · 좋아요 1만 · 댓글 596 · Drive 원본 백업 완료.",
+        "샤오홍슈 呱唧 · 2026-12-19 19:38 KST (北京) · 720×1562 · 14.7초 · 좋아요 4.8천 · 댓글 474 · Drive 원본 백업 완료."
+      ],
+      "shotLinks": [
+        [
+          {
+            "label": "샤오홍슈 원문 ((가민)Asyzkzmduswwn)",
+            "url": "https://www.rednote.com/discovery/item/6b2652d500000000150266f5"
+          },
+          {
+            "label": "Drive 원본 · 20261219_xhs_Asyzkzmduswwn_6b2652d5_fancall.mp4",
+            "url": "https://drive.google.com/file/d/1Ogv4TqKHtqWw45WRlHiDVb72bjemcKyG/view"
+          },
+          {
+            "label": "X @Landomee_ 재업로드 (37.1초)",
+            "url": "https://x.com/Landomee_/status/2134225960614687031"
+          }
+        ],
+        [
+          {
+            "label": "샤오홍슈 원문 (呱唧)",
+            "url": "https://www.rednote.com/discovery/item/6b265e8c000000000401dd17"
+          },
+          {
+            "label": "Drive 원본 · 20261219_xhs_guaji_6b265e8c_fancall.mp4",
+            "url": "https://drive.google.com/file/d/1we6NqeRDlPE8q7p-899gNbiKe47PLcSZ/view"
+          }
+        ]
+      ],
       "videos": [
         {
           "thumb": "assets/2026-12-19-bioe-fancall-01.jpg",
-          "name": "20261219_x_Landomee_2134225960614687031_fancall.mp4",
-          "videoUrl": "https://drive.google.com/file/d/1pJc9I4iVMYdujZzOOh4Kt_diW8FvMgTv/view",
-          "embed": "https://drive.google.com/file/d/1pJc9I4iVMYdujZzOOh4Kt_diW8FvMgTv/preview",
-          "sourceUrl": "https://x.com/Landomee_/status/2134225960614687031",
-          "dur": 37.1
+          "name": "20261219_xhs_Asyzkzmduswwn_6b2652d5_fancall.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1Ogv4TqKHtqWw45WRlHiDVb72bjemcKyG/view",
+          "embed": "https://drive.google.com/file/d/1Ogv4TqKHtqWw45WRlHiDVb72bjemcKyG/preview",
+          "sourceUrl": "https://www.rednote.com/discovery/item/6b2652d500000000150266f5",
+          "dur": 34.6
+        },
+        {
+          "thumb": "assets/2026-12-19-bioe-fancall-02.jpg",
+          "name": "20261219_xhs_guaji_6b265e8c_fancall.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1we6NqeRDlPE8q7p-899gNbiKe47PLcSZ/view",
+          "embed": "https://drive.google.com/file/d/1we6NqeRDlPE8q7p-899gNbiKe47PLcSZ/preview",
+          "sourceUrl": "https://www.rednote.com/discovery/item/6b265e8c000000000401dd17",
+          "dur": 14.7
         }
       ],
       "stations": [

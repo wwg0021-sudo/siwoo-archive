@@ -3708,6 +3708,7 @@
      샤오홍슈는 시우 본인 계정 글 41건을 사진 글·영상 글로, 인터뷰는 interviews 배열을
      kind: "video"(영상 인터뷰) / "text"(서면 인터뷰) 로 나눈다. */
   var SUBTABS = {
+    instagram: [{ id: "all", label: "전체" }, { id: "media", label: "매체" }],
     xiaohongshu: [{ id: "all", label: "전체" }, { id: "image", label: "이미지" }, { id: "video", label: "영상" }],
     interview: [{ id: "all", label: "전체" }, { id: "video", label: "영상 인터뷰" }, { id: "text", label: "서면 인터뷰" }]
   };
@@ -3814,6 +3815,19 @@
     return list.reduce(function(n, e){ return n + thumbsOf(e).length; }, 0);
   }
   function isVideo(e){ return !!e && (e.kind === "video" || (e.videos && e.videos.length) || !!e.videoUrl); }
+  function isMediaReel(e){
+    if (!e || e.platform === "instagram" || e.platform === "inuff" || e.platform === "fan" || e.platform === "youtube" || e.platform === "live") return false;
+    if (e.author === "이너프컴퍼니") return false;
+    if (!isVideo(e)) return false;
+    if (e.reel === true) return true;
+    var links = e.links || [];
+    for (var i = 0; i < links.length; i++){
+      var u = String((links[i] && links[i].url) || "");
+      var lb = String((links[i] && links[i].label) || "");
+      if (u.indexOf("instagram.com/") !== -1 && (u.indexOf("/reel/") !== -1 || lb.indexOf("인스타") !== -1 || /릴스/.test(e.title || ""))) return true;
+    }
+    return false;
+  }
   function firstVideo(e){ return (e && e.videos && e.videos[0]) || null; }
   function videoOfThumb(e, i){
     if (!e) return null;
@@ -3957,6 +3971,9 @@
     var q = norm(state.q).trim();
     var out = entries().filter(function(e){
       if (state.platform === BEHIND){ if (!e.behind) return false; }
+      else if (state.platform === "instagram" && state.sub === "media"){
+        if (isGoodsEntry(e) || !isMediaReel(e)) return false;
+      }
       else {
         if (state.platform === GOODS ? !isGoodsEntry(e) : isGoodsEntry(e)) return false;
         if (state.platform !== GOODS && state.platform !== "all" && e.platform !== state.platform) return false;
@@ -4015,6 +4032,20 @@
       var ivs = ivList(true), c = { all: ivs.length };
       ivs.forEach(function(it){ var k = ivKind(it); c[k] = (c[k] || 0) + 1; });
       return c;
+    }
+    if (state.platform === "instagram"){
+      var qi = norm(state.q).trim(), ci = { all: 0, media: 0 };
+      entries().forEach(function(e){
+        if (isGoodsEntry(e)) return;
+        if (state.date && e.date !== state.date) return;
+        if (qi){
+          var hay = [e.title, e.summary, e.caption, e.captionKo, e.date, tagsOf(e).join(" "), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
+          if (norm(hay).indexOf(qi) === -1) return;
+        }
+        if (e.platform === "instagram") ci.all++;
+        else if (isMediaReel(e)) ci.media++;
+      });
+      return ci;
     }
     var q = norm(state.q).trim(), c2 = { all: 0, image: 0, video: 0 };
     entries().forEach(function(e){
@@ -4254,6 +4285,9 @@
     /* 개별 플랫폼 탭은 정거장 상세와 같은 1열 풀폭 박스 — 공식계정 탭(인스타·샤오홍슈·웨이보·도우인·
        웨이디안·inuffcompany·OFFICE CRUSH)은 그 박스 안 사진을 3열 격자로 다 펼친다(postBoxHTML 의
        isOfficialGrid — 2026-12-15 사용자 지시). 전체보기(all)는 3열 격자 그대로. */
+    if (state.platform === "instagram" && state.sub === "media"){
+      return '<div class="iggrid view-enter">' + rows.map(feedTileHTML).join("") + '</div>';
+    }
     if (state.platform !== "all") return postBoxListHTML(rows);
     /* 전체보기(all)는 날짜 대신 컨셉별로 사진을 쭉 모은 3열 격자 (2026-12-15) */
     return allGridHTML(rows);

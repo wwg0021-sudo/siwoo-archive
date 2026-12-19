@@ -3815,18 +3815,44 @@
     return list.reduce(function(n, e){ return n + thumbsOf(e).length; }, 0);
   }
   function isVideo(e){ return !!e && (e.kind === "video" || (e.videos && e.videos.length) || !!e.videoUrl); }
-  function isMediaReel(e){
-    if (!e || e.platform === "instagram" || e.platform === "inuff" || e.platform === "fan" || e.platform === "youtube" || e.platform === "live") return false;
-    if (e.author === "이너프컴퍼니") return false;
-    if (!isVideo(e)) return false;
-    if (e.reel === true) return true;
-    var links = e.links || [];
-    for (var i = 0; i < links.length; i++){
-      var u = String((links[i] && links[i].url) || "");
-      var lb = String((links[i] && links[i].label) || "");
-      if (u.indexOf("instagram.com/") !== -1 && (u.indexOf("/reel/") !== -1 || lb.indexOf("인스타") !== -1 || /릴스/.test(e.title || ""))) return true;
+  function hasIgReelLink(list){
+    if (!list) return false;
+    if (typeof list === "string") return list.indexOf("instagram.com/") !== -1 && list.indexOf("/reel/") !== -1;
+    for (var i = 0; i < list.length; i++){
+      var u = String((list[i] && list[i].url) || "");
+      if (u.indexOf("instagram.com/") !== -1 && u.indexOf("/reel/") !== -1) return true;
     }
     return false;
+  }
+  function mediaReelShotIndices(e){
+    var out = [];
+    if (!e || e.platform === "instagram" || e.platform === "inuff" || e.platform === "fan" || e.platform === "youtube" || e.platform === "live" || e.platform === "officecrush") return out;
+    var thumbs = thumbsOf(e);
+    var sl = e.shotLinks || [];
+    var entryHasReel = hasIgReelLink(e.links || []);
+    for (var i = 0; i < thumbs.length; i++){
+      var s = sl[i];
+      var sList = Array.isArray(s) ? s : (s ? [s] : []);
+      if (hasIgReelLink(sList) || (!sList.length && entryHasReel)) out.push(i);
+    }
+    if (!out.length && entryHasReel){
+      for (var j = 0; j < thumbs.length; j++) out.push(j);
+    }
+    return out;
+  }
+  function isMediaReel(e){
+    return mediaReelShotIndices(e).length > 0;
+  }
+  function mediaReelShotsOf(list){
+    var shots = [];
+    list.forEach(function(e){
+      var thumbs = thumbsOf(e);
+      var idxs = mediaReelShotIndices(e);
+      idxs.forEach(function(i){
+        shots.push({ e: e, src: thumbs[i] || "", n: thumbs.length, i: i });
+      });
+    });
+    return shots;
   }
   function firstVideo(e){ return (e && e.videos && e.videos[0]) || null; }
   function videoOfThumb(e, i){
@@ -4286,7 +4312,20 @@
        웨이디안·inuffcompany·OFFICE CRUSH)은 그 박스 안 사진을 3열 격자로 다 펼친다(postBoxHTML 의
        isOfficialGrid — 2026-12-15 사용자 지시). 전체보기(all)는 3열 격자 그대로. */
     if (state.platform === "instagram" && state.sub === "media"){
-      return '<div class="iggrid view-enter">' + rows.map(feedTileHTML).join("") + '</div>';
+      var mShots = state.shots || [];
+      return '<div class="iggrid view-enter">' + mShots.map(function(s, k){
+        var e = s.e;
+        var title = shotTitleOf(e, s.i) || e.title || "";
+        var dt = (e.thumbDates && e.thumbDates[s.i]) || e.date || "";
+        var v = videoOfThumb(e, s.i) || hasIgReelLink((e.shotLinks && e.shotLinks[s.i]) || e.links);
+        var play = v ? '<span class="igplay" aria-hidden="true">' + playIcon() + '</span>' : "";
+        return '<button type="button" class="igtile" data-shot="' + k + '"' +
+          ' aria-label="' + esc(title) + ' 크게 보기" title="' + esc(title) + '">' +
+          '<img src="' + esc(s.src) + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
+          play +
+          '<span class="igdate">' + esc(shortDate(dt)) + '</span>' +
+        '</button>';
+      }).join("") + '</div>';
     }
     if (state.platform !== "all") return postBoxListHTML(rows);
     /* 전체보기(all)는 날짜 대신 컨셉별로 사진을 쭉 모은 3열 격자 (2026-12-15) */
@@ -5816,7 +5855,7 @@
         emptyHTML("조건에 맞는 기사가 없어요", "검색어를 지우거나 다른 분류로 찾아보세요."));
     } else {
       var fr = feedRows();
-      state.shots = shotsOf(fr);
+      state.shots = (state.platform === "instagram" && state.sub === "media") ? mediaReelShotsOf(fr) : shotsOf(fr);
       state.shotIdx = indexShots(state.shots);
       view.innerHTML = dateBannerHTML(fr) + feedHTML(fr);
     }

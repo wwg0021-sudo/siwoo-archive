@@ -3068,17 +3068,27 @@ check("Bio-E 사진 박스 첫 카드를 열면 그 카드의 날짜·제목·�
 
 print("[24] 🏮 웨이디안 공식 탭 + 카드 썸네일 날짜 배지 (2026-12-12)")
 WEI = [e for e in POSTS if e["platform"] == "weidian"]
-check("웨이디안 탭 = 콜라보 박스 1개 · 카드 5장 (앰배서더에서 빠짐)",
-      len(WEI) == 1 and WEI[0]["id"] == "2026-12-12-weidian-ambassador-all" and
-      len(tl(WEI[0])) == 5 and
+WEI_BOX = [e for e in WEI if e["id"] == "2026-12-12-weidian-ambassador-all"]
+NEW_WEI = [e for e in WEI if e["id"] != "2026-12-12-weidian-ambassador-all"]
+check("웨이디안 탭 = 시우 게시물 25건 + 콜라보 박스 1개(카드 5장) = 26건 (앰배서더에서 빠짐)",
+      len(WEI) == 26 and len(WEI_BOX) == 1 and len(tl(WEI_BOX[0])) == 5 and
+      len(NEW_WEI) == 25 and
       not any(e.get("brand") == "웨이디안" for e in AMB), [e["id"] for e in WEI])
+check("웨이디안 25건 = 사진 19 · 영상 6 · 2026-08-08 ~ 2026-12-19 · '空降' 답글 8개 글 43개",
+      sum(1 for e in NEW_WEI if e["kind"] == "video") == 6 and
+      sum(1 for e in NEW_WEI if e["kind"] == "photo") == 19 and
+      min(e["date"] for e in NEW_WEI) == "2026-08-08" and
+      max(e["date"] for e in NEW_WEI) == "2026-12-19" and
+      sum(1 for e in NEW_WEI if "‘空降’ 답글" in (e.get("summary") or "")) == 8 and
+      sum((e.get("summary") or "").count(" → 시우: ") for e in NEW_WEI) == 43,
+      (len(NEW_WEI), sum((e.get("summary") or "").count(" → 시우: ") for e in NEW_WEI)))
 check("platforms 순서 = 앰배서더 다음·라이브 앞에 웨이디안(🏮)",
       [p["id"] for p in DATA["platforms"]][8:11] == ["ambassador", "weidian", "live"] and
       PLABEL.get("weidian") == "웨이디안" and
       [p for p in DATA["platforms"] if p["id"] == "weidian"][0].get("emoji") == "🏮",
       [p["id"] for p in DATA["platforms"]][:10])
 check("웨이디안 탭 내용 = 수첩·다이어리 기프트박스(11.14) + 더플코트 셀카(12.12)",
-      sorted(WEI[0]["thumbDates"]) == ["2026-11-14"] * 4 + ["2026-12-12"], WEI[0]["thumbDates"])
+      sorted(WEI_BOX[0]["thumbDates"]) == ["2026-11-14"] * 4 + ["2026-12-12"], WEI_BOX[0]["thumbDates"])
 check("카드 썸네일 날짜 배지 — .rmdate 스타일 + 카드마다 MM.DD",
       ".rmcard .rmdate{" in HTML and "function thumbDateBadge(" in HTML and
       "thumbDateBadge(e, i)" in HTML and "thumbDateBadge(e, s.i)" in HTML,

@@ -3254,6 +3254,36 @@
   .pboxmedia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 9px 2px}
   .pboxmedia .rmcard{width:auto;max-width:none;aspect-ratio:1/1;border-radius:8px;scroll-snap-align:none}
   @media (min-width:520px){ .pboxmedia{gap:6px;padding:0 13px 2px} }
+  /* 🏮 웨이디안 탭 — 게시물 카드 한 칸 = 왼쪽 썸네일 + 오른쪽 게시글 본문 (2026-12-21 사용자 지시
+     "차라리 저렇게 직렬로 올릴거면 게시글을 오른쪽에 보여줘").
+     3열 격자(.pboxmedia)는 사진 1~2장인 글에서 오른쪽 두 칸이 비어, 그 자리에 캡션(한국어 번역·원문)과
+     좋아요·댓글·시우 ‘空降’ 답글 수를 나란히 둔다. 카드를 누르면 크게 보기, 오른쪽 글을 누르면 게시물 상세. */
+  .wdrow{display:flex;align-items:stretch;gap:10px;padding:0 9px 2px}
+  .wdrow .rmcard{flex:none}
+  .wdrow .rmcard .wdmulti{position:absolute;right:4px;top:4px;z-index:2;display:inline-flex;align-items:center;gap:2px;
+    padding:1px 5px;border-radius:6px;background:rgba(15,23,42,.62);color:#fff;font-size:8.5px;font-weight:800;
+    font-variant-numeric:tabular-nums;letter-spacing:.1px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+  .wdrow .rmcard .wdmulti svg{width:9px;height:9px;display:block}
+  .wdtext{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+    padding:0;margin:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;
+    -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+  .wdtext:active{opacity:.86}
+  .wdmain{margin:0;font-size:12.5px;font-weight:700;line-height:1.42;letter-spacing:-.25px;color:var(--ink);
+    white-space:pre-line;word-break:break-word;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .wdtext.has-src .wdmain{-webkit-line-clamp:3}
+  .wdsrc{margin:0;padding-left:6px;border-left:2px solid var(--lilac-line);font-size:11px;font-weight:600;
+    line-height:1.4;color:var(--ink-3);white-space:pre-line;word-break:break-word;overflow-wrap:anywhere;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .wdmeta{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:auto;padding-top:2px;
+    font-size:10.5px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums;line-height:1.2}
+  .wdstats{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .wdstat{display:inline-flex;align-items:center;gap:2px}
+  .wdstat .h{color:#E11D48;font-size:10px}
+  .wdreply{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;
+    background:var(--lilac-soft);color:var(--lilac-dd);font-size:10px;font-weight:800;letter-spacing:-.15px;
+    white-space:nowrap;line-height:1.35}
+  @media (min-width:520px){ .wdrow{gap:12px;padding:0 13px 2px} .wdmain{font-size:13px} }
   /* 🎬 팬캠 격자 (2026-12-20) — 여러 팬캠을 한 박스로 합친 기록에 archive.json 의 grid:true 를 적으면
      가로 슬라이드(.rmrail) 대신 3열 격자(.rmgrid)로 한 번에 펼쳐 보여 준다.
      팬캠 탭의 게시물 박스와 정거장 상세의 매체 줄이 같은 격자를 쓴다. */
@@ -4471,11 +4501,84 @@
     if (!bits.length) bits.push("사진 없음");
     return bits.join(" · ") + (t.length > 3 && !isOfficialGrid() && !e.grid ? " · 옆으로 →" : "");
   }
+  /* 🏮 웨이디안 탭 — 게시글 카드 오른쪽 본문 (2026-12-21 사용자 지시 "게시글을 오른쪽에 보여줘").
+     captionKo(한국어 번역)가 있으면 그것을 본문으로, 원문 caption 은 그 아래에 작게 붙인다.
+     좋아요·댓글 수와 시우 ‘空降’ 답글 개수는 전용 필드가 없어 summary 문장에서 읽는다. */
+  function wdIsRow(e){ return state.platform === "weidian" && !!e && e.platform === "weidian"; }
+  /* 번역문 일부는 원문이 두 언어를 섞어 쓴 탓에 같은 말이 두 번 들어 있다(‘나 왔어…’ 등).
+     구두점·이모지를 뺄 글자가 같거나 60% 이상 겹치는 줄은 한 번만 보여 준다. */
+  function wdNormLine(s){
+    return String(s || "").toLowerCase().replace(/[^0-9a-z가-힣一-鿿]+/g, "");
+  }
+  function wdBigrams(s){
+    var set = {};
+    for (var i = 0; i < s.length - 1; i++) set[s.slice(i, i + 2)] = 1;
+    return set;
+  }
+  function wdSimilar(a, b){
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (a.length < 4 || b.length < 4) return false;
+    var A = wdBigrams(a), B = wdBigrams(b), inter = 0, uni = 0, k;
+    for (k in A) if (Object.prototype.hasOwnProperty.call(A, k)) { uni++; if (B[k]) inter++; }
+    for (k in B) if (Object.prototype.hasOwnProperty.call(B, k) && !A[k]) uni++;
+    return uni > 0 && inter / uni >= 0.6;
+  }
+  function wdLines(s){
+    var out = [], keys = [];
+    String(s == null ? "" : s).split(/\n+/).forEach(function(l){
+      var t = l.replace(/\s+$/, "").trim();
+      if (!t) return;
+      var n = wdNormLine(t);
+      for (var i = 0; i < keys.length; i++) if (wdSimilar(keys[i], n)) return;
+      keys.push(n);
+      out.push(t);
+    });
+    return out.join("\n");
+  }
+  function wdStatsOf(e){
+    var s = String((e && e.summary) || "");
+    var out = { likes: "", comments: "", replies: 0 };
+    var m = /좋아요\s*([0-9][0-9,만.]*)/.exec(s);
+    if (m) out.likes = m[1].replace(/\.+$/, "");
+    m = /댓글\s*([0-9][0-9,만.]*)/.exec(s);
+    if (m) out.comments = m[1].replace(/\.+$/, "");
+    m = /空降[^0-9]{0,30}?(\d+)\s*(?:명의|개)/.exec(s);
+    if (m) out.replies = Number(m[1]) || 0;
+    return out;
+  }
+  function wdTextHTML(e){
+    var cap = wdLines(e.caption), ko = wdLines(e.captionKo);
+    var main = "", src = "";
+    if (ko && ko !== cap) { main = ko; src = cap; }
+    else if (cap) main = cap;
+    if (!main && e.summary) main = String(e.summary).replace(/\s*\n+\s*/g, " ").trim();
+    var st = wdStatsOf(e);
+    var stats = [];
+    if (st.likes) stats.push('<span class="wdstat"><span class="h" aria-hidden="true">♥</span>좋아요 ' + esc(st.likes) + '</span>');
+    if (st.comments) stats.push('<span class="wdstat"><span aria-hidden="true">💬</span>댓글 ' + esc(st.comments) + '</span>');
+    var meta = '';
+    if (stats.length || st.replies){
+      meta = '<span class="wdmeta">' +
+        (stats.length ? '<span class="wdstats">' + stats.join("") + '</span>' : '') +
+        (st.replies ? '<span class="wdreply">↩ 시우 답글 ' + st.replies + '개</span>' : '') +
+      '</span>';
+    }
+    var aria = (main ? main.replace(/\n/g, " ") : String(e.title || "")).slice(0, 80);
+    return '<button type="button" class="wdtext' + (src ? " has-src" : "") + '" data-post="' + esc(e.id) + '"' +
+      ' aria-label="' + esc(aria) + ' 게시글 상세 보기">' +
+      (main ? '<span class="wdmain">' + esc(main) + '</span>' : '') +
+      (src ? '<span class="wdsrc">' + esc(src) + '</span>' : '') +
+      meta +
+    '</button>';
+  }
   /* 게시물 하나 = 1열 풀폭 박스 하나 (정거장 상세와 같은 모양).
      머리: [플랫폼 배지] 날짜 · 제목 → 누르면 게시물 상세(openPost)
-     몸통: 정거장 상세와 같은 크기 카드(112px · 3:4)를 옆으로 미는 가로 줄 → 누르면 크게 보기(openShot) */
+     몸통: 정거장 상세와 같은 크기 카드(112px · 3:4)를 옆으로 미는 가로 줄 → 누르면 크게 보기(openShot)
+     웨이디안 탭만 몸통이 .wdrow — 왼쪽 썸네일 + 오른쪽 게시글 본문(캡션·좋아요·댓글·답글 수). */
   function postBoxHTML(e, shots){
     var p = platformOf(e.platform), t = thumbsOf(e);
+    var wdRow = wdIsRow(e);
     var head = '<div class="rmhead"><div class="rmleft">' +
       '<span class="rmpill" style="background:' + esc(p.soft || "#EEF2F7") + ';color:' + esc(p.c || "#334155") + '">' +
         esc(p.label) + '</span>' +
@@ -4493,15 +4596,18 @@
       t.forEach(function(src, i){
         var v = videoOfThumb(e, i), k = shots.length;
         shots.push({ e: e, src: src, n: t.length, i: i });
+        /* 웨이디안 탭은 카드에 첫 장만 세운다 — 나머지 장은 크게 보기에서 옆으로 넘긴다 */
+        if (wdRow && i > 0) return;
         var ct = shotTitleOf(e, i);
         /* 3열 격자(공식계정 탭)에서는 게시물 첫 사진에만 날짜 배지를 얹는다 — 2026-12-15
            "게시물 첫 사진만 사진 위에 날짜 써있게". 두 번째 사진부터는 사진만 보이게 둔다. */
         var badge = isOfficialGrid() ? (i === 0 ? thumbDateBadge(e, i) : "") : thumbDateBadge(e, i);
+        var more = (wdRow && t.length > 1) ? '<span class="wdmulti" aria-hidden="true">' + multiIcon() + t.length + '</span>' : "";
         cards.push('<button class="rmcard' + (v ? " vid" : "") + '" type="button" data-shot="' + k + '"' +
           ' aria-label="' + esc(ct) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(ct) + '">' +
           '<img src="' + esc(src) + '" alt="' + esc(ct) + '" loading="lazy" decoding="async">' +
           (v ? '<span class="vtag" aria-hidden="true">' + playIcon() + '</span>' : '') +
-          badge + thumbLabelChip(e, i) +
+          more + badge + thumbLabelChip(e, i) +
         '</button>');
       });
     }
@@ -4510,6 +4616,10 @@
     if (e.platform === PRESS){
       var l = safeUrl(e.sourceUrl || (linksOf(e)[0] || {}).url || "");
       if (l !== "#") link = '<a class="pboxlink" href="' + esc(l) + '" target="_blank" rel="noopener noreferrer">원문 ↗</a>';
+    }
+    if (wdRow){
+      return '<section class="rmsect pbox wdbox"' + (e.merged ? ' data-merged="1"' : '') + ' aria-label="' + esc(e.title) + '">' + head +
+        '<div class="wdrow">' + cards.join("") + wdTextHTML(e) + '</div>' + link + '</section>';
     }
     var body = isOfficialGrid() ? "pboxmedia" : (e.grid ? "rmgrid" : "rmrail");
     return '<section class="rmsect pbox"' + (e.merged ? ' data-merged="1"' : '') + ' aria-label="' + esc(e.title) + '">' + head +

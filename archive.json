@@ -1454,7 +1454,7 @@
             "type": "행사",
             "sub": "타이베이 일일 점장 · 12.20",
             "item": "의류 · 일일 점장",
-            "thumb": "",
+            "thumb": "assets/2026-12-20-taipei-insilence-fan-01.jpg",
             "upcoming": true,
             "rules": [
               {
@@ -1736,6 +1736,552 @@
     }
   ],
   "entries": [
+    {
+      "id": "2026-12-20-taipei-insilence-fancam",
+      "date": "2026-12-20",
+      "time": "16:03",
+      "platform": "fan",
+      "kind": "video",
+      "media": true,
+      "merged": true,
+      "grid": true,
+      "title": "대만 인사일런스 타이베이 일일 점장 행사 팬캠 — 19편",
+      "summary": "2026-12-20 대만 타이베이 브리즈센터(TAIPEI BREEZE CENTER) 1F에서 열린 인사일런스(INSILENCE) 일일 점장 행사 현장의 팬캠 19편을 한 박스에 모았다. 16:03~17:21 KST에 X에 올라온 6.6초~91.0초 세로 팬캠으로, 매장 입장 직후 풍경과 옷걸이 사이를 지나는 모습, 유리 너머 클로즈업, SHINSEGAE HYPER GROUND 사인 앞 현장, 거울 너머·카운터 모습, 옷걸이 앞 포즈, 매니저·스태프와 함께한 컷, 마이크 들고 이야기하는 모습, 엘리베이터에서 손 흔드는 모습까지 담겼다. 19편 모두 원본 MP4 그대로 Drive ‘시우/영상’ 폴더에 비공개 백업했고, 표지는 각 팬캠 프레임을 가로 800px JPEG로 줄였다.",
+      "tags": [
+        "인사일런스",
+        "인사일런스 대만 행사",
+        "대만 인사일런스",
+        "팬캠"
+      ],
+      "author": "현장 팬캠",
+      "handle": "X 팬 공유",
+      "links": [
+        {
+          "label": "Drive 폴더 · 시우/영상",
+          "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+        },
+        {
+          "label": "X 원문 (01~04번)",
+          "url": "https://x.com/i/status/2134545325344031076"
+        },
+        {
+          "label": "X 원문 (05번)",
+          "url": "https://x.com/i/status/2134549160951181747"
+        },
+        {
+          "label": "X 원문 (06~09번)",
+          "url": "https://x.com/i/status/2134556433324609809"
+        },
+        {
+          "label": "X 원문 (10번)",
+          "url": "https://x.com/i/status/2134559076352975163"
+        },
+        {
+          "label": "X 원문 (11번)",
+          "url": "https://x.com/i/status/2134559777544155247"
+        },
+        {
+          "label": "X 원문 (12~13번)",
+          "url": "https://x.com/i/status/2134559930200035476"
+        },
+        {
+          "label": "X 원문 (14번)",
+          "url": "https://x.com/i/status/2134560603889090920"
+        },
+        {
+          "label": "X 원문 (15번)",
+          "url": "https://x.com/i/status/2134561530708713856"
+        },
+        {
+          "label": "X 원문 (16~17번)",
+          "url": "https://x.com/i/status/2134562733504987548"
+        },
+        {
+          "label": "X 원문 (18번)",
+          "url": "https://x.com/i/status/2134564846159171641"
+        },
+        {
+          "label": "X 원문 (19번)",
+          "url": "https://x.com/i/status/2134564833609875507"
+        }
+      ],
+      "thumb": "assets/2026-12-20-taipei-insilence-fan-01.jpg",
+      "thumbs": [
+        "assets/2026-12-20-taipei-insilence-fan-01.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-02.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-03.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-04.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-05.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-06.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-07.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-08.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-09.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-10.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-11.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-12.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-13.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-14.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-15.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-16.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-17.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-18.jpg",
+        "assets/2026-12-20-taipei-insilence-fan-19.jpg"
+      ],
+      "thumbMedia": [
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠",
+        "팬캠"
+      ],
+      "thumbTitles": [
+        "팬캠 01 — 매장 안 입장 직후, 팬들 너머로 보이는 매장·시우 (11.0초)",
+        "팬캠 02 — 옷걸이 사이로 지나가는 시우 (14.8초)",
+        "팬캠 03 — 유리 너머 클로즈업 (17.0초)",
+        "팬캠 04 — SHINSEGAE HYPER GROUND 사인 앞, 사람들 (13.5초)",
+        "팬캠 05 — INSILENCE 로고 유리 앞 시우 (9.0초)",
+        "팬캠 06 — 매장 안·거울 너머 모습 (28.9초)",
+        "팬캠 07 — 카운터에서 카메라 보며 (10.9초)",
+        "팬캠 08 — 클로즈업 (58.8초)",
+        "팬캠 09 — 앉아서/기대어 이야기 (12.4초)",
+        "팬캠 10 — 옷걸이 앞에서 포즈 (23.4초)",
+        "팬캠 11 — 매니저와 폴라로이드·브이 (6.6초)",
+        "팬캠 12 — 매니저와 함께 포즈 (35.9초)",
+        "팬캠 13 — 모자 쓴 스태프와 브이 (10.7초)",
+        "팬캠 14 — 마이크 들고 이야기 (91.0초)",
+        "팬캠 15 — 마이크 들고 클로즈업 (21.5초)",
+        "팬캠 16 — 유리 너머 팬들 너머의 시우 (29.0초)",
+        "팬캠 17 — 유리 안에서 옷 훑어보기 (26.6초)",
+        "팬캠 18 — 유리 엘리베이터 타고 내려가며 손 흔들기 (11.9초)",
+        "팬캠 19 — 엘리베이터 안에서 팬들 보고 손 흔들기 (32.5초)"
+      ],
+      "thumbDates": [
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20",
+        "2026-12-20"
+      ],
+      "thumbTimes": [
+        "16:03",
+        "16:03",
+        "16:03",
+        "16:03",
+        "16:19",
+        "16:48",
+        "16:48",
+        "16:48",
+        "16:48",
+        "16:58",
+        "17:01",
+        "17:02",
+        "17:02",
+        "17:04",
+        "17:08",
+        "17:13",
+        "17:13",
+        "17:21",
+        "17:21"
+      ],
+      "thumbNotes": [
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 01 (2026-12-20 16:03 KST, 720×1280, 11.0초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_01_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 02 (2026-12-20 16:03 KST, 720×1280, 14.8초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_02_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 03 (2026-12-20 16:03 KST, 720×1280, 17.0초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_03_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 04 (2026-12-20 16:03 KST, 720×1280, 13.5초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_04_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 05 (2026-12-20 16:19 KST, 716×1280, 9.0초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_05_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 06 (2026-12-20 16:48 KST, 720×1280, 28.9초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_06_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 07 (2026-12-20 16:48 KST, 720×1280, 10.9초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_07_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 08 (2026-12-20 16:48 KST, 720×1280, 58.8초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_08_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 09 (2026-12-20 16:48 KST, 720×1280, 12.4초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_09_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 10 (2026-12-20 16:58 KST, 720×1280, 23.4초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_10_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 11 (2026-12-20 17:01 KST, 720×1280, 6.6초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_11_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 12 (2026-12-20 17:02 KST, 720×1280, 35.9초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_12_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 13 (2026-12-20 17:02 KST, 720×1280, 10.7초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_13_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 14 (2026-12-20 17:04 KST, 720×1280, 91.0초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_14_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 15 (2026-12-20 17:08 KST, 720×1280, 21.5초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_15_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 16 (2026-12-20 17:13 KST, 720×1280, 29.0초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_16_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 17 (2026-12-20 17:13 KST, 720×1280, 26.6초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_17_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 18 (2026-12-20 17:21 KST, 1238×1876, 11.9초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_18_2026-12-20.mp4로 비공개 백업했다.",
+        "인사일런스 타이베이 일일 점장 행사 현장 팬캠 19 (2026-12-20 17:21 KST, 720×1280, 32.5초). 원본 MP4를 Drive ‘시우/영상’에 #대만인사일런스_팬캠_19_2026-12-20.mp4로 비공개 백업했다."
+      ],
+      "shotLinks": [
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134545325344031076"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_01_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1MpzXKeTLyACf3lb_LDxvKJUH-ERa0q_E/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134545325344031076"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_02_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1IK2cuLQRAyoEsKkv8-iBRnz4yImPA0c4/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134545325344031076"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_03_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1_MwtM3XBd0qQHG5njDkBxp0igloVQitR/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134545325344031076"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_04_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1ddPt1tlQiAeq03fWG4DlPS9ikiB6oq8B/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134549160951181747"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_05_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1hUY3NuMXQAh1Q98V30m9v3GFjZmJTbbv/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134556433324609809"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_06_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1hpt8Hs-bJ4un6AMy2ZE9v4sIl8liCABZ/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134556433324609809"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_07_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1lGI9KCmvZ9yPAHB2DkIszO7XQSkUOhJF/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134556433324609809"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_08_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1Bu-s75bs7mAfJr310uOQWbwzAYqEuccB/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134556433324609809"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_09_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1MMsuWc23ACoIhRxqe_iXUghrZXl7fzCz/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134559076352975163"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_10_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1UgaTbQtdtXcJmy5DFzGJcHcNITJSejqZ/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134559777544155247"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_11_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1SOQgI8I0ZzqoMjeBzUepbSp92SHSc0GS/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134559930200035476"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_12_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1LzkbOpQm0HGQVMk3iwRW-jRATT85JS0L/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134559930200035476"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_13_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1nykutq6jntxF87FkZlYWKUKIX8QNxGlp/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134560603889090920"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_14_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1WXascJMASpj8PqZy-GL7e_2yyj4bh5A8/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134561530708713856"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_15_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1xcaLlr_aaARBqPMUS_it2xQhh9eqV4pm/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134562733504987548"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_16_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1puXS5XAFsyTUl0vNXkT2-wGasFXr3Gek/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134562733504987548"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_17_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/17NRGNkIJsmXLFgD6_TZ2N3Bs7hWg_kDy/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134564846159171641"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_18_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1_g2es6DKpb9EIJ-LX9HX5aOkg_ONyOio/view"
+          }
+        ],
+        [
+          {
+            "label": "X 원문",
+            "url": "https://x.com/i/status/2134564833609875507"
+          },
+          {
+            "label": "Drive 원본 · #대만인사일런스_팬캠_19_2026-12-20.mp4",
+            "url": "https://drive.google.com/file/d/1yfAII6gcejINpxa55aEiK-IQpGg2DD_N/view"
+          }
+        ]
+      ],
+      "videos": [
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-01.jpg",
+          "name": "#대만인사일런스_팬캠_01_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1MpzXKeTLyACf3lb_LDxvKJUH-ERa0q_E/view",
+          "embed": "https://drive.google.com/file/d/1MpzXKeTLyACf3lb_LDxvKJUH-ERa0q_E/preview",
+          "sourceUrl": "https://x.com/i/status/2134545325344031076",
+          "dur": 11.0
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-02.jpg",
+          "name": "#대만인사일런스_팬캠_02_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1IK2cuLQRAyoEsKkv8-iBRnz4yImPA0c4/view",
+          "embed": "https://drive.google.com/file/d/1IK2cuLQRAyoEsKkv8-iBRnz4yImPA0c4/preview",
+          "sourceUrl": "https://x.com/i/status/2134545325344031076",
+          "dur": 14.8
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-03.jpg",
+          "name": "#대만인사일런스_팬캠_03_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1_MwtM3XBd0qQHG5njDkBxp0igloVQitR/view",
+          "embed": "https://drive.google.com/file/d/1_MwtM3XBd0qQHG5njDkBxp0igloVQitR/preview",
+          "sourceUrl": "https://x.com/i/status/2134545325344031076",
+          "dur": 17.0
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-04.jpg",
+          "name": "#대만인사일런스_팬캠_04_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1ddPt1tlQiAeq03fWG4DlPS9ikiB6oq8B/view",
+          "embed": "https://drive.google.com/file/d/1ddPt1tlQiAeq03fWG4DlPS9ikiB6oq8B/preview",
+          "sourceUrl": "https://x.com/i/status/2134545325344031076",
+          "dur": 13.5
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-05.jpg",
+          "name": "#대만인사일런스_팬캠_05_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1hUY3NuMXQAh1Q98V30m9v3GFjZmJTbbv/view",
+          "embed": "https://drive.google.com/file/d/1hUY3NuMXQAh1Q98V30m9v3GFjZmJTbbv/preview",
+          "sourceUrl": "https://x.com/i/status/2134549160951181747",
+          "dur": 9.0
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-06.jpg",
+          "name": "#대만인사일런스_팬캠_06_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1hpt8Hs-bJ4un6AMy2ZE9v4sIl8liCABZ/view",
+          "embed": "https://drive.google.com/file/d/1hpt8Hs-bJ4un6AMy2ZE9v4sIl8liCABZ/preview",
+          "sourceUrl": "https://x.com/i/status/2134556433324609809",
+          "dur": 28.9
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-07.jpg",
+          "name": "#대만인사일런스_팬캠_07_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1lGI9KCmvZ9yPAHB2DkIszO7XQSkUOhJF/view",
+          "embed": "https://drive.google.com/file/d/1lGI9KCmvZ9yPAHB2DkIszO7XQSkUOhJF/preview",
+          "sourceUrl": "https://x.com/i/status/2134556433324609809",
+          "dur": 10.9
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-08.jpg",
+          "name": "#대만인사일런스_팬캠_08_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1Bu-s75bs7mAfJr310uOQWbwzAYqEuccB/view",
+          "embed": "https://drive.google.com/file/d/1Bu-s75bs7mAfJr310uOQWbwzAYqEuccB/preview",
+          "sourceUrl": "https://x.com/i/status/2134556433324609809",
+          "dur": 58.8
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-09.jpg",
+          "name": "#대만인사일런스_팬캠_09_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1MMsuWc23ACoIhRxqe_iXUghrZXl7fzCz/view",
+          "embed": "https://drive.google.com/file/d/1MMsuWc23ACoIhRxqe_iXUghrZXl7fzCz/preview",
+          "sourceUrl": "https://x.com/i/status/2134556433324609809",
+          "dur": 12.4
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-10.jpg",
+          "name": "#대만인사일런스_팬캠_10_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1UgaTbQtdtXcJmy5DFzGJcHcNITJSejqZ/view",
+          "embed": "https://drive.google.com/file/d/1UgaTbQtdtXcJmy5DFzGJcHcNITJSejqZ/preview",
+          "sourceUrl": "https://x.com/i/status/2134559076352975163",
+          "dur": 23.4
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-11.jpg",
+          "name": "#대만인사일런스_팬캠_11_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1SOQgI8I0ZzqoMjeBzUepbSp92SHSc0GS/view",
+          "embed": "https://drive.google.com/file/d/1SOQgI8I0ZzqoMjeBzUepbSp92SHSc0GS/preview",
+          "sourceUrl": "https://x.com/i/status/2134559777544155247",
+          "dur": 6.6
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-12.jpg",
+          "name": "#대만인사일런스_팬캠_12_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1LzkbOpQm0HGQVMk3iwRW-jRATT85JS0L/view",
+          "embed": "https://drive.google.com/file/d/1LzkbOpQm0HGQVMk3iwRW-jRATT85JS0L/preview",
+          "sourceUrl": "https://x.com/i/status/2134559930200035476",
+          "dur": 35.9
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-13.jpg",
+          "name": "#대만인사일런스_팬캠_13_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1nykutq6jntxF87FkZlYWKUKIX8QNxGlp/view",
+          "embed": "https://drive.google.com/file/d/1nykutq6jntxF87FkZlYWKUKIX8QNxGlp/preview",
+          "sourceUrl": "https://x.com/i/status/2134559930200035476",
+          "dur": 10.7
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-14.jpg",
+          "name": "#대만인사일런스_팬캠_14_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1WXascJMASpj8PqZy-GL7e_2yyj4bh5A8/view",
+          "embed": "https://drive.google.com/file/d/1WXascJMASpj8PqZy-GL7e_2yyj4bh5A8/preview",
+          "sourceUrl": "https://x.com/i/status/2134560603889090920",
+          "dur": 91.0
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-15.jpg",
+          "name": "#대만인사일런스_팬캠_15_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1xcaLlr_aaARBqPMUS_it2xQhh9eqV4pm/view",
+          "embed": "https://drive.google.com/file/d/1xcaLlr_aaARBqPMUS_it2xQhh9eqV4pm/preview",
+          "sourceUrl": "https://x.com/i/status/2134561530708713856",
+          "dur": 21.5
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-16.jpg",
+          "name": "#대만인사일런스_팬캠_16_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1puXS5XAFsyTUl0vNXkT2-wGasFXr3Gek/view",
+          "embed": "https://drive.google.com/file/d/1puXS5XAFsyTUl0vNXkT2-wGasFXr3Gek/preview",
+          "sourceUrl": "https://x.com/i/status/2134562733504987548",
+          "dur": 29.0
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-17.jpg",
+          "name": "#대만인사일런스_팬캠_17_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/17NRGNkIJsmXLFgD6_TZ2N3Bs7hWg_kDy/view",
+          "embed": "https://drive.google.com/file/d/17NRGNkIJsmXLFgD6_TZ2N3Bs7hWg_kDy/preview",
+          "sourceUrl": "https://x.com/i/status/2134562733504987548",
+          "dur": 26.6
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-18.jpg",
+          "name": "#대만인사일런스_팬캠_18_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1_g2es6DKpb9EIJ-LX9HX5aOkg_ONyOio/view",
+          "embed": "https://drive.google.com/file/d/1_g2es6DKpb9EIJ-LX9HX5aOkg_ONyOio/preview",
+          "sourceUrl": "https://x.com/i/status/2134564846159171641",
+          "dur": 11.9
+        },
+        {
+          "thumb": "assets/2026-12-20-taipei-insilence-fan-19.jpg",
+          "name": "#대만인사일런스_팬캠_19_2026-12-20.mp4",
+          "videoUrl": "https://drive.google.com/file/d/1yfAII6gcejINpxa55aEiK-IQpGg2DD_N/view",
+          "embed": "https://drive.google.com/file/d/1yfAII6gcejINpxa55aEiK-IQpGg2DD_N/preview",
+          "sourceUrl": "https://x.com/i/status/2134564833609875507",
+          "dur": 32.5
+        }
+      ],
+      "stations": [
+        42
+      ]
+    },
     {
       "id": "2026-12-19-xhs-6b269aba",
       "date": "2026-12-19",

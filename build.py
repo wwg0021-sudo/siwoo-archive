@@ -227,6 +227,8 @@ def load():
             fail("behind 는 true/false 여야 합니다: %s" % e["id"])
         if "merged" in e and not isinstance(e["merged"], bool):
             fail("merged 는 true/false 여야 합니다: %s" % e["id"])
+        if "grid" in e and not isinstance(e["grid"], bool):
+            fail("grid 는 true/false 여야 합니다: %s" % e["id"])
         # 여러 게시물을 한 박스로 합친 기록 — 카드마다 매체(thumbMedia)와 그 원문 링크(shotLinks)를 적어 둔다
         if "thumbMedia" in e or "shotLinks" in e:
             th = e.get("thumbs") or ([e["thumb"]] if e.get("thumb") else [])

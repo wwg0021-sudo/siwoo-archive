@@ -221,8 +221,13 @@ def load():
                 fail("앰배서더 기록에는 brand(브랜드명)가 있어야 합니다: %s" % e["id"])
         if e["platform"] == "magazine" and not isinstance(e.get("magazine"), str):
             fail("잡지 기록에는 magazine(잡지명, 못 정하면 빈 문자열) 키가 있어야 합니다: %s" % e["id"])
-        if e["platform"] in ("instagram", "xiaohongshu", "weibo") and e.get("author"):
-            fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다: %s" % e["id"])
+        # mediaTab:true = 남의 계정(사진작가·매체)이 올린 인스타 게시물을 '인스타 → 매체' 하위 탭에만 넣는 기록 (2026-12-23 천영상)
+        if "mediaTab" in e and not isinstance(e["mediaTab"], bool):
+            fail("mediaTab 은 true/false 여야 합니다: %s" % e["id"])
+        if e.get("mediaTab") and e["platform"] != "instagram":
+            fail("mediaTab 기록은 platform 이 instagram 이어야 합니다: %s" % e["id"])
+        if e["platform"] in ("instagram", "xiaohongshu", "weibo") and e.get("author") and not e.get("mediaTab"):
+            fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다(매체 인스타 게시물은 mediaTab:true 로 표시): %s" % e["id"])
         if "behind" in e and not isinstance(e["behind"], bool):
             fail("behind 는 true/false 여야 합니다: %s" % e["id"])
         if "merged" in e and not isinstance(e["merged"], bool):

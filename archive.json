@@ -1504,12 +1504,13 @@
       ],
       "boxes": [
        {
-        "title": "인스타 매체 · 포토기사",
+        "title": "인스타 · 포토기사 · 스토리",
         "rules": [
          {
           "platforms": [
            "promo",
-           "press"
+           "press",
+           "inuff"
           ]
          }
         ]
@@ -1525,11 +1526,11 @@
         ]
        },
        {
-        "title": "소속사 스토리",
+        "title": "팬캠",
         "rules": [
          {
           "platforms": [
-           "inuff"
+           "fan"
           ]
          }
         ]
@@ -1824,6 +1825,210 @@
   }
  ],
  "entries": [
+  {
+   "id": "2026-12-23-apan-fancam-6b2bc4cb",
+   "date": "2026-12-23",
+   "time": "21:55",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "영상",
+   "summary": "샤오홍슈 팬 계정 YSC가 2026-12-23 21:55 KST(게시 위치 표시 ‘泰国’)에 올린 3분 39.6초 세로 영상(720×1280, H.264 High 29.97fps·AAC 48kHz, 60.7MB). 제목 ‘朴时宇845完場’(박시우 845 종료), 본문은 ‘緊張的😂’(긴장한 😂)와 해시태그 #朴时宇 #845 #植时. 12-23 서울 상명아트센터 계당홀에서 열린 ‘2026 다날 에이판 스타 어워즈’의 마무리 무대를 객석에서 이어 찍은 영상이다 — 꽃다발을 든 배우들이 무대에 모여 있는 가운데 검은 정장 차림의 박시우가 빨간 꽃다발을 들고 서 있고, 대형 화면에는 ‘이해진 윤수연’·‘공진기획 이영주’ 같은 마무리 크레딧이 흐른다. 다른 수상자들과 인사를 나눈 뒤 무대 계단을 내려와 퇴장하고, 영상 맨 끝에는 관객석에서 든 ‘BEST COUPLE’ 팬 배너(포토카드)가 잠깐 비친다. 확인 시점(12-23 22:13 KST) 좋아요 214·수집 37·댓글 16·공유 35. 원본 MP4(63,602,142 bytes, md5 c17d284069c5eb06140bcb2fa4f8b9d5)는 Drive ‘시우/영상’에 #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc4cb000000000201dc00.mp4로 소유자 전용 백업했고, 아카이브 표지는 영상 1.0초 프레임을 가로 800px JPEG(q86)로 줄여 넣었다.",
+   "caption": "緊張的😂\n\t\n#朴时宇[话题]# #845[话题]# #植时[话题]#",
+   "captionKo": "긴장한 😂\n\n#박시우 #845 #植时",
+   "tags": [
+    "에이판"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2bc4cb000000000201dc00",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (YSC, 2026-12-23 21:55 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2bc4cb000000000201dc00"
+    },
+    {
+     "label": "Drive 원본 · #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc4cb000000000201dc00.mp4 (720×1280, 219.6초, 60.7MB)",
+     "url": "https://drive.google.com/file/d/1q2lEnaCYUD9qh9dbbov6x32w63VOR6X9/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-23-apan-fancam-6b2bc4cb.jpg"
+   ],
+   "thumb": "assets/2026-12-23-apan-fancam-6b2bc4cb.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1q2lEnaCYUD9qh9dbbov6x32w63VOR6X9/view",
+   "embed": "https://drive.google.com/file/d/1q2lEnaCYUD9qh9dbbov6x32w63VOR6X9/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-23-apan-fancam-6b2bc4cb.jpg",
+     "name": "#에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc4cb000000000201dc00.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1q2lEnaCYUD9qh9dbbov6x32w63VOR6X9/view",
+     "embed": "https://drive.google.com/file/d/1q2lEnaCYUD9qh9dbbov6x32w63VOR6X9/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2bc4cb000000000201dc00",
+     "dur": 219.6
+    }
+   ],
+   "stations": [
+    44
+   ]
+  },
+  {
+   "id": "2026-12-23-apan-fancam-6b2bc654",
+   "date": "2026-12-23",
+   "time": "22:02",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "영상",
+   "summary": "샤오홍슈 팬 계정 某月이 2026-12-23 22:02 KST(게시 위치 ‘韩国’)에 올린 36.6초 세로 영상(720×1280, H.264 High 30fps·AAC 44.1kHz, 9.6MB). 제목 ‘845颁奖礼下班’(845 시상식 퇴근), 본문은 ‘等了两小时 没想到会走过来打招呼😭😭’(두 시간을 기다렸는데 이렇게 다가와서 인사해 줄 줄은 몰랐어요😭😭)와 해시태그 #845 #植时. 12-23 에이판 스타 어워즈가 끝난 밤, 행사장 밖 인조잔디 구역에서 검은 정장 차림의 박시우가 분홍빛 상 두 개와 꽃다발을 들고 걸어 나온다. 트로피 두 개를 양손에 들어 보이며 환하게 웃고 손을 흔들어 인사한 뒤, 검은 롱코트 차림의 스태프가 안내하는 가운데 루프박스를 얹은 검은 SUV에 올라타고 차가 떠난다. 확인 시점(12-23 22:13 KST) 좋아요 61·수집 7·댓글 3·공유 2. 원본 MP4(10,079,446 bytes, md5 d4624736ff4430103ef04cf53c3ff19a)는 Drive ‘시우/영상’에 #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc654000000000d03346c.mp4로 소유자 전용 백업했고, 아카이브 표지는 영상 10.0초 프레임을 가로 800px JPEG(q86)로 줄여 넣었다.",
+   "caption": "等了两小时 没想到会走过来打招呼😭😭\n#845[话题]##植时[话题]#",
+   "captionKo": "두 시간을 기다렸는데, 이렇게 다가와서 인사해 줄 줄은 몰랐어요😭😭\n#845 #植时",
+   "tags": [
+    "에이판"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2bc654000000000d03346c",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (某月, 2026-12-23 22:02 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2bc654000000000d03346c"
+    },
+    {
+     "label": "Drive 원본 · #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc654000000000d03346c.mp4 (720×1280, 36.6초, 9.6MB)",
+     "url": "https://drive.google.com/file/d/1UguesYOKhMffX0A4ophXwgS0PRbKkvC_/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-23-apan-fancam-6b2bc654.jpg"
+   ],
+   "thumb": "assets/2026-12-23-apan-fancam-6b2bc654.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1UguesYOKhMffX0A4ophXwgS0PRbKkvC_/view",
+   "embed": "https://drive.google.com/file/d/1UguesYOKhMffX0A4ophXwgS0PRbKkvC_/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-23-apan-fancam-6b2bc654.jpg",
+     "name": "#에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc654000000000d03346c.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1UguesYOKhMffX0A4ophXwgS0PRbKkvC_/view",
+     "embed": "https://drive.google.com/file/d/1UguesYOKhMffX0A4ophXwgS0PRbKkvC_/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2bc654000000000d03346c",
+     "dur": 36.6
+    }
+   ],
+   "stations": [
+    44
+   ]
+  },
+  {
+   "id": "2026-12-23-apan-fancam-6b2bc5e3",
+   "date": "2026-12-23",
+   "time": "22:00",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "영상",
+   "summary": "샤오홍슈 팬 계정 Siyunne이 2026-12-23 22:00 KST(게시 위치 ‘韩国’)에 올린 세로 영상(컨테이너 14.0초·영상 스트림 12.0초, 720×1280, H.264 High 30fps·AAC 44.1kHz, 4.1MB). 제목 ‘在和我们炫耀奖杯 kiyo～’(우리한테 트로피 자랑하는 중이야 kiyo～), 별도 본문·해시태그는 없다. 보라색 배경 앞에서 검은 정장 차림의 박시우가 분홍빛 트로피 두 개와 꽃다발을 들고 양손으로 들어 올려 얼굴 옆에 대 보이며 환하게 웃는다. 잠시 옆을 돌아 다른 사람과 인사하고 다시 카메라를 보며 트로피를 들어 올린다. 화면 가운데에 계정 워터마크 ‘Siyunne’이 들어가 있다. 확인 시점(12-23 22:13 KST) 좋아요 1.2천·수집 164·댓글 60·공유 131. 원본 MP4(4,266,528 bytes, md5 8150b78172f3bf174680d18add8d3d5e)는 Drive ‘시우/영상’에 #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc5e3000000000c00c23a.mp4로 소유자 전용 백업했고, 아카이브 표지는 영상 3.0초 프레임을 가로 800px JPEG(q86)로 줄여 넣었다.",
+   "caption": "在和我们炫耀奖杯 kiyo～",
+   "captionKo": "우리한테 트로피 자랑하는 중이야 kiyo～",
+   "tags": [
+    "에이판"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2bc5e3000000000c00c23a",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (Siyunne, 2026-12-23 22:00 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2bc5e3000000000c00c23a"
+    },
+    {
+     "label": "Drive 원본 · #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc5e3000000000c00c23a.mp4 (720×1280, 14.0초, 4.1MB)",
+     "url": "https://drive.google.com/file/d/1O7zMjXoCDJdPgl1ioB2VOsQnwjiUJvqD/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-23-apan-fancam-6b2bc5e3.jpg"
+   ],
+   "thumb": "assets/2026-12-23-apan-fancam-6b2bc5e3.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1O7zMjXoCDJdPgl1ioB2VOsQnwjiUJvqD/view",
+   "embed": "https://drive.google.com/file/d/1O7zMjXoCDJdPgl1ioB2VOsQnwjiUJvqD/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-23-apan-fancam-6b2bc5e3.jpg",
+     "name": "#에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bc5e3000000000c00c23a.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1O7zMjXoCDJdPgl1ioB2VOsQnwjiUJvqD/view",
+     "embed": "https://drive.google.com/file/d/1O7zMjXoCDJdPgl1ioB2VOsQnwjiUJvqD/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2bc5e3000000000c00c23a",
+     "dur": 14.0
+    }
+   ],
+   "stations": [
+    44
+   ]
+  },
+  {
+   "id": "2026-12-23-apan-fancam-6b2bb3e6",
+   "date": "2026-12-23",
+   "time": "20:43",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "영상",
+   "summary": "샤오홍슈 팬 계정 yoon6_siu가 2026-12-23 20:43 KST(게시 위치 ‘韩国’)에 올린 9.2초 세로 영상(720×1280, H.264 High 30fps, 1.9MB, 소리 없음). 제목 ‘Apan 261223’, 본문은 해시태그 #박시우 #PARKSIWOO #845뿐이다. ‘2026 Danal APAN STAR AWARDS’ 로고가 떠 있는 무대 화면 아래, 검은 정장 차림의 박시우가 무대 계단을 내려와 객석 통로를 지난다. 앞서 간 검은 롱코트 차림의 스태프가 자리를 안내하고, 박시우는 회색 재킷을 입은 사람이 일어서며 인사하자 고개를 숙여 답한 뒤 자리에 앉는다. 확인 시점(12-23 22:13 KST) 좋아요 417·수집 32·댓글 1·공유 7. 원본 MP4(1,959,827 bytes, md5 fa2245353bf6c6861e73381fa339732f)는 Drive ‘시우/영상’에 #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bb3e60000000033026072.mp4로 소유자 전용 백업했고, 아카이브 표지는 영상 2.6초 프레임을 가로 800px JPEG(q86)로 줄여 넣었다.",
+   "caption": "#박시우[话题]# #PARKSIWOO[话题]# #845[话题]#",
+   "captionKo": "#박시우 #PARKSIWOO #845",
+   "tags": [
+    "에이판"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2bb3e60000000033026072",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (yoon6_siu, 2026-12-23 20:43 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2bb3e60000000033026072"
+    },
+    {
+     "label": "Drive 원본 · #에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bb3e60000000033026072.mp4 (720×1280, 9.2초, 1.9MB)",
+     "url": "https://drive.google.com/file/d/1-lDhwkzxYyJfz6DviipbKMl8lvAFhDj0/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-23-apan-fancam-6b2bb3e6.jpg"
+   ],
+   "thumb": "assets/2026-12-23-apan-fancam-6b2bb3e6.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1-lDhwkzxYyJfz6DviipbKMl8lvAFhDj0/view",
+   "embed": "https://drive.google.com/file/d/1-lDhwkzxYyJfz6DviipbKMl8lvAFhDj0/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-23-apan-fancam-6b2bb3e6.jpg",
+     "name": "#에이판2026_팬캠_샤오홍슈_2026-12-23_6b2bb3e60000000033026072.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1-lDhwkzxYyJfz6DviipbKMl8lvAFhDj0/view",
+     "embed": "https://drive.google.com/file/d/1-lDhwkzxYyJfz6DviipbKMl8lvAFhDj0/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2bb3e60000000033026072",
+     "dur": 9.2
+    }
+   ],
+   "stations": [
+    44
+   ]
+  },
   {
    "id": "2026-12-23-youtube-hQ8nmGRwqZk",
    "date": "2026-12-23",

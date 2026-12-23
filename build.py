@@ -27,7 +27,8 @@ YT_ID = re.compile(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/|v/)|youtu
 # 2026-12-12: 행사 탭에서 주제별로 한 박스에 합친 기록은 그 박스가 곧 여러 편짜리 시리즈다.
 # 2026-12-14: 파리 패션위크 출국 박스 — 방송 3사(디스패치·티브이데일리·MTN) 영상을 한 박스로 합쳤다.
 SERIES_OK = {"2026-11-20-mtn-airport", "2026-12-02-rebirth-exhibit-media-day",
-             "2026-12-05-mtn-star-jikcam-shorts", "2026-09-30-paris-departure-videos"}
+             "2026-12-05-mtn-star-jikcam-shorts", "2026-09-30-paris-departure-videos",
+             "2026-12-23-apan-redcarpet-videos"}
 
 
 def fail(msg):

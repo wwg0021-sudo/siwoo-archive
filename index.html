@@ -3474,23 +3474,24 @@
     .tabsbar .chips .chip .em svg{width:11px;height:11px}
   }
 
-  /* ---------- 📸 인스타 프로필 4탭 (2026-12-24) — 인스타 앱 프로필 스타일 아이콘 탭 바 + 틈 2px 3열 격자 ---------- */
+  /* ---------- 📸 인스타 프로필 4탭 (2026-12-24 세련 개편) — 인스타 앱처럼 글자 없이 아이콘만 4탭(전체·릴스·스토리·매체)
+     라인 아이콘 24px · 활성 #111114 + 가운데 얇은 언더라인 · 비활성 #8E8E93 · 아래 구분선 #EFEFEF + 틈 2px 3열 격자 ---------- */
   .subtabs.igsubbar{
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
     overflow:visible;padding:0;margin:0 -16px;
-    background:rgba(255,255,255,.97);border-bottom:1px solid #ECECEE;
+    background:#fff;border-bottom:1px solid #EFEFEF;
   }
   .subtabs.igsubbar[hidden]{display:none}
   .igsubtab{
     position:relative;display:flex;align-items:center;justify-content:center;
-    height:46px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;
-    color:#B6B6BC;cursor:pointer;-webkit-appearance:none;appearance:none;
+    height:48px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;
+    color:#8E8E93;cursor:pointer;-webkit-appearance:none;appearance:none;
     -webkit-tap-highlight-color:transparent;transition:color .15s;
   }
-  .igsubtab svg{width:26px;height:26px;display:block}
-  .igsubtab[aria-pressed="true"]{color:#17171B}
+  .igsubtab svg{width:24px;height:24px;display:block}
+  .igsubtab[aria-pressed="true"]{color:#111114}
   .igsubtab[aria-pressed="true"]::after{
-    content:"";position:absolute;left:21%;right:21%;bottom:0;height:2px;border-radius:2px;background:#17171B;
+    content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:-1px;width:56%;max-width:58px;height:2px;border-radius:1px;background:#111114;
   }
   .igsubtab:focus-visible{outline:2px solid var(--lilac);outline-offset:-4px}
   .igpgrid{
@@ -3519,6 +3520,23 @@
     .igpgrid{gap:3px}
     .igptile .igticon{width:22px;height:22px;right:8px;top:8px}
   }
+
+  /* ---------- 2026-12-24 인스타 탭 — 진짜 인스타그램처럼: 검색·건수·정렬·달력·전신샷·구매품 유틸리티 줄을
+     4탭 바 위로 올려 슬림하게 두고, 4탭 바 아래에는 0px 간격으로 3열 풀블리드 격자가 곧장 붙는다 ---------- */
+  body[data-platform="instagram"] .searchbox{margin:8px 0 0;padding:8px 12px;border-radius:12px;border-color:#EFEFEF;box-shadow:none}
+  body[data-platform="instagram"] .metaline{margin:8px 0 6px;gap:6px;flex-wrap:nowrap;align-items:center}
+  body[data-platform="instagram"] .metaline .info{min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;font-size:11.5px;font-weight:700;color:#8E8E93;letter-spacing:-.1px}
+  body[data-platform="instagram"] .metaline .info b{color:#111114;font-weight:800}
+  body[data-platform="instagram"] .metaline .tools{flex:none;flex-wrap:nowrap;gap:1px}
+  body[data-platform="instagram"] .metaline .sorttoggle{background:transparent;border:0;box-shadow:none;padding:0;gap:1px}
+  body[data-platform="instagram"] .metaline .sorttoggle button{padding:5px 7px;font-size:11.5px;font-weight:800;color:#8E8E93;border-radius:999px}
+  body[data-platform="instagram"] .metaline .sorttoggle button[aria-pressed="true"]{background:#F2F2F7;color:#111114}
+  body[data-platform="instagram"] .metaline .chip-corner{background:transparent;border:0;box-shadow:none;color:#8E8E93;
+    font-size:11.5px;font-weight:800;padding:5px 6px;margin:0;gap:0;border-radius:999px}
+  body[data-platform="instagram"] .metaline .chip-corner[aria-pressed="true"]{background:#F2F2F7;color:#111114;box-shadow:none}
+  body[data-platform="instagram"] .metaline .chip-corner .em{display:none}
+  body[data-platform="instagram"] .metaline .chip-corner .n{display:none}
 </style>
 </head>
 <body>
@@ -4423,6 +4441,19 @@
     box.hidden = false;
   }
 
+  /* 📸 인스타 탭 — 유틸리티 줄(건수·정렬·달력·전신샷·구매품)이 4탭 바 위에 오도록 탭 바를 그 아래로 내리고,
+     다른 탭에서는 원래 자리(탭 줄 바로 아래)로 되돌린다 (2026-12-24) */
+  function placeInstaTools(){
+    var box = $("subtabs"), view = $("view"), cal = $("cal");
+    if (!box || !view || !cal || !box.parentNode || !view.parentNode || !cal.parentNode) return;
+    var insta = state.platform === "instagram" && state.view === "feed" && !state.looks;
+    if (insta){
+      if (view.previousElementSibling !== box) view.parentNode.insertBefore(box, view);
+    } else {
+      if (cal.previousElementSibling !== box) cal.parentNode.insertBefore(box, cal);
+    }
+  }
+
   /* ---------- render: 대분류 칩 ---------- */
   function renderChips(){
     var c = counts();
@@ -4625,27 +4656,31 @@
      릴스(9:16) = 릴스·영상 게시물 커버 (모두 릴스라 아이콘 없음 — 2026-12-24 추가 지시 "릴스는 좀 길쭉하다")
      스토리(9:16) = 인스타 스토리 영상 한 편씩(재생 아이콘) / 매체(3:4) = 기존 매체 릴스 낱장 그대로.
      타일에 날짜·글자 배지는 두지 않는다. 누르면 게시물 상세(전체·릴스) 또는 크게 보기(스토리·매체). */
+  /* 📸 인스타 프로필 탭 줄 아이콘 (2026-12-24 세련 개편 — 실제 인스타그램 아이콘 모양, 선 굵기 1.8 통일)
+     전체 = 둥근 사각형 안을 가로·세로 선으로 나눈 3×3 격자 · 릴스 = 상단 슬레이트 바 + 대각선 빗금 2줄 + 재생 삼각형
+     스토리 = 점선 스토리 링 + 안쪽 원 · 매체 = 둥근 프레임 속 상반신 인물 */
   function igTabIcon(id){
-    if (id === "all"){
-      var r = "", xs = [3.2, 9.6, 16], ys = [3.2, 9.6, 16];
-      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++)
-        r += '<rect x="' + xs[b] + '" y="' + ys[a] + '" width="4.8" height="4.8" rx="1.2"/>';
-      return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + r + '</svg>';
-    }
     if (id === "reels"){
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-        '<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/>' +
-        '<path d="M10.2 8.4v7.2l5.9-3.6z" fill="currentColor" stroke="none"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+        '<rect x="3.2" y="3.4" width="17.6" height="17.2" rx="4.2"/>' +
+        '<path d="M3.6 8.6h16.8"/>' +
+        '<path d="M8.6 3.8 10.6 8.6M13.4 3.8 15.4 8.6"/>' +
+        '<path d="M10.5 11.5v4.5l3.9-2.25z" fill="currentColor" stroke="none"/></svg>';
     }
     if (id === "story"){
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" focusable="false">' +
-        '<circle cx="12" cy="12" r="8.6"/>' +
-        '<circle cx="12" cy="12" r="4.9" stroke-width="1.9" stroke-dasharray="2.1 2.6"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+        '<circle cx="12" cy="12" r="8.4" stroke-dasharray="0.1 3.2"/>' +
+        '<circle cx="12" cy="12" r="3.3"/></svg>';
     }
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">' +
-      '<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="3.6"/>' +
-      '<circle cx="12" cy="10.2" r="2.5"/>' +
-      '<path d="M7.6 16.9c1-2 2.6-3 4.4-3s3.4 1 4.4 3"/></svg>';
+    if (id === "media"){
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+        '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4"/>' +
+        '<circle cx="12" cy="9.6" r="2.4"/>' +
+        '<path d="M7.4 17.6c.8-2.1 2.5-3.2 4.6-3.2s3.8 1.1 4.6 3.2"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+      '<rect x="3.2" y="3.2" width="17.6" height="17.6" rx="3.4"/>' +
+      '<path d="M9.07 3.2v17.6M14.93 3.2v17.6M3.2 9.07h17.6M3.2 14.93h17.6"/></svg>';
   }
   function igTileBadge(kind){
     if (kind === "multi") return '<span class="igticon igtmulti" aria-hidden="true">' + multiIcon() + '</span>';
@@ -6383,6 +6418,7 @@
   /* ---------- render main ---------- */
   function markView(){
     if (document.body) document.body.setAttribute("data-view", state.view);
+    if (document.body) document.body.setAttribute("data-platform", state.platform || "all");
   }
   function inDateBannerHTML(){
     if (!state.date) return "";
@@ -6395,6 +6431,7 @@
     markView();
     renderChips();
     renderSubtabs();
+    placeInstaTools();
     var total = posts().length;
     var rows = filtered();
     var info;

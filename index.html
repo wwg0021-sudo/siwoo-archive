@@ -5381,10 +5381,31 @@
       thumbDateBadge(e, s.i) + thumbLabelChip(e, s.i) +
     '</button>';
   }
+  /* 1장짜리 박스(solo) 정렬 — 카드가 1장뿐인 박스는 박스끼리 나란히 2열로 놓는다 (2026-12-24 사용자 지시).
+     사이에 여러 장짜리(전폭) 박스가 끼어 있어도 solo 박스를 원래 순서대로 둘씩 짝지어
+     앞선 solo 박스 자리 바로 뒤에 붙여 놓는다 — 박스를 합치지 않고 각 박스의 테두리·머리·카드는 그대로 두고
+     배치 순서만 바꾼다. 짝이 없는 마지막 한 개(홀수)는 정거장 맨 끝으로 보내
+     빈 반쪽 줄이 중간에 생기지 않게 한다. */
+  function arrangeSoloBoxes(groups){
+    var solos = groups.filter(function(g){ return g.shots.length === 1; });
+    if (!solos.length) return groups;
+    var partner = [];
+    for (var i = 0; i + 1 < solos.length; i += 2) partner.push(solos[i + 1]);
+    var lone = (solos.length % 2) ? solos[solos.length - 1] : null;
+    var out = [], si = 0;
+    groups.forEach(function(g){
+      if (g.shots.length !== 1){ out.push(g); return; }
+      var idx = si++;
+      /* 짝수 번째 solo 는 뒤따르는 짝과 함께 두 칸을 채운다. 홀수 번째는 이미 짝과 함께 넣었으니 건너뛴다. */
+      if (idx % 2 === 0 && partner[idx / 2]){ out.push(g); out.push(partner[idx / 2]); }
+    });
+    if (lone) out.push(lone);
+    return out;
+  }
   /* 정거장 안 — 매체별 세로 섹션 + 섹션마다 가로 슬라이드 한 줄.
      카드 순서대로 state.shots 를 채워 크게 보기에서 옆으로 넘기면 정거장 안을 이어서 본다. */
   function routeMediaHTML(rows, groupsIn){
-    var groups = groupsIn || routeMediaGroups(rows), shots = [];
+    var groups = arrangeSoloBoxes(groupsIn || routeMediaGroups(rows)), shots = [];
     var body = groups.map(function(g){
       var label = (g.p && g.p.label) || "";
       var cards = g.shots.map(function(s){
@@ -5401,13 +5422,14 @@
           ';color:' + esc((g.p && g.p.c) || "#334155") + '">' + esc(label) + '</span>' +
           (short ? '<b class="rmname">' + esc(short) + '</b>' : "");
       var mkey = g.title || (label + (g.name && g.name !== label ? " · " + g.name : ""));
-      var solo = (g.shots.length === 1 && !g.grid);
+      /* 카드가 1장뿐인 박스는 grid 플래그와 관계없이 모두 solo(2열 반칸) 박스로 그린다 */
+      var solo = (g.shots.length === 1);
       return '<section class="rmsect' + (solo ? ' solo' : '') + '" data-media="' + esc(mkey) +
         '" data-mcount="' + g.shots.length + '" aria-label="' + esc(mkey) + ' 기록">' +
         '<div class="rmhead"><div class="rmleft">' + head + '</div>' +
           '<span class="rmcount">' + esc(mediaCountText(g)) + (g.shots.length > 3 && !g.grid ? ' · 옆으로 →' : '') + '</span>' +
         '</div>' +
-        '<div class="' + (g.grid ? 'rmgrid' : 'rmrail') + '" role="list">' + cards + '</div></section>';
+        '<div class="' + ((g.grid && !solo) ? 'rmgrid' : 'rmrail') + '" role="list">' + cards + '</div></section>';
     }).join("");
     state.shots = shots;
     state.shotIdx = indexShots(shots);

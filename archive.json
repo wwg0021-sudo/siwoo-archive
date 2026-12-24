@@ -16320,37 +16320,12 @@
    ],
    "thumb": "assets/2026-12-09-naver-mk-hongkong-soldout-01.jpg",
    "author": "MK스포츠 · 싱글리스트 · 톱스타뉴스",
-   "handle": "금빛나 · 김민호 · 김수아 기자"
-  },
-  {
-   "id": "2026-12-09-imgc-vote-open",
-   "date": "2026-12-09",
-   "time": "09:00",
-   "platform": "press",
-   "kind": "news",
-   "media": true,
-   "title": "iMBC연예 — ‘2026 iMBC 엠그라운드 초이스(2026 iMGC)’ 본선 투표 개막 · 박시우 베스트 남배우 TOP10 (09:00)",
-   "summary": "iMBC연예가 12-09 09:00에 올린 ‘“2026년 빛낸 ★ 누구?”…‘iMBC 엠그라운드 초이스’, 오늘(9일) 대망의 본선 투표 개막 [종합]’. 통합 팬덤 플랫폼 ‘엠그라운드’와 iMBC연예가 공동 주최하는 ‘2026 iMGC’의 본선 투표가 12-09 시작됐다고 전했다. 11-18~12-01 예선을 거쳐 부문별 10명이 본선에 올랐고, ▲베스트 남배우 부문에 김수현·문상민·김영광·김윤식·박시우·이준혁·이채민·채종협·추영우·허남준이 이름을 올렸다 — 박시우는 예선을 통과해 본선 진출자 10명에 들었다. 심사위원 점수 없이 팬 투표만으로 수상자를 정하며, 부문 1위에게는 실물 트로피와 수상 소감·주요 행보를 담은 헌정 영상, 배너 광고 집행이 주어진다. 본선 투표는 12-09~12-22 자정까지 공식 플랫폼 ‘엠그라운드’와 글로벌 팬덤 플랫폼 ‘마이원픽(MY1PICK)’에서 동시에 진행되고 두 플랫폼 득표율을 각각 50%씩 합산한다. 사진은 iMBC연예가 함께 올린 ‘본선투표 2026.12.09 - 12.22’ 포스터. 네이버 뉴스로는 검색되지 않아 iMBC연예 원문과 엠그라운드 투표 페이지로 연결한다.",
-   "tags": [
-    "iMGC"
-   ],
-   "links": [
-    {
-     "label": "iMBC연예 기사 (2026-12-09 09:00)",
-     "url": "https://enews.imbc.com/News/RetrieveNewsInfo/527494"
-    },
-    {
-     "label": "엠그라운드 초이스 투표 페이지",
-     "url": "https://mground.imbc.com/imgc/"
-    }
-   ],
-   "sourceUrl": "https://enews.imbc.com/News/RetrieveNewsInfo/527494",
-   "thumbs": [
-    "assets/2026-12-09-imgc-vote-open-01.jpg"
-   ],
-   "thumb": "assets/2026-12-09-imgc-vote-open-01.jpg",
-   "author": "iMBC연예",
-   "handle": "iMBC연예"
+   "handle": "금빛나 · 김민호 · 김수아 기자",
+   "photoLinks": [
+    0,
+    2,
+    3
+   ]
   },
   {
    "id": "2026-12-08-inuff-bioe",
@@ -16986,7 +16961,19 @@
     "assets/2026-12-02-mk-photoexhibition-1.jpg",
     "assets/2026-11-09-photoexhibition-press-1.jpg"
    ],
-   "thumb": "assets/2026-12-07-bnt-exhibition-wrap-01.jpg"
+   "thumb": "assets/2026-12-07-bnt-exhibition-wrap-01.jpg",
+   "photoLinks": [
+    7,
+    6,
+    5,
+    5,
+    0,
+    0,
+    1,
+    1,
+    4,
+    2
+   ]
   },
   {
    "id": "2026-12-06-fm-fansign-rebirth",
@@ -20798,21 +20785,25 @@
   {
    "id": "2026-11-23-valentino-beijing",
    "date": "2026-11-23",
-   "platform": "press",
-   "kind": "event",
+   "platform": "youtube",
+   "kind": "video",
    "media": true,
-   "title": "발렌티노 베이징 — 출국과 Rockstud Salon",
-   "summary": "11-23 인천공항에서 베이징으로 출국(디스패치 풀영상). 11-24 베이징에서 열린 발렌티노 Rockstud Salon 팝업 부티크와 갈라 디너에 공식 초청으로 참석했다. 현지 포토월 사진과 조로사 투샷이 화제가 됐고, 时尚COSMO 인터뷰 영상도 함께 공개됐다. 11-25 베이징에서 인천으로 귀국.",
+   "title": "유튜브 — 박시우, \"브랜드 러브콜 폭발🧨오늘도 잘생쁜 슈🐰\" [공항] (디스패치 / Dispatch)",
+   "summary": "11-23 디스패치 유튜브(@koreadispatch)가 올린 박시우 공항 출국 영상. 11-22 오후 김포국제공항을 통해 해외 브랜드 행사 일정으로 중국 베이징으로 출국하는 모습이다. 이날은 셔츠에 맨투맨과 데님 팬츠를 매치한 댄디한 공항패션을 선보였다. 11-24 베이징에서 열린 발렌티노 Rockstud Salon 팝업 부티크·갈라 디너 참석 차 떠난 일정이다. 기사(press)에 있던 기록을 유튜브 → 매체 탭으로 옮겼다(2026-12-24 사용자 지시).",
    "tags": [
     "발렌티노"
    ],
    "links": [
     {
-     "label": "디스패치 출국 영상 (유튜브)",
+     "label": "유튜브 원문 (디스패치 / Dispatch, 2026-11-23)",
      "url": "https://www.youtube.com/watch?v=PjnYYHusj0I"
     },
     {
-     "label": "베이징 현장 사진 (웨이보)",
+     "label": "유튜브 채널 · 유튜브 @koreadispatch",
+     "url": "https://www.youtube.com/@koreadispatch"
+    },
+    {
+     "label": "베이징 Rockstud Salon 현장 사진 (웨이보)",
      "url": "https://www.sina.cn/weibo/detail/5368460344298855.html"
     }
    ],
@@ -20820,7 +20811,14 @@
     "assets/2026-11-23-valentino-beijing-1.jpg"
    ],
    "thumb": "assets/2026-11-23-valentino-beijing-1.jpg",
-   "time": null
+   "time": null,
+   "mediaTab": true,
+   "caption": "🎁Get your free K-pop postcard 💌 https://www.dipe.app/ [Dispatch=김미류기자] 배우 박시우가 해외 브랜드 행사 일정을 위해 22일 오후 김포국제공항을 통해 중국 베이징으로 출국했다. 이날 박시우는 셔츠에 맨투맨과 데님 팬츠를 매치해 댄디한 스타일링으로 멋을 냈다. #박시우 #ParkSiwoo #검사실의제안 #TheProsecutorsProposal #공항패션 #공항 #출국 #airport #departure #DIPE #디스패치 #dispatch",
+   "sourceUrl": "https://www.youtube.com/watch?v=PjnYYHusj0I",
+   "videoUrl": "https://www.youtube.com/watch?v=PjnYYHusj0I",
+   "embed": "https://www.youtube.com/embed/PjnYYHusj0I",
+   "author": "디스패치 / Dispatch",
+   "handle": "유튜브 @koreadispatch"
   },
   {
    "id": "2026-11-23-own-videos",
@@ -22608,32 +22606,122 @@
    "embed": "https://drive.google.com/file/d/1oz9gKV-2sUZsDQI_s1jqzv_T0ZRh70Fa/preview"
   },
   {
-   "id": "2026-11-14-mma",
+   "id": "2026-11-14-mma-press",
    "date": "2026-11-14",
-   "time": "17:21",
+   "time": "17:20",
    "platform": "press",
-   "kind": "event",
+   "kind": "news",
    "media": true,
-   "title": "MMA 2026 시상자 참석 · 레드카펫",
-   "summary": "고척스카이돔에서 열린 멜론뮤직어워드에 시상자로 나섰다. 17:21~17:30 레드카펫에서 포토타임, 마이데일리·엑스포츠뉴스 등 포토 기사가 이어졌다.",
+   "title": "11.14 2026 MMA (멜론뮤직어워드) — 17개 매체 17건 (사진 14장)",
+   "summary": "11-14 서울 구로구 고척스카이돔에서 열린 ‘2026 멜론뮤직어워드(MMA2026)’ 레드카펫에 시상자로 참석한 박시우의 레드카펫 포토 기사 14건과 사전 시상자 발탁 기사 3건, 모두 17건(17개 매체)을 한 묶음으로 모았다. 박시우는 11-14·15 이틀간 고척스카이돔에서 열린 MMA2026에 시상자로 나섰다. 사전 발탁 보도는 10-23 OSEN 장우영 기자·톱스타뉴스 한서영 기자·싱글리스트 강보라 기자가 먼저 냈다. 레드카펫 포토 기사는 11-14 17:20 MK스포츠 천정환 기자를 시작으로 스타데일리뉴스 박병준 기자(17:21), 엑스포츠뉴스 김한준 기자(17:21), 뉴시스 김혜진 기자(17:30), 마이데일리 송일섭 기자(18:07), 뉴스엔 유용주 기자(18:14), 조이뉴스24 곽영래 기자(18:17), TV데일리 안성후 기자(18:23), 더팩트 김성렬 기자(18:42), 스타뉴스 이동훈 기자(18:51), iMBC연예(18:53), 뉴스1 권현진 기자(19:18), OSEN(조선비즈) 조은정 기자(19:31), 헤럴드뮤즈 윤병찬 기자(21:14) 순으로 이어졌다. 박시우는 블랙 더블브레스트 수트에 검정 셔츠·타이를 매치한 차림으로 손하트·손인사 포즈를 선보였다. 포토 기사 14건에서 한 장씩, 중복 없이 사진 14장을 모두 모았다. 사전 시상자 발탁 기사 3건은 사진 없이 제목 카드로 두었다. 기존에 따로 있던 MMA 2026 시상자 참석 기록(마이데일리·엑스포츠뉴스 포토, 사진 2장)을 이 한 묶음으로 합쳤다.",
    "tags": [
-    "MMA"
+    "MMA",
+    "멜론뮤직어워드"
    ],
    "links": [
     {
-     "label": "마이데일리 포토",
+     "label": "MK스포츠 — 박시우 ‘훈훈한 미소’ [MK포토] (천정환 기자, 11-14 17:20)",
+     "url": "https://www.mksports.co.kr/news/entertain/12208913"
+    },
+    {
+     "label": "스타데일리뉴스 — [S포토] 박시우, '시상하러 왔어요' (MMA2026) (박병준 기자, 11-14 17:21)",
+     "url": "https://www.stardailynews.co.kr/news/articleView.html?idxno=602145"
+    },
+    {
+     "label": "엑스포츠뉴스 — 박시우 ‘멋짐 가득’[엑's HD포토] (김한준 기자, 11-14 17:21)",
+     "url": "https://www.xportsnews.com/article/2219473"
+    },
+    {
+     "label": "뉴시스 — MMA2026 참석한 박시우 (김혜진 기자, 11-14 17:30)",
+     "url": "https://www.newsis.com/view/NISI20261114_0021532606"
+    },
+    {
+     "label": "마이데일리 — [MD포토] 박시우, '떨리는 포토타임' (송일섭 기자, 11-14 18:07)",
      "url": "https://www.mydaily.co.kr/page/view/2026111418075845278"
     },
     {
-     "label": "엑스포츠뉴스 포토",
-     "url": "https://www.xportsnews.com/article/2219473"
+     "label": "뉴스엔 — 박시우, 시상자로 나서며 잔잔한 미소 [포토엔HD] (유용주 기자, 11-14 18:14)",
+     "url": "https://www.newsen.com/news_view.php?uid=202611141814285510"
+    },
+    {
+     "label": "조이뉴스24 — [포토] 박시우, 매력적인 외모 (곽영래 기자, 11-14 18:17)",
+     "url": "https://www.inews24.com/view/2026216"
+    },
+    {
+     "label": "TV데일리 — [TD포토] 박시우 '안녕~' (안성후 기자, 11-14 18:23)",
+     "url": "http://m.tvdaily.co.kr/article.php?aid=17946482371809678017"
+    },
+    {
+     "label": "더팩트 — 박시우 '설레는 눈빛' [TF사진관] (김성렬 기자, 11-14 18:42)",
+     "url": "https://news.tf.co.kr/read/photomovie/2388843.htm"
+    },
+    {
+     "label": "스타뉴스 — 박시우 '여심 잡는 손인사'[★포토] (이동훈 기자, 11-14 18:51)",
+     "url": "https://www.starnewskorea.com/music/2026/11/14/2026111418510948232"
+    },
+    {
+     "label": "iMBC연예 — [포토] 박시우, 시상하러 왔습니다 (11-14 18:53)",
+     "url": "https://enews.imbc.com/News/RetrieveNewsInfo/524808"
+    },
+    {
+     "label": "뉴스1 — 박시우, 멜론뮤직어워드 나들이 (권현진 기자, 11-14 19:18)",
+     "url": "https://www.news1.kr/photos/8214189"
+    },
+    {
+     "label": "OSEN(조선비즈) — [사진]박시우 '맑은 미모' (조은정 기자, 11-14 19:31)",
+     "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/11/14/MEYDGMDCGNSTCZBRG44WCOBZGE/"
+    },
+    {
+     "label": "헤럴드뮤즈 — [포토] 박시우 ‘시상자로 멜론어워즈 왔어요’ (윤병찬 기자, 11-14 21:14)",
+     "url": "https://www.heraldmuse.com/article/10937177"
+    },
+    {
+     "label": "OSEN — '대세' 박시우, MMA2026 시상자 참석..장근석→변요한과 어깨 나란히 (장우영 기자, 10-23)",
+     "url": "https://www.osen.co.kr/article/G1112897083"
+    },
+    {
+     "label": "톱스타뉴스 — 박시우, 멜론뮤직어워드 시상자 합류…OTT 흥행 이어 음악 시상식까지 (한서영 기자, 10-23)",
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16255754"
+    },
+    {
+     "label": "싱글리스트 — '검사실의 제안' 박시우, 'MMA2026' 시상자 발탁…고척돔 출격 (강보라 기자, 10-23)",
+     "url": "https://www.slist.kr/news/articleView.html?idxno=775803"
     }
    ],
+   "sourceUrl": "https://www.mksports.co.kr/news/entertain/12208913",
    "thumbs": [
-    "assets/2026-11-14-mma-1.jpg",
-    "assets/2026-11-14-mma-2.jpg"
+    "assets/2026-11-14-mma-01.jpg",
+    "assets/2026-11-14-mma-02.jpg",
+    "assets/2026-11-14-mma-03.jpg",
+    "assets/2026-11-14-mma-04.jpg",
+    "assets/2026-11-14-mma-05.jpg",
+    "assets/2026-11-14-mma-06.jpg",
+    "assets/2026-11-14-mma-07.jpg",
+    "assets/2026-11-14-mma-08.jpg",
+    "assets/2026-11-14-mma-09.jpg",
+    "assets/2026-11-14-mma-10.jpg",
+    "assets/2026-11-14-mma-11.jpg",
+    "assets/2026-11-14-mma-12.jpg",
+    "assets/2026-11-14-mma-13.jpg",
+    "assets/2026-11-14-mma-14.jpg"
    ],
-   "thumb": "assets/2026-11-14-mma-1.jpg"
+   "thumb": "assets/2026-11-14-mma-01.jpg",
+   "photoLinks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
   },
   {
    "id": "2026-11-14-live--DzNcDdkZ-E",
@@ -25259,20 +25347,73 @@
    "id": "2026-10-15-sheilwherun-vip",
    "date": "2026-10-15",
    "platform": "press",
-   "kind": "event",
-   "media": false,
-   "title": "쉘위런 VIP 시사회 참석",
-   "summary": "코엑스 메가박스에서 열린 영화 〈쉘위런〉 VIP 시사회에 참석했다(16:00).",
+   "kind": "news",
+   "media": true,
+   "title": "10.15 영화 〈쉘위런〉 VIP 시사회 — 8개 매체 10건 (사진 10장)",
+   "summary": "코엑스 메가박스에서 열린 다큐멘터리 영화 〈쉘위런〉 VIP 시사회(10-15 16:00)에 참석한 박시우의 레드카펫 포토 기사 10건을 한 묶음으로 모았다. 10-15 16:26 일간스포츠 서병수 기자 기사를 시작으로 MK스포츠 천정환 기자(16:27), 디스패치 이승훈 기자(16:33), OSEN 이대선 기자(본지 16:34·조선비즈 16:34 두 건), 뉴스엔(16:53), 톱스타뉴스 최규석 기자(17:28 두 건), 더파워 최수영 기자(18:40), 전자신문 이승훈 기자(19:29) 순으로 이어졌다. 박시우는 청재킷·청바지의 청청패션으로 포토타임에 서 손하트와 손인사를 선보였고, 〈쉘위런〉은 가수 션의 세계 7대 마라톤 도전을 담은 다큐멘터리다. 각 기사에서 사진 1장씩, 중복 없이 10장을 모두 모았다 — 일간스포츠 1 · MK스포츠 1 · 디스패치 1 · OSEN 1 · OSEN(조선비즈) 1 · 뉴스엔 1 · 톱스타뉴스 2 · 더파워 1 · 전자신문 1. 디스패치 기사 페이지는 서버가 403으로 막아 본문 대신 디스패치 CDN의 기사 사진을 받았고, 뉴스엔은 모바일이 데스크톱으로 넘겨 데스크톱 판에서 받았다. 기존에 일정 원문 링크만 있던 기록을 이 한 묶음으로 바꿨다.",
    "tags": [
-    "시사회"
+    "시사회",
+    "쉘위런"
    ],
    "links": [
     {
-     "label": "일정 원문",
-     "url": "https://yoonsiksiwookr.github.io/index.html"
+     "label": "일간스포츠 — [포토] 박시우, '쉘위런' 하트 (서병수 기자, 10-15 16:26)",
+     "url": "https://isplus.com/article/view/isp202610150116"
+    },
+    {
+     "label": "MK스포츠 — 박시우 ‘쉘위런 응원’ [MK포토] (천정환 기자, 10-15 16:27)",
+     "url": "https://www.mksports.co.kr/news/entertain/12176856"
+    },
+    {
+     "label": "디스패치 — [현장포토] \"남자도 예쁘다\"…박시우, 설레는 비주얼 (이승훈 기자, 10-15 16:33)",
+     "url": "https://www.dispatch.co.kr/2349322"
+    },
+    {
+     "label": "OSEN — [사진]박시우,'하트 받으세요' (이대선 기자, 10-15 16:34)",
+     "url": "https://www.osen.co.kr/article/G1112893339"
+    },
+    {
+     "label": "OSEN(조선비즈) — [사진]박시우,'훈훈한 손인사' (이대선 기자, 10-15 16:34)",
+     "url": "https://biz.chosun.com/entertainment/entertainment_photo/2026/10/15/G43WIM3CG5RDOOBSGAZGCYRSGI/"
+    },
+    {
+     "label": "뉴스엔 — 박시우, ‘쉘위런’ 대박 기원합니다! [포토엔HD] (10-15 16:53)",
+     "url": "https://www.newsen.com/news_view.php?uid=202610151652531510"
+    },
+    {
+     "label": "톱스타뉴스 — [HD포토] 박시우, ‘시사회 청청패션’ (최규석 기자, 10-15 17:28)",
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16248242"
+    },
+    {
+     "label": "톱스타뉴스 — [HD포토] 박시우, ‘미소년 비주얼’ (최규석 기자, 10-15 17:28)",
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16248243"
+    },
+    {
+     "label": "더파워 — 박시우, 하트 선물 (최수영 기자, 10-15 18:40)",
+     "url": "https://www.thepowernews.co.kr/view.php?ud=2026101518395858292d6fc79969_7"
+    },
+    {
+     "label": "전자신문 — [ET포토] 박시우, '갸름한 얼굴' (이승훈 기자, 10-15 19:29)",
+     "url": "https://www.etnews.com/20261015000458"
     }
    ],
-   "time": "16:00"
+   "time": "16:00",
+   "thumbs": [
+    "assets/2026-10-15-shellwerun-01.jpg",
+    "assets/2026-10-15-shellwerun-02.jpg",
+    "assets/2026-10-15-shellwerun-03.jpg",
+    "assets/2026-10-15-shellwerun-04.jpg",
+    "assets/2026-10-15-shellwerun-05.jpg",
+    "assets/2026-10-15-shellwerun-06.jpg",
+    "assets/2026-10-15-shellwerun-07.jpg",
+    "assets/2026-10-15-shellwerun-08.jpg",
+    "assets/2026-10-15-shellwerun-09.jpg",
+    "assets/2026-10-15-shellwerun-10.jpg"
+   ],
+   "thumb": "assets/2026-10-15-shellwerun-01.jpg",
+   "sourceUrl": "https://isplus.com/article/view/isp202610150116",
+   "author": "일간스포츠 · MK스포츠 · 디스패치 · OSEN · 뉴스엔 · 톱스타뉴스 · 더파워 · 전자신문",
+   "handle": "서병수 · 천정환 · 이승훈 · 이대선 · 최규석 · 최수영 기자"
   },
   {
    "id": "2026-10-15-weibo-5354275459039236",
@@ -26559,6 +26700,27 @@
       "assets/2026-10-04-paris-press-19.jpg"
      ]
     }
+   ],
+   "photoLinks": [
+    15,
+    16,
+    14,
+    17,
+    18,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
    ]
   },
   {
@@ -27732,6 +27894,20 @@
       "assets/2026-09-24-milan-press-11.jpg"
      ]
     }
+   ],
+   "photoLinks": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    1,
+    8,
+    9,
+    -1,
+    -1,
+    0,
+    4
    ]
   },
   {

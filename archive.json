@@ -1905,6 +1905,62 @@
  ],
  "entries": [
   {
+   "id": "2026-12-24-youtube-tGYu0DatPfc",
+   "date": "2026-12-24",
+   "time": "08:45",
+   "platform": "bolppalmuk",
+   "kind": "video",
+   "media": true,
+   "feed": false,
+   "title": "‘귀엽게 태어난 아기’ — 12-24 유튜브 쇼츠, 흰 퍼 스웨터 (8초)",
+   "summary": "유튜브에 올라온 8초(8.28초)짜리 세로 쇼츠(720×1280). 원문 게시 시각은 2026-12-23 15:45 PST = 2026-12-24 08:45 KST이다. 화면 위 검은 띠에 ‘이런 거 시켜서 미안하다. 하지만 순전히 내 만족이었다.’와 큰 글씨 ‘그냥 귀엽게 태어난 아기’, 그 아래 ‘▶ PARK SIWOO Talk To Me 이벤트를 통해 직접 받은 영상입니다.’라는 자막이 얹혀 있다. 하늘빛이 도는 흰 퍼 스웨터를 입은 박시우가 어두운 배경(흰 곡선 무늬) 앞에서 정면을 바라보며 눈을 깜빡이고 입을 살짝 움직이는 한 컷이 이어진다. 확인 시점(12-24 16:10 KST) 조회수 1,317회 · 좋아요 88개(16:15엔 90개) · 댓글 5개. 유튜브 영상 파일은 내려받기가 막혀(googlevideo 403, yt-dlp 429) Drive ‘시우/영상’ 백업과 칸 안 반복 재생용 경량 mp4는 넣지 못했고, 유튜브 공식 세로 썸네일(1055×1877 → 800px JPEG)을 표지로 두고 원본 링크로 연결했다. 칸을 누르면 크게 보기에서 유튜브 미리보기가 열린다.",
+   "caption": "#박시우 #parksiwoo #배우 #덕질",
+   "tags": [
+    "말랑콩떡시우",
+    "유튜브",
+    "쇼츠"
+   ],
+   "links": [
+    {
+     "label": "유튜브 원본 (쇼츠, 2026-12-24 08:45 KST)",
+     "url": "https://www.youtube.com/shorts/tGYu0DatPfc"
+    }
+   ],
+   "sourceUrl": "https://www.youtube.com/shorts/tGYu0DatPfc",
+   "videoUrl": "https://www.youtube.com/watch?v=tGYu0DatPfc",
+   "embed": "https://www.youtube.com/embed/tGYu0DatPfc",
+   "thumb": "assets/2026-12-24-youtube-tGYu0DatPfc.jpg",
+   "thumbs": [
+    "assets/2026-12-24-youtube-tGYu0DatPfc.jpg"
+   ],
+   "thumbTitles": [
+    "‘그냥 귀엽게 태어난 아기’ — 유튜브 쇼츠 (8초 · 720×1280)"
+   ],
+   "thumbDates": [
+    "2026-12-24"
+   ],
+   "thumbTimes": [
+    "08:45"
+   ],
+   "thumbNotes": [
+    "유튜브 쇼츠 — ‘귀엽게 태어난 아기 보시고 행복한 하루 되세요’ (8초 · 720×1280). 2026-12-24 08:45 KST 게시."
+   ],
+   "author": "영상",
+   "handle": "유튜브 · 영상",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-24-youtube-tGYu0DatPfc.jpg",
+     "poster": "assets/2026-12-24-youtube-tGYu0DatPfc.jpg",
+     "name": "tGYu0DatPfc",
+     "videoUrl": "https://www.youtube.com/watch?v=tGYu0DatPfc",
+     "embed": "https://www.youtube.com/embed/tGYu0DatPfc",
+     "sourceUrl": "https://www.youtube.com/shorts/tGYu0DatPfc",
+     "dur": 8.3,
+     "ar": "9 / 16"
+    }
+   ]
+  },
+  {
    "id": "2026-12-24-instagram-dhtq1_9kjsu",
    "date": "2026-12-24",
    "time": "03:23",

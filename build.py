@@ -37,8 +37,11 @@ def fail(msg):
 
 # 🧩 정거장 고정 박스("boxes") 검사 — 2026-12-18 사용자 지시
 #   정거장 안을 ① 개인 인스타 사진 ② 공식 계정·소속사 사진 ③ 영상 세 칸으로 고정한다.
-#   박스는 3칸을 넘기지 않고, 정거장에 붙은 기록은 반드시 어느 한 박스에 들어가야 한다
-#   (들어가지 않은 기록이 있으면 화면 맨 끝에 '그 밖의 기록' 칸이 하나 더 생겨 4칸이 된다).
+#   2026-12-24: 에이판 정거장을 네 칸(시우 인스타·이너프 인스타·기사·팬캠)으로 나누면서 4칸까지 허용.
+#   박스는 4칸을 넘기지 않고, 정거장에 붙은 기록은 반드시 어느 한 박스에 들어가야 한다
+#   (들어가지 않은 기록이 있으면 화면 맨 끝에 '그 밖의 기록' 칸이 하나 더 생긴다).
+#   박스에 pressSingleCard: true 를 적으면 그 박스의 기사(press) 묶음은 사진을 다 펼치지 않고
+#   대표 사진 1장만 두고, 누르면 기사 목록 페이지(openArticlePage)가 열린다 (2026-12-24).
 KIND_VALUES = ("photo", "video")
 RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl")
 
@@ -105,8 +108,8 @@ def check_station_boxes(data, fail):
                 continue
             if not isinstance(boxes, list) or not boxes:
                 fail("정거장 %s(%s)의 boxes 는 비어 있지 않은 배열이어야 합니다" % (st.get("n"), st.get("name")))
-            if len(boxes) > 3:
-                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 3칸까지만 둡니다"
+            if len(boxes) > 4:
+                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 4칸까지만 둡니다"
                      % (st.get("n"), st.get("name"), len(boxes)))
             titles = []
             for b in boxes:
@@ -121,6 +124,9 @@ def check_station_boxes(data, fail):
                 rules = b.get("rules")
                 if not isinstance(rules, list) or not rules:
                     fail("정거장 %s(%s)의 박스 %r 에 rules 가 없습니다" % (st.get("n"), st.get("name"), title))
+                if "pressSingleCard" in b and not isinstance(b.get("pressSingleCard"), bool):
+                    fail("정거장 %s(%s)의 박스 %r pressSingleCard 는 true/false 만: %r"
+                         % (st.get("n"), st.get("name"), title, b.get("pressSingleCard")))
                 for r in rules:
                     if not isinstance(r, dict) or not any(k in r for k in RULE_KEYS):
                         fail("정거장 %s(%s)의 박스 %r rule 이 비었습니다" % (st.get("n"), st.get("name"), title))
@@ -457,7 +463,7 @@ def load():
                 fail("schedule calLabel 은 6자 이내(%s): %r" % (s["date"], s["calLabel"]))
 
 
-    # 🧩 정거장 고정 박스 — 3칸 규칙과 '빠진 기록 없음' 검사
+    # 🧩 정거장 고정 박스 — 4칸 규칙과 '빠진 기록 없음' 검사
     check_station_boxes(data, fail)
     return data
 

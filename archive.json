@@ -446,7 +446,7 @@
  ],
  "route": {
   "note": "6월 26일 〈검사실의 제안〉 첫 방송부터 12월 26일 단독 투어 홍콩 공연까지 46개 정거장. 타임라인의 정거장을 누르면 그 자리의 기록이 열립니다.",
-  "ruleNote": "정거장 기록은 행사 날짜와 그 전후에 올라온 비하인드·화보 공개 게시물을 날짜·태그·키워드로 묶었습니다. 날짜만 남은 팬캠 저장분은 타임라인에 넣지 않았고, 타임라인에 붙지 않은 나머지 기록(개인 일상 게시물·다른 매거진 화보 등)은 전체보기·사진 전체 탭에 그대로 있습니다. 정거장에 \"boxes\" 를 적어 두면 그 정거장만 매체(올린 곳)별로 쪼개지 않고 적힌 순서대로 세 칸(① 개인 인스타 사진 ② 공식 계정·소속사 사진 ③ 영상)으로 고정해 보여 줍니다.",
+  "ruleNote": "정거장 기록은 행사 날짜와 그 전후에 올라온 비하인드·화보 공개 게시물을 날짜·태그·키워드로 묶었습니다. 날짜만 남은 팬캠 저장분은 타임라인에 넣지 않았고, 타임라인에 붙지 않은 나머지 기록(개인 일상 게시물·다른 매거진 화보 등)은 전체보기·사진 전체 탭에 그대로 있습니다. 정거장에 \"boxes\" 를 적어 두면 그 정거장만 매체(올린 곳)별로 쪼개지 않고 적힌 순서대로 박스로 나눠 고정해 보여 줍니다.",
   "periods": [
    {
     "id": "p1",
@@ -1564,7 +1564,7 @@
       "rules": [
        {
         "from": "2026-12-23",
-        "to": "2026-12-23",
+        "to": "2026-12-24",
         "tags": [
          "에이판"
         ]
@@ -1572,22 +1572,33 @@
       ],
       "boxes": [
        {
-        "title": "인스타 · 포토기사 · 스토리",
+        "title": "시우 인스타",
         "rules": [
          {
           "platforms": [
-           "promo",
-           "press",
+           "instagram"
+          ]
+         }
+        ]
+       },
+       {
+        "title": "이너프 인스타",
+        "rules": [
+         {
+          "platforms": [
            "inuff"
           ]
          }
         ]
        },
        {
-        "title": "유튜브 매체",
+        "title": "기사",
+        "pressSingleCard": true,
         "rules": [
          {
           "platforms": [
+           "promo",
+           "press",
            "youtube"
           ]
          }
@@ -16934,59 +16945,70 @@
    "handle": "인스타 @insilence_official"
   },
   {
-   "id": "2026-12-07-bnt-exhibition-wrap",
+   "id": "2026-12-07-rebirth-the-attitude-press",
    "date": "2026-12-07",
    "time": "08:57",
    "platform": "press",
-   "bundleTitle": "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉",
    "kind": "news",
    "media": true,
-   "title": "bnt뉴스 — ‘박시우, 데뷔 첫 단독 사진전 성료’ (김연수 기자)",
-   "summary": "bnt뉴스가 12-07 08:57에 올린 김연수 기자 기사 ‘박시우, 데뷔 첫 단독 사진전 성료’. 사진은 크리에이티브멋(MUT) 제공. 박시우가 12-03~12-06 나흘간 서울 을지로입구역 K컬처 복합문화공간 ‘두두두 서울’에서 단독 사진전 〈RE:BIRTH THE ATTITUDE〉(리버스 디 애티튜드)를 열고 국내외 관람객 1,700여 명을 만났다고 전했다. 박시우가 직접 설립한 소속사 INUFF COMPANY(이너프컴퍼니)가 주최하고 엔터테크 기업 크리에이티브멋(MUT)이 주관했으며, 빅뱅 20주년·에이티즈 데뷔 8주년 등 K팝 아티스트 전시를 유치해 온 두두두 서울에서 배우가 단독 사진전을 연 것은 박시우가 처음이라는 점을 짚었다. ‘중생(重生·환생)’을 핵심 테마로 포토그래퍼 고원태의 작품 세계와 크리에이티브멋의 기획력·기술력이 만났고, 무료 개최에 팝콘 증정, 입체 홀로그램, 스크리닝 룸, 홀로그램 포토 등 몰입형 전시로 호평을 받았다고 적었다. 전시는 LOVE(사랑)·PURE(순수)·DISOBEY(반항)·LONELY(고독) 네 감정을 BOLD·SENSITIVE 두 페르소나로 표현한 8개 섹션. 크리에이티브멋은 11-30~12-06 더현대 서울 6층 ‘두두두 쇼룸’에서 화보집·MD 팝업도 운영했다. 개막 전 전시장을 깜짝 방문한 박시우가 벽면에 직접 그린 그림과 “함께해줘서 진심으로 고맙고, 이곳에서의 시간이 오래도록 좋은 기억으로 남았으면 좋겠다. 사랑해”라는 친필 메시지를 남겼고, 5~6일 화보집 발매 기념 팬사인회에서 200명과 만났다. 12-26 홍콩을 시작으로 2027-01-10 마카오, 01-16 호찌민을 거쳐 01-23 서울에서 투어를 마무리하며, 홍콩 티켓은 12-08 14:00(현지)부터 다마이·마이시트·씨트립·트립닷컴에서 예매한다고 전했다. 사진은 전시장 레드 월 ‘Re:birth THE ATTITUDE’ 앞에서 검은 셔츠 차림으로 선 박시우.",
+   "title": "RE:BIRTH THE ATTITUDE — 7개 매체 8건 (사진 11장)",
+   "summary": "박시우의 데뷔 첫 단독 사진전 〈RE:BIRTH THE ATTITUDE〉(리버스 디 애티튜드) 관련 기사 8건(7개 매체)을 한 묶음으로 모았다. 12-03~12-06 서울 을지로입구역 두두두 서울에서 열린 사진전은 11-09 톱스타뉴스의 개최·화보집 예약 판매 보도로 처음 알려졌고, 11-25 CBC Globe 영문 보도, 12-02 미디어데이 현장 기사(매일경제 스타투데이·iMBC연예 포토 2건·엔터매거진), 12-07 성료 기사(싱글리스트·bnt뉴스) 순으로 이어졌다. 사진전은 ‘환생’을 주제로 BOLD·SENSITIVE 두 페르소나의 8개 독립 서사를 담았고, 포토그래퍼 고원태가 참여했으며 나흘간 국내외 관람객 1,700여 명이 다녀갔다. 기사마다 실린 사진 11장을 중복 없이 모두 모았다 — bnt뉴스 1 · 싱글리스트 2 · 엔터매거진 2 · iMBC연예 4 · 매일경제 스타투데이 1 · 톱스타뉴스 1(CBC Globe는 사진 없음). 기사 순서는 같은 매체 이름끼리 묶어 네이버 뉴스 기사(iMBC연예) 먼저, 그다음 언론사 자체 사이트 기사를 매체 첫 보도 순으로 정리했다. 기존에 따로 있던 사진전 기사 7건(개최 발표·미디어데이·성료 보도)을 이 한 묶음으로 합쳤다.",
    "tags": [
-    "두두두 사진전"
+    "두두두 사진전",
+    "RE:BIRTH THE ATTITUDE"
+   ],
+   "stations": [
+    37
    ],
    "links": [
     {
-     "label": "bnt뉴스 기사 (김연수 기자, 2026-12-07 08:57)",
+     "label": "iMBC연예 — [포토] 박시우, 설레임 가득 사진전 (고대현 기자, 12-02 18:40)",
+     "url": "https://m.entertain.naver.com/article/408/0000329875"
+    },
+    {
+     "label": "iMBC연예 — [포토] 박시우, 검사실의 제안 (고대현 기자, 12-02 18:44)",
+     "url": "https://m.entertain.naver.com/article/408/0000329876"
+    },
+    {
+     "label": "톱스타뉴스 — 데뷔 첫 단독 사진전 연다…오늘 화보집 예약 판매 시작 (장영권 기자, 11-09)",
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16271702"
+    },
+    {
+     "label": "CBC Globe — Park Si-woo to Hold First Solo Photo Exhibition 'RE:BIRTH THE ATTITUDE' Since Debut, Opening December 2 at Dududu Seoul (Jonggyu Park, 11-25)",
+     "url": "https://cbcglobe.com/en/articles/2026/11/25/park-si-woo-to-hold-first-solo-photo-exhibition-re-birth-the-17e637c8"
+    },
+    {
+     "label": "매일경제 스타투데이 — 중국 실검 장악한 그 배우, 을지로에 떴다…박시우 첫 단독 사진전 [현장 LIVE] (지승훈·유용석 기자, 12-02 17:49)",
+     "url": "https://www.mk.co.kr/news/hot-issues/12224311"
+    },
+    {
+     "label": "엔터매거진 — 사랑할 수 있을 때 박시우를 뜨겁게 사랑하는 방법… (혀늬 에디터, 12-02 18:57)",
+     "url": "https://www.entermag.kr/news/articleView.html?idxno=464"
+    },
+    {
+     "label": "싱글리스트 — 박시우, 첫 단독 사진전 성료…4일간 1700명 방문 (강보라 기자, 12-07 08:13)",
+     "url": "https://www.slist.kr/news/articleView.html?idxno=787655"
+    },
+    {
+     "label": "bnt뉴스 — 박시우, 데뷔 첫 단독 사진전 성료 (김연수 기자, 12-07 08:57)",
      "url": "https://www.bntnews.co.kr/article/view/bnt202612070136"
     }
    ],
    "sourceUrl": "https://www.bntnews.co.kr/article/view/bnt202612070136",
    "thumbs": [
-    "assets/2026-12-07-bnt-exhibition-wrap-01.jpg"
-   ],
-   "thumb": "assets/2026-12-07-bnt-exhibition-wrap-01.jpg",
-   "author": "bnt뉴스",
-   "handle": "김연수 기자"
-  },
-  {
-   "id": "2026-12-07-slist-exhibition-wrap",
-   "date": "2026-12-07",
-   "time": "08:13",
-   "platform": "press",
-   "bundleTitle": "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉",
-   "kind": "news",
-   "media": true,
-   "title": "싱글리스트 — ‘박시우, 첫 단독 사진전 성료…4일간 1700명 방문’ (강보라 기자)",
-   "summary": "싱글리스트가 12-07 08:13에 올린 강보라 기자 기사 ‘박시우, 첫 단독 사진전 성료…4일간 1700명 방문’. 7일 소속사 이너프컴퍼니 발표로, 박시우가 12-03~12-06 서울 을지로입구역 복합문화공간 ‘두두두 서울’에서 사진전 〈RE:BIRTH THE ATTITUDE〉를 열고 나흘간 약 1,700명의 국내외 관람객이 다녀갔다고 전했다. 두두두 서울에서 열린 첫 배우 단독 사진전으로 ‘환생’을 주제로 박시우의 여러 모습을 조명했고, 사진작가 고원태가 참여해 사랑·순수·반항·고독 네 감정을 서로 다른 두 이미지로 표현한 8개 전시 구역을 마련했다. 관람객은 사진뿐 아니라 입체 홀로그램, 영상 상영 공간, 포토존을 체험했고 더현대 서울에서는 화보집과 관련 상품을 선보이는 팝업스토어가 함께 운영됐다. 박시우는 개막 전 전시장을 찾아 직접 그림과 손글씨를 남기며 “함께해줘서 진심으로 고맙고, 이곳에서의 시간이 오래도록 좋은 기억으로 남았으면 좋겠다. 사랑해♥”라고 전했고, 5~6일 화보집 발매 기념 팬사인회에서 총 200명의 팬과 만났다. 26일 홍콩을 시작으로 아시아 팬미팅 투어 〈INUFF COMPANY : OFFICE CRUSH〉에 돌입해 2027-01-10 마카오, 01-16 호찌민을 거쳐 01-23 서울에서 마무리하며, 홍콩 티켓 예매는 12-08 14:00(현지시간) 시작된다고 적었다. 사진 2장 — ① 전시장 레드 월 ‘Re:birth THE ATTITUDE’ 앞에서 검은 셔츠·검정 슬랙스 차림으로 선 박시우, ② 전시장 풍경 9컷 모음(포토월·스크린·보라 조명 전시장·화보 벽 등).",
-   "tags": [
-    "두두두 사진전"
-   ],
-   "links": [
-    {
-     "label": "싱글리스트 기사 (강보라 기자, 2026-12-07 08:13)",
-     "url": "https://www.slist.kr/news/articleView.html?idxno=787655"
-    }
-   ],
-   "sourceUrl": "https://www.slist.kr/news/articleView.html?idxno=787655",
-   "thumbs": [
+    "assets/2026-12-07-bnt-exhibition-wrap-01.jpg",
     "assets/2026-12-07-slist-exhibition-wrap-01.jpg",
-    "assets/2026-12-07-slist-exhibition-wrap-02.jpg"
+    "assets/2026-12-07-slist-exhibition-wrap-02.jpg",
+    "assets/2026-12-02-entermag-article-1.jpg",
+    "assets/2026-12-02-entermag-article-2.jpg",
+    "assets/2026-12-02-imbc-photo-1.jpg",
+    "assets/2026-12-02-imbc-photo-2.jpg",
+    "assets/2026-12-02-imbc-photo-3.jpg",
+    "assets/2026-12-02-imbc-photo-4.jpg",
+    "assets/2026-12-02-mk-photoexhibition-1.jpg",
+    "assets/2026-11-09-photoexhibition-press-1.jpg"
    ],
-   "thumb": "assets/2026-12-07-slist-exhibition-wrap-01.jpg",
-   "author": "싱글리스트",
-   "handle": "강보라 기자"
+   "thumb": "assets/2026-12-07-bnt-exhibition-wrap-01.jpg"
   },
   {
    "id": "2026-12-06-fm-fansign-rebirth",
@@ -19095,93 +19117,6 @@
    ]
   },
   {
-   "id": "2026-12-02-entermag-article",
-   "date": "2026-12-02",
-   "time": "18:57",
-   "platform": "press",
-   "bundleTitle": "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉",
-   "kind": "news",
-   "media": true,
-   "title": "엔터매거진 — 사진전 기사 '사랑할 수 있을 때 박시우를 뜨겁게 사랑하는 방법…'",
-   "summary": "엔터매거진이 18:57 EDITOR'S PICK으로 낸 기사. ‘배우 박시우가 데뷔 후 첫 번째 단독 사진전을 열고 대중과 가까이 호흡한다’로 시작해, 12월 3~6일 나흘간 을지로입구역 역사 안 ‘두두두 서울’에서 열리는 〈PARK SIWOO – RE:BIRTH THE ATTITUDE〉(박시우 – 리:버스 더 애티튜드)를 소개한다. ‘하나의 감정, 두 가지 표현’ 콘셉트 아래 ‘BOLD’와 ‘SENSITIVE’ 두 페르소나로 8개의 독립 이야기를 옴니버스 영화처럼 담았다는 설명과, 유동 인구 많은 을지로입구역 안 문화 공간에서 팬은 물론 오가는 시민에게도 예술적 경험을 전할 것이라는 기대를 담았다. 혀늬 에디터. 기사 본문에는 엔터매거진 인스타그램 릴스와 포토매그 네컷 게시물이 함께 임베드돼 있다(둘 다 아카이브에 별도 기록). 기사 사진 2장을 저장했다.",
-   "tags": [
-    "두두두 사진전"
-   ],
-   "links": [
-    {
-     "label": "엔터매거진 기사",
-     "url": "https://www.entermag.kr/news/articleView.html?idxno=464"
-    },
-    {
-     "label": "엔터매거진 인스타그램",
-     "url": "https://www.instagram.com/_entermag/"
-    }
-   ],
-   "sourceUrl": "https://www.entermag.kr/news/articleView.html?idxno=464",
-   "thumbs": [
-    "assets/2026-12-02-entermag-article-1.jpg",
-    "assets/2026-12-02-entermag-article-2.jpg"
-   ],
-   "thumb": "assets/2026-12-02-entermag-article-1.jpg"
-  },
-  {
-   "id": "2026-12-02-imbc-photo-news",
-   "date": "2026-12-02",
-   "time": "18:40",
-   "platform": "press",
-   "bundleTitle": "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉",
-   "kind": "news",
-   "media": true,
-   "title": "iMBC연예 — 사진전 현장 포토 2건 (고대현 기자)",
-   "summary": "iMBC연예가 12-02 사진전 현장 사진 기사를 두 건 냈다. 18:40 '[포토] 박시우, 설레임 가득 사진전', 18:44 '[포토] 박시우, 검사실의 제안'. 고대현 기자. 두 기사 모두 '배우 박시우가 2일 오후 서울 중구 을지로 두두두 서울에서 열린 박시우 화보집 발간 기념 사진전 행사에 참석해 포즈를 취하고 있다'는 현장 기사로, 올블랙 코디로 전시장을 둘러보는 컷을 담았다. 사진은 각 2장씩 총 4장을 원본 크기로 저장했다.",
-   "tags": [
-    "두두두 사진전"
-   ],
-   "links": [
-    {
-     "label": "포토 기사 1",
-     "url": "https://m.entertain.naver.com/article/408/0000329875"
-    },
-    {
-     "label": "포토 기사 2",
-     "url": "https://m.entertain.naver.com/article/408/0000329876"
-    }
-   ],
-   "sourceUrl": "https://m.entertain.naver.com/article/408/0000329875",
-   "thumbs": [
-    "assets/2026-12-02-imbc-photo-1.jpg",
-    "assets/2026-12-02-imbc-photo-2.jpg",
-    "assets/2026-12-02-imbc-photo-3.jpg",
-    "assets/2026-12-02-imbc-photo-4.jpg"
-   ],
-   "thumb": "assets/2026-12-02-imbc-photo-1.jpg"
-  },
-  {
-   "id": "2026-12-02-mk-photoexhibition",
-   "date": "2026-12-02",
-   "time": "17:49",
-   "platform": "press",
-   "bundleTitle": "두두두 서울 · 〈RE:BIRTH THE ATTITUDE〉",
-   "kind": "news",
-   "media": true,
-   "title": "매일경제 스타투데이 — 사진전 미디어데이 현장 기사·인터뷰",
-   "summary": "매일경제 스타투데이가 17:49 ‘중국 실검 장악한 그 배우, 을지로에 떴다…박시우 첫 단독 사진전 [현장 LIVE]’를 냈다. 지승훈·유용석 기자. 을지로입구역 두두두 서울에서 열린 미디어데이 현장과 인터뷰를 담았다 — ‘환생’을 화두로 BOLD·SENSITIVE 두 결을 8개 독립 서사로 풀었고, 포토그래퍼 고원태와 작업했으며 강렬한 레드·흑백 대비와 메쉬 구조물로 공간을 연출했다. 박시우는 “전작의 이미지를 넘어 배우 박시우가 지닌 다채로운 스펙트럼과 새로운 얼굴을 보여드리고자 마련한 자리”, “배우 인생의 중요한 전환점이자 설레는 새 출발점”이라고 했다. 〈검사실의 제안〉 이후 샤오홍슈 실검 1·2위, 웨이보 실검 1위, 국내 첫 팬미팅 예매 대기 5만 명, 마카오 2,500석 매진을 짚었고, 전시는 3~6일 무료 개관에 더현대 서울 쇼룸과 연계, 26일 홍콩부터 아시아 팬미팅 투어 〈INUFF COMPANY : OFFICE CRUSH〉가 시작된다고 전했다. 기사에는 전시 이름이 ‘리버스’로 적혀 있다.",
-   "tags": [
-    "두두두 사진전"
-   ],
-   "links": [
-    {
-     "label": "매일경제 기사",
-     "url": "https://www.mk.co.kr/news/hot-issues/12224311"
-    }
-   ],
-   "sourceUrl": "https://www.mk.co.kr/news/hot-issues/12224311",
-   "thumbs": [
-    "assets/2026-12-02-mk-photoexhibition-1.jpg"
-   ],
-   "thumb": "assets/2026-12-02-mk-photoexhibition-1.jpg"
-  },
-  {
    "id": "2026-12-02-own-videos",
    "date": "2026-12-02",
    "platform": "fan",
@@ -20635,27 +20570,6 @@
    "thumb": "assets/youtube/oUz1ILRBbO4.jpg",
    "author": "이너프컴퍼니",
    "handle": "유튜브 @inuffcompany"
-  },
-  {
-   "id": "2026-11-25-photoexhibition-announce",
-   "date": "2026-11-25",
-   "platform": "press",
-   "kind": "news",
-   "title": "데뷔 첫 단독 사진전 〈RE:BIRTH THE ATTITUDE〉 개최 발표",
-   "summary": "12-03~12-06 을지로입구역 두두두 서울에서 데뷔 첫 단독 사진전이 열린다는 영문 보도. 무료 관람, 사전 예약제. 12-02 16:00~17:30에는 매체 공개가 잡혔다(15:30 매체 입장, 인터뷰는 18:00까지, 포토월 없음).",
-   "tags": [
-    "두두두 사진전"
-   ],
-   "links": [
-    {
-     "label": "CBC Globe",
-     "url": "https://cbcglobe.com/en/articles/2026/11/25/park-si-woo-to-hold-first-solo-photo-exhibition-re-birth-the-17e637c8"
-    },
-    {
-     "label": "두두두 서울",
-     "url": "https://seoul.dududo.com/"
-    }
-   ]
   },
   {
    "id": "2026-11-25-inuff-reel-dgkkg3tsowc",
@@ -22982,27 +22896,6 @@
     "assets/fan-20261111-08.jpg"
    ],
    "thumb": "assets/fan-20261111-01.jpg"
-  },
-  {
-   "id": "2026-11-09-photoexhibition-press",
-   "date": "2026-11-09",
-   "platform": "press",
-   "kind": "news",
-   "title": "데뷔 첫 단독 사진전·화보집 보도",
-   "summary": "톱스타뉴스 장영권 기자가 '데뷔 첫 단독 사진전 연다…오늘 화보집 예약 판매 시작'을 보도했다. 사진전은 12-03~12-06 두두두 서울, 무료.",
-   "tags": [
-    "두두두 사진전"
-   ],
-   "links": [
-    {
-     "label": "톱스타뉴스",
-     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16271702"
-    }
-   ],
-   "thumbs": [
-    "assets/2026-11-09-photoexhibition-press-1.jpg"
-   ],
-   "thumb": "assets/2026-11-09-photoexhibition-press-1.jpg"
   },
   {
    "id": "2026-11-08-inuff-photos",
@@ -27703,21 +27596,102 @@
    "id": "2026-09-24-milan-fashionweek",
    "date": "2026-09-24",
    "platform": "press",
-   "kind": "event",
-   "media": false,
-   "title": "밀라노 패션위크 — MM6 메종 마르지엘라·마르니 쇼",
-   "summary": "9-20 인천을 떠나 뮌헨을 거쳐 9-21 밀라노에 도착했다. 9-24 MM6 메종 마르지엘라 쇼와 마르니 SS27 쇼(현지 13:00)에 나란히 섰고, 같은 OTB 계열 두 브랜드가 연달아 그를 소개했다. 9-27에는 MARNI 공식 웹사이트에 배우 소개가 올랐다. 9-25 밀라노를 떠나 9-26 0시경 인천에 도착했고, 다음 날 21:00 웨이디안 라이브로 근황을 전했다.",
+   "kind": "news",
+   "media": true,
+   "title": "09.23~09.24 밀라노 패션위크 — 8개 매체 10건 (사진 12장)",
+   "summary": "박시우가 생애 첫 밀라노 패션위크에서 MM6 Maison Margiela(09-23)와 Marni(09-24) 2027 S/S 컬렉션 쇼에 나란히 공식 초청받아 프론트 로우에 앉았다. 09-20 인천을 떠나 뮌헨을 거쳐 09-21 밀라노에 도착했고, 09-25 밀라노를 떠나 09-26 0시경 인천에 도착했다(09-27 MARNI 공식 웹사이트에 배우 소개, 다음 날 21:00 웨이디안 라이브). MM6 쇼에서는 카키 롱 트렌치코트에 화이트 셔츠, 패턴 데님 팬츠를 매치했고 그 모습은 Getty Images에도 포착됐다. Marni 쇼 뒤에는 ‘#PARKSIWOOxMARNIFWSS27’ 해시태그가 베트남 X 실시간 트렌드 1위에 올랐고, 중국 팬덤은 밀라노 현지에서 응원 포스터 차량을 운영했다. 기사 10건(8개 매체 — 디스패치·패스트페이퍼·bnt뉴스·싱글리스트·톱스타뉴스·스포츠동아·스타뉴스·패션엔)을 한 묶음으로 모았다. 사진은 기사마다 실린 컷 12장을 중복 없이 골라 브랜드별로 나눴다 — MM6 Maison Margiela 5장(트렌치 룩 포토콜·프론트 로우·4컷 모음), Marni 5장(니트 룩·4컷 모음), 공통 · 전체 2장(09-20 출국길·10-06 밀라노→파리 정리 기사 컷). 기사 순서는 같은 매체 이름끼리 묶어 매체 첫 보도 순으로 정리했다.",
    "tags": [
-    "밀라노"
+    "밀라노",
+    "밀라노 패션위크"
+   ],
+   "stations": [
+    19
    ],
    "links": [
     {
-     "label": "MARNI 공식",
-     "url": "https://www.marni.com/"
+     "label": "디스패치 — [현장영상] '남자도 예쁘다'...박시우, 설레는 출국길 (김미류 기자, 09-20 10:52)",
+     "url": "https://www.dispatch.co.kr/2348164"
     },
     {
-     "label": "이너프컴퍼니 인스타",
-     "url": "https://www.instagram.com/inuffcompany/"
+     "label": "패스트페이퍼 — 마르니 쇼에서 또 만난 박시우 (김수빈 기자, 09-24 20:35)",
+     "url": "https://www.fastpapermag.com/2026/09/24/%eb%a7%88%eb%a5%b4%eb%8b%88-%ec%87%bc%ec%97%90%ec%84%9c-%eb%98%90-%eb%a7%8c%eb%82%9c-%eb%b0%95%ec%8b%9c%ec%9a%b0/"
+    },
+    {
+     "label": "패스트페이퍼 — MM6 쇼에서 만난 박시우, 밀라노에서 뭐했나요? (김수빈 기자, 09-24 23:30)",
+     "url": "https://www.fastpapermag.com/2026/09/24/mm6-%ec%87%bc%ec%97%90%ec%84%9c-%eb%a7%8c%eb%82%9c-%eb%b0%95%ec%8b%9c%ec%9a%b0-%eb%b0%80%eb%9d%bc%eb%85%b8%ec%97%90%ec%84%9c-%eb%ad%90%ed%96%88%eb%82%98%ec%9a%94/"
+    },
+    {
+     "label": "bnt뉴스 — 박시우, 밀라노 패션위크 첫 참석 (서정민 기자, 09-28 08:12)",
+     "url": "https://www.bntnews.co.kr/article/view/bnt202609280061"
+    },
+    {
+     "label": "bnt뉴스 — 박시우, 밀라노 이어 파리까지… 글로벌 패션 행보 (이반지 기자, 10-06 09:41)",
+     "url": "https://www.bntnews.co.kr/article/view/bnt202610060162"
+    },
+    {
+     "label": "싱글리스트 — 박시우, 홍콩 이어 밀라노 패션위크 집중조명...'글로벌 핫가이' 탄생 (용원중 기자, 09-28 08:12)",
+     "url": "https://www.slist.kr/news/articleView.html?idxno=769143"
+    },
+    {
+     "label": "톱스타뉴스 — 박시우, “패션 핫가이”로 떠오른 밀라노 패션위크 데뷔 (황선용 기자, 09-28 08:16)",
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16221715"
+    },
+    {
+     "label": "스포츠동아 — 박시우, 밀라노 홀린 ‘잘생쁨’…MM6·마르니도 주목 (이슬비 기자, 09-28 15:06)",
+     "url": "https://sports.donga.com/ent/article/all/20260928/134743959/1"
+    },
+    {
+     "label": "스타뉴스 — 박시우, 밀라노 패션위크 데뷔..글로벌 패션계가 주목하는 '라이징 아이콘' (한해선 기자, 09-28 18:01)",
+     "url": "https://www.starnewskorea.com/star/2026/09/28/2026092818002874784"
+    },
+    {
+     "label": "패션엔 — 박시우, 밀라노 패션위크 신예스타! MM6·마르니 럭셔리 브랜드 잇단 러브콜 (정소예 기자, 09-28)",
+     "url": "https://fashionn.com/board/read_new.php?number=62601&sel_cat=&table=1024"
+    }
+   ],
+   "sourceUrl": "https://sports.donga.com/ent/article/all/20260928/134743959/1",
+   "thumbs": [
+    "assets/2026-09-24-milan-press-02.jpg",
+    "assets/2026-09-24-milan-press-05.jpg",
+    "assets/2026-09-24-milan-press-03.jpg",
+    "assets/2026-09-24-milan-press-04.jpg",
+    "assets/2026-09-24-milan-press-09.jpg",
+    "assets/2026-09-24-milan-press-01.jpg",
+    "assets/2026-09-24-milan-press-08.jpg",
+    "assets/2026-09-24-milan-press-06.jpg",
+    "assets/2026-09-24-milan-press-07.jpg",
+    "assets/2026-09-24-milan-press-10.jpg",
+    "assets/2026-09-24-milan-press-12.jpg",
+    "assets/2026-09-24-milan-press-11.jpg"
+   ],
+   "thumb": "assets/2026-09-24-milan-press-02.jpg",
+   "photoGroups": [
+    {
+     "title": "MM6 Maison Margiela",
+     "thumbs": [
+      "assets/2026-09-24-milan-press-02.jpg",
+      "assets/2026-09-24-milan-press-05.jpg",
+      "assets/2026-09-24-milan-press-03.jpg",
+      "assets/2026-09-24-milan-press-04.jpg",
+      "assets/2026-09-24-milan-press-09.jpg"
+     ]
+    },
+    {
+     "title": "Marni",
+     "thumbs": [
+      "assets/2026-09-24-milan-press-01.jpg",
+      "assets/2026-09-24-milan-press-08.jpg",
+      "assets/2026-09-24-milan-press-06.jpg",
+      "assets/2026-09-24-milan-press-07.jpg",
+      "assets/2026-09-24-milan-press-10.jpg"
+     ]
+    },
+    {
+     "title": "공통 · 전체",
+     "thumbs": [
+      "assets/2026-09-24-milan-press-12.jpg",
+      "assets/2026-09-24-milan-press-11.jpg"
+     ]
     }
    ]
   },

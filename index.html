@@ -3149,6 +3149,15 @@
     .clockbtn,.switch{font-size:9px;padding:3.5px 6px}
     .clockbtn .em{font-size:10px}
   }
+  @media (max-width:380px){
+    /* 더 좁은 화면: 제목과 배지 글자를 한 단계 줄여 세 배지가 겹치지 않게 */
+    header{gap:6px}
+    h1{font-size:18px}
+    h1 .thin{font-size:14px}
+    .hright{gap:5px 3px}
+    .clockbtn,.switch{font-size:8.4px;padding:3px 5px;gap:1px}
+    .clockbtn .em{font-size:9px}
+  }
   html.cm-lock,html.cm-lock body{overflow:hidden!important}
 
   .cm{position:fixed;inset:0;z-index:9000;display:none;background:#08070b;overflow:hidden;

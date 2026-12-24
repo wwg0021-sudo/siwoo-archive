@@ -3473,6 +3473,52 @@
     .tabsbar .chips .chip .em{font-size:10.5px;width:11px;height:11px}
     .tabsbar .chips .chip .em svg{width:11px;height:11px}
   }
+
+  /* ---------- 📸 인스타 프로필 4탭 (2026-12-24) — 인스타 앱 프로필 스타일 아이콘 탭 바 + 틈 2px 3열 격자 ---------- */
+  .subtabs.igsubbar{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+    overflow:visible;padding:0;margin:0 -16px;
+    background:rgba(255,255,255,.97);border-bottom:1px solid #ECECEE;
+  }
+  .subtabs.igsubbar[hidden]{display:none}
+  .igsubtab{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    height:46px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;
+    color:#B6B6BC;cursor:pointer;-webkit-appearance:none;appearance:none;
+    -webkit-tap-highlight-color:transparent;transition:color .15s;
+  }
+  .igsubtab svg{width:26px;height:26px;display:block}
+  .igsubtab[aria-pressed="true"]{color:#17171B}
+  .igsubtab[aria-pressed="true"]::after{
+    content:"";position:absolute;left:21%;right:21%;bottom:0;height:2px;border-radius:2px;background:#17171B;
+  }
+  .igsubtab:focus-visible{outline:2px solid var(--lilac);outline-offset:-4px}
+  .igpgrid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;
+    margin:0 -16px;padding:0;background:#fff;
+  }
+  .igptile{
+    position:relative;display:block;width:100%;padding:0;margin:0;border:0;border-radius:0;
+    background:linear-gradient(150deg,#F2EAFE,#E7DDFB);overflow:hidden;cursor:pointer;
+    aspect-ratio:3/4;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+  }
+  .igpgrid-reels .igptile,
+  .igpgrid-story .igptile{aspect-ratio:9/16}
+  .igptile img{width:100%;height:100%;object-fit:cover;display:block}
+  .igptile:active img{opacity:.85}
+  .igptile .igticon{
+    position:absolute;right:7px;top:7px;z-index:2;display:flex;width:20px;height:20px;
+    color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));pointer-events:none;
+  }
+  .igptile .igticon svg{width:100%;height:100%;display:block;overflow:visible}
+  .igptile .igticon.igtplay{width:19px;height:19px;top:8px;right:8px}
+  .igptile.fallback{display:flex;align-items:center;justify-content:center;color:#5B21B6}
+  .igptile.fallback .fbi{display:flex;width:30px;height:30px;opacity:.85}
+  .igptile.fallback .fbi svg{width:100%;height:100%}
+  @media (min-width:620px){
+    .igpgrid{gap:3px}
+    .igptile .igticon{width:22px;height:22px;right:8px;top:8px}
+  }
 </style>
 </head>
 <body>
@@ -3903,7 +3949,7 @@
      샤오홍슈는 시우 본인 계정 글 41건을 사진 글·영상 글로, 인터뷰는 interviews 배열을
      kind: "video"(영상 인터뷰) / "text"(서면 인터뷰) 로 나눈다. */
   var SUBTABS = {
-    instagram: [{ id: "all", label: "전체" }, { id: "media", label: "매체" }],
+    instagram: [{ id: "all", label: "전체" }, { id: "reels", label: "릴스" }, { id: "story", label: "스토리" }, { id: "media", label: "매체" }],
     youtube: [{ id: "all", label: "전체" }, { id: "media", label: "매체" }],
     xiaohongshu: [{ id: "all", label: "전체" }, { id: "image", label: "이미지" }, { id: "video", label: "영상" }],
     interview: [{ id: "all", label: "전체" }, { id: "text", label: "서면 인터뷰" }]
@@ -4019,6 +4065,27 @@
       if (u.indexOf("instagram.com/") !== -1 && u.indexOf("/reel/") !== -1) return true;
     }
     return false;
+  }
+  /* 📸 인스타 프로필 4탭 (2026-12-24 사용자 지시 — 인스타 실제 프로필 스크린샷)
+     전체 = 박시우 본인(@parksiwooo_) + 공식 이너프컴퍼니(@inuffcompany) 인스타 게시물
+     릴스 = 그중 릴스·영상 게시물(스토리 제외) / 스토리 = 인스타 스토리 기록 / 매체 = 기존 인스타 → 매체 그대로. */
+  var IG_NATIVE_PLAT = { instagram: 1, inuff: 1 };
+  function isIgNative(e){ return !!e && !!IG_NATIVE_PLAT[e.platform]; }
+  function isIgStoryEntry(e){
+    if (!e) return false;
+    if (String(e.id || "").indexOf("-story-") !== -1) return true;
+    return String(e.title || "").indexOf("스토리") !== -1;
+  }
+  function hasIgReelSource(e){
+    if (!e) return false;
+    if (hasIgReelLink(e.links || [])) return true;
+    if (e.sourceUrl && hasIgReelLink(String(e.sourceUrl))) return true;
+    return false;
+  }
+  function isIgReelEntry(e){
+    if (!e || isIgStoryEntry(e)) return false;
+    if (hasIgReelSource(e)) return true;
+    return e.kind === "video" || isVideo(e);
   }
   function mediaReelShotIndices(e){
     var out = [];
@@ -4208,8 +4275,12 @@
     var q = norm(state.q).trim();
     var out = entries().filter(function(e){
       if (state.platform === BEHIND){ if (!e.behind) return false; }
-      else if (state.platform === "instagram" && state.sub === "media"){
-        if (isGoodsEntry(e) || !isMediaReel(e)) return false;
+      else if (state.platform === "instagram"){
+        if (isGoodsEntry(e)) return false;
+        if (state.sub === "media"){ if (!isMediaReel(e)) return false; }
+        else if (state.sub === "reels"){ if (!isIgNative(e) || !isIgReelEntry(e)) return false; }
+        else if (state.sub === "story"){ if (!isIgNative(e) || !isIgStoryEntry(e)) return false; }
+        else if (!isIgNative(e)) return false;
       }
       else if (state.platform === "youtube" && state.sub === "media"){
         if (e.platform !== "youtube" || !e.mediaTab) return false;
@@ -4274,7 +4345,7 @@
       return c;
     }
     if (state.platform === "instagram"){
-      var qi = norm(state.q).trim(), ci = { all: 0, media: 0 };
+      var qi = norm(state.q).trim(), ci = { all: 0, reels: 0, story: 0, media: 0 };
       entries().forEach(function(e){
         if (isGoodsEntry(e)) return;
         if (state.date && e.date !== state.date) return;
@@ -4282,7 +4353,11 @@
           var hay = [e.title, e.summary, e.caption, e.captionKo, e.date, tagsOf(e).join(" "), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
           if (norm(hay).indexOf(qi) === -1) return;
         }
-        if (e.platform === "instagram") ci.all++;
+        if (isIgNative(e)){
+          ci.all++;
+          if (isIgReelEntry(e)) ci.reels++;
+          if (isIgStoryEntry(e)) ci.story++;
+        }
         else if (isMediaReel(e)) ci.media++;
       });
       return ci;
@@ -4321,9 +4396,25 @@
     if (!defs.length || state.view !== "feed"){
       box.hidden = true;
       box.innerHTML = "";
+      box.className = "subtabs";
       return;
     }
     var c = subCounts();
+    /* 📸 인스타 — 인스타 앱 프로필처럼 아이콘만 있는 4탭 바 (전체·릴스·스토리·매체, 2026-12-24) */
+    if (state.platform === "instagram"){
+      box.className = "subtabs igsubbar";
+      box.setAttribute("aria-label", "인스타 보기 구분 — 전체·릴스·스토리·매체");
+      box.innerHTML = defs.map(function(d){
+        var n = c[d.id] || 0;
+        return '<button type="button" class="igsubtab" data-sub="' + esc(d.id) + '" data-igtab="' + esc(d.id) + '" aria-pressed="' +
+          (state.sub === d.id ? "true" : "false") + '" aria-label="' + esc(d.label) + '" title="' + esc(d.label) + ' · ' + n + '개">' +
+          igTabIcon(d.id) + '</button>';
+      }).join("");
+      box.hidden = false;
+      return;
+    }
+    box.className = "subtabs";
+    box.setAttribute("aria-label", "세부 보기");
     box.innerHTML = defs.map(function(d){
       return '<button type="button" class="subtab" data-sub="' + esc(d.id) + '" aria-pressed="' +
         (state.sub === d.id ? "true" : "false") + '">' + esc(d.label) +
@@ -4529,7 +4620,90 @@
     state.shotIdx = indexShots(shots);
     return '<div class="cggrid view-enter">' + out.join("") + '</div>';
   }
-  /* 🎞 매체 격자 — 인스타 → 매체(릴스)와 유튜브 → 매체가 함께 쓰는 3열 격자 (2026-12-23) */
+  /* 📸 인스타 프로필 4탭 격자 (2026-12-24 사용자 지시) — 인스타 앱 프로필처럼 틈 2px·모서리 각진 3열 풀블리드 타일.
+     전체(3:4) = 게시물 커버 1장 + 오른쪽 위 작은 흰 아이콘(여러 장=겹친 네모, 릴스·영상=재생 삼각형, 1장=없음)
+     릴스(9:16) = 릴스·영상 게시물 커버 (모두 릴스라 아이콘 없음 — 2026-12-24 추가 지시 "릴스는 좀 길쭉하다")
+     스토리(9:16) = 인스타 스토리 영상 한 편씩(재생 아이콘) / 매체(3:4) = 기존 매체 릴스 낱장 그대로.
+     타일에 날짜·글자 배지는 두지 않는다. 누르면 게시물 상세(전체·릴스) 또는 크게 보기(스토리·매체). */
+  function igTabIcon(id){
+    if (id === "all"){
+      var r = "", xs = [3.2, 9.6, 16], ys = [3.2, 9.6, 16];
+      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++)
+        r += '<rect x="' + xs[b] + '" y="' + ys[a] + '" width="4.8" height="4.8" rx="1.2"/>';
+      return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">' + r + '</svg>';
+    }
+    if (id === "reels"){
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+        '<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="5.2"/>' +
+        '<path d="M10.2 8.4v7.2l5.9-3.6z" fill="currentColor" stroke="none"/></svg>';
+    }
+    if (id === "story"){
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+        '<circle cx="12" cy="12" r="8.6"/>' +
+        '<circle cx="12" cy="12" r="4.9" stroke-width="1.9" stroke-dasharray="2.1 2.6"/></svg>';
+    }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false">' +
+      '<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="3.6"/>' +
+      '<circle cx="12" cy="10.2" r="2.5"/>' +
+      '<path d="M7.6 16.9c1-2 2.6-3 4.4-3s3.4 1 4.4 3"/></svg>';
+  }
+  function igTileBadge(kind){
+    if (kind === "multi") return '<span class="igticon igtmulti" aria-hidden="true">' + multiIcon() + '</span>';
+    if (kind === "play") return '<span class="igticon igtplay" aria-hidden="true">' + playIcon() + '</span>';
+    return "";
+  }
+  function igPostTileIcon(e, t){
+    if (isIgReelEntry(e) || videoOfThumb(e, 0)) return "play";
+    if (t.length > 1) return "multi";
+    return "";
+  }
+  function igFallbackTile(e){
+    return '<button type="button" class="igptile fallback" data-post="' + esc(e.id) + '"' +
+      ' aria-label="' + esc(e.title) + ' 열기" title="' + esc(e.title) + '">' +
+      '<span class="fbi" aria-hidden="true">' + platIcon(e.platform) + '</span></button>';
+  }
+  function igProfileHTML(rows){
+    var mShots = state.shots || [];
+    if (state.sub === "media"){
+      /* 매체 — 기존 인스타 → 매체 데이터(매체 계정의 인스타 릴스 낱장) 그대로, 인스타 격자 옷만 입힌다 */
+      return '<div class="igpgrid igpgrid-media view-enter">' + mShots.map(function(s, k){
+        var e = s.e;
+        var title = shotTitleOf(e, s.i) || e.title || "";
+        var v = videoOfThumb(e, s.i) || hasIgReelLink((e.shotLinks && e.shotLinks[s.i]) || e.links);
+        return '<button type="button" class="igptile" data-shot="' + k + '"' +
+          ' aria-label="' + esc(title) + ' 크게 보기" title="' + esc(title) + '">' +
+          (s.src ? '<img src="' + esc(s.src) + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' : '') +
+          (v ? igTileBadge("play") : "") +
+        '</button>';
+      }).join("") + '</div>';
+    }
+    if (state.sub === "story"){
+      /* 스토리 — 스토리 영상 한 편씩 9:16 세로 타일 (state.shots = 스토리 기록의 사진·영상 칸 순서) */
+      return '<div class="igpgrid igpgrid-story view-enter">' + mShots.map(function(s, k){
+        var e = s.e;
+        var title = shotTitleOf(e, s.i) || e.title || "";
+        if (!s.src) return igFallbackTile(e);
+        var v = videoOfThumb(e, s.i) || isVideoShot(e, s.i);
+        return '<button type="button" class="igptile" data-shot="' + k + '"' +
+          ' aria-label="' + esc(title) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(title) + '">' +
+          '<img src="' + esc(s.src) + '" alt="' + esc(title) + '" loading="lazy" decoding="async">' +
+          (v ? igTileBadge("play") : "") +
+        '</button>';
+      }).join("") + '</div>';
+    }
+    var reels = state.sub === "reels";
+    return '<div class="igpgrid' + (reels ? " igpgrid-reels" : " igpgrid-all") + ' view-enter">' + rows.map(function(e){
+      var t = thumbsOf(e);
+      if (!t.length) return igFallbackTile(e);
+      var badge = reels ? "" : igTileBadge(igPostTileIcon(e, t));
+      return '<button type="button" class="igptile" data-post="' + esc(e.id) + '"' +
+        ' aria-label="' + esc(e.title) + (t.length > 1 ? ' · 사진 ' + t.length + '장' : '') + (isIgReelEntry(e) ? ' · 릴스' : '') + ' 열기" title="' + esc(e.title) + '">' +
+        '<img src="' + esc(t[0]) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async">' +
+        badge +
+      '</button>';
+    }).join("") + '</div>';
+  }
+  /* 🎞 매체 격자 — 유튜브 → 매체가 쓰는 3열 격자 (2026-12-23) */
   function mediaGridHTML(){
       var mShots = state.shots || [];
       return '<div class="iggrid view-enter">' + mShots.map(function(s, k){
@@ -4548,11 +4722,17 @@
   }
   function feedHTML(rows){
     if (!rows.length){
+      if (state.platform === "instagram"){
+        if (state.sub === "reels") return emptyHTML("릴스가 아직 없어요", "인스타 릴스·영상 게시물이 여기에 모입니다.");
+        if (state.sub === "story") return emptyHTML("스토리가 아직 없어요", "인스타 스토리 기록이 여기에 모입니다.");
+        if (state.sub === "media") return emptyHTML("매체 릴스가 아직 없어요", "매체 계정이 올린 인스타 릴스가 여기에 모입니다.");
+      }
       var em = EMPTY_PLAT[state.platform];
       if (em) return emptyHTML(em[0], em[1]);
       return emptyHTML("조건에 맞는 게시물이 없어요", "다른 플랫폼이나 키워드로 찾아보세요.");
     }
-    if ((state.platform === "instagram" || state.platform === "youtube") && state.sub === "media") return mediaGridHTML();
+    if (state.platform === "instagram") return igProfileHTML(rows);
+    if (state.platform === "youtube" && state.sub === "media") return mediaGridHTML();
     if (isBoxPlatform(state.platform)) return boxesHTML(rows);
     if (state.platform === POCA) return pocaHTML(rows);
     /* 개별 플랫폼 탭은 정거장 상세와 같은 1열 풀폭 박스 — 공식계정 탭(인스타·샤오홍슈·웨이보·도우인·

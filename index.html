@@ -3544,35 +3544,7 @@
   body[data-platform="inuff"] .metaline .chip-corner .n,
   body[data-platform="instagram"] .metaline .chip-corner .n{display:none}
 
-  /* ---------- 2026-12-25 공식 계정 탭 8개 묶음 테두리 — 얇은 보라 테두리 + 옅은 배경, 안쪽 칩은 그대로 ----------
-     12-25 두 줄 고정: 1줄 인스타·inuffcompany·OFFICE CRUSH·유튜브 / 2줄 샤오홍슈·웨이보·도우인·웨이디안 ---------- */
-  .tabsbar .chips .plat-group-official{
-    display:flex;flex-direction:column;align-items:stretch;gap:3px;flex:0 0 auto;max-width:100%;min-width:0;
-    margin:0;padding:3px 4px;
-    border:1px solid #D7C6F8;border-radius:14px;
-    background:linear-gradient(180deg,#FBF7FF,#F2E9FF);
-    box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 1px 3px rgba(109,40,217,.08);
-  }
-  .tabsbar .chips .plat-group-official .plat-group-row{
-    display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:3px;min-width:0;
-  }
-  .tabsbar .chips .plat-group-official .chip{background:#fff}
-  .tabsbar .chips .plat-group-official .chip[aria-pressed="true"]{
-    background:linear-gradient(135deg,var(--lilac),var(--lilac-d));border-color:transparent;color:#fff;
-    box-shadow:0 3px 9px rgba(109,40,217,.26);
-  }
-  @media (min-width:481px){
-    .tabsbar .chips .plat-group-official{gap:5px;padding:3px 5px;border-radius:16px}
-    .tabsbar .chips .plat-group-official .plat-group-row{gap:5px}
-  }
-  /* 좁은 폰(375px 이하) — 공식 박스 1줄 4개가 넘치지 않도록 안쪽 칩 여백·글자만 살짝 줄인다 */
-  @media (max-width:379px){
-    .tabsbar .chips .plat-group-official{gap:2px;padding:3px 3px}
-    .tabsbar .chips .plat-group-official .plat-group-row{gap:2px}
-    .tabsbar .chips .plat-group-official .chip{padding:3px 3px;font-size:10.5px;gap:2px}
-    .tabsbar .chips .plat-group-official .chip .em.chipem-img,
-    .tabsbar .chips .plat-group-official .chip .em.chipem-img img.chipimg{width:10px;height:10px}
-  }
+  /* 2026-12-25 공식 계정 박스·탭 바 스타일은 파일 끝 "플랫 탭" 블록으로 이동 (라운드 제거·딱 붙인 인스타형) */
 
   /* ---------- 2026-12-25 상단 공식 계정 탭 실제 로고 아이콘 (확정 PNG 7종) — 17px(모바일)/18px, 둥근사각 · pfp 2종은 원형 ---------- */
   .tabsbar .chips .chip .em.chipem-img{width:17px;height:17px;font-size:17px;border-radius:4px;overflow:hidden;flex:none}
@@ -3581,6 +3553,97 @@
   @media (min-width:481px){
     .tabsbar .chips .chip .em.chipem-img{width:18px;height:18px;font-size:18px}
     .tabsbar .chips .chip .em.chipem-img img.chipimg{width:18px;height:18px}
+  }
+
+  /* =======================================================================
+     2026-12-25 탭 바 — 라운드 없애고 딱 붙인 인스타형 플랫 탭
+     (사용자: "라운드형 없애고 붙여보자.... 인스타처럼")
+     · 칩·공식 박스 모두 직각(border-radius:0), 칩 사이 gap:0 + 1px 얇은 구분선
+     · 구성: 전체보기(한 줄 전체) → 공식 계정 4×2 박스 → 말랑콩떡시우 이하 11탭 4열 격자
+     · 활성 탭 = 옅은 보라 틴트 + 진한 보라 글자 + 하단 2px 보라 언더라인(::after)
+     · 공식 계정 7종 로고 PNG·INUFF/OFFICE CRUSH 원형 프사는 그대로 유지
+     ======================================================================= */
+  .tabsbar{
+    padding:0;margin:0 -16px;display:block;
+    background:rgba(255,255,255,.96);
+    border-bottom:1px solid #EFEFEF;
+  }
+  .tabsbar .chips{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;row-gap:0;
+    padding:0 16px;overflow:visible;background:#fff;align-content:flex-start;
+    -webkit-mask-image:none;mask-image:none;
+  }
+  .tabsbar .chips .chip{
+    display:flex;align-items:center;justify-content:center;gap:2px;
+    margin:0;min-width:0;padding:8px 2px;
+    border:0;border-right:1px solid #EAEAEA;border-bottom:1px solid #EAEAEA;border-radius:0;
+    background:#fff;color:var(--ink-2);
+    font-size:11px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;
+    box-shadow:none;position:relative;cursor:pointer;
+    transition:background .15s,color .15s;
+  }
+  .tabsbar .chips .chip .n{display:none}
+  .tabsbar .chips .chip .em{width:11px;height:11px;font-size:11px}
+  .tabsbar .chips .chip .em svg{width:11px;height:11px}
+  .tabsbar .chips .chip:hover{background:#FAF8FF}
+  .tabsbar .chips .chip:focus-visible{outline:2px solid var(--lilac);outline-offset:-2px}
+  .tabsbar .chips > .chip[data-platform="all"]{
+    grid-column:1 / -1;justify-content:flex-start;padding:9px 10px;font-size:12px;border-bottom:0;
+  }
+  .tabsbar .chips > .chip[data-platform="all"] .em{width:13px;height:13px;font-size:12px}
+  /* 공식 계정 박스 4×2 — 직각 얇은 보라 테두리·내부 4열 균등 */
+  .tabsbar .chips .plat-group-official{
+    grid-column:1 / -1;display:flex;flex-direction:column;gap:0;
+    margin:0;padding:0;border:1px solid #D7C6F8;border-radius:0;
+    background:#FAF7FF;box-shadow:none;max-width:none;min-width:0;
+  }
+  .tabsbar .chips .plat-group-official .plat-group-row{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;min-width:0;
+  }
+  .tabsbar .chips .plat-group-official .chip{
+    background:transparent;border-right:1px solid #E5DDF5;border-bottom:1px solid #E5DDF5;
+    padding:7px 2px;font-size:9px;gap:2px;letter-spacing:-.15px;
+  }
+  .tabsbar .chips .plat-group-official .plat-group-row:last-child .chip{border-bottom:0}
+  .tabsbar .chips .plat-group-official .chip:nth-child(4){border-right:0}
+  .tabsbar .chips .plat-group-official .chip:hover{background:#F3ECFF}
+  .tabsbar .chips .plat-group-official .chip .em.chipem-img,
+  .tabsbar .chips .plat-group-official .chip .em.chipem-img img.chipimg{
+    width:12px;height:12px;font-size:12px;border-radius:2px;
+  }
+  .tabsbar .chips .plat-group-official .chip .em.chipem-img img.chipimg.round{border-radius:50%}
+  /* 활성 탭 — 인스타풍 하단 보라 언더라인 + 옅은 틴트 + 진한 보라 글자 */
+  .tabsbar .chips .chip[aria-pressed="true"],
+  .tabsbar .chips .plat-group-official .chip[aria-pressed="true"]{
+    background:#F3ECFF;color:var(--lilac-d);border-bottom-color:#7C3AED;box-shadow:none;
+  }
+  .tabsbar .chips .chip[aria-pressed="true"]::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#7C3AED;pointer-events:none;
+  }
+  .tabsbar .chips .chip[aria-pressed="true"] .n{opacity:.9}
+  @media (min-width:481px){
+    .tabsbar .chips .chip{padding:9px 4px;font-size:12.5px;gap:3px}
+    .tabsbar .chips .chip .n{display:inline;font-size:11px;opacity:.55;margin-left:1px}
+    .tabsbar .chips .chip .em{width:13px;height:13px;font-size:13px}
+    .tabsbar .chips .chip .em svg{width:13px;height:13px}
+    .tabsbar .chips > .chip[data-platform="all"]{font-size:13px;padding:10px 12px}
+    .tabsbar .chips .plat-group-official .chip{padding:8px 3px;font-size:10.5px;gap:3px;letter-spacing:-.25px}
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img,
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img img.chipimg{width:15px;height:15px;font-size:15px}
+  }
+  @media (max-width:389px){
+    .tabsbar .chips .chip{padding:8px 2px;font-size:10.5px;gap:1px;letter-spacing:-.4px}
+    .tabsbar .chips .plat-group-official .chip{padding:6px 1px;font-size:9px;gap:1px;letter-spacing:-.25px}
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img,
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img img.chipimg{width:10px;height:10px;font-size:10px}
+  }
+  @media (max-width:339px){
+    .tabsbar .chips .chip{padding:8px 1px;font-size:9.6px;gap:1px;letter-spacing:-.4px}
+    .tabsbar .chips .chip .em{width:10px;height:10px;font-size:10px}
+    .tabsbar .chips > .chip[data-platform="all"]{font-size:11px;padding:8px 8px}
+    .tabsbar .chips .plat-group-official .chip{padding:5px 0;font-size:8px;gap:1px;letter-spacing:-.2px}
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img,
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img img.chipimg{width:9px;height:9px;font-size:9px}
   }
 </style>
 </head>

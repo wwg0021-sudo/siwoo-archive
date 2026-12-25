@@ -26,11 +26,11 @@
    "soft": "#FCE9F3"
   },
   {
-   "id": "officecrush",
-   "label": "OFFICE CRUSH",
-   "emoji": "💼",
-   "c": "#7C3AED",
-   "soft": "#F1E8FF"
+   "id": "inuff",
+   "label": "inuffcompany",
+   "emoji": "🏢",
+   "c": "#4338CA",
+   "soft": "#E9EAFE"
   },
   {
    "id": "xiaohongshu",
@@ -54,11 +54,18 @@
    "soft": "#E7E9EE"
   },
   {
-   "id": "inuff",
-   "label": "inuffcompany",
-   "emoji": "🏢",
-   "c": "#4338CA",
-   "soft": "#E9EAFE"
+   "id": "officecrush",
+   "label": "OFFICE CRUSH",
+   "emoji": "💼",
+   "c": "#7C3AED",
+   "soft": "#F1E8FF"
+  },
+  {
+   "id": "youtube",
+   "label": "유튜브",
+   "emoji": "▶️",
+   "c": "#B45309",
+   "soft": "#FDEEE5"
   },
   {
    "id": "promo",
@@ -87,13 +94,6 @@
    "emoji": "🔴",
    "c": "#DC2626",
    "soft": "#FEE2E2"
-  },
-  {
-   "id": "youtube",
-   "label": "유튜브",
-   "emoji": "▶️",
-   "c": "#B45309",
-   "soft": "#FDEEE5"
   },
   {
    "id": "magazine",
@@ -1993,6 +1993,90 @@
  ],
  "entries": [
   {
+   "id": "2026-12-25-inuff-reel-apan-behind-film",
+   "date": "2026-12-25",
+   "time": "12:00",
+   "platform": "inuff",
+   "kind": "video",
+   "media": true,
+   "title": "이너프컴퍼니 — [#INFilm] PARK SIWOO 2026 APAN Star Awards Behind Film 릴스 (12.25)",
+   "summary": "이너프컴퍼니 인스타그램(@inuffcompany)이 12-25 정오 무렵 올린 24.9초 세로 릴스(720×1280 H.264·AAC, 원본 5.1MB). 같은 날 12:00:04 KST에 공식 X에 공개한 25초 세로 영상과 같은 편으로, 2분 27초 풀버전은 공식 유튜브(HrMpLDRHobg)에 있다. 인스타그램 게시 시각과 원문 릴스 숏코드(링크)는 비로그인 접근 제한·뷰어 캐시로 확인하지 못했다(공식 X 12-25 12:00:04 KST). 내용은 0~3초 ‘2026 APAN STAR AWARDS with PARK SIWOO’ 글자가 세로로 돌아간 화면에서 검은 정장의 박시우가 카메라를 가리키는 오프닝, 4~6초 에이판 로고 포토월에서 손 흔들기와 뒤로 걷는 뒷모습, 8~16초 무대 마이크 앞에서 분홍빛 트로피와 꽃다발을 들고 소감을 말하며 웃는 모습, 18초 트로피를 든 얼굴 클로즈업, 20초 꽃다발·화환 사이에 앉아 트로피 두 개를 든 모습, 22초 카메라를 보며 말하는 모습, 24초 ‘INUFFCOMPANY’ 로고로 끝난다. 캡션은 ‘[#INFilm] / PARK SIWOO / 2026 APAN Star Awards Behind Film / 📺 Full ver ▶ INUFF COMPANY YouTube / #PARKSIWOO #박시우 #2026APANStarAwards #APANStarAwards #INUFFCOMPANY #이너프컴퍼니’로, 같은 시각 공식 X 게시물과 같은 문구다. 원본 MP4(표시 720×1280·저장 1280×720에 회전 메타데이터, H.264 30fps·AAC 64kbps, 24.88초, 5,104,246바이트, md5 4a52fdd85d3a27649e36747e1cd3f6ce)는 재인코딩 없이 그대로 Drive ‘시우/영상’에 inuff_2026-12-25_APANBehindFilm_릴스.mp4로 올려 링크 공개로 두었고, 카드를 누르면 아카이브 안에서 바로 재생된다. 아카이브 썸네일은 영상 2초 지점 프레임(720×1280)을 가로 800px(800×1422) JPEG로 줄여 넣었다.",
+   "caption": "[#INFilm]\n\nPARK SIWOO\n2026 APAN Star Awards Behind Film\n\n📺 Full ver ▶ INUFF COMPANY YouTube\n\n#PARKSIWOO #박시우\n#2026APANStarAwards #APANStarAwards\n#INUFFCOMPANY #이너프컴퍼니",
+   "tags": [
+    "이너프컴퍼니",
+    "에이판"
+   ],
+   "links": [
+    {
+     "label": "X 공식 게시물 (INUFF COMPANY, 2026-12-25 12:00:04 KST · 같은 25초 세로 영상)",
+     "url": "https://x.com/inuffcompany/status/2136295887119024295"
+    },
+    {
+     "label": "유튜브 풀버전 · [PARK SIWOO] 2026 APAN STAR AWARDS Behind Film (2분 27초)",
+     "url": "https://www.youtube.com/watch?v=HrMpLDRHobg"
+    },
+    {
+     "label": "Drive 원본 영상 · inuff_2026-12-25_APANBehindFilm_릴스.mp4 (720×1280, 24.9초, 5.1MB)",
+     "url": "https://drive.google.com/file/d/1eLFgbGrIf5H7jrBz7qxgvBkqcDMKhmTa/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    },
+    {
+     "label": "인스타그램 계정 @inuffcompany (원문 릴스 링크·숏코드는 비로그인 확인 불가)",
+     "url": "https://www.instagram.com/inuffcompany/"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-25-inuff-reel-APANBehindFilm.jpg"
+   ],
+   "thumb": "assets/2026-12-25-inuff-reel-APANBehindFilm.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1eLFgbGrIf5H7jrBz7qxgvBkqcDMKhmTa/view",
+   "embed": "https://drive.google.com/file/d/1eLFgbGrIf5H7jrBz7qxgvBkqcDMKhmTa/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-25-inuff-reel-APANBehindFilm.jpg",
+     "name": "inuff_2026-12-25_APANBehindFilm_릴스.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1eLFgbGrIf5H7jrBz7qxgvBkqcDMKhmTa/view",
+     "embed": "https://drive.google.com/file/d/1eLFgbGrIf5H7jrBz7qxgvBkqcDMKhmTa/preview",
+     "dur": 24.9
+    }
+   ],
+   "author": "이너프컴퍼니",
+   "handle": "인스타 @inuffcompany"
+  },
+  {
+   "id": "2026-12-25-youtube-HrMpLDRHobg",
+   "date": "2026-12-25",
+   "time": "12:00",
+   "platform": "youtube",
+   "kind": "video",
+   "media": true,
+   "title": "유튜브 — [PARK SIWOO] 2026 APAN STAR AWARDS Behind Film (롱폼 2분 27초)",
+   "summary": "이너프컴퍼니 공식 유튜브(@inuffcompany)가 12-25 12:00:31 KST에 올린 2분 27초(147초) [#INFilm] ‘PARK SIWOO 2026 APAN STAR AWARDS Behind Film’. 같은 날 정오 공식 X·인스타그램에 올린 25초 릴스의 풀버전이다. 시상식에 가는 길에 “노미네이트만으로도 영광인데 상을 받으러 간다니 긴장되고 설렌다”고 말하는 인터뷰로 시작해, 2026 다날 에이판 스타 어워즈에서 남자배우 인기상과 베스트 커플상 두 개를 받은 박시우의 수상 소감 — 팬들 사랑 덕분에 받은 상이라며 ‘이 사랑을 받을 자격이 있나’ 되묻는 한 해였다는 이야기, 〈검사실의 제안〉 이채하의 영원한 검사 주태선 역 김윤식 배우에게 감사 인사를 전하는 베스트 커플상 소감 — 이 이어지고, 마지막에는 트로피 두 개를 들고 “아까 너무 긴장해서 소감을 제대로 못 드렸는데 오늘 프롬에 더 긴 글로 남길게요”라고 인사한다. 확인 시점(12-25 12:35 KST) 채널 영상 목록 표시 조회수 646회. 유튜브 임베드로 아카이브 안에서 바로 재생된다. 아카이브 표지는 유튜브 공식 썸네일(1280×720, ‘2026 APAN STAR AWARDS Behind Film’)을 800px JPEG로 줄여 넣었고, 원본 영상 파일은 이 환경에서 유튜브 내려받기(yt-dlp 등)가 막혀(429/403) Drive 백업은 하지 못했다.",
+   "caption": "[#INFilm]\n\nOfficial Youtube : https://youtube.com/@inuffcompany\nOfficial Instagram : https://www.instagram.com/inuffcompany \nOfficial X : https://x.com/inuffcompany\n\nⓒ INUFF COMPANY. All Rights Reserved\n\n#PARKSIWOO #박시우\n#2026APANStarAwards #APANStarAwards\n#INUFFCOMPANY #이너프컴퍼니",
+   "tags": [
+    "이너프컴퍼니",
+    "에이판"
+   ],
+   "links": [
+    {
+     "label": "유튜브 원본 (INUFF COMPANY, 2026-12-25 12:00 KST · 2분 27초)",
+     "url": "https://www.youtube.com/watch?v=HrMpLDRHobg"
+    }
+   ],
+   "sourceUrl": "https://www.youtube.com/watch?v=HrMpLDRHobg",
+   "videoUrl": "https://www.youtube.com/watch?v=HrMpLDRHobg",
+   "embed": "https://www.youtube.com/embed/HrMpLDRHobg",
+   "thumbs": [
+    "assets/youtube/HrMpLDRHobg.jpg"
+   ],
+   "thumb": "assets/youtube/HrMpLDRHobg.jpg",
+   "author": "이너프컴퍼니",
+   "handle": "유튜브 @inuffcompany"
+  },
+  {
    "id": "2026-12-25-inuff-inframe-letter-dhvh3lisrzv",
    "date": "2026-12-25",
    "time": "00:30",
@@ -2182,22 +2266,23 @@
    "handle": "유튜브 @inuffcompany"
   },
   {
-   "id": "2026-12-24-instagram-story-4059140285291629997",
+   "id": "2026-12-24-inuff-story-4059140285291629997",
    "date": "2026-12-24",
    "time": "19:14",
-   "platform": "instagram",
+   "platform": "inuff",
    "kind": "video",
    "media": true,
-   "title": "인스타 스토리 — 2026 에이판 스타 어워즈 무대 옆, 트로피·꽃다발 (이너프컴퍼니 스토리 리포스트 · 12.24)",
-   "summary": "박시우가 자기 인스타그램(@parksiwooo_)에 12-24 19:14:10 KST 올린 인스타그램 스토리 1편(24시간 후 소멸). 720×1280 H.264 18.6초 세로 영상(3.47MB, 소리 없음)으로, 이너프컴퍼니(@inuffcompany)가 올린 스토리를 자기 스토리로 리포스트(공유)한 것이다 — 화면 위쪽에 inuffcompany 프로필과 핸들, 아래쪽에 ‘@parksiwooo_ #2026APANStarAwards #APANStarAwards’가 붙어 있다. 보라색 조명이 감도는 2026 에이판 스타 어워즈 무대 옆에서 검은 정장 차림의 박시우가 분홍빛 트로피와 꽃다발을 들고 웃으며 지나가고, 뒤편에 행사 관계자들이 흐릿하게 비친다. 이 영상의 원본 이너프컴퍼니 스토리는 아카이브에 없어(이너프 스토리 목록 캐시에 안 잡힘) 이 리포스트가 유일한 기록이다. 같은 날 03:24 KST에 올린 사진 스토리(본인 게시물 DhTQ1_9kjsu 공유)는 게시물 2026-12-24-instagram-dhtq1_9kjsu 링크에 그대로 두었다. 원본 MP4는 Drive ‘시우/영상’에 #에이판2026_parksiwooo_2026-12-24_4059140285291629997.mp4로 링크 공개 백업했고(md5 f0be780952a91f0431b087601882915c), 표지는 3초 지점 프레임을 가로 800px(800×1422) JPEG로 맞췄다.",
+   "title": "inuffcompany 스토리 — 2026 에이판 스타 어워즈 무대 옆, 트로피·꽃다발 (박시우 스토리 리포스트 · 12.24)",
+   "summary": "이너프컴퍼니(@inuffcompany)가 12-24 저녁 올린 인스타그램 스토리를 박시우(@parksiwooo_)가 19:14:10 KST에 자기 스토리로 리포스트(공유)한 1편(24시간 후 소멸). 720×1280 H.264 18.6초 세로 영상(3.47MB, 소리 없음)으로, 화면 위쪽에 inuffcompany 프로필과 핸들, 아래쪽에 ‘@parksiwooo_ #2026APANStarAwards #APANStarAwards’가 붙어 있다. 보라색 조명이 감도는 2026 에이판 스타 어워즈 무대 옆에서 검은 정장 차림의 박시우가 분홍빛 트로피와 꽃다발을 들고 웃으며 지나가고, 뒤편에 행사 관계자들이 흐릿하게 비친다. 원본 이너프컴퍼니 스토리는 따로 확인되지 않아(이너프 스토리 목록 캐시에 안 잡힘) 이 리포스트가 유일한 기록이다. 내용이 이너프컴퍼니 스토리라 12-25 확인 후 시우 인스타(instagram)에서 이너프컴퍼니(inuff)로 옮겼다. 같은 날 03:24 KST에 올린 박시우의 사진 스토리(본인 게시물 DhTQ1_9kjsu 공유)는 게시물 2026-12-24-instagram-dhtq1_9kjsu 링크에 그대로 두었다. 원본 MP4는 Drive ‘시우/영상’에 #에이판2026_parksiwooo_2026-12-24_4059140285291629997.mp4로 링크 공개 백업했고(md5 f0be780952a91f0431b087601882915c), 표지는 3초 지점 프레임을 가로 800px(800×1422) JPEG로 맞췄다.",
    "tags": [
     "에이판",
     "에이판 스타 어워즈",
-    "스토리"
+    "스토리",
+    "이너프컴퍼니"
    ],
    "links": [
     {
-     "label": "인스타 스토리 (박시우 @parksiwooo_, 12-24 19:14 KST · 이너프컴퍼니 스토리 리포스트 · 24시간 후 소멸)",
+     "label": "인스타 스토리 (이너프컴퍼니 스토리 → 박시우 @parksiwooo_ 리포스트, 12-24 19:14 KST · 24시간 후 소멸)",
      "url": "https://www.instagram.com/stories/parksiwooo_/4059140285291629997/"
     },
     {
@@ -2215,7 +2300,7 @@
     "assets/2026-12-24-instagram-story-4059140285291629997.jpg"
    ],
    "thumbMedia": [
-    "박시우"
+    "이너프컴퍼니"
    ],
    "thumbTitles": [
     "영상"
@@ -2227,12 +2312,12 @@
     "19:14"
    ],
    "thumbNotes": [
-    "인스타그램 스토리(박시우 @parksiwooo_, 12-24 19:14 KST) 3초 지점 프레임(720×1280)을 가로 800px(800×1422) JPEG로 맞춘 표지. 보라색 무대에서 검은 정장 차림으로 분홍빛 트로피와 꽃다발을 들고 웃는 박시우. 화면 위 inuffcompany 헤더, 아래 ‘@parksiwooo_ #2026APANStarAwards #APANStarAwards’. 원본 영상(720×1280, 18.6초, 3.47MB, md5 f0be780952a91f0431b087601882915c)은 Drive ‘시우/영상’에 #에이판2026_parksiwooo_2026-12-24_4059140285291629997.mp4로 링크 공개 백업했다."
+    "인스타그램 스토리(이너프컴퍼니 스토리 → 박시우 @parksiwooo_ 리포스트, 12-24 19:14 KST) 3초 지점 프레임(720×1280)을 가로 800px(800×1422) JPEG로 맞춘 표지. 보라색 무대에서 검은 정장 차림으로 분홍빛 트로피와 꽃다발을 들고 웃는 박시우. 화면 위 inuffcompany 헤더, 아래 ‘@parksiwooo_ #2026APANStarAwards #APANStarAwards’. 원본 영상(720×1280, 18.6초, 3.47MB, md5 f0be780952a91f0431b087601882915c)은 Drive ‘시우/영상’에 #에이판2026_parksiwooo_2026-12-24_4059140285291629997.mp4로 링크 공개 백업했다."
    ],
    "shotLinks": [
     [
      {
-      "label": "인스타 스토리 (박시우 @parksiwooo_, 12-24 19:14 KST · 이너프컴퍼니 스토리 리포스트 · 24시간 후 소멸)",
+      "label": "인스타 스토리 (이너프컴퍼니 스토리 → 박시우 @parksiwooo_ 리포스트, 12-24 19:14 KST · 24시간 후 소멸)",
       "url": "https://www.instagram.com/stories/parksiwooo_/4059140285291629997/"
      },
      {
@@ -2256,7 +2341,9 @@
      "sourceUrl": "https://www.instagram.com/stories/parksiwooo_/4059140285291629997/",
      "dur": 18.6
     }
-   ]
+   ],
+   "author": "이너프컴퍼니",
+   "handle": "인스타 @inuffcompany"
   },
   {
    "id": "2026-12-25-inuff-inframe-dhvh2zieo7",

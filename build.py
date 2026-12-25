@@ -164,7 +164,7 @@ def load():
     pids = [p.get("id") for p in data["platforms"]]
     if len(pids) != len(set(pids)):
         fail("platforms id 중복: %r" % pids)
-    for need in ("instagram", "xiaohongshu", "weibo", "douyin", "inuff", "promo", "ambassador", "live", "youtube", "magazine", "fanmeeting", "poca", "fan", "bolppalmuk", "press"):
+    for need in ("instagram", "xiaohongshu", "weibo", "douyin", "inuff", "ambassador", "live", "youtube", "magazine", "fanmeeting", "poca", "fan", "bolppalmuk", "press"):
         if need not in pids:
             fail("platforms 에 %s 가 없습니다: %r" % (need, pids))
     if "official" in pids:
@@ -175,14 +175,15 @@ def load():
             if not p.get(k):
                 fail("platforms 항목에 %s 없음: %r" % (k, p))
     # 2026-12-25 14:08 사용자 지시: 공식 계정 박스 8개는 그대로 두 줄(1줄 인스타·inuffcompany·OFFICE CRUSH·유튜브 /
-    # 2줄 샤오홍슈·웨이보·도우인·웨이디안) → 그 아래 영상 앞쪽(말랑콩떡시우·라이브·팬캠) → 행사·앰배서더·팬미팅·포카 →
+    # 2줄 샤오홍슈·웨이보·도우인·웨이디안) → 그 아래 영상 앞쪽(말랑콩떡시우·라이브·팬캠) → 앰배서더·팬미팅·포카 →
     # 기사·잡지 나란히(기사·잡지; 인터뷰는 플랫폼이 아니라 interviews 배열 탭이라 index.html CATS 에서 잡지 뒤에 붙는다).
+    # 2026-12-25: 행사(promo) 탭을 없앴다 — 남은 24건을 인스타·유튜브 → 매체, 팬캠, 앰배서더로 옮기고 중복 2건 삭제.
     if [p["id"] for p in data["platforms"][:9]] != ["instagram", "inuff", "officecrush", "youtube", "xiaohongshu", "weibo", "douyin", "weidian", "bolppalmuk"]:
         fail("platforms 순서: 공식계정 박스(인스타·inuffcompany·OFFICE CRUSH·유튜브·샤오홍슈·웨이보·도우인·웨이디안) 다음 말랑콩떡시우 순서로 두세요")
     ORDER = ["instagram", "inuff", "officecrush", "youtube", "xiaohongshu", "weibo", "douyin", "weidian", "bolppalmuk",
-             "live", "fan", "promo", "ambassador", "fanmeeting", "poca", "press", "magazine"]
+             "live", "fan", "ambassador", "fanmeeting", "poca", "press", "magazine"]
     if pids != ORDER:
-        fail("platforms 순서: %r — 공식 8탭 다음 말랑콩떡시우·라이브·팬캠·행사·앰배서더·팬미팅·포카·스캔본·기사·잡지 순서로 두세요" % (pids,))
+        fail("platforms 순서: %r — 공식 8탭 다음 말랑콩떡시우·라이브·팬캠·앰배서더·팬미팅·포카·스캔본·기사·잡지 순서로 두세요" % (pids,))
 
     ids = [e.get("id") for e in data["entries"]]
     if len(ids) != len(set(ids)):

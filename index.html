@@ -3565,6 +3565,14 @@
     .tabsbar .chips .plat-group-official{gap:5px;padding:3px 5px;border-radius:16px}
     .tabsbar .chips .plat-group-official .plat-group-row{gap:5px}
   }
+  /* 좁은 폰(375px 이하) — 공식 박스 1줄 4개가 넘치지 않도록 안쪽 칩 여백·글자만 살짝 줄인다 */
+  @media (max-width:379px){
+    .tabsbar .chips .plat-group-official{gap:2px;padding:3px 3px}
+    .tabsbar .chips .plat-group-official .plat-group-row{gap:2px}
+    .tabsbar .chips .plat-group-official .chip{padding:3px 3px;font-size:10.5px;gap:2px}
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img,
+    .tabsbar .chips .plat-group-official .chip .em.chipem-img img.chipimg{width:10px;height:10px}
+  }
 
   /* ---------- 2026-12-25 상단 공식 계정 탭 실제 로고 아이콘 (확정 PNG 7종) — 17px(모바일)/18px, 둥근사각 · pfp 2종은 원형 ---------- */
   .tabsbar .chips .chip .em.chipem-img{width:17px;height:17px;font-size:17px;border-radius:4px;overflow:hidden;flex:none}

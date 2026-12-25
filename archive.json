@@ -23,49 +23,58 @@
    "label": "인스타",
    "emoji": "📸",
    "c": "#C13584",
-   "soft": "#FCE9F3"
+   "soft": "#FCE9F3",
+   "iconImg": "assets/icons/instagram.png"
   },
   {
    "id": "inuff",
    "label": "inuffcompany",
    "emoji": "🏢",
    "c": "#4338CA",
-   "soft": "#E9EAFE"
+   "soft": "#E9EAFE",
+   "iconImg": "assets/icons/inuffcompany_pfp.png",
+   "iconRound": true
   },
   {
    "id": "xiaohongshu",
    "label": "샤오홍슈",
    "emoji": "📕",
    "c": "#D92B3F",
-   "soft": "#FDE9EC"
+   "soft": "#FDE9EC",
+   "iconImg": "assets/icons/xiaohongshu.png"
   },
   {
    "id": "weibo",
    "label": "웨이보",
    "emoji": "💬",
    "c": "#E6162D",
-   "soft": "#FDE8EA"
+   "soft": "#FDE8EA",
+   "iconImg": "assets/icons/weibo.png"
   },
   {
    "id": "douyin",
    "label": "도우인",
    "emoji": "🎵",
    "c": "#111827",
-   "soft": "#E7E9EE"
+   "soft": "#E7E9EE",
+   "iconImg": "assets/icons/douyin.png"
   },
   {
    "id": "officecrush",
    "label": "OFFICE CRUSH",
    "emoji": "💼",
    "c": "#7C3AED",
-   "soft": "#F1E8FF"
+   "soft": "#F1E8FF",
+   "iconImg": "assets/icons/officecrush_pfp.png",
+   "iconRound": true
   },
   {
    "id": "youtube",
    "label": "유튜브",
    "emoji": "▶️",
    "c": "#B45309",
-   "soft": "#FDEEE5"
+   "soft": "#FDEEE5",
+   "iconImg": "assets/icons/youtube.png"
   },
   {
    "id": "promo",

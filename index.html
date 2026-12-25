@@ -4359,16 +4359,28 @@
     savePinned();
     return on;
   }
-  /* 인스타·inuffcompany 탭의 전체·릴스에서 고정 게시물을 맨 위로 — 고정끼리는 지금 정렬(최신순/과거순) 그대로 유지.
+  /* 공식 계정 탭(인스타·inuffcompany·OFFICE CRUSH·유튜브·샤오홍슈·웨이보·도우인·웨이디안)에서 고정 게시물을 맨 앞으로.
+     📌 2026-12-26 인스타그램식 고정 순서 — 직접 고정한 게시물끼리는 게시 날짜가 아니라 **고정한 순서의 역순**으로,
+     가장 최근에 고정한 것이 맨 왼쪽(1번), 먼저 고정한 것이 오른쪽(2번, 3번…)으로 간다.
+     pinnedStore.ids 는 고정할 때마다 push(끝에 추가)되므로 indexOf 내림차순 = 나중에 고정한 것이 앞.
+     기본 고정(pinned:true, ids 에 없고 off 에도 없음)은 직접 고정한 것들 뒤에 기존 정렬 순서 그대로 붙인다.
      매체·스토리 서브탭과 다른 탭은 그대로. */
   function pinnedFirst(rows){
     if (!PIN_PLAT[state.platform]) return rows;
     /* 매체 서브탭(다른 계정 게시물)에서는 고정 정렬을 하지 않고, 인스타·inuffcompany 는 기존처럼 전체·릴스에서만 */
     if (state.sub === "media") return rows;
     if ((state.platform === "instagram" || state.platform === "inuff") && state.sub !== "all" && state.sub !== "reels") return rows;
-    var head = [], tail = [];
-    rows.forEach(function(e){ (isPinned(e) ? head : tail).push(e); });
-    return (head.length && tail.length) ? head.concat(tail) : rows;
+    var mine = [], base = [], tail = [];
+    rows.forEach(function(e){
+      if (!isPinned(e)) { tail.push(e); return; }
+      var id = String(e.id || "");
+      (pinnedStore.ids.indexOf(id) !== -1 ? mine : base).push(e);
+    });
+    if (!mine.length && !base.length) return rows;
+    mine.sort(function(a, b){
+      return pinnedStore.ids.indexOf(String(b.id || "")) - pinnedStore.ids.indexOf(String(a.id || ""));
+    });
+    return mine.concat(base, tail);
   }
   function isIgStoryEntry(e){
     if (!e) return false;

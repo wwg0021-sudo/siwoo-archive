@@ -12,13 +12,6 @@
  },
  "platforms": [
   {
-   "id": "bolppalmuk",
-   "label": "말랑콩떡시우",
-   "emoji": "🍑",
-   "c": "#C2410C",
-   "soft": "#FDEDE4"
-  },
-  {
    "id": "instagram",
    "label": "인스타",
    "emoji": "📸",
@@ -34,6 +27,23 @@
    "soft": "#E9EAFE",
    "iconImg": "assets/icons/inuffcompany_pfp.png",
    "iconRound": true
+  },
+  {
+   "id": "officecrush",
+   "label": "OFFICE CRUSH",
+   "emoji": "💼",
+   "c": "#7C3AED",
+   "soft": "#F1E8FF",
+   "iconImg": "assets/icons/officecrush_pfp.png",
+   "iconRound": true
+  },
+  {
+   "id": "youtube",
+   "label": "유튜브",
+   "emoji": "▶️",
+   "c": "#B45309",
+   "soft": "#FDEEE5",
+   "iconImg": "assets/icons/youtube.png"
   },
   {
    "id": "xiaohongshu",
@@ -60,21 +70,18 @@
    "iconImg": "assets/icons/douyin.png"
   },
   {
-   "id": "officecrush",
-   "label": "OFFICE CRUSH",
-   "emoji": "💼",
-   "c": "#7C3AED",
-   "soft": "#F1E8FF",
-   "iconImg": "assets/icons/officecrush_pfp.png",
-   "iconRound": true
+   "id": "weidian",
+   "label": "웨이디안",
+   "emoji": "🏮",
+   "c": "#0EA5E9",
+   "soft": "#E6F4FE"
   },
   {
-   "id": "youtube",
-   "label": "유튜브",
-   "emoji": "▶️",
-   "c": "#B45309",
-   "soft": "#FDEEE5",
-   "iconImg": "assets/icons/youtube.png"
+   "id": "bolppalmuk",
+   "label": "말랑콩떡시우",
+   "emoji": "🍑",
+   "c": "#C2410C",
+   "soft": "#FDEDE4"
   },
   {
    "id": "promo",
@@ -89,13 +96,6 @@
    "emoji": "✨",
    "c": "#A21CAF",
    "soft": "#FAE8FF"
-  },
-  {
-   "id": "weidian",
-   "label": "웨이디안",
-   "emoji": "🏮",
-   "c": "#0EA5E9",
-   "soft": "#E6F4FE"
   },
   {
    "id": "live",

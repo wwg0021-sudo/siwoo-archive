@@ -222,6 +222,17 @@ def load():
             fail("웨이보 기록에는 captionKo(한국어 번역)가 있어야 합니다: %s" % e["id"])
         if e["platform"] not in pids:
             fail("알 수 없는 platform(%s): %s" % (e["id"], e["platform"]))
+        # alsoPlatforms: 같은 게시물을 다른 플랫폼 탭에도 함께 보이게 하는 표시 (2026-12-26)
+        #   기록은 하나(전체보기 1건 그대로)이고, counts()·filtered() 가 이 배열의 탭에도 세고 보여 준다.
+        if "alsoPlatforms" in e:
+            ap = e["alsoPlatforms"]
+            if not isinstance(ap, list) or not ap or not all(isinstance(x, str) and x for x in ap):
+                fail("alsoPlatforms 는 비어 있지 않은 문자열 배열이어야 합니다: %s" % e["id"])
+            if len(set(ap)) != len(ap):
+                fail("alsoPlatforms 에 같은 값이 겹칩니다: %s" % e["id"])
+            for x in ap:
+                if x == e["platform"] or x not in pids:
+                    fail("alsoPlatforms 값이 잘못됐습니다(%s): %r" % (e["id"], x))
         for k in ("author", "handle"):
             if k in e and (not isinstance(e[k], str) or not e[k].strip()):
                 fail("%s 는 계정 이름 문자열이어야 합니다: %s" % (k, e["id"]))

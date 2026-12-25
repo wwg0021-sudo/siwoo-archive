@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>박시우 ARCHIVE · PARK SI WOO</title>
-<meta name="description" content="박시우(PARK SI WOO) 공식 활동 아카이브 — 시우 본인 계정(인스타·샤오홍슈), 소속사 이너프컴퍼니(inuffcompany), 행사(매거진·브랜드) 게시물을 나눠 모으고 팬캠·기사·사진 전체·타임라인·프로필을 함께 담았습니다.">
+<meta name="description" content="박시우(PARK SI WOO) 공식 활동 아카이브 — 시우 본인 계정(인스타·샤오홍슈), 소속사 이너프컴퍼니(inuffcompany), 행사(매거진·브랜드) 게시물을 나눠 모으고 팬캠·기사·타임라인·프로필을 함께 담았습니다.">
 <meta name="theme-color" content="#8B5CF6">
 <meta property="og:title" content="박시우 ARCHIVE · PARK SI WOO">
 <meta property="og:description" content="2025년 9월 ~ 2026년 12월 5일, 박시우 공식 활동 기록과 모아 둔 사진.">
@@ -3754,7 +3754,7 @@
 
 <nav class="tabbar" role="tablist" aria-label="보기 전환">
   <div class="tabinner">
-    <button class="tab" type="button" role="tab" data-view="gallery" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l4 4 2.5-2.5 3 3"/></svg></span>사진 전체</button>
+    <button class="tab" type="button" role="tab" data-view="all" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l4 4 2.5-2.5 3 3"/></svg></span>전체보기</button>
     <button class="tab" type="button" role="tab" data-view="route" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.96 10.85A7.2 7.2 0 1 0 12 5.15"/><path d="M14.58 6.47 12 5.15 14.58 3.83"/><path d="M12 8.55V12.35L14.65 14.1"/></svg></span>타임라인</button>
     <button class="tab" type="button" role="tab" data-view="profile" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 0 0-13 0c0 4.9 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>프로필</button>
   </div>
@@ -3921,7 +3921,7 @@
 
   var DATA = null;
   var state = {
-    view: "feed",          /* feed | gallery | profile */
+    view: "feed",          /* feed | route | profile — 2026-12-25 '사진 전체'(gallery) 탭은 상단 '전체보기'(feed·all)로 통합 */
     platform: "all",       /* all | instagram | xiaohongshu | weibo | inuff | promo | live | youtube | fan | press */
     sort: "desc",
     brand: "",             /* ✨ 앰배서더 — 고른 브랜드만 보기 (빈 문자열이면 전체) */
@@ -3965,7 +3965,8 @@
   function restoreViewState(){
     var v = loadViewState();
     if (!v) return;
-    var views = { feed: 1, gallery: 1, route: 1, profile: 1 };
+    var views = { feed: 1, route: 1, profile: 1 };
+    var legacyGallery = (v.view === "gallery" || v.view === "all");   /* 2026-12-25 통합 전 '사진 전체' 상태 */
     if (typeof v.view === "string" && views[v.view]) state.view = v.view;
     if (typeof v.platform === "string" && v.platform){
       var ok = (v.platform === "all" || v.platform === INTERVIEW || v.platform === BEHIND ||
@@ -3989,7 +3990,10 @@
       if (state.view === "route" && v.routeStation != null && routeStation(v.routeStation))
         state.routeStation = Number(v.routeStation);
     }
-    if (state.view === "gallery" || state.view === "profile") state.looks = false;
+    if (legacyGallery){
+      /* 2026-12-25 '사진 전체'(gallery) 탭을 '전체보기'로 통합 — 예전에 저장된 상태는 전체보기로 폴백 */
+      state.view = "feed"; state.platform = "all"; state.sub = "all"; state.brand = ""; state.looks = false; state.routeStation = null;
+    } else if (state.view === "profile") state.looks = false;
     syncTabs();
     var sd = $("sort-desc"), sa = $("sort-asc");
     if (sd) sd.setAttribute("aria-pressed", state.sort === "desc" ? "true" : "false");
@@ -6942,6 +6946,8 @@
   }
   function render(){
     if (!DATA) return;
+    /* 2026-12-25 '사진 전체'(gallery)는 없어졌다 — 남은 경로가 gallery 를 가리키면 전체보기로 폴백 */
+    if (state.view === "gallery"){ state.view = "feed"; state.platform = "all"; state.sub = "all"; state.brand = ""; state.looks = false; }
     markView();
     renderChips();
     renderSubtabs();
@@ -6992,7 +6998,7 @@
       view.innerHTML = lk.length ? looksHTML(lk) : emptyHTML("전신샷이 아직 없어요", "서 있는 전신 컷을 골라 두면 여기에 모입니다.");
     } else if (state.view === "profile"){
       view.innerHTML = profileHTML();
-    } else if (state.view === "gallery"){
+    } else if (state.view === "gallery"){   /* 도달 불가(위에서 feed 로 폴백) — 옛 코드 경로만 남겨 둔다 */
       if (!rows.length) view.innerHTML = emptyHTML("조건에 맞는 사진이 없어요", "플랫폼이나 검색어를 바꿔 보세요.");
       else view.innerHTML = dateBannerHTML(rows) + galleryHTML(rows);
       if (state.shots.length) state.shotIdx = indexShots(state.shots);
@@ -7064,8 +7070,8 @@
     if (id === "all") state.view = "feed";
     if (id === INTERVIEW) state.view = "feed";
     if (id === BEHIND) state.view = "feed";
-    /* 기사(press)·말랑콩떡시우(BOL)는 전용 1열 박스 뷰가 있다 — 사진 전체(gallery)를 보던 중에 눌러도
-       gallery 로 남지 않고 feed 로 돌아오게 한다 (2026-12-24) */
+    /* 기사(press)·말랑콩떡시우(BOL)는 전용 1열 박스 뷰가 있다 — 다른 화면을 보던 중에 눌러도
+       feed 로 돌아오게 한다 (2026-12-24) */
     if (id === PRESS) state.view = "feed";
     if (id === BOL) state.view = "feed";
     if (state.view === "profile") state.view = "feed";
@@ -7091,14 +7097,30 @@
   function syncTabs(){
     var list = document.querySelectorAll ? document.querySelectorAll(".tab") : [];
     Array.prototype.forEach.call(list, function(b){
-      b.setAttribute("aria-selected", b.getAttribute("data-view") === state.view ? "true" : "false");
+      var dv = b.getAttribute("data-view");
+      /* 하단 '전체보기' 탭(data-view="all")은 상단 💜 전체보기 칩과 같은 상태일 때만 선택 */
+      var on = (dv === "all") ? (state.view === "feed" && state.platform === "all") : (dv === state.view);
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
   }
   function setView(v){
+    if (v === "gallery") v = "all";   /* 2026-12-25 사진 전체(gallery) → 전체보기 통합 */
     /* 타임라인에서 정거장을 연 채 다른 탭으로 옴기면 그 칸을 함께 건어 낸다 */
     if (state.view === "route" && v !== "route" && state.routeStation){
       state.routeStation = null;
       navPop();
+    }
+    if (v === "all"){
+      /* 하단 '전체보기' 탭 = 상단 💜 전체보기 칩을 누른 것과 완전히 같은 화면 */
+      state.view = "feed";
+      state.platform = "all";
+      state.looks = false;
+      state.sub = "all";
+      state.brand = "";
+      syncTabs();
+      render();
+      if (window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
     state.view = v;
     if (v === "route"){ state.looks = false; state.calOpen = false; state.date = null; }
@@ -8084,10 +8106,19 @@
     DATA = data;
     applyHidden();
     restoreViewState();
+    /* 옛 링크(#view=gallery)로 들어와도 깨진 화면 없이 전체보기로 폴백 (2026-12-25) */
+    try {
+      if (typeof location !== "undefined" && location && typeof location.hash === "string" &&
+          /(?:^|[#&])view=gallery\b/.test(location.hash)){
+        state.view = "feed"; state.platform = "all"; state.sub = "all"; state.brand = ""; state.looks = false; state.routeStation = null;
+        syncTabs();
+      }
+    } catch (e) {}
     var prof = data.profile || {};
     if (prof.role && $("herorole")) $("herorole").textContent = prof.role;
     if (prof.intro && $("herointro")) $("herointro").textContent = prof.intro;
     bind();
+    syncTabs();
     if (state.view === "route" && state.routeStation) navPush();
     render();
   }

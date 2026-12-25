@@ -516,7 +516,37 @@
     transform:translateX(-50%);z-index:80;background:rgba(28,20,46,.94);color:#fff;font-size:11.5px;
     font-weight:700;line-height:1.35;border-radius:12px;padding:9px 14px;max-width:min(88vw,360px);
     box-shadow:0 10px 26px rgba(20,14,36,.3);text-align:center}
-  .hidetoast[hidden]{display:none}
+  /* ☑️ 길게 눌러 여러 개 숨기기 (2026-12-26 사용자 지시) — 선택 모드의 하단 고정 바·타일 체크박스 */
+  .selbar{position:fixed;left:50%;bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 8px);
+    transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:6px;
+    background:rgba(28,20,46,.96);color:#fff;border-radius:999px;padding:7px 8px 7px 14px;
+    box-shadow:0 12px 30px rgba(20,14,36,.35);max-width:calc(100vw - 16px);box-sizing:border-box;
+    white-space:nowrap}
+  .selbar[hidden]{display:none}
+  .selbar .selcount{font-size:11.5px;font-weight:800}
+  .selbar .selhide{border:0;border-radius:999px;background:#E11D48;color:#fff;font-size:11.5px;
+    font-weight:800;padding:8px 12px;font-family:inherit;cursor:pointer}
+  .selbar .selhide:disabled{opacity:.45;cursor:default}
+  .selbar .selcancel{border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;
+    color:#fff;font-size:11.5px;font-weight:800;padding:7px 11px;font-family:inherit;cursor:pointer}
+  body.sel-open .memobar{display:none}
+  #view [data-shot],#view [data-post]:not(.pboxname):not(.plistbtn),#view [data-artpost]:not(.plistbtn){
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  #view [data-shot] img,#view [data-post] img,#view [data-artpost] img{
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+  #view.sel-mode [data-shot],#view.sel-mode [data-post]:not(.pboxname):not(.plistbtn),
+  #view.sel-mode [data-artpost]:not(.plistbtn){position:relative;cursor:pointer}
+  #view.sel-mode [data-shot]::after,#view.sel-mode [data-post]:not(.pboxname):not(.plistbtn)::after,
+  #view.sel-mode [data-artpost]:not(.plistbtn)::after{
+    content:"";position:absolute;top:5px;left:5px;width:20px;height:20px;border-radius:50%;
+    box-sizing:border-box;background:rgba(17,12,28,.5);border:2px solid #fff;z-index:7;
+    box-shadow:0 1px 5px rgba(0,0,0,.35);pointer-events:none}
+  #view.sel-mode [data-shot].sel-on::after,
+  #view.sel-mode [data-post]:not(.pboxname):not(.plistbtn).sel-on::after,
+  #view.sel-mode [data-artpost]:not(.plistbtn).sel-on::after{
+    content:"✓";background:#6D28D9;color:#fff;font-size:12px;font-weight:900;line-height:16px;text-align:center}
+  #view.sel-mode [data-shot].sel-on,#view.sel-mode [data-post].sel-on,#view.sel-mode [data-artpost].sel-on{
+    outline:3px solid #6D28D9;outline-offset:-3px}
   .linkbtn.danger{color:#B42318;border-color:#F2C7C7;background:#FFF5F5}
   .linkbtn.pin{color:#92400E;border-color:#FDE68A;background:#FFFBEB}
   .linkbtn.pin.on{background:#FEF3C7;border-color:#F59E0B;color:#78350F}
@@ -3751,6 +3781,11 @@
     <button type="button" class="hideundo hidedone" id="hidedone">처리됨</button>
   </div>
   <div class="hidetoast" id="hidetoast" role="status" aria-live="polite" hidden></div>
+  <div class="selbar" id="selbar" role="toolbar" aria-label="여러 항목 숨기기" hidden>
+    <span class="selcount" id="selcount">선택 0건</span>
+    <button type="button" class="selhide" id="selhide" disabled>🗑️ 0건 숨기기</button>
+    <button type="button" class="selcancel" id="selcancel">취소</button>
+  </div>
 
   <div class="metaline">
     <div class="info" id="info">불러오는 중…</div>
@@ -7093,6 +7128,7 @@
   }
   function render(){
     if (!DATA) return;
+    if (selMode) selExit();
     /* 2026-12-25 '사진 전체'(gallery)는 없어졌다 — 남은 경로가 gallery 를 가리키면 전체보기로 폴백 */
     if (state.view === "gallery"){ state.view = "feed"; state.platform = "all"; state.sub = "all"; state.brand = ""; state.looks = false; }
     markView();
@@ -7482,7 +7518,8 @@
       var tg = ev.target;
       if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA")) return;
       if (ev.key === "Escape"){
-        /* 맨 위 창부터 — 메모 시트 → 라이트박스 → 상세 → 타임라인 정거장 */
+        /* 맨 위 창부터 — 선택 모드 → 메모 시트 → 라이트박스 → 상세 → 타임라인 정거장 */
+        if (selMode) { selExit(); return; }
         if (state.memoEdit) { closeMemoModal(); return; }
         if (state.lbOpen) { closeLB(); return; }
         if (state.post) { closePost(); return; }
@@ -7535,6 +7572,7 @@
       if (q.focus) q.focus();
       render();
     });
+    selBindTiles();
     navBind();
   }
 
@@ -8000,6 +8038,185 @@
     } catch (e) {}
     showCopyBox(text);
     hideToast("복사 창을 열었어요 — 길게 눌러 복사해 주세요");
+  }
+
+  /* ---------- ☑️ 길게 눌러 여러 개 숨기기 (2026-12-26 사용자 지시) ----------
+     타일을 480ms 넘게 누르고 있으면 선택 모드로 들어간다 — 길게 누른 첫 타일이 체크되고
+     모든 타일 왼쪽 위 모서리에 체크박스가 뜬다. 선택 모드에서는 타일을 짧게 눌러 체크를 켜고 끄며
+     (원래 동작인 크게 보기·게시물 열기·드라이브 열기는 일어나지 않는다), 아래 고정 바의
+     「🗑️ N건 숨기기」를 누르면 고른 항목을 hiddenStore 에 한 번에 넣어 화면에서 바로 숨긴다.
+     선택 모드를 끝내는 길: 「취소」 · 「숨기기」 · Esc · 화면 전환(render). */
+  var SEL_HOLD_MS = 480;
+  var selMode = false;
+  var selOn = {};        /* hiddenKey(entryId, asset) → { entryId, asset, title, date } */
+  var selOrder = [];     /* 선택한 순서대로 키 */
+  var selTimer = null;
+  var selPress = null;   /* { x, y, tile } */
+  var selGuardTile = null, selGuardUntil = 0;
+
+  function selTileOf(target){
+    if (!target || !target.closest) return null;
+    var t = target.closest("[data-shot],[data-post],[data-artpost]");
+    if (!t) return null;
+    if (t.classList && (t.classList.contains("pboxname") || t.classList.contains("plistbtn"))) return null;
+    var v = $("view");
+    if (!v || !v.contains || !v.contains(t)) return null;
+    return t;
+  }
+  function selEntryOf(id){
+    var l = entries();
+    for (var i = 0; i < l.length; i++) if (String(l[i].id) === String(id)) return l[i];
+    return null;
+  }
+  /* 타일 하나 → hiddenStore 에 넣을 항목.
+     · 사진·영상 칸(data-shot) : 그 칸의 사진(src). 한 장짜리 기록이면 게시물 전체("*") — storeHidden 과 같은 규칙
+     · 게시물 칸(data-post)·기사 목록 칸(data-artpost) : 게시물 전체("*") */
+  function selItemFor(tile){
+    if (!tile) return null;
+    var ks = tile.getAttribute("data-shot");
+    if (ks !== null && ks !== undefined && ks !== ""){
+      var s = (state.shots || [])[Number(ks)];
+      if (!s || !s.e) return null;
+      var t = thumbsOf(s.e);
+      var i = s.src ? t.indexOf(s.src) : -1;
+      if (i < 0 && typeof s.i === "number" && t[s.i]) i = s.i;
+      var src = (i >= 0 && t[i]) ? t[i] : (t[0] || s.src || "");
+      var asset = (t.length <= 1) ? "*" : src;
+      if (!asset) return null;
+      return { entryId: String(s.e.id || ""), asset: asset,
+               title: String(s.e.title || ""), date: String(s.e.date || "") };
+    }
+    var pid = tile.getAttribute("data-post") || tile.getAttribute("data-artpost") || "";
+    if (!pid) return null;
+    var e = selEntryOf(pid);
+    if (!e) return null;
+    return { entryId: String(e.id || ""), asset: "*",
+             title: String(e.title || ""), date: String(e.date || "") };
+  }
+  function selBarSync(){
+    var bar = $("selbar");
+    if (bar) bar.hidden = !selMode;
+    if ($("selcount")) $("selcount").textContent = "선택 " + selOrder.length + "건";
+    var hb = $("selhide");
+    if (hb){
+      hb.textContent = "🗑️ " + selOrder.length + "건 숨기기";
+      hb.disabled = selOrder.length === 0;
+    }
+  }
+  function selToggleTile(tile){
+    var it = selItemFor(tile);
+    if (!it) return;
+    var key = hiddenKey(it.entryId, it.asset);
+    if (selOn[key]){
+      delete selOn[key];
+      selOrder = selOrder.filter(function(x){ return x !== key; });
+      if (tile.classList) tile.classList.remove("sel-on");
+    } else {
+      selOn[key] = it;
+      selOrder.push(key);
+      if (tile.classList) tile.classList.add("sel-on");
+    }
+    selBarSync();
+  }
+  function selEnter(tile){
+    if (selMode || !tile) return;
+    selMode = true;
+    selOn = {}; selOrder = [];
+    var v = $("view");
+    if (v && v.classList) v.classList.add("sel-mode");
+    if (document.body && document.body.classList) document.body.classList.add("sel-open");
+    selToggleTile(tile);
+    selBarSync();
+  }
+  function selExit(){
+    if (!selMode) return;
+    selMode = false;
+    selOn = {}; selOrder = [];
+    var v = $("view");
+    if (v && v.classList){
+      v.classList.remove("sel-mode");
+      var ons = v.querySelectorAll ? v.querySelectorAll(".sel-on") : [];
+      for (var i = 0; i < ons.length; i++) ons[i].classList.remove("sel-on");
+    }
+    if (document.body && document.body.classList) document.body.classList.remove("sel-open");
+    selBarSync();
+  }
+  function selHidePicked(){
+    if (!selMode || !selOrder.length) return;
+    var whole = {}, added = 0;
+    selOrder.forEach(function(k){ var it = selOn[k]; if (it && it.asset === "*") whole[it.entryId] = true; });
+    selOrder.forEach(function(k){
+      var it = selOn[k];
+      if (!it) return;
+      if (it.asset !== "*" && whole[it.entryId]) return;   /* 같은 게시물 전체를 이미 고르면 낱장은 건너뜀 */
+      if (hiddenMap[hiddenKey(it.entryId, it.asset)]) return;
+      hiddenStore.push({ entryId: it.entryId, asset: it.asset, title: it.title, date: it.date,
+        ts: (typeof Date !== "undefined" ? Date.now() : 0) });
+      added++;
+    });
+    saveHidden();
+    applyHidden();
+    selExit();
+    render();
+    renderHideBar();
+    hideToast(added ? ("🗑️ " + added + "건 숨겼어요 — 검색창 아래 배지에서 목록을 복사해 슈에게 보내 주세요")
+                    : "이미 숨긴 항목이에요");
+  }
+  function selCancelPress(){
+    if (selTimer){ clearTimeout(selTimer); selTimer = null; }
+    selPress = null;
+  }
+  function selBindTiles(){
+    var v = $("view");
+    if (!v || !v.addEventListener) return;
+    v.addEventListener("pointerdown", function(ev){
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      var tile = selTileOf(ev.target);
+      if (!tile) return;
+      selCancelPress();
+      selPress = { x: ev.clientX, y: ev.clientY, tile: tile };
+      selTimer = setTimeout(function(){
+        var p = selPress;
+        selTimer = null; selPress = null;
+        if (!p) return;
+        if (!selItemFor(p.tile)) return;
+        selGuardTile = p.tile;
+        selGuardUntil = (typeof Date !== "undefined" ? Date.now() : 0) + 900;
+        if (selMode) selToggleTile(p.tile);
+        else selEnter(p.tile);
+      }, SEL_HOLD_MS);
+    });
+    v.addEventListener("pointermove", function(ev){
+      if (!selPress || !selTimer) return;
+      if (Math.abs(ev.clientX - selPress.x) > 10 || Math.abs(ev.clientY - selPress.y) > 10) selCancelPress();
+    });
+    if (typeof window !== "undefined" && window.addEventListener){
+      window.addEventListener("pointerup", function(){ selCancelPress(); });
+      window.addEventListener("pointercancel", function(){ selCancelPress(); });
+    }
+    /* 안드로이드 길게 누르기 이미지 메뉴·글자 선택이 선택 모드를 방해하지 않게 */
+    v.addEventListener("contextmenu", function(ev){
+      if (selTileOf(ev.target)) ev.preventDefault();
+    });
+    /* 선택 모드에서는 타일 클릭이 원래 동작(크게 보기·게시물·드라이브 열기) 대신 체크 토글 */
+    v.addEventListener("click", function(ev){
+      if (!selMode) return;
+      if (ev.preventDefault) ev.preventDefault();
+      if (ev.stopPropagation) ev.stopPropagation();
+      if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      var now = (typeof Date !== "undefined" ? Date.now() : 0);
+      var tile = selTileOf(ev.target);
+      if (tile && tile === selGuardTile && now < selGuardUntil){ selGuardTile = null; return; }
+      if (tile) selToggleTile(tile);
+    }, true);
+    if ($("selhide")) $("selhide").addEventListener("click", function(ev){
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      selHidePicked();
+    });
+    if ($("selcancel")) $("selcancel").addEventListener("click", function(ev){
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      selExit();
+    });
   }
 
   function dateNext(d){

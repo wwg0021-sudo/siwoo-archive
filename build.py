@@ -174,10 +174,11 @@ def load():
         for k in ("id", "label", "emoji"):
             if not p.get(k):
                 fail("platforms 항목에 %s 없음: %r" % (k, p))
-    if [p["id"] for p in data["platforms"][:11]] != ["bolppalmuk", "instagram", "officecrush", "xiaohongshu", "weibo", "douyin", "inuff", "promo", "ambassador", "weidian", "live"]:
-        fail("platforms 순서: 말랑콩떡시우·인스타·OFFICE CRUSH·샤오홍슈·웨이보·도우인·inuffcompany·행사·앰배서더·웨이디안·라이브 순서로 두세요")
-    ORDER = ["bolppalmuk", "instagram", "officecrush", "xiaohongshu", "weibo", "douyin", "inuff", "promo", "ambassador", "weidian", "live", "youtube",
-             "magazine", "fanmeeting", "poca", "fan", "press"]
+    # 2026-12-25 사용자 지시: 공식 계정을 붙여 [말랑콩떡시우·인스타·inuffcompany·샤오홍슈·웨이보·도우인·OFFICE CRUSH·유튜브] → 그 뒤 행사·앰배서더·웨이디안·라이브 → 잡지·팬미팅·포카·팬캠·기사.
+    if [p["id"] for p in data["platforms"][:11]] != ["bolppalmuk", "instagram", "inuff", "xiaohongshu", "weibo", "douyin", "officecrush", "youtube", "promo", "ambassador", "weidian"]:
+        fail("platforms 순서: 말랑콩떡시우·인스타·inuffcompany·샤오홍슈·웨이보·도우인·OFFICE CRUSH·유튜브·행사·앰배서더·웨이디안 순서로 두세요")
+    ORDER = ["bolppalmuk", "instagram", "inuff", "xiaohongshu", "weibo", "douyin", "officecrush", "youtube",
+             "promo", "ambassador", "weidian", "live", "magazine", "fanmeeting", "poca", "fan", "press"]
     if pids != ORDER:
         fail("platforms 순서: %r — 말랑콩떡시우를 맨 앞(전체보기 다음), 그 뒤에 인스타·…·유튜브, 그 뒤에 잡지·팬미팅·포카·팬캠·기사 순서로 두세요" % (pids,))
 

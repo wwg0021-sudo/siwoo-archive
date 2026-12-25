@@ -3680,6 +3680,21 @@
   .ytshead span{font-size:11px;font-weight:700;color:#94A3B8;font-variant-numeric:tabular-nums}
   .weibowrap .igpgrid{margin-top:2px;margin-bottom:2px}
   .weibowrap .rmsect{margin-top:8px}
+  /* ---------- 2026-12-26 공식 계정 탭 '앱으로 열기 ↗' 바로가기 ----------
+     8개 공식 계정 탭(인스타·inuffcompany·OFFICE CRUSH·유튜브·샤오홍슈·웨이보·도우인·웨이디안)에만
+     검색칸 아래·유틸리티 줄 위에 작은 알약 버튼 하나를 둔다. 인스타 4탭은 이 버튼이 탭 바 위에
+     오므로 탭 바 바로 아래 0px에서 시작하는 격자 규칙은 그대로다. */
+  .appbar{display:flex;justify-content:flex-end;margin:-3px 0 0}
+  .appbar[hidden]{display:none}
+  .appopen{display:inline-flex;align-items:center;gap:5px;padding:5px 11px 5px 9px;border-radius:999px;
+    background:#fff;border:1px solid var(--lilac-line);color:var(--lilac-d);
+    font-size:11.5px;font-weight:800;letter-spacing:-.2px;line-height:1.2;text-decoration:none;
+    box-shadow:0 2px 10px rgba(109,40,217,.08);-webkit-tap-highlight-color:transparent}
+  .appopen .appico{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;font-size:12px;line-height:1}
+  .appopen .appico img{width:13px;height:13px;display:block;border-radius:3px}
+  .appopen .appico img.round{border-radius:50%}
+  .appopen .ar{font-size:11px;opacity:.8;margin-left:-1px}
+  .appopen:active{transform:scale(.97);background:var(--lilac-soft)}
 </style>
 </head>
 <body>
@@ -3724,6 +3739,10 @@
     <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21" stroke-linecap="round"/></svg></span>
     <input id="q" type="search" placeholder="키워드로 찾기 — 마카오, 화보집, DPDP" autocomplete="off" aria-label="아카이브 검색">
     <button id="qclear" type="button" hidden aria-label="검색어 지우기">✕</button>
+  </div>
+
+  <div class="appbar" id="appbar" hidden>
+    <a class="appopen" id="appopen" href="#" target="_blank" rel="noopener noreferrer" aria-label="앱으로 열기"><span class="appico" id="appico" aria-hidden="true"></span><span>앱으로 열기</span><span class="ar" aria-hidden="true">↗</span></a>
   </div>
 
   <div class="hidebar" id="hidebar" hidden>
@@ -4122,6 +4141,58 @@
     interview: [{ id: "all", label: "전체" }, { id: "text", label: "서면 인터뷰" }]
   };
   function subDefs(){ return SUBTABS[state.platform] || []; }
+  /* ---------- 🔗 공식 계정 탭 '앱으로 열기 ↗' 바로가기 (2026-12-26) ----------
+     탭마다 확인된 공식 프로필만 연결한다 — 인스타 3종(@parksiwooo_·@inuffcompany·@officecrush_psw),
+     이너프 유튜브(@inuffcompany), 샤오홍슈 朴时宇(rednote profile 6a4b0ebd000000000e03bc01), 웨이보(uid 4067957089),
+     도우인(@38074934648), 웨이디안 微店 朴时宇(userId 2093867325).
+     · 안드로이드 크롬·삼성 인터넷: intent:// 로 앱을 먼저 열고, 앱이 없으면 S.browser_fallback_url
+       (공식 https 주소)로 자동 폴백한다.
+     · iOS·PC·인앱 브라우저(카톡·인스타·스레드 등): 공식 https 주소를 새 탭으로 연다. */
+  var OFFICIAL_APP = {
+    instagram: { name: "인스타그램", web: "https://www.instagram.com/parksiwooo_/", scheme: "instagram://user?username=parksiwooo_", pkg: "com.instagram.android" },
+    inuff: { name: "인스타그램", web: "https://www.instagram.com/inuffcompany/", scheme: "instagram://user?username=inuffcompany", pkg: "com.instagram.android" },
+    officecrush: { name: "인스타그램", web: "https://www.instagram.com/officecrush_psw/", scheme: "instagram://user?username=officecrush_psw", pkg: "com.instagram.android" },
+    youtube: { name: "유튜브", web: "https://www.youtube.com/@inuffcompany", scheme: "https://www.youtube.com/@inuffcompany", pkg: "com.google.android.youtube" },
+    xiaohongshu: { name: "샤오홍슈", web: "https://www.rednote.com/user/profile/6a4b0ebd000000000e03bc01", scheme: "xhsdiscover://user/6a4b0ebd000000000e03bc01", pkg: "com.xingin.xhs" },
+    weibo: { name: "웨이보", web: "https://weibo.com/u/4067957089", scheme: "sinaweibo://userinfo?uid=4067957089", pkg: "com.sina.weibo" },
+    douyin: { name: "도우인", web: "https://www.douyin.com/user/MS4wLjABAAAAsJVc0W_vcEXjIeuOE1i6ON3FCNBNBglShxUQod46Qb8", scheme: "snssdk1128://user/profile/MS4wLjABAAAAsJVc0W_vcEXjIeuOE1i6ON3FCNBNBglShxUQod46Qb8", pkg: "com.ss.android.ugc.aweme" },
+    weidian: { name: "웨이디안", web: "https://www.91ruyu.com/m/koubei/personal.html?userId=2093867325", scheme: "weidianbuyer://wdb/webview?url=https%3A%2F%2Fwww.91ruyu.com%2Fm%2Fkoubei%2Fpersonal.html%3FuserId%3D2093867325", pkg: "com.koudai.weidian.buyer" }
+  };
+  function androidAppIntent(cfg){
+    var m = /^([a-z][a-z0-9+.-]*):\/\/(.*)$/i.exec(String((cfg && cfg.scheme) || ""));
+    if (!m || !cfg.pkg) return "";
+    return "intent://" + m[2] + "#Intent;scheme=" + m[1] + ";package=" + cfg.pkg +
+      ";S.browser_fallback_url=" + encodeURIComponent(cfg.web) + ";end";
+  }
+  function isAndroidBrowser(){
+    var ua = (typeof navigator !== "undefined" && navigator.userAgent) || "";
+    if (!/Android/i.test(ua)) return false;
+    /* 인앱 브라우저(카톡·인스타·스레드·페북·틱톡 등)는 intent:// 를 막거나 웹뷰에 갇히므로 https 로 둔다 */
+    if (/Instagram|Threads|FBAN|FBAV|FB_IAB|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|EverytimeApp|TikTok|musical_ly|Twitter/i.test(ua)) return false;
+    return true;
+  }
+  function officialAppHref(cfg){
+    if (!cfg) return "#";
+    return (isAndroidBrowser() && androidAppIntent(cfg)) || cfg.web;
+  }
+  function officialAppIconHTML(pid){
+    var pf = platformOf(pid);
+    if (pf && pf.iconImg) return '<img class="' + (pf.iconRound ? 'round' : '') + '" src="' + esc(pf.iconImg) + '" alt="" loading="lazy">';
+    return esc((pf && pf.emoji) || "🔗");
+  }
+  function renderAppOpen(){
+    var bar = $("appbar"), a = $("appopen");
+    if (!bar || !a) return;
+    var cfg = (state.view === "feed" && !state.looks) ? OFFICIAL_APP[state.platform] : null;
+    if (!cfg){ bar.hidden = true; return; }
+    a.setAttribute("href", officialAppHref(cfg));
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+    a.setAttribute("aria-label", cfg.name + " 앱으로 열기 (새 창)");
+    a.setAttribute("title", cfg.name + " 앱으로 열기");
+    if ($("appico")) $("appico").innerHTML = officialAppIconHTML(state.platform);
+    bar.hidden = false;
+  }
   var THEME = {
     instagram: ["#F58529", "#C13584"],
     officecrush: ["#C084FC", "#7C3AED"],
@@ -4477,6 +4548,50 @@
     m = /drive\.google\.com\/file\/d\/([\w-]+)\//.exec(u);
     if (m) return "https://drive.google.com/file/d/" + m[1] + "/preview";
     return u;
+  }
+  /* ---------- ▶️ 영상 재생 → Google Drive 파일 바로 열기 (2026-12-26 사용자 지시) ----------
+     "재생버튼 누르면 드라이브 바로 열려서 재생되게" — 영상 기록에 Google Drive 원본(/view)이 있으면
+     느린 iframe 임베드 대신 그 파일을 새 탭으로 바로 연다(모바일에서는 Drive 앱으로 이어질 수 있음).
+     Drive 링크가 없는 영상(유튜브 등)은 기존처럼 아카이브 안에서 재생한다. */
+  function driveFileIdOf(u){
+    var m = /drive\.google\.com\/file\/d\/([\w-]+)/.exec(String(u || ""));
+    return m ? m[1] : "";
+  }
+  var DRIVE_VID_RE = /영상|동영상|비디오|video|\.(mp4|m4v|mov|webm|avi|mkv)(\?|#|$)/i;
+  function driveLinkViewUrl(list){
+    var out = "";
+    (list || []).forEach(function(l){
+      if (out || !l) return;
+      var u = String(l.url || "");
+      var id = driveFileIdOf(u);
+      if (id && (DRIVE_VID_RE.test(String(l.label || "")) || DRIVE_VID_RE.test(u)))
+        out = "https://drive.google.com/file/d/" + id + "/view";
+    });
+    return out;
+  }
+  function driveVideoViewUrl(e, v, i){
+    var urls = v ? [v.driveUrl, v.videoUrl, v.embed] : [];
+    if (e && !v && !(e.videos && e.videos.length))
+      urls = urls.concat([e.driveUrl, e.videoUrl, e.embed]);
+    for (var n = 0; n < urls.length; n++){
+      var id = driveFileIdOf(urls[n]);
+      if (id) return "https://drive.google.com/file/d/" + id + "/view";
+    }
+    var sl = e && e.shotLinks;
+    var tn = e ? thumbsOf(e).length : 0;
+    if (sl && sl.length && i !== undefined && i !== null && sl[i]){
+      var su = driveLinkViewUrl(sl[i]);
+      if (su) return su;
+      if (tn > 1) return "";
+    }
+    if (v && v.links){ var vu = driveLinkViewUrl(v.links); if (vu) return vu; }
+    if (e && (tn <= 1 || !sl || !sl.length)) return driveLinkViewUrl(e.links);
+    return "";
+  }
+  function openDriveVideo(url){
+    if (!url || typeof window === "undefined" || !window.open) return false;
+    window.open(url, "_blank", "noopener");
+    return true;
   }
 
   function parseDate(s){
@@ -6695,6 +6810,12 @@
     var s = (state.shots || [])[Number(k)];
     if (!s) return;
     var v = s.still ? null : videoOfThumb(s.e, s.i);
+    /* 2026-12-26 — 영상 칸(재생 아이콘 칸·상세의 ▶ 영역)은 Google Drive 원본이 있으면 느린 임베드 대신
+       그 파일(/view)을 새 탭으로 바로 연다. Drive 링크가 없는 영상(유튜브 등)은 기존대로 크게 보기에서 재생. */
+    if (!s.still && !(v && videoLoopSrc(v)) && (v || isVideoShot(s.e, s.i))){
+      var dv = driveVideoViewUrl(s.e, v, s.i);
+      if (dv && openDriveVideo(dv)) return;
+    }
     if (v && !videoLoopSrc(v)){
       var u = videoEmbedOf(v);
       if (embedBlocked(u)){
@@ -6739,6 +6860,10 @@
       lbMemoSync();
       return;
     }
+    /* 2026-12-26 — Google Drive 원본이 있으면 느린 임베드 대신 드라이브 파일(/view)을 새 탭으로 바로 연다 */
+    var dvi = (cur && cur.e === e) ? cur.i : null;
+    var dvu = driveVideoViewUrl(e, pv, dvi);
+    if (dvu && openDriveVideo(dvu)) return;
     var url = pv ? videoEmbedOf(pv) : embedUrlOf(e);
     if (!url || embedBlocked(url)){
       var open = videoOpenUrl(pv ? { videos: [pv], sourceUrl: pv.sourceUrl || e.sourceUrl } : e);
@@ -6954,6 +7079,7 @@
     renderChips();
     renderSubtabs();
     placeInstaTools();
+    renderAppOpen();
     var total = posts().length;
     var rows = filtered();
     var info;

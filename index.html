@@ -518,6 +518,8 @@
     box-shadow:0 10px 26px rgba(20,14,36,.3);text-align:center}
   .hidetoast[hidden]{display:none}
   .linkbtn.danger{color:#B42318;border-color:#F2C7C7;background:#FFF5F5}
+  .linkbtn.pin{color:#92400E;border-color:#FDE68A;background:#FFFBEB}
+  .linkbtn.pin.on{background:#FEF3C7;border-color:#F59E0B;color:#78350F}
   #lbhide{color:#FFD5D5}
   .lb .lbmemo{position:static;margin:10px 0 0;background:rgba(28,20,46,.93);
     border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:7px 8px}
@@ -3493,6 +3495,13 @@
   }
   .igptile .igticon svg{width:100%;height:100%;display:block;overflow:visible}
   .igptile .igticon.igtplay{width:19px;height:19px;top:8px;right:8px}
+  /* 📌 2026-12-25 인스타·inuffcompany 게시물 고정(Pin) — 타일 우측 상단에 작은 📌 배지만.
+     기존 캐러셀·재생 아이콘이 있으면 그 아이콘을 왼쪽으로 밀어 겹치지 않게 한다. */
+  .igptile .igpin{
+    position:absolute;right:6px;top:5px;z-index:3;display:block;font-size:14px;line-height:1;
+    pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));
+  }
+  .igptile.has-pin .igticon{right:30px}
   .igptile.fallback{display:flex;align-items:center;justify-content:center;color:#5B21B6}
   .igptile.fallback .fbi{display:flex;width:30px;height:30px;opacity:.85}
   .igptile.fallback .fbi svg{width:100%;height:100%}
@@ -4208,6 +4217,59 @@
      릴스 = 그중 릴스·영상 게시물(스토리 제외) / 스토리 = 인스타 스토리 기록 / 매체 = 기존 인스타 → 매체 그대로. */
   var IG_NATIVE_PLAT = { instagram: 1, inuff: 1 };
   function isIgNative(e){ return !!e && !!IG_NATIVE_PLAT[e.platform]; }
+  /* ---------- 📌 인스타·inuffcompany 게시물 고정(Pin) — 2026-12-25 사용자 지시 "고정기능 만들어줘 인스타랑 이너프인스타" ----------
+     저장: localStorage "siwoo_ig_pinned_v1" = { ids: [직접 고정한 게시물 id…], off: [기본 고정을 해제한 id…] }
+     archive.json 엔트리에 pinned:true 가 있으면 기본 고정으로 인정한다(해제하면 off 에 남긴다). */
+  var PINKEY = "siwoo_ig_pinned_v1";
+  var pinnedStore = loadPinned();
+  function loadPinned(){
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return { ids: [], off: [] };
+      var raw = localStorage.getItem(PINKEY);
+      var o = raw ? JSON.parse(raw) : null;
+      if (!o) return { ids: [], off: [] };
+      if (Object.prototype.toString.call(o) === "[object Array]") return { ids: o.map(String), off: [] };
+      return { ids: (o.ids || []).map(String), off: (o.off || []).map(String) };
+    } catch (e) { return { ids: [], off: [] }; }
+  }
+  function savePinned(){
+    try {
+      if (typeof localStorage !== "undefined" && localStorage)
+        localStorage.setItem(PINKEY, JSON.stringify({ ids: pinnedStore.ids || [], off: pinnedStore.off || [] }));
+    } catch (e) {}
+  }
+  function isPinned(e){
+    if (!e || !isIgNative(e)) return false;
+    var id = String(e.id || "");
+    if (!id) return false;
+    if (pinnedStore.ids.indexOf(id) !== -1) return true;
+    if (e.pinned === true && pinnedStore.off.indexOf(id) === -1) return true;
+    return false;
+  }
+  function pinToggled(e){
+    if (!e || !isIgNative(e)) return false;
+    var id = String(e.id || "");
+    if (!id) return false;
+    var on = !isPinned(e);
+    if (on){
+      pinnedStore.off = (pinnedStore.off || []).filter(function(x){ return x !== id; });
+      if (pinnedStore.ids.indexOf(id) === -1) pinnedStore.ids.push(id);
+    } else {
+      pinnedStore.ids = pinnedStore.ids.filter(function(x){ return x !== id; });
+      if (e.pinned === true && pinnedStore.off.indexOf(id) === -1) pinnedStore.off.push(id);
+    }
+    savePinned();
+    return on;
+  }
+  /* 인스타·inuffcompany 탭의 전체·릴스에서 고정 게시물을 맨 위로 — 고정끼리는 지금 정렬(최신순/과거순) 그대로 유지.
+     매체·스토리 서브탭과 다른 탭은 그대로. */
+  function pinnedFirst(rows){
+    if (!(state.platform === "instagram" || state.platform === "inuff")) return rows;
+    if (state.sub !== "all" && state.sub !== "reels") return rows;
+    var head = [], tail = [];
+    rows.forEach(function(e){ (isPinned(e) ? head : tail).push(e); });
+    return (head.length && tail.length) ? head.concat(tail) : rows;
+  }
   function isIgStoryEntry(e){
     if (!e) return false;
     if (String(e.id || "").indexOf("-story-") !== -1) return true;
@@ -4446,7 +4508,7 @@
       if (da === db) return 0;
       return state.sort === "desc" ? (da < db ? 1 : -1) : (da > db ? 1 : -1);
     });
-    return out;
+    return pinnedFirst(out);
   }
   /* 전체보기 = 시우·소속사·홍보가 올린 사진·영상만 (기사·팬캠 제외)
      플랫폼을 고르면 그 플랫폼 게시물 전부, 기사는 기사 목록, 팬캠은 저장분 그리드 */
@@ -4886,10 +4948,11 @@
       var t = thumbsOf(e);
       if (!t.length) return igFallbackTile(e);
       var badge = reels ? "" : igTileBadge(igPostTileIcon(e, t));
-      return '<button type="button" class="igptile" data-post="' + esc(e.id) + '"' +
-        ' aria-label="' + esc(e.title) + (t.length > 1 ? ' · 사진 ' + t.length + '장' : '') + (isIgReelEntry(e) ? ' · 릴스' : '') + ' 열기" title="' + esc(e.title) + '">' +
+      var pin = isPinned(e) ? '<span class="igpin" aria-hidden="true">📌</span>' : "";
+      return '<button type="button" class="igptile' + (pin ? ' has-pin' : '') + '" data-post="' + esc(e.id) + '"' +
+        ' aria-label="' + esc(e.title) + (t.length > 1 ? ' · 사진 ' + t.length + '장' : '') + (isIgReelEntry(e) ? ' · 릴스' : '') + (pin ? ' · 상단 고정' : '') + ' 열기" title="' + esc(e.title) + '">' +
         '<img src="' + esc(t[0]) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async">' +
-        badge +
+        badge + pin +
       '</button>';
     }).join("") + '</div>';
   }
@@ -6043,7 +6106,13 @@
       $("postmeta").textContent = p.label + (e.badge ? " · " + e.badge : "") + (isVid && isVideo(e) ? " · 영상" : "");
     }
     if ($("postlinks")){
-      var btns = '<button type="button" class="linkbtn danger" data-hide="' + esc(e.id) + '|' + i + '">' +
+      var btns = "";
+      if (isIgNative(e)){
+        var pinnedNow = isPinned(e);
+        btns += '<button type="button" class="linkbtn pin' + (pinnedNow ? " on" : "") + '" data-pin="' + esc(e.id) + '" aria-pressed="' + (pinnedNow ? "true" : "false") + '">' +
+          (pinnedNow ? "📌 고정 해제" : "📌 상단 고정") + '</button>';
+      }
+      btns += '<button type="button" class="linkbtn danger" data-hide="' + esc(e.id) + '|' + i + '">' +
         (t.length > 1 ? "🗑️ 이 사진 숨기기" : "🗑️ 이 게시물 숨기기") + '</button>' +
         '<button type="button" class="linkbtn" data-memo="' + esc(e.id) + '">💬 메모</button>';
       if (t.length) btns += '<button type="button" class="linkbtn" data-zoom="' + i + '">🔍 크게 보기</button>';
@@ -6977,6 +7046,17 @@
     var postBox = $("post");
     if (postBox) postBox.addEventListener("click", function(ev){
       var el = ev.target;
+      var pn = el && el.closest ? el.closest("[data-pin]") : null;
+      if (pn) {
+        var pnid = pn.getAttribute("data-pin"), pne = null;
+        for (var pni = 0; pni < entries().length; pni++) if (entries()[pni].id === pnid) { pne = entries()[pni]; break; }
+        if (pne){
+          var pnon = pinToggled(pne);
+          renderPost();   /* 버튼 문구 즉시 변경 — 뒤쪽 격자는 상세를 닫을 때 render() 로 다시 정렬된다 */
+          hideToast(pnon ? "📌 상단 고정했어요" : "고정을 해제했어요");
+        }
+        return;
+      }
       var hd = el && el.closest ? el.closest("[data-hide]") : null;
       if (hd) { hideById(hd.getAttribute("data-hide")); return; }
       var cl = el && el.closest ? el.closest("[data-pclose]") : null;

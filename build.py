@@ -236,8 +236,11 @@ def load():
             fail("mediaTab 은 true/false 여야 합니다: %s" % e["id"])
         if e.get("mediaTab") and e["platform"] not in ("instagram", "youtube"):
             fail("mediaTab 기록은 platform 이 instagram 또는 youtube 여야 합니다: %s" % e["id"])
-        if e["platform"] in ("instagram", "xiaohongshu", "weibo") and e.get("author") and not e.get("mediaTab"):
-            fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다(매체 인스타 게시물은 mediaTab:true 로 표시): %s" % e["id"])
+        # guest:true = 시우 본인 계정이 아닌 사진작가·스튜디오가 찍어 시우 인스타 탭에 둔 게스트 화보 (2026-12-25 천영상 스튜디오 화보)
+        if "guest" in e and not isinstance(e["guest"], bool):
+            fail("guest 는 true/false 여야 합니다: %s" % e["id"])
+        if e["platform"] in ("instagram", "xiaohongshu", "weibo") and e.get("author") and not e.get("mediaTab") and not e.get("guest"):
+            fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다(매체 인스타 게시물은 mediaTab:true, 게스트 화보는 guest:true 로 표시): %s" % e["id"])
         if "behind" in e and not isinstance(e["behind"], bool):
             fail("behind 는 true/false 여야 합니다: %s" % e["id"])
         if "merged" in e and not isinstance(e["merged"], bool):

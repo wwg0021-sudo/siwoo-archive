@@ -1661,6 +1661,79 @@
          "OFFICE CRUSH"
         ]
        }
+      ],
+      "boxes": [
+       {
+        "title": "출국 영상",
+        "rules": [
+         {
+          "platforms": [
+           "youtube"
+          ],
+          "kinds": [
+           "video"
+          ]
+         },
+         {
+          "platforms": [
+           "fan"
+          ],
+          "kinds": [
+           "video"
+          ],
+          "kw": [
+           "출국"
+          ],
+          "excl": [
+           "도착"
+          ]
+         }
+        ]
+       },
+       {
+        "title": "도착 영상",
+        "rules": [
+         {
+          "platforms": [
+           "fan"
+          ],
+          "kinds": [
+           "video"
+          ],
+          "kw": [
+           "도착"
+          ],
+          "excl": [
+           "출국"
+          ]
+         }
+        ]
+       },
+       {
+        "title": "출국 사진",
+        "rules": [
+         {
+          "platforms": [
+           "fan"
+          ],
+          "kinds": [
+           "photo"
+          ]
+         }
+        ]
+       },
+       {
+        "title": "투어 안내",
+        "rules": [
+         {
+          "platforms": [
+           "officecrush",
+           "press",
+           "fanmeeting"
+          ]
+         }
+        ]
+       }
       ]
      }
     ]
@@ -2001,6 +2074,392 @@
   }
  ],
  "entries": [
+  {
+   "id": "2026-12-25-hk-arrive-fancam-6b2e432c",
+   "date": "2026-12-25",
+   "time": "19:19",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "영상",
+   "summary": "샤오홍슈 팬 계정 植时的粉衬衣가 2026-12-25 19:19 KST(게시 위치 ‘中国 香港’)에 올린 52.5초 세로 영상(720×1280 30fps, 27.5MB). 제목 ‘🐰欧妈HK到达✈️’, 본문은 ‘时宇明天见，明天我们一起好好玩呀，没想到兔子腿还捣腾的挺快，跑的我气喘吁吁😂 #三植爸妈 #植时 #朴时宇 #Tshu’(시우 내일 만나, 내일 같이 신나게 놀자, 토끼 다리가 이렇게 빨리 움직일 줄은 몰랐어, 뛰느라 숨이 차네😂). 홍콩 공항에 도착한 박시우가 검은 마스크와 검은 테 안경, 브라운 더블 롱코트 차림으로 도착 통로를 걸어 나온다 — 0:00~0:10 난간 옆에서 옆을 살피다가, 이어서 팬들과 스태프가 뒤따르는 가운데 긴 통로와 내리막 통로를 지나고, 마지막에는 뒤통수만 보인 채 무리가 함께 나아간다. 화면 아래에 ‘植时的粉衬衣’ 워터마크가 붙어 있다. 원본 MP4(27,521,405 bytes, md5 e177a0608b249140b2d3030f3e5b64f4)는 Drive ‘시우/영상’에 #홍콩팬미팅_도착_01.mp4로 링크 공개 백업했고 로컬 사본과 MD5가 일치한다. 아카이브 표지는 영상 1초 프레임(720×1280)을 가로 800px(800×1422) JPEG(q86)로 줄여 넣었다.",
+   "caption": "时宇明天见，明天我们一起好好玩呀，没想到兔子腿还捣腾的挺快，跑的我气喘吁吁😂 #三植爸妈 #植时 #朴时宇 #Tshu",
+   "captionKo": "시우 내일 만나, 내일 같이 신나게 놀자, 토끼 다리가 이렇게 빨리 움직일 줄은 몰랐어, 뛰느라 숨이 차네😂 #三植爸妈 #植时 #朴时宇 #Tshu",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2e432c000000000b004626",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (植时的粉衬衣, 2026-12-25 19:19 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2e432c000000000b004626"
+    },
+    {
+     "label": "Drive 원본 · #홍콩팬미팅_도착_01.mp4 (720×1280, 52.5초, 27.5MB)",
+     "url": "https://drive.google.com/file/d/1ugtLT7RTlbszAckixUGtfnS4qtGH4D8e/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-25-hk-arrive-fancam-6b2e432c.jpg"
+   ],
+   "thumb": "assets/2026-12-25-hk-arrive-fancam-6b2e432c.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1ugtLT7RTlbszAckixUGtfnS4qtGH4D8e/view",
+   "embed": "https://drive.google.com/file/d/1ugtLT7RTlbszAckixUGtfnS4qtGH4D8e/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-25-hk-arrive-fancam-6b2e432c.jpg",
+     "name": "#홍콩팬미팅_도착_01.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1ugtLT7RTlbszAckixUGtfnS4qtGH4D8e/view",
+     "embed": "https://drive.google.com/file/d/1ugtLT7RTlbszAckixUGtfnS4qtGH4D8e/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2e432c000000000b004626",
+     "dur": 52.5
+    }
+   ],
+   "stations": [
+    46
+   ]
+  },
+  {
+   "id": "2026-12-25-hk-arrive-fancam-6b2e40cc",
+   "date": "2026-12-25",
+   "time": "19:09",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "영상",
+   "summary": "샤오홍슈 팬 계정 被啃泥가 2026-12-25 19:09 KST(게시 위치 ‘中国 香港’)에 올린 11.5초 세로 영상(720×1280 30fps, 4.3MB). 제목 ‘时宇落地香港’(시우 홍콩 도착), 본문은 ‘带上口罩了，好可爱’(마스크를 썼네, 너무 귀여워)뿐이다. 홍콩 공항 도착 통로에서 검은 마스크와 브라운 더블 롱코트, 브라운 니트 차림으로 걸어 나오는 박시우를 가까이에서 담았다 — 천장에 초록색 ‘EXIT 出口’ 표지가 보이고, 뒤따라오는 팬들이 휴대폰을 들고 프레임에 들어온다. 화면 가운데 아래에 ‘beikenni’ 워터마크가 붙어 있다. 원본 MP4(4,272,182 bytes, md5 c5586c9ca73ab9cf6ade90b13e0a14fa)는 Drive ‘시우/영상’에 #홍콩팬미팅_도착_02.mp4로 링크 공개 백업했고 로컬 사본과 MD5가 일치한다. 아카이브 표지는 영상 1초 프레임(720×1280)을 가로 800px(800×1422) JPEG(q86)로 줄여 넣었다.",
+   "caption": "带上口罩了，好可爱",
+   "captionKo": "마스크를 썼네, 너무 귀여워",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2e40cc000000001600af65",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (被啃泥, 2026-12-25 19:09 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2e40cc000000001600af65"
+    },
+    {
+     "label": "Drive 원본 · #홍콩팬미팅_도착_02.mp4 (720×1280, 11.5초, 4.3MB)",
+     "url": "https://drive.google.com/file/d/1eGBM-BwtqwIBBsE1FNaY_ZBrq-vios3u/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-25-hk-arrive-fancam-6b2e40cc.jpg"
+   ],
+   "thumb": "assets/2026-12-25-hk-arrive-fancam-6b2e40cc.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1eGBM-BwtqwIBBsE1FNaY_ZBrq-vios3u/view",
+   "embed": "https://drive.google.com/file/d/1eGBM-BwtqwIBBsE1FNaY_ZBrq-vios3u/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-25-hk-arrive-fancam-6b2e40cc.jpg",
+     "name": "#홍콩팬미팅_도착_02.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1eGBM-BwtqwIBBsE1FNaY_ZBrq-vios3u/view",
+     "embed": "https://drive.google.com/file/d/1eGBM-BwtqwIBBsE1FNaY_ZBrq-vios3u/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2e40cc000000001600af65",
+     "dur": 11.5
+    }
+   ],
+   "stations": [
+    46
+   ]
+  },
+  {
+   "id": "2026-12-25-youtube-pzIjzCjZhRE",
+   "date": "2026-12-25",
+   "time": "15:21",
+   "platform": "youtube",
+   "kind": "video",
+   "media": true,
+   "mediaTab": true,
+   "title": "유튜브 — 박시우, \"크리스마스🎄를 함께하고 싶은 잘생긴⭐️ 비주얼~!🐰\" [공항] (1분 21초)",
+   "summary": "디스패치 유튜브 채널(@koreadispatch)이 12-25 15:21 KST 올린 1분 21초(81.8초) 공항 현장 영상(1280×720 29.97fps H.264·AAC, 18.6MB). 제목은 ‘박시우, \"크리스마스🎄를 함께하고 싶은 잘생긴⭐️ 비주얼~!🐰\"ㅣPARK SIWOO, \"Handsome⭐️ visual🐰 on a holiday~!🎄\" [공항]’. 홍콩 〈OFFICE CRUSH〉 팬미팅 일정을 위해 인천국제공항으로 출국하는 날 — 0:00 무렵 검은 SUV에서 내려 브라운 더블 브레스티드 롱코트에 브라운 니트, 흰 티를 받쳐 입고 검은 재킷의 경호원과 함께 걷다가 차 옆에서 손을 들어 가볍게 인사하고, 이어 터미널 안에서 취재진·팬들 사이를 지나며 카메라를 바라보고 옅게 미소 짓는다. 끝부분에는 ‘K-POP&MORE / Thanks for watching / LIKE · COMMENT · SHARE’ 구독 안내 화면이 나온다. 영상 설명은 ‘[Dispatchㅣ인천공항=장인희기자] 배우 박시우가 해외 일정을 위해 25일 오후 인천국제공항을 통해 홍콩으로 출국했다. 이날 박시우는 브라운 컬러의 니트와 코트로 훈훈한 공항 패션을 완성했다. 잘생긴 비주얼이 돋보였다.’ 확인 시점(12-25 15:30 KST 무렵) 유튜브 검색 목록 표시 조회수 약 2.2천. 원본 MP4(18,628,451 bytes, md5 7e8740c4b362db0856c24fe0eb27e816)는 Drive ‘시우/영상’에 `#홍콩팬미팅_출국_01.mp4` 이름으로 올려 링크 공개로 두었고 로컬 사본과 MD5가 일치한다. 아카이브 표지는 유튜브 공식 썸네일(1280×720)을 가로 800px(800×450) JPEG(q86)로 줄여 넣었다.",
+   "caption": "[Dispatchㅣ인천공항=장인희기자] 배우 박시우가 해외 일정을 위해 25일 오후 인천국제공항을 통해 홍콩으로 출국했다. 이날 박시우는 브라운 컬러의 니트와 코트로 훈훈한 공항 패션을 완성했다. 잘생긴 비주얼이 돋보였다.",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "links": [
+    {
+     "label": "유튜브 원문 (디스패치 / Dispatch, 2026-12-25 15:21 KST)",
+     "url": "https://www.youtube.com/watch?v=pzIjzCjZhRE"
+    },
+    {
+     "label": "유튜브 채널 · 유튜브 @koreadispatch",
+     "url": "https://www.youtube.com/@koreadispatch"
+    },
+    {
+     "label": "구글 드라이브 원본 영상 · #홍콩팬미팅_출국_01.mp4 (1280×720, 1분 21초, 18.6MB)",
+     "url": "https://drive.google.com/file/d/1dJhL7pNuff49fHOxsWJLVV_2uWPazdS_/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "sourceUrl": "https://www.youtube.com/watch?v=pzIjzCjZhRE",
+   "videoUrl": "https://www.youtube.com/watch?v=pzIjzCjZhRE",
+   "embed": "https://www.youtube.com/embed/pzIjzCjZhRE",
+   "thumbs": [
+    "assets/youtube/pzIjzCjZhRE.jpg"
+   ],
+   "thumb": "assets/youtube/pzIjzCjZhRE.jpg",
+   "author": "디스패치 / Dispatch",
+   "handle": "유튜브 @koreadispatch",
+   "stations": [
+    46
+   ]
+  },
+  {
+   "id": "2026-12-25-hk-depart-photos",
+   "date": "2026-12-25",
+   "time": "14:00",
+   "platform": "fan",
+   "kind": "photo",
+   "media": true,
+   "merged": true,
+   "grid": true,
+   "title": "인천공항 출국 팬사진 — 9장",
+   "summary": "샤오홍슈 팬 계정 woooo_oooow가 2026-12-25 14:00:43 KST(게시 위치 ‘韩国’, 18:38 KST 편집)에 올린 인천공항 출국 사진 9장을 한 박스에 모았다. 제목 ‘仁川🛫棕色大衣’(인천🛫 브라운 코트), 본문은 해시태그 #朴时宇 #845 #parksiwooo #박시우 @朴时宇 #植時뿐이다. 홍콩 〈OFFICE CRUSH〉 팬미팅 일정을 위해 인천국제공항으로 출국하는 길 — 검은 SUV 옆 야외 차량 구역에서 터미널 안까지, 브라운 더블 브레스티드 롱코트에 브라운 니트, 흰 티를 받쳐 입은 모습을 가까이에서 찍은 9컷이다. 01 정면 클로즈업, 02 고개를 돌린 3/4 클로즈업, 03 검은 SUV 옆을 걷는 전신, 04 ‘Incheon Airport’ 표지판 앞에서 경호원 너머로 옅게 웃는 상반신, 05 손을 들어 흔드는 상반신, 06 옆모습 클로즈업, 07 정면 클로즈업, 08 오른쪽을 바라보는 클로즈업, 09 고개를 숙인 클로즈업. 9장 모두 1080×1620 WEBP 원본 그대로이며 워터마크가 없다. 원본 9장은 Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_01.webp ~ _09.webp 이름으로 올려 링크 공개로 두었고 로컬 사본과 MD5가 모두 일치한다. 아카이브에는 가로 800px(800×1200) JPEG(q86)로 줄여 넣었다.",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "author": "현장 사진",
+   "handle": "샤오홍슈 팬 공유",
+   "links": [
+    {
+     "label": "Drive 폴더 · 시우/사진",
+     "url": "https://drive.google.com/drive/folders/1oK9aWF5N-3x-nEqw0Yt94_W_IkkYXrdQ"
+    },
+    {
+     "label": "샤오홍슈 원문 (woooo_oooow, 2026-12-25 14:00 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+    }
+   ],
+   "thumb": "assets/2026-12-25-hk-depart-photo-01.jpg",
+   "thumbs": [
+    "assets/2026-12-25-hk-depart-photo-01.jpg",
+    "assets/2026-12-25-hk-depart-photo-02.jpg",
+    "assets/2026-12-25-hk-depart-photo-03.jpg",
+    "assets/2026-12-25-hk-depart-photo-04.jpg",
+    "assets/2026-12-25-hk-depart-photo-05.jpg",
+    "assets/2026-12-25-hk-depart-photo-06.jpg",
+    "assets/2026-12-25-hk-depart-photo-07.jpg",
+    "assets/2026-12-25-hk-depart-photo-08.jpg",
+    "assets/2026-12-25-hk-depart-photo-09.jpg"
+   ],
+   "thumbMedia": [
+    "팬사진",
+    "팬사진",
+    "팬사진",
+    "팬사진",
+    "팬사진",
+    "팬사진",
+    "팬사진",
+    "팬사진",
+    "팬사진"
+   ],
+   "thumbTitles": [
+    "팬사진 01 — 정면 클로즈업, 브라운 코트 차림",
+    "팬사진 02 — 고개를 돌린 3/4 클로즈업",
+    "팬사진 03 — 검은 SUV 옆을 걷는 전신",
+    "팬사진 04 — ‘Incheon Airport’ 표지판 앞, 경호원 너머로 옅게 웃는 상반신",
+    "팬사진 05 — 손을 들어 흔드는 상반신",
+    "팬사진 06 — 옆모습 클로즈업",
+    "팬사진 07 — 정면 클로즈업",
+    "팬사진 08 — 오른쪽을 바라보는 클로즈업",
+    "팬사진 09 — 고개를 숙인 클로즈업"
+   ],
+   "thumbDates": [
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-25"
+   ],
+   "thumbTimes": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "thumbNotes": [
+    "인천공항 출국 팬사진 01 (1080×1620, 2026-12-25). 브라운 더블 브레스티드 롱코트에 브라운 니트, 흰 티를 받쳐 입고 정면을 바라보는 클로즈업. 뒤로 팬들이 휴대폰을 들고 있다. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_01.webp(90,192 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 02 (1080×1620, 2026-12-25). 고개를 화면 오른쪽으로 돌린 3/4 클로즈업. 뒤로 휴대폰을 든 팬들이 보인다. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_02.webp(73,470 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 03 (1080×1620, 2026-12-25). 야외 차량 구역에서 검은 SUV 옆을 긴 브라운 코트 차림으로 걷는 전신. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_03.webp(62,320 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 04 (1080×1620, 2026-12-25). 앞서 걷는 검은 재킷의 경호원 너머로 보이는 상반신. 뒤 ‘Incheon Airport’ 표지판 앞에서 옅게 미소 짓는다. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_04.webp(58,126 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 05 (1080×1620, 2026-12-25). 오른손을 들어 흔들며 인사하는 상반신. 뒤로 검은 SUV가 보인다. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_05.webp(71,166 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 06 (1080×1620, 2026-12-25). 오른쪽을 바라보는 옆모습 클로즈업. 뒤로 휴대폰을 든 팬들이 보인다. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_06.webp(115,580 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 07 (1080×1620, 2026-12-25). 카메라를 정면으로 바라보는 클로즈업. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_07.webp(97,268 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 08 (1080×1620, 2026-12-25). 오른쪽을 바라보는 클로즈업. 뒤로 휴대폰을 든 팬들이 보인다. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_08.webp(97,682 bytes)로 링크 공개 백업했다.",
+    "인천공항 출국 팬사진 09 (1080×1620, 2026-12-25). 고개를 숙인 클로즈업. 앞에 스태프의 얼굴이 흐리게 들어오고 오른쪽 아래에 카메라가 보인다. 워터마크 없음. Drive ‘시우/사진’에 #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_09.webp(75,054 bytes)로 링크 공개 백업했다."
+   ],
+   "shotLinks": [
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_01.webp",
+      "url": "https://drive.google.com/file/d/1plQYeOUtq_oF22moNGRebf0xyFuzxX8Y/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_02.webp",
+      "url": "https://drive.google.com/file/d/1PT34S8802OKmROdROTtZ_A_1mJYf-Zky/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_03.webp",
+      "url": "https://drive.google.com/file/d/1rgiQcuB3wR4b2u8CttNjJGlRDRW4ktYq/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_04.webp",
+      "url": "https://drive.google.com/file/d/1bfAJCk02DayA8RemExXZCusJAv5ukscP/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_05.webp",
+      "url": "https://drive.google.com/file/d/1CK8w8vzdk7_VHli_uh5oFCYk_tWHHyy6/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_06.webp",
+      "url": "https://drive.google.com/file/d/1GRdcdoa8PloLqerT2Pazf1qnFe1sBd7w/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_07.webp",
+      "url": "https://drive.google.com/file/d/1XZ73kXe-S6kPQMkOntv0j5kIftJgMfsv/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_08.webp",
+      "url": "https://drive.google.com/file/d/1ha73NzmIf61vL8vwyKkcCShsMCOM0wrD/view"
+     }
+    ],
+    [
+     {
+      "label": "샤오홍슈 원문",
+      "url": "https://www.rednote.com/discovery/item/6b2df87b000000001d008646"
+     },
+     {
+      "label": "Drive 원본 · #홍콩팬미팅_인천공항출국_샤오홍슈_2026-12-25_6b2df87b000000001d008646_09.webp",
+      "url": "https://drive.google.com/file/d/1jajyFEntL4FJfQEDl68N4U_BUl_u0kq6/view"
+     }
+    ]
+   ],
+   "stations": [
+    46
+   ]
+  },
+  {
+   "id": "2026-12-25-hk-depart-fancam-6b2df355",
+   "date": "2026-12-25",
+   "time": "13:38",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "영상",
+   "summary": "샤오홍슈 팬 계정 yoon6_siu가 2026-12-25 13:38 KST(게시 위치 ‘韩国’)에 올린 31.7초 세로 영상(720×1280 30fps, 17.2MB). 제목 ‘ICN 261225’, 본문은 해시태그 #박시우 #PARKSIWOO #845뿐이다. 홍콩 〈OFFICE CRUSH〉 팬미팅 일정을 위해 인천국제공항으로 출국하는 길 — 0:00~0:10 검은 SUV에서 내려 브라운 더블 롱코트에 브라운 니트, 흰 티를 받쳐 입은 차림으로 손을 들어 인사하며 횡단보도를 건너고, 이어 공항 터미널 입구로 들어서 팬들과 카메라 사이를 지난다. 검은 재킷의 경호원이 옆에서 함께 걷고, 화면 가운데 아래에 올린 사람의 아이디 @yoon6_siu 워터마크가 붙어 있다. 수집 시점(12-25 19:45 KST) 좋아요 801. 원본 MP4(17,195,676 bytes, md5 17e2b5af2d3bee0e981149f899b2edae)는 Drive ‘시우/영상’에 #홍콩팬미팅_출국_02.mp4로 링크 공개 백업했고 로컬 사본과 MD5가 일치한다. 아카이브 표지는 영상 1초 프레임(720×1280)을 가로 800px(800×1422) JPEG(q86)로 줄여 넣었다.",
+   "caption": "#박시우 #PARKSIWOO #845",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b2df355000000003302daaa",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (yoon6_siu, 2026-12-25 13:38 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b2df355000000003302daaa"
+    },
+    {
+     "label": "Drive 원본 · #홍콩팬미팅_출국_02.mp4 (720×1280, 31.7초, 17.2MB)",
+     "url": "https://drive.google.com/file/d/16vHfsBgUbBt28xafyQ2DZ6YLHxw7_yRA/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상)",
+     "url": "https://drive.google.com/drive/folders/19BL6OG5JdRyA45FxTS4PeoXT8yE3rBCz"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-25-hk-depart-fancam-6b2df355.jpg"
+   ],
+   "thumb": "assets/2026-12-25-hk-depart-fancam-6b2df355.jpg",
+   "videoUrl": "https://drive.google.com/file/d/16vHfsBgUbBt28xafyQ2DZ6YLHxw7_yRA/view",
+   "embed": "https://drive.google.com/file/d/16vHfsBgUbBt28xafyQ2DZ6YLHxw7_yRA/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-25-hk-depart-fancam-6b2df355.jpg",
+     "name": "#홍콩팬미팅_출국_02.mp4",
+     "videoUrl": "https://drive.google.com/file/d/16vHfsBgUbBt28xafyQ2DZ6YLHxw7_yRA/view",
+     "embed": "https://drive.google.com/file/d/16vHfsBgUbBt28xafyQ2DZ6YLHxw7_yRA/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b2df355000000003302daaa",
+     "dur": 31.7
+    }
+   ],
+   "stations": [
+    46
+   ]
+  },
   {
    "id": "2026-12-25-inuff-reel-dhw7gors24h",
    "date": "2026-12-25",

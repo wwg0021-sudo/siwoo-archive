@@ -127,6 +127,20 @@ def check_station_boxes(data, fail):
                 if "pressSingleCard" in b and not isinstance(b.get("pressSingleCard"), bool):
                     fail("정거장 %s(%s)의 박스 %r pressSingleCard 는 true/false 만: %r"
                          % (st.get("n"), st.get("name"), title, b.get("pressSingleCard")))
+                # grid:true = 그 박스만 가로 슬라이드 대신 격자로 한 번에 펼침 (2026-12-26 홍콩 '무대 순서')
+                # order:[기록 id...] = 박스 안 카드 순서 고정 (2026-12-26)
+                if "grid" in b and not isinstance(b.get("grid"), bool):
+                    fail("정거장 %s(%s)의 박스 %r grid 는 true/false 만: %r"
+                         % (st.get("n"), st.get("name"), title, b.get("grid")))
+                if "order" in b:
+                    od = b.get("order")
+                    if (not isinstance(od, list) or not od
+                            or not all(isinstance(x, str) and x.strip() for x in od)):
+                        fail("정거장 %s(%s)의 박스 %r order 는 기록 id 문자열 배열이어야 합니다: %r"
+                             % (st.get("n"), st.get("name"), title, od))
+                    if len(set(od)) != len(od):
+                        fail("정거장 %s(%s)의 박스 %r order 에 같은 id 가 겹칩니다: %r"
+                             % (st.get("n"), st.get("name"), title, od))
                 for r in rules:
                     if not isinstance(r, dict) or not any(k in r for k in RULE_KEYS):
                         fail("정거장 %s(%s)의 박스 %r rule 이 비었습니다" % (st.get("n"), st.get("name"), title))

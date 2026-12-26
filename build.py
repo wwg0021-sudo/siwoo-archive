@@ -43,7 +43,9 @@ def fail(msg):
 #   박스에 pressSingleCard: true 를 적으면 그 박스의 기사(press) 묶음은 사진을 다 펼치지 않고
 #   대표 사진 1장만 두고, 누르면 기사 목록 페이지(openArticlePage)가 열린다 (2026-12-24).
 KIND_VALUES = ("photo", "video")
-RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl")
+# 2026-12-26: 정거장 46 홍콩 팬미팅 박스를 1부·2부·춤·현장 사진·공항 영상·출국 사진·투어 안내 7칸으로 나누면서
+#   박스 7칸까지 허용, 박스 규칙에 ids(기록 id 목록) 추가 (사용자 지시: 같은 장면끼리 묶어 나열).
+RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl", "ids")
 
 
 def _bx_norm(s):
@@ -61,6 +63,8 @@ def _bx_hit(r, e, labels):
     if not isinstance(r, dict) or not e:
         return False
     if r.get("platforms") and e.get("platform") not in r["platforms"]:
+        return False
+    if r.get("ids") and e.get("id") not in r["ids"]:
         return False
     kind = e.get("kind") or "photo"
     if r.get("kinds") and kind not in r["kinds"]:
@@ -108,8 +112,8 @@ def check_station_boxes(data, fail):
                 continue
             if not isinstance(boxes, list) or not boxes:
                 fail("정거장 %s(%s)의 boxes 는 비어 있지 않은 배열이어야 합니다" % (st.get("n"), st.get("name")))
-            if len(boxes) > 4:
-                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 4칸까지만 둡니다"
+            if len(boxes) > 7:
+                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 7칸까지만 둡니다"
                      % (st.get("n"), st.get("name"), len(boxes)))
             titles = []
             for b in boxes:

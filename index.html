@@ -7994,8 +7994,12 @@
   }
   function saveTags(){
     try {
-      if (typeof localStorage !== "undefined" && localStorage)
-        localStorage.setItem(TAGKEY, JSON.stringify(tagStore));
+      if (typeof localStorage !== "undefined" && localStorage){
+        var anyK = false;
+        for (var k in tagStore) if (tagStore[k]) { anyK = true; break; }
+        if (!anyK) localStorage.removeItem(TAGKEY);
+        else localStorage.setItem(TAGKEY, JSON.stringify(tagStore));
+      }
     } catch (e) {}
   }
   function tagsOf(e){
@@ -8004,7 +8008,13 @@
   }
   function setTagOverride(eid, list){
     if (!eid) return;
-    tagStore[eid] = list;
+    /* 원래 태그 목록과 같아지면 수정분 키를 지운다(원상 복구) */
+    var ent0 = entries().filter(function(x){ return x.id === eid; })[0];
+    var orig = ent0 ? (ent0.tags || []) : [];
+    var same = list.length === orig.length;
+    if (same){ for (var oi = 0; oi < orig.length; oi++) if (list[oi] !== orig[oi]) { same = false; break; } }
+    if (same) delete tagStore[eid];
+    else tagStore[eid] = list;
     saveTags();
     renderTagbar();
     /* render() 가 화면 뒤 목록을 다시 그리며 state.shots 를 비우므로,

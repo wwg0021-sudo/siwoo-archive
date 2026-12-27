@@ -3763,6 +3763,41 @@
   .appopen .appico img.round{border-radius:50%}
   .appopen .ar{font-size:11px;opacity:.8;margin-left:-1px}
   .appopen:active{transform:scale(.97);background:var(--lilac-soft)}
+  /* ---------- 2026-12-27 게시글 상세: 태그 편집 · 사진 손 스와이프 슬라이드 · 이전/다음 게시글 ---------- */
+  .pmedia .ptrack{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .pmedia .ptrack::-webkit-scrollbar{display:none;width:0;height:0}
+  .pmedia .ptrack[hidden]{display:none}
+  .pmedia .pslide{position:relative;flex:0 0 100%;width:100%;height:100%;
+    scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden}
+  .pmedia .pslide .playbig{display:flex}
+  .pmedia .pslide .playbig[hidden]{display:none}
+  .pmedia .ppos{position:absolute;right:9px;top:9px;z-index:2;pointer-events:none;
+    background:rgba(17,12,28,.62);color:#fff;font-size:10.5px;font-weight:800;
+    border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums;line-height:1.5}
+  .pmedia .ppos[hidden]{display:none}
+  .pnav:disabled{opacity:.26;cursor:default}
+  .pnav[hidden]{display:none}
+  #posttags .ptagw{display:inline-flex;align-items:center;font-size:inherit;font-weight:700;
+    color:var(--lilac-dd);background:var(--lilac-soft);border:0;border-radius:999px;padding:0}
+  #posttags .ptagw .ptag{border-radius:999px 0 0 999px;background:transparent;padding:2.5px 4px 2.5px 9px}
+  #posttags .ptagw .ptagdel{border:0;background:transparent;font-family:inherit;color:var(--lilac-dd);
+    font-size:12px;line-height:1;font-weight:800;padding:0 8px 0 1px;cursor:pointer;opacity:.62}
+  #posttags .ptagw .ptagdel:active{opacity:1}
+  #posttags .ptag.bh{border-radius:999px;padding:2.5px 9px}
+  #posttags .ptagadd{border:1px dashed #CDBBF5;background:#fff;color:var(--lilac-dd);font-family:inherit;
+    font-size:10.5px;font-weight:800;border-radius:999px;padding:2.5px 9px;cursor:pointer}
+  #posttags .taginput{font-size:11px;padding:2.5px 7px;width:96px}
+  #posttags .tagadd{font-size:10.5px;padding:2.5px 8px;border-radius:999px}
+  .taginputwrap{display:inline-flex;align-items:center;gap:3px}
+  .lbtags .taginputwrap .taginput{background:#fff;color:#241B35;width:88px}
+  .lbtags .tagadd{font-size:10px;padding:1.5px 6px;border-radius:7px}
+  .ptagnote{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;
+    font-size:10px;color:var(--ink-3);line-height:1.4}
+  .ptagnote[hidden]{display:none}
+  .ptagnote button{border:1px solid var(--lilac-line);background:#fff;color:var(--lilac-dd);
+    font-family:inherit;font-size:10px;font-weight:800;border-radius:8px;padding:3px 7px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -3864,11 +3899,11 @@
       <button class="pclose" type="button" data-pclose="1" aria-label="게시물 닫기">✕</button>
     </div>
     <div class="pmedia" id="postmedia">
-      <img id="postimg" data-pimg="1" alt="">
+      <div class="ptrack" id="posttrack" aria-label="게시물 사진 슬라이드"></div>
       <div class="pph" id="postph" hidden><span class="pphi" id="postphicon"></span><span class="ppht">사진 없음 · 원문에서 확인</span></div>
-      <span class="playbig" id="postplay" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <button class="pnav prev" type="button" id="postprev" data-pnav="-1" aria-label="이전 사진">‹</button>
-      <button class="pnav next" type="button" id="postnext" data-pnav="1" aria-label="다음 사진">›</button>
+      <span class="ppos" id="postpos" hidden aria-hidden="true"></span>
+      <button class="pnav prev" type="button" id="postprev" data-pnav="-1" aria-label="이전 게시글">‹</button>
+      <button class="pnav next" type="button" id="postnext" data-pnav="1" aria-label="다음 게시글">›</button>
     </div>
     <div class="pdots" id="postdots"></div>
     <div class="pbody">
@@ -3877,6 +3912,7 @@
       <div class="capko" id="postcapko" lang="ko" hidden><p class="capkotext" id="postcapkotext"></p></div>
       <div id="postreps" hidden></div>
       <div class="ptags" id="posttags"></div>
+      <div class="ptagnote" id="posttagnote" hidden></div>
       <div class="pmeta" id="postmeta"></div>
       <div class="plinks" id="postlinks"></div>
     </div>
@@ -3919,8 +3955,8 @@
       <span class="lbpos" id="lbpos"></span>
       <button class="lbclose" type="button" id="lbclose" aria-label="닫기">✕</button>
     </div>
-    <button class="lbbtn prev" type="button" id="lbprev" aria-label="이전">‹</button>
-    <button class="lbbtn next" type="button" id="lbnext" aria-label="다음">›</button>
+    <button class="lbbtn prev" type="button" id="lbprev" aria-label="이전 게시글">‹</button>
+    <button class="lbbtn next" type="button" id="lbnext" aria-label="다음 게시글">›</button>
     <div class="lbedge left" id="lbedgeL" aria-hidden="true"></div>
     <div class="lbedge right" id="lbedgeR" aria-hidden="true"></div>
     <div class="lbbar" id="lbbar">
@@ -4026,7 +4062,7 @@
     looks: false,          /* 전신샷(착장 비교) 구역 — 켜져 있으면 플랫폼·검색 대신 전신샷만 모아 본다 */
     routeStation: null,    /* 타임라인에서 연 정거장 번호 — null 이면 타임라인 전체 */
     routeTab: null,        /* 정거장 상세의 서브 탭 — "photo" | "video" (null 이면 기본: 사진 → 없으면 동영상) 2026-12-27 */
-    shots: [], shotIdx: {}, lb: null, lbRange: null,
+    shots: [], shotIdx: {}, lb: null, lbRange: null, lbPostCtx: null,
     post: null,            /* 열린 게시물 { e: entry, i: 사진 번호 } */
     art: null,             /* 열린 기사 페이지 { e: entry, i: 기사 번호 } */
     lbOpen: false,         /* 라이트박스가 떠 있는지 — 영상만 열면 state.lb 가 null 일 수 있어 따로 둔다 */
@@ -6482,6 +6518,21 @@
     if (!t.length) return [{ e: e, src: "", n: 0, i: 0 }];
     return t.map(function(src, i){ return { e: e, src: src, n: t.length, i: i }; });
   }
+  /* 현재 보고 있는 탭·필터·정렬 목록의 게시글 순서 — 상세 모달의 이전/다음 게시글(2026-12-27) */
+  function isPostModalEntry(e){
+    return !!e && !(e.platform === PRESS && (linksOf(e).length > 1 || pressListMode(e)));
+  }
+  function currentPostList(){
+    var shots = state.shots || [];
+    var seen = {}, out = [];
+    for (var i = 0; i < shots.length; i++){
+      var s = shots[i];
+      if (!s || !s.e || !s.e.id || seen[s.e.id]) continue;
+      seen[s.e.id] = 1;
+      if (isPostModalEntry(s.e)) out.push(s.e);
+    }
+    return out;
+  }
   function openPost(id){
     var e = null;
     for (var i = 0; i < entries().length; i++) if (entries()[i].id === id) { e = entries()[i]; break; }
@@ -6489,7 +6540,11 @@
     /* 📰 기사 묶음 — 박스 제목을 누르면 기사 목록 페이지(왼쪽 사진 · 오른쪽 기사 제목)가 열린다 */
     if (e.platform === PRESS && (linksOf(e).length > 1 || pressListMode(e))){ openArticlePage(e); return; }
     var fresh = !state.post;
-    state.post = { e: e, i: 0 };
+    var list = (state.post && state.post.list) ? state.post.list.slice() : currentPostList();
+    var idx = -1;
+    for (var li = 0; li < list.length; li++) if (list[li].id === e.id) { idx = li; break; }
+    if (idx < 0){ list = [e]; idx = 0; }
+    state.post = { e: e, i: 0, list: list, idx: idx };
     state.shots = postShotsOf(e);
     state.shotIdx = indexShots(state.shots);
     renderPost();
@@ -6520,34 +6575,42 @@
     st.i = i;
     if ($("postname")) $("postname").textContent = authorOf(e);
     if ($("posthandle")) $("posthandle").textContent = handleOf(e);
-    /* 게시물 상세 날짜도 카드마다 그 게시물 것 (합친 박스는 thumbDates·thumbTimes) */
-    var pd = (e.thumbDates && e.thumbDates[i]) ? e.thumbDates[i] : e.date;
-    var pt = (e.thumbTimes && e.thumbTimes[i] !== undefined) ? String(e.thumbTimes[i] || "") : String(e.time || "");
-    if ($("postdate")) $("postdate").textContent = dotDate(pd) + (pt ? " " + pt : "");
-    var img = $("postimg"), ph = $("postph"), play = $("postplay");
-    var v = t.length ? videoOfThumb(e, i) : null;
-    var isVid = isVideoShot(e, i);   /* 이 칸이 영상인지 — 사진 칸에는 영상 링크를 붙이지 않는다 */
-    if (img){
-      if (t.length){ img.hidden = false; img.src = t[i]; img.alt = e.title; }
-      else { img.hidden = true; img.removeAttribute("src"); }
+    /* 2026-12-27 — 사진은 손으로 밀어 넘기는 가로 슬라이드 트랙(스크롤 스냅). 좌우 화살표는 게시글 이동 */
+    var ph = $("postph"), track = $("posttrack");
+    if ($("postmedia")) $("postmedia").className = "pmedia" + (t.length ? "" : " noimg");
+    if (track){
+      var tsig = e.id + "|" + t.join("\u0001");
+      if (track.getAttribute("data-sig") !== tsig){
+        track.setAttribute("data-sig", tsig);
+        var slides = [];
+        for (var si = 0; si < t.length; si++){
+          var sv = videoOfThumb(e, si);
+          slides.push('<div class="pslide" data-psi="' + si + '">' +
+            '<img data-pimg="' + si + '" src="' + esc(t[si]) + '" alt="' + esc(e.title) + '"' +
+              (si === 0 ? "" : ' loading="lazy"') + ' decoding="async">' +
+            (sv ? '<span class="playbig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : "") +
+          '</div>');
+        }
+        track.innerHTML = slides.join("");
+        track.scrollLeft = 0;
+      }
+      track.hidden = !t.length;
+      if (t.length && i > 0){
+        var tw = track.clientWidth || 0;
+        if (tw && Math.abs(track.scrollLeft - i * tw) > 2) track.scrollLeft = i * tw;
+      }
     }
     if (ph) ph.hidden = t.length > 0;
-    if ($("postmedia")) $("postmedia").className = "pmedia" + (t.length ? "" : " noimg");
     if (t.length === 0 && $("postphicon")) $("postphicon").innerHTML = platIcon(p.id);
-    if (play) play.hidden = !v;
-    var nav = t.length > 1;
-    if ($("postprev")) $("postprev").hidden = !nav;
-    if ($("postnext")) $("postnext").hidden = !nav;
-    if ($("postdots")){
-      if (!nav) $("postdots").innerHTML = "";
-      else if (t.length <= 12){
-        var dots = [];
-        for (var d = 0; d < t.length; d++)
-          dots.push('<i class="pdot' + (d === i ? " on" : "") + '"></i>');
-        $("postdots").innerHTML = dots.join("");
-      } else {
-        $("postdots").innerHTML = '<span class="pcount">' + (i + 1) + ' / ' + t.length + '</span>';
-      }
+    var plist = st.list || [e];
+    var atFirst = st.idx <= 0, atLast = st.idx >= plist.length - 1;
+    if ($("postprev")){
+      $("postprev").disabled = atFirst;
+      $("postprev").setAttribute("aria-disabled", atFirst ? "true" : "false");
+    }
+    if ($("postnext")){
+      $("postnext").disabled = atLast;
+      $("postnext").setAttribute("aria-disabled", atLast ? "true" : "false");
     }
     var cap = String(e.caption || "");
     var longCap = cap.length > 120;
@@ -6568,17 +6631,8 @@
       $("postreps").innerHTML = rpH ? rpH.replace('class="wdreps"', 'class="wdreps pd"') : "";
       $("postreps").hidden = !rpH;
     }
-    if ($("posttags")){
-      var tags = tagsOf(e);
-      $("posttags").innerHTML = (e.behind ? '<span class="ptag bh">#비하인드</span>' : '') + tags.slice(0, 8).map(function(x){
-        return '<button type="button" class="ptag" data-kw="' + esc(x) + '">#' + esc(x) + '</button>';
-      }).join("");
-    }
-    if ($("postmeta")){
-      var pmLabs = [p.label];
-      alsoPlats(e).forEach(function(pid){ var q = platformOf(pid); if (q && pmLabs.indexOf(q.label) === -1) pmLabs.push(q.label); });
-      $("postmeta").textContent = pmLabs.join(" · ") + (e.badge ? " · " + e.badge : "") + (isVid && isVideo(e) ? " · 영상" : "");
-    }
+    renderPostTags(e);
+    renderPostSlideMeta();
     if ($("postlinks")){
       var btns = "";
       if (isPinnable(e)){
@@ -6610,6 +6664,72 @@
         });
         $("postlinks").innerHTML = btns;
       }
+    }
+  }
+  /* 게시글 상세 태그 편집(2026-12-27) — 칩 옆 × 삭제, 끝에 + 태그 */
+  function postTagsHTML(e){
+    var tags = tagsOf(e);
+    var out = e.behind ? '<span class="ptag bh">#비하인드</span>' : "";
+    tags.forEach(function(t){
+      out += '<span class="ptagw">' +
+        '<button type="button" class="ptag" data-kw="' + esc(t) + '" aria-label="#' + esc(t) + ' 검색">#' + esc(t) + '</button>' +
+        '<button type="button" class="ptagdel" data-tagdel="' + esc(e.id) + '|' + esc(t) + '" aria-label="' + esc(t) + ' 태그 삭제">×</button>' +
+      '</span>';
+    });
+    out += '<button type="button" class="ptagadd" data-tagadd="' + esc(e.id) + '">+ 태그</button>';
+    return out;
+  }
+  function renderPostTags(e){
+    e = e || (state.post && state.post.e);
+    if (!e) return;
+    var box = $("posttags");
+    if (box) box.innerHTML = postTagsHTML(e);
+    var note = $("posttagnote");
+    if (note){
+      var any = 0, mine = 0;
+      for (var k in tagStore) if (tagStore[k]){ any++; if (k === e.id) mine = tagStore[k].length; }
+      if (any > 0){
+        note.hidden = false;
+        note.innerHTML = '<span>' + (mine ? '이 게시물 태그 ' + mine + '개 수정됨 · ' : '') +
+          '이 브라우저에 저장됨 · 상단 바에서 복사</span>' +
+          '<button type="button" data-tagcopy="1">복사</button>';
+      } else {
+        note.hidden = true;
+        note.innerHTML = "";
+      }
+    }
+  }
+  function renderPostSlideMeta(){
+    var st = state.post;
+    if (!st) return;
+    var e = st.e, t = thumbsOf(e);
+    var i = Math.max(0, Math.min(st.i, Math.max(0, t.length - 1)));
+    st.i = i;
+    var pd = (e.thumbDates && e.thumbDates[i]) ? e.thumbDates[i] : e.date;
+    var pt = (e.thumbTimes && e.thumbTimes[i] !== undefined) ? String(e.thumbTimes[i] || "") : String(e.time || "");
+    if ($("postdate")) $("postdate").textContent = dotDate(pd) + (pt ? " " + pt : "");
+    if ($("postpos")){
+      var multi = t.length > 1;
+      $("postpos").hidden = !multi;
+      if (multi) $("postpos").textContent = (i + 1) + " / " + t.length;
+    }
+    if ($("postdots")){
+      if (t.length < 2) $("postdots").innerHTML = "";
+      else if (t.length <= 12){
+        var dots = [];
+        for (var d = 0; d < t.length; d++)
+          dots.push('<i class="pdot' + (d === i ? " on" : "") + '"></i>');
+        $("postdots").innerHTML = dots.join("");
+      } else {
+        $("postdots").innerHTML = '<span class="pcount">' + (i + 1) + ' / ' + t.length + '</span>';
+      }
+    }
+    if ($("postmeta")){
+      var p = platformOf(e.platform);
+      var pmLabs = [p.label];
+      alsoPlats(e).forEach(function(pid){ var q = platformOf(pid); if (q && pmLabs.indexOf(q.label) === -1) pmLabs.push(q.label); });
+      var isVid = isVideoShot(e, i);
+      $("postmeta").textContent = pmLabs.join(" · ") + (e.badge ? " · " + e.badge : "") + (isVid && isVideo(e) ? " · 영상" : "");
     }
   }
   /* ---------- 🗞 기사 페이지 (왼쪽 사진 · 오른쪽 기사 제목 목록) ---------- */
@@ -6820,16 +6940,25 @@
     state.shotIdx = indexShots(shots);
   }
 
+  /* 상세 모달 좌우 화살표 — 지금 보고 있는 탭·필터·정렬 목록의 이전/다음 게시글 (2026-12-27) */
   function stepPost(d){
     var st = state.post;
-    if (!st) return;
-    var t = thumbsOf(st.e);
-    if (t.length < 2) return;
-    var n = st.i + d;
-    if (n < 0) n = t.length - 1;
-    if (n > t.length - 1) n = 0;
-    st.i = n;
+    if (!st || !st.list || st.list.length < 2) return;
+    var ni = st.idx + d;
+    if (ni < 0 || ni >= st.list.length) return;
+    var ne = st.list[ni];
+    if (!ne) return;
+    st.e = ne;
+    st.idx = ni;
+    st.i = 0;
+    st.open = false;
+    state.shots = postShotsOf(ne);
+    state.shotIdx = indexShots(state.shots);
     renderPost();
+    var card = $("postcard");
+    if (card){
+      try { if (card.scrollTo) card.scrollTo(0, 0); else card.scrollTop = 0; } catch (err) { card.scrollTop = 0; }
+    }
   }
   function shortLabel(s){
     var t = String(s || "");
@@ -6840,7 +6969,8 @@
     if (!state.post) return;
     state.shots = postShotsOf(state.post.e);
     state.shotIdx = indexShots(state.shots);
-    openShot(Number(i) || 0);
+    state.lbPostCtx = { list: state.post.list || [state.post.e], idx: state.post.idx || 0 };
+    openShot(Number(i) || 0, true);
   }
 
   /* ---------- 라이트박스 ---------- */
@@ -6890,11 +7020,10 @@
       $("lbsumko").hidden = !e.captionKo;
     }
     var tags = tagsOf(e);
-    if ($("lbtags")) $("lbtags").innerHTML = (e.behind ? '<span class="bhtag">#비하인드</span>' : '') + tags.slice(0, 6).map(function(t){
+    if ($("lbtags")) $("lbtags").innerHTML = (e.behind ? '<span class="bhtag">#비하인드</span>' : '') + tags.map(function(t){
       return '<span>#' + esc(t) + '<button type="button" class="tagdel" data-tagdel="' + esc(e.id) + '|' + esc(t) +
         '" aria-label="태그 삭제">×</button></span>';
     }).join("") +
-      (tags.length > 6 ? '<span>+' + (tags.length - 6) + '</span>' : '') +
       '<button type="button" class="tagadd" data-tagadd="' + esc(e.id) + '">+ 태그</button>';
     var btns = "";
     /* 재생 버튼은 이 칸의 영상에만 — 앱 안에서 재생할 주소(Drive·유튜브)가 있는 영상만 버튼을 둔다.
@@ -6920,6 +7049,7 @@
       if (fu !== "#") { openA.href = fu; openA.hidden = false; }
       else { openA.hidden = true; openA.removeAttribute("href"); }
     }
+    lbArrowsSync();
   }
   function refreshLB(){
     if (typeof state.lb !== "number") return;
@@ -7031,7 +7161,8 @@
     if (fresh) navPush();
     lbMemoSync();
   }
-  function openShot(k){
+  function openShot(k, fromPost){
+    if (!fromPost) state.lbPostCtx = null;
     var s = (state.shots || [])[Number(k)];
     if (!s) return;
     var v = s.still ? null : videoOfThumb(s.e, s.i);
@@ -7149,6 +7280,7 @@
     if (mem) mem.hidden = true;
     state.lb = null;
     state.lbRange = null;
+    state.lbPostCtx = null;
     state.lbmKey = null;
     state.lbmLabel = "";
     if (document.body) document.body.className = String(document.body.className || "").replace(/\s*lb-open/g, "");
@@ -7159,6 +7291,57 @@
     var n = state.lb + d;
     if (n < r[0] || n > r[1]) return;
     openLB(n);
+  }
+  /* 라이트박스 좌우 화살표 — 지금 목록의 이전/다음 게시글(그 게시글의 첫 사진)로 (2026-12-27).
+     게시글 안 사진 넘기기는 손가락 스와이프(stepLB)만 쓴다. */
+  function lbPostNavInfo(){
+    var shots = state.shots || [];
+    var cur = (typeof state.lb === "number") ? shots[state.lb] : null;
+    if (!cur) return null;
+    if (state.lbPostCtx && state.lbPostCtx.list && state.lbPostCtx.list.length){
+      return { list: state.lbPostCtx.list, idx: Number(state.lbPostCtx.idx) || 0, fromPost: true };
+    }
+    var seen = {}, list = [], firstK = [];
+    for (var k = 0; k < shots.length; k++){
+      var s = shots[k];
+      if (!s || !s.e || !s.e.id || seen[s.e.id]) continue;
+      seen[s.e.id] = list.length;
+      list.push(s.e);
+      firstK.push(k);
+    }
+    var idx = seen[cur.e.id];
+    if (idx === undefined) idx = -1;
+    return { list: list, idx: idx, fromPost: false, firstK: firstK };
+  }
+  function stepLBPost(d){
+    if (typeof state.lb !== "number") return;
+    var info = lbPostNavInfo();
+    if (!info || !info.list.length) return;
+    var ni = info.idx + d;
+    if (ni < 0 || ni >= info.list.length) return;
+    var ne = info.list[ni];
+    if (!ne) return;
+    if (info.fromPost){
+      state.lbPostCtx.idx = ni;
+      if (state.post){
+        state.post.e = ne; state.post.idx = ni; state.post.i = 0; state.post.open = false;
+        renderPost();   /* 뒤에 깔린 상세 모달도 같은 게시글로 맞춘다 */
+      }
+      state.shots = postShotsOf(ne);
+      state.shotIdx = indexShots(state.shots);
+      openLB(0);
+      return;
+    }
+    var fk = info.firstK[ni];
+    if (fk === undefined) return;
+    openLB(fk);
+  }
+  function lbArrowsSync(){
+    var info = lbPostNavInfo();
+    var atFirst = !info || info.idx <= 0;
+    var atLast = !info || !info.list.length || info.idx >= info.list.length - 1;
+    if ($("lbprev")){ $("lbprev").disabled = atFirst; $("lbprev").setAttribute("aria-disabled", atFirst ? "true" : "false"); }
+    if ($("lbnext")){ $("lbnext").disabled = atLast; $("lbnext").setAttribute("aria-disabled", atLast ? "true" : "false"); }
   }
 
   /* ---------- 🎙 인터뷰 — 게시판 목록과 게시글형 본문 (2026-12-09) ---------- */
@@ -7590,6 +7773,18 @@
       if (zm) { zoomPost(zm.getAttribute("data-zoom")); return; }
       var md = el && el.closest ? el.closest("[data-pmore]") : null;
       if (md) { if (state.post) { state.post.open = !state.post.open; renderPost(); } return; }
+      var ptd = el && el.closest ? el.closest("[data-tagdel]") : null;
+      if (ptd) { deleteTagOf(ptd.getAttribute("data-tagdel")); return; }
+      var pta = el && el.closest ? el.closest("[data-tagadd]") : null;
+      if (pta) { startTagInput(pta.getAttribute("data-tagadd"), pta); return; }
+      var ptc = el && el.closest ? el.closest("[data-tagcopy]") : null;
+      if (ptc) {
+        copyTags();
+        var ptn = $("posttagnote");
+        var ptnS = ptn && ptn.querySelector ? ptn.querySelector("span") : null;
+        if (ptnS) ptnS.textContent = "복사했어요 · 클립보드에 담겼어요";
+        return;
+      }
       var kw = el && el.closest ? el.closest("[data-kw]") : null;
       if (kw) {
         state.q = kw.getAttribute("data-kw");
@@ -7602,21 +7797,41 @@
       }
       var mb = el && el.closest ? el.closest("[data-memo]") : null;
       if (mb) { openMemoModal(mb.getAttribute("data-memo")); return; }
+      var pb = el && el.closest ? el.closest("[data-play]") : null;
+      if (pb) {
+        var pe = entries().filter(function(x){ return x.id === pb.getAttribute("data-play"); })[0];
+        if (pe){
+          if (state.post) state.lbPostCtx = { list: state.post.list || [state.post.e], idx: state.post.idx || 0 };
+          openVideo(pe);
+        }
+        return;
+      }
       var img = el && el.closest ? el.closest("[data-pimg]") : null;
-      if (img) { if (state.post) zoomPost(state.post.i); return; }
+      if (img) {
+        if (state.post) { state.post.i = Number(img.getAttribute("data-pimg")) || 0; zoomPost(state.post.i); }
+        return;
+      }
       if (ev.target === postBox) closePost();
     });
-    var tX = 0, tY = 0, tOn = false;
-    if (postBox) postBox.addEventListener("touchstart", function(ev){
-      if (!ev.touches || !ev.touches.length) return;
-      tOn = true; tX = ev.touches[0].clientX; tY = ev.touches[0].clientY;
-    }, { passive: true });
-    if (postBox) postBox.addEventListener("touchmove", function(ev){
-      if (!tOn || !ev.touches || !ev.touches.length) return;
-      var dx = ev.touches[0].clientX - tX, dy = ev.touches[0].clientY - tY;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 42) { tOn = false; stepPost(dx < 0 ? 1 : -1); }
-    }, { passive: true });
-    if (postBox) postBox.addEventListener("touchend", function(){ tOn = false; }, { passive: true });
+    /* 2026-12-27 — 사진 넘기기는 손가락 스와이프(#posttrack 가로 스크롤 스냅)만.
+       모달 전체 터치 스와이프로 게시글이 넘어가던 동작은 뺐다(좌우 화살표만 이전/다음 게시글). */
+    var pTrack = $("posttrack");
+    if (pTrack){
+      var pScrollT = null;
+      pTrack.addEventListener("scroll", function(){
+        if (pScrollT) clearTimeout(pScrollT);
+        pScrollT = setTimeout(function(){
+          var st = state.post;
+          if (!st) return;
+          var w = pTrack.clientWidth || 1;
+          var tt = thumbsOf(st.e);
+          var si = Math.round(pTrack.scrollLeft / w);
+          if (si < 0) si = 0;
+          if (si > tt.length - 1) si = Math.max(0, tt.length - 1);
+          if (si !== st.i){ st.i = si; renderPostSlideMeta(); }
+        }, 70);
+      }, { passive: true });
+    }
 
     var calEl = $("cal");
     if (calEl) calEl.addEventListener("click", function(ev){
@@ -7699,8 +7914,8 @@
     if ($("hidecopy")) $("hidecopy").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); copyHidden(); });
     if ($("hideundo")) $("hideundo").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); unhideAll(); });
     if ($("hidedone")) $("hidedone").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); markHiddenDone(); });
-    if ($("lbprev")) $("lbprev").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(-1); });
-    if ($("lbnext")) $("lbnext").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(1); });
+    if ($("lbprev")) $("lbprev").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLBPost(-1); });
+    if ($("lbnext")) $("lbnext").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLBPost(1); });
     if (typeof window !== "undefined" && window && typeof window.addEventListener === "function")
       window.addEventListener("resize", function(){ if (state.lbOpen) syncLBVideoBox(); if (state.platform === BOL) bolPack(); });
     document.addEventListener("keydown", function(ev){
@@ -7716,10 +7931,12 @@
         if (state.routeStation) { closeStation(); return; }
         return;
       }
-      var el = $("lb");
-      if (!el || el.hidden) return;
-      if (ev.key === "ArrowLeft") stepLB(-1);
-      else if (ev.key === "ArrowRight") stepLB(1);
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight"){
+        var adir = ev.key === "ArrowRight" ? 1 : -1;
+        var el = $("lb");
+        if (el && !el.hidden) { stepLBPost(adir); return; }
+        if (state.post) { stepPost(adir); return; }
+      }
     });
     /* 인터뷰 목록은 li[role=button] 이라 Enter·Space 로도 열린다 */
     $("view").addEventListener("keydown", function(ev){
@@ -7783,47 +8000,83 @@
   }
   function tagsOf(e){
     var o = tagStore[e.id];
-    return o && o.length ? o.slice() : (e.tags || []).slice();
+    return Array.isArray(o) ? o.slice() : (e.tags || []).slice();   /* 빈 배열도 '태그 전부 지움'으로 존중 */
   }
   function setTagOverride(eid, list){
     if (!eid) return;
     tagStore[eid] = list;
     saveTags();
     renderTagbar();
+    /* render() 가 화면 뒤 목록을 다시 그리며 state.shots 를 비우므로,
+       열린 상세 모달·라이트박스가 보던 shots 를 잡아 두었다가 되돌린다(2026-12-27) */
+    var keepShots = state.shots, keepIdx = state.shotIdx, keepRange = state.lbRange;
     render();
+    if (state.post || state.lbOpen){
+      state.shots = keepShots; state.shotIdx = keepIdx; state.lbRange = keepRange;
+    }
     refreshLB();
+    if (state.post) renderPostTags(state.post.e);   /* 열려 있는 게시글 상세의 태그도 즉시 갱신 */
   }
   function deleteTagOf(spec){
     var parts = String(spec || "").split("|");
     if (!parts[0] || !parts[1]) return;
-    var base = tagStore[parts[0]] ? tagStore[parts[0]].slice() : null;
+    var base = Array.isArray(tagStore[parts[0]]) ? tagStore[parts[0]].slice() : null;
     if (!base){
       var ent = entries().filter(function(x){ return x.id === parts[0]; })[0];
       base = ent ? (ent.tags || []).slice() : [];
     }
     setTagOverride(parts[0], base.filter(function(x){ return x !== parts[1]; }));
   }
+  /* 태그 입력 — Enter · '추가' 버튼 · blur(값이 있으면 저장, 비면 취소) 모두 저장(2026-12-27) */
   function startTagInput(eid, btn){
     if (!btn || !btn.parentNode || typeof document.createElement !== "function") return;
+    var wrap = document.createElement("span");
+    wrap.className = "taginputwrap";
     var inp = document.createElement("input");
     inp.className = "taginput";
-    inp.setAttribute("placeholder", "태그 입력 후 Enter");
+    inp.type = "text";
+    inp.setAttribute("placeholder", "태그 입력");
+    inp.setAttribute("aria-label", "새 태그 입력");
     inp.setAttribute("data-taginput", eid);
-    btn.parentNode.replaceChild(inp, btn);
-    if (inp.focus) inp.focus();
+    inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("enterkeyhint", "done");
+    var addB = document.createElement("button");
+    addB.type = "button";
+    addB.className = "tagadd";
+    addB.textContent = "추가";
+    addB.setAttribute("data-tagcommit", "1");
+    wrap.appendChild(inp);
+    wrap.appendChild(addB);
+    btn.parentNode.replaceChild(wrap, btn);
+    var done = false;
+    function restore(){
+      if (state.post) renderPostTags(state.post.e);
+      refreshLB();
+      if (!state.post && !state.lbOpen) render();
+    }
     function commit(){
-      var v = String(inp.value || "").replace(/^#/, "").trim();
-      if (!v) { render(); return; }
+      if (done) return;
+      done = true;
+      var v = String(inp.value || "").replace(/^#+/, "").trim();
+      if (!v) { restore(); return; }
       var ent = entries().filter(function(x){ return x.id === eid; })[0];
-      var base = tagStore[eid] ? tagStore[eid].slice() : (ent ? (ent.tags || []).slice() : []);
+      var base = Array.isArray(tagStore[eid]) ? tagStore[eid].slice() : (ent ? (ent.tags || []).slice() : []);
       if (base.indexOf(v) === -1) base.push(v);
       setTagOverride(eid, base);
     }
+    function cancel(){
+      if (done) return;
+      done = true;
+      restore();
+    }
     inp.addEventListener("keydown", function(ev){
       if (ev.key === "Enter") { if (ev.preventDefault) ev.preventDefault(); commit(); }
-      else if (ev.key === "Escape") render();
+      else if (ev.key === "Escape") { if (ev.preventDefault) ev.preventDefault(); if (ev.stopPropagation) ev.stopPropagation(); cancel(); }
     });
-    inp.addEventListener("blur", function(){ render(); });
+    addB.addEventListener("mousedown", function(ev){ if (ev.preventDefault) ev.preventDefault(); });
+    addB.addEventListener("click", function(ev){ if (ev.preventDefault) ev.preventDefault(); if (ev.stopPropagation) ev.stopPropagation(); commit(); });
+    inp.addEventListener("blur", function(){ if (!done) commit(); });
+    if (inp.focus) inp.focus();
   }
   function renderTagbar(){
     var bar = $("tagbar");

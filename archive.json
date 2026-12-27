@@ -1857,6 +1857,11 @@
    "byline": "정혜미",
    "lang": "ko",
    "kind": "text",
+   "photos": [
+    "assets/2026-09-06-magazine-1.jpg",
+    "assets/2026-09-06-magazine-2.jpg"
+   ],
+   "photoNote": "같은 호 화보 3장 중 앞의 두 장",
    "qa": [
     {
      "q": "오늘 <코스모폴리탄 맨>과 함께한 화보 촬영은 어땠어요? 국내 매거진 화보는 처음이라고 들었어요.",
@@ -1965,7 +1970,8 @@
      "url": "https://www.instagram.com/p/DdTcijKStwO/"
     }
    ],
-   "entryId": "2026-09-15-mag-cosmopolitan"
+   "entryId": "2026-09-15-mag-cosmopolitan",
+   "thumb": "assets/2026-09-06-magazine-2.jpg"
   },
   {
    "id": "iv-2026-07-27-sportsdonga",
@@ -2018,7 +2024,11 @@
    "byline": "김정현",
    "lang": "ko",
    "kind": "text",
-   "photos": [],
+   "photos": [
+    "assets/2026-12-22-allure-DhO0p6dI-8W-01.jpg",
+    "assets/2026-12-22-allure-DhO0p6dI-8W-02.jpg"
+   ],
+   "photoNote": "같은 호 화보 5장 중 앞의 두 장",
    "qa": [
     {
      "q": "지난 2월, 생일 라이브 방송을 함께한 사람이 14명이었는데, 불과 몇 개월 사이 몇만 명으로 늘었다고요. 2026년은 어떤 한 해였나요?",
@@ -2099,7 +2109,8 @@
      "url": "https://www.allurekorea.com/2026/12/22/begin-again-%eb%b0%95%ec%8b%9c/"
     }
    ],
-   "entryId": "2026-12-22-mag-allure-january"
+   "entryId": "2026-12-22-mag-allure-january",
+   "thumb": "assets/2026-12-22-allure-DhO0p6dI-8W-02.jpg"
   },
   {
    "id": "iv-2026-10-15-marie-claire",
@@ -2111,7 +2122,11 @@
    "byline": "김석원",
    "lang": "ko",
    "kind": "text",
-   "photos": [],
+   "photos": [
+    "assets/marieclaire-01.jpg",
+    "assets/marieclaire-02.jpg"
+   ],
+   "photoNote": "같은 호 화보 5장 중 앞의 두 장",
    "qa": [
     {
      "q": "오늘도 촬영을 앞두고 볼을 부풀리는 순간이 있겠죠? 촬영이 시작되기 전 습관 중 하나가 볼을 부풀리는 것이라 들었어요.",
@@ -2176,7 +2191,8 @@
      "url": "https://www.marieclairekorea.com/celebrity/2026/10/parksiwoo/"
     }
    ],
-   "entryId": "2026-10-07-mag-marie-claire"
+   "entryId": "2026-10-07-mag-marie-claire",
+   "thumb": "assets/marieclaire-01.jpg"
   }
  ],
  "entries": [

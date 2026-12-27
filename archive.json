@@ -2181,6 +2181,57 @@
  ],
  "entries": [
   {
+   "id": "2026-12-27-hk-depart-fancam-6b30a63d",
+   "date": "2026-12-27",
+   "time": "14:46",
+   "platform": "fan",
+   "kind": "video",
+   "media": true,
+   "title": "홍콩 출국 영상 — 홍콩 공항 체크인 · 유리문 안으로 (20.4초)",
+   "summary": "샤오홍슈 팬 계정이 2026-12-27 14:46 KST(게시 위치 ‘中国香港’)에 올린 20.4초 세로 영상(720×1280 30fps H.264·AAC, 10.4MB). 제목 ‘20261227时宇🇭🇰起飞’(20261227 시우🇭🇰 이륙), 본문은 ‘欧妈顺飞！’(오마, 순항해!). 홍콩 〈OFFICE CRUSH〉 팬미팅을 마치고 홍콩 공항에서 출국하는 길 — 0:00~0:02 삼각형 채광창 천장의 터미널에서 검은 제복의 공항 관계자·스태프 사이를 지나 걷고, 0:05 연청 데님 재킷 안에 회색 후드집업, 흰 티를 받쳐 입고 검은 마스크를 쓴 채 정면으로 다가온다. 0:08 ‘CX 418’ 안내판과 ‘2·3’ 카운터 표지 옆을 지나고, 0:11 ‘1 Priority group’ 표지와 체크인 카운터·항공편 안내판이 보인다. 0:14~0:17 붉은 유니폼의 항공사 직원들이 선 카운터 앞에서 검은 휴대폰을 손에 쥔 채 앞을 살피다가, 0:19 유리문 안으로 들어가며 끝난다. 화면 가운데 아래에 흰 손글씨체 워터마크 ‘青砚_Alesya’가 영상 내내 붙어 있다. 확인 시점(12-27 15:05 KST) 좋아요 388·수집 34·댓글 8·공유 89. 원본 MP4(10,372,193 bytes, md5 2a13b2e955a1ad5b35586a247b6a7096)는 Drive ‘시우/영상/02_영상/팬캠’에 #홍콩팬미팅_출국_03.mp4로 백업했고(폴더·파일 모두 소유자 단독 권한 유지) 로컬 사본과 MD5가 일치한다. 아카이브 표지는 샤오홍슈 커버(1080×1440)를 가로 800px(800×1067) JPEG(q86)로 줄여 넣었다.",
+   "caption": "欧妈顺飞！",
+   "captionKo": "오마, 순항해!",
+   "tags": [
+    "OFFICE CRUSH"
+   ],
+   "author": "영상",
+   "handle": "샤오홍슈 · 영상",
+   "sourceUrl": "https://www.rednote.com/discovery/item/6b30a63d000000001100ed35",
+   "links": [
+    {
+     "label": "샤오홍슈 원문 (2026-12-27 14:46 KST)",
+     "url": "https://www.rednote.com/discovery/item/6b30a63d000000001100ed35"
+    },
+    {
+     "label": "Drive 원본 · #홍콩팬미팅_출국_03.mp4 (720×1280, 20.4초, 10.4MB)",
+     "url": "https://drive.google.com/file/d/1Dg8MW_gxTgxV9dPxNoHD1lSSAqRCV24f/view"
+    },
+    {
+     "label": "Drive 폴더 (시우/영상/02_영상/팬캠)",
+     "url": "https://drive.google.com/drive/folders/1tEm_mBBAqA4euyOBK_THSynY6NKoz94K"
+    }
+   ],
+   "thumbs": [
+    "assets/2026-12-27-hk-depart-fancam-6b30a63d.jpg"
+   ],
+   "thumb": "assets/2026-12-27-hk-depart-fancam-6b30a63d.jpg",
+   "videoUrl": "https://drive.google.com/file/d/1Dg8MW_gxTgxV9dPxNoHD1lSSAqRCV24f/view",
+   "embed": "https://drive.google.com/file/d/1Dg8MW_gxTgxV9dPxNoHD1lSSAqRCV24f/preview",
+   "videos": [
+    {
+     "thumb": "assets/2026-12-27-hk-depart-fancam-6b30a63d.jpg",
+     "name": "#홍콩팬미팅_출국_03.mp4",
+     "videoUrl": "https://drive.google.com/file/d/1Dg8MW_gxTgxV9dPxNoHD1lSSAqRCV24f/view",
+     "embed": "https://drive.google.com/file/d/1Dg8MW_gxTgxV9dPxNoHD1lSSAqRCV24f/preview",
+     "sourceUrl": "https://www.rednote.com/discovery/item/6b30a63d000000001100ed35",
+     "dur": 20.4
+    }
+   ],
+   "stations": [
+    46
+   ]
+  },
+  {
    "id": "2026-12-26-hk-fan-6b2f5415",
    "date": "2026-12-26",
    "time": "14:43",

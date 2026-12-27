@@ -3381,9 +3381,8 @@
   .rmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 9px 2px}
   .rmgrid .rmcard{width:auto;max-width:none;aspect-ratio:3/4;border-radius:9px;scroll-snap-align:none}
   @media (min-width:520px){ .rmgrid{gap:7px;padding:0 13px 2px} }
-  /* 🧱 전체보기 — 날짜 대신 컨셉(같은 착장·화보·행사·촬영 세트)별로 사진을 쭉 모아 3열 격자로 (2026-12-15)
-     컨셉이 바뀔 때마다 머리줄(.cghead)을 한 줄 깔고, 그 아래로 그 세트의 사진을 전부 편다. */
-  /* 2026-12-25 — 전체보기·Bio-E 등 묶음 사진 격자도 사진 전체와 같은 직각·2px 틈 풀블리드로 통일 */
+  /* 🧱 전체보기 — 올린 순 3열 직각 풀블리드 격자 (2026-12-27 복구 — 묶음 머리줄 .cghead 없음)
+     2026-12-25 — 전체보기·Bio-E 등 묶음 사진 격자도 사진 전체와 같은 직각·2px 틈 풀블리드로 통일 */
   .cggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0 -16px;padding:0;background:#fff}
   @media (min-width:620px){ .cggrid{gap:2px} }
   .cghead{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
@@ -4761,14 +4760,17 @@
     });
     return pinnedFirst(out);
   }
-  /* 전체보기 = 시우·소속사·홍보가 올린 사진·영상만 (기사·팬캠 제외)
+  /* 전체보기 = 사진이 있는 모든 기록(타임라인에 올라간 기사·팬캠 저장분·포카 스캔본 포함, 브랜드 묶음 없음)
      플랫폼을 고르면 그 플랫폼 게시물 전부, 기사는 기사 목록, 팬캠은 저장분 그리드 */
   function feedRows(){
     var rows = filtered();
     if (state.platform === "all"){
+      /* 🧱 2026-12-27 복구 — 사용자 지시(2026-12-23) "전체보기 그냥 격자무늬로 올린 순으로 다 보여줬음 좋겠어
+         브랜드별로 묶지 않고", "타임라인에 올린것도 보이게". 타임라인에 올라간 기록(기사·팬캠 저장분,
+         포카 스캔본, feed:false 로 다른 탭에만 있던 기록)도 빠짐없이 넣는다. 빼는 것은 구매품과 사진이 없는
+         텍스트·일정 기록뿐. */
       return rows.filter(function(e){
-        /* feed:false = 기사·팬 저장분에서 잡지·팬미팅 탭으로 옮긴 기록 — 전체보기에는 끼지 않는다 */
-        return e.feed !== false && e.platform !== PRESS && e.platform !== FAN && e.platform !== POCA && thumbsOf(e).length > 0;
+        return e.platform !== "goods" && thumbsOf(e).length > 0;
       });
     }
     if (state.platform === PRESS) return rows.filter(function(e){ return e.platform === PRESS; });
@@ -5116,50 +5118,27 @@
     bolppalmuk: ["말랑콩떡시우에 담긴 영상이 없어요", "X·샤오홍슈에 올라온 시우 짧은 영상·짤을 여기에 모읍니다."],
     douyin: ["도우인 영상이 없어요", "시우 도우인 공식 계정(@38074934648)이 올린 영상이 여기에 모입니다."]
   };
-  /* ---------- render: 🧱 전체보기 — 컨셉별 3열 격자 (2026-12-15) ----------
-     사용자 지시 "전체보기에서만 3번으로 한번 해보고" / "3번 = 아카이브 전체 사진들을 날짜 무시하고 컨셉별로 쭉 모아 줘".
-     게시물 하나가 한 칸이던 예전 격자와 달리, 게시물의 사진을 전부 칸으로 풀고 같은 컨셉(브랜드·잡지 호수·
-     행사·팬미팅 회차 같은 촬영 세트)끼리 이어 붙인다. 컨셉이 바뀔 때마다 한 줄 머리(.cghead)를 깔고,
-     각 게시물의 첫 사진 위에만 날짜를 얹는다. 누르면 크게 보기가 열리고 좌우로 이 격자의 사진을 넘겨 본다. */
-  var CG_RANK = { "ambassador": 0, "magazine": 1, "promo": 2, "fanmeeting": 3, "officecrush": 4, "inuff": 5, "weidian": 6, "live": 7, "instagram": 8, "xiaohongshu": 9, "weibo": 10, "douyin": 11, "youtube": 12, "bolppalmuk": 13 };
-  function conceptOf(e){
-    var p = e.platform, t = String(e.title || "");
-    if (p === "ambassador") return { rank: 0, key: "brand:" + String(e.brand || ""), head: "✨ " + String(e.brand || "브랜드"), sub: "브랜드 화보·광고 세트" };
-    if (p === "magazine") return { rank: 1, key: "mag:" + String(e.magazine || ""), head: "📚 " + String(e.magazine || "잡지"), sub: "잡지 화보 세트" };
-    if (p === "promo") return { rank: 2, key: "promo:" + String(e.bundleTitle || t).slice(0, 44), head: "📢 " + String(e.bundleTitle || t).slice(0, 44), sub: "행사·화보 세트" };
-    if (p === "fanmeeting") return { rank: 3, key: "fm:" + String(e.bundleTitle || t).slice(0, 44), head: "🎤 " + String(e.bundleTitle || t).slice(0, 44), sub: "팬미팅 세트" };
-    return { rank: 4 + (CG_RANK[p] || 0), key: "post:" + e.id, head: "", sub: "" };
-  }
+  /* ---------- render: 🧱 전체보기 — 올린 순 3열 격자 (2026-12-27 복구, 2026-12-23 사용자 지시) ----------
+     사용자 지시 "전체보기 그냥 격자무늬로 올린 순으로 다 보여줬음 좋겠어 브랜드별로 묶지 않고" /
+     "타임라인에 올린것도 보이게" — 브랜드·컨셉(촬영 세트)별 묶음과 머리줄(.cghead)을 없애고,
+     모든 기록의 사진을 올린 순(최신 날짜·시간순, 상단 정렬 토글을 따름) 그대로 3열 격자에 펼친다.
+     기록 하나의 사진은 원래 순서대로 이어 붙이고, 그 기록의 첫 사진 위에만 날짜를 얹는다.
+     누르면 크게 보기가 열리고 좌우로 이 격자의 사진을 넘겨 본다. */
   function allGridHTML(rows){
-    var shots = [], groups = [], map = {};
-    rows.forEach(function(e, idx){
-      var c = conceptOf(e);
-      var g = map[c.key];
-      if (!g){ g = map[c.key] = { key: c.key, rank: c.rank, head: c.head, sub: c.sub, rows: [], first: idx }; groups.push(g); }
-      g.rows.push(e);
-    });
-    groups.sort(function(a, b){ return a.rank !== b.rank ? a.rank - b.rank : a.first - b.first; });
-    var out = [];
-    groups.forEach(function(g){
-      var total = 0;
-      g.rows.forEach(function(e){ total += thumbsOf(e).length; });
-      if (g.head && g.rows.length > 1){
-        out.push('<div class="cghead"><b>' + esc(g.head) + '</b><span>' + esc(g.sub) + ' · 사진 ' + total + '장</span></div>');
-      }
-      g.rows.forEach(function(e){
-        var t = thumbsOf(e);
-        t.forEach(function(src, i){
-          var v = videoOfThumb(e, i), k = shots.length;
-          shots.push({ e: e, src: src, n: t.length, i: i });
-          var ct = shotTitleOf(e, i);
-          out.push('<button type="button" class="cgtile" data-shot="' + k + '"' +
-            ' aria-label="' + esc(ct) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(ct) + '">' +
-            '<img src="' + esc(src) + '" alt="' + esc(ct) + '" loading="lazy" decoding="async">' +
-            (v ? '<span class="cgplay" aria-hidden="true">' + playIcon() + '</span>' : '') +
-            (i === 0 ? '<span class="cgdate">' + esc(shortDate(e.date)) + '</span>' : '') +
-            thumbCountryChip(e, i, "cgcty") +
-          '</button>');
-        });
+    var shots = [], out = [];
+    rows.forEach(function(e){
+      var t = thumbsOf(e);
+      t.forEach(function(src, i){
+        var v = videoOfThumb(e, i), k = shots.length;
+        shots.push({ e: e, src: src, n: t.length, i: i });
+        var ct = shotTitleOf(e, i);
+        out.push('<button type="button" class="cgtile" data-shot="' + k + '"' +
+          ' aria-label="' + esc(ct) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(ct) + '">' +
+          '<img src="' + esc(src) + '" alt="' + esc(ct) + '" loading="lazy" decoding="async">' +
+          (v ? '<span class="cgplay" aria-hidden="true">' + playIcon() + '</span>' : '') +
+          (i === 0 ? '<span class="cgdate">' + esc(shortDate(e.date)) + '</span>' : '') +
+          thumbCountryChip(e, i, "cgcty") +
+        '</button>');
       });
     });
     state.shots = shots;

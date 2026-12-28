@@ -164,9 +164,7 @@
   .subtab[aria-pressed="true"]{background:var(--lilac-soft);color:var(--lilac-dd);border-color:#D9C7FA}
   .subtab[aria-pressed="true"] .n{opacity:.8}
   .subtab:active{transform:scale(.97)}
-  /* 인터뷰 게시판 — 영상 인터뷰 표시와 본문 위 영상 (2026-12-13) */
-  .ivkind{flex:none;font-size:10.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#8B5CF6,#6D28D9);
-    border-radius:6px;padding:1px 5px;margin-right:2px}
+  /* 인터뷰 게시판 — 본문 위 영상 (2026-12-13) */
   .ivvid{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;margin:10px 0 2px}
   .ivvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
   .ivvidlink{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 2px;
@@ -3100,6 +3098,43 @@
     display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
   }
   @media (min-width:520px){ .rmcard{width:126px} }
+  /* 🎬 타임라인 정거장 상세 — 사진 / 동영상 서브 탭 + 다 펼친 3열 격자 (2026-12-27 사용자 지시
+     "타임라인도 인스타처럼 사진탭과 동영상 탭 만들자 박스만들어서 슬라이드안하고 그냥 다 펼쳐서 보이게 영상탭은 쇼츠크기로")
+     · 탭 줄: 사진 N · 동영상 M 두 칸(인스타 톤 보라 밑줄, 높이 44px). 스크롤해도 위에 붙는다
+     · 사진 탭 = 1:1 직각 3열 풀블리드, 동영상 탭 = 9:16 쇼츠 크기 직각 3열 풀블리드 (틈 2px, 전체보기 .cggrid 와 같은 결)
+     · 가로 슬라이드(.rmrail) 없음 — 박스·매체 머리줄은 그대로 두고 안을 다 펼친다 */
+  .rone .rttabs{
+    position:sticky;top:0;z-index:6;display:flex;margin:0 -16px 2px;
+    background:rgba(252,250,255,.96);border-bottom:1px solid var(--lilac-line);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  }
+  .rone .rttab{
+    position:relative;flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-height:44px;padding:11px 4px 10px;border:0;background:none;font-family:inherit;
+    font-size:13.5px;font-weight:800;letter-spacing:-.3px;color:var(--ink-3);cursor:pointer;
+    -webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;
+  }
+  .rone .rttab b{font-size:11.5px;font-weight:800;letter-spacing:0;color:var(--ink-3);
+    font-variant-numeric:tabular-nums}
+  .rone .rttab[aria-selected="true"]{color:var(--lilac-dd)}
+  .rone .rttab[aria-selected="true"] b{color:var(--lilac)}
+  .rone .rttab[aria-selected="true"]::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:2px;
+    background:var(--lilac);
+  }
+  .rone .rttab.zero{color:#C3B9D7;cursor:default}
+  .rone .rttab.zero b{color:#C3B9D7}
+  .rone .rtmedia{display:flex;flex-direction:column;gap:2px;padding:0 0 8px}
+  .rone .rtbox{min-width:0}
+  .rone .rtbhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:13px 2px 8px}
+  .rone .rtgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;
+    margin:0 -16px;padding:0;background:#fff}
+  .rone .rtgrid .rmcard{
+    width:100%;max-width:none;aspect-ratio:1/1;border-radius:0;scroll-snap-align:none;
+  }
+  .rone .rtgrid.vid .rmcard{aspect-ratio:9/16}
+  .rone .rtgrid .rmcard .vtag{width:30px;height:30px}
+  .rone .rtgrid .rmcard .vtag svg{width:11px;height:11px}
   .rempty{border:1px dashed #D9C7FA;border-radius:14px;padding:22px 16px;text-align:center;background:#FCFAFF}
   .rempty b{display:block;font-size:13.5px;color:var(--lilac-dd);font-weight:800}
   .rempty p{margin:5px 0 0;font-size:12px;color:var(--ink-3);line-height:1.6;word-break:keep-all}
@@ -3120,6 +3155,10 @@
   .ivissue{margin-left:5px;font-size:11px;font-weight:600;color:var(--ink-3);letter-spacing:-.2px}
   .ivline{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ivqn{flex:none;font-size:10.5px;font-weight:800;color:var(--lilac-dd);background:var(--lilac-soft);border:1px solid var(--lilac-line);border-radius:8px;padding:2px 6px;white-space:nowrap}
+  .ivqn.vid{color:#BE185D;background:#FDF2F6;border-color:#FBD3E2}
+  .ivkind{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:-.1px;vertical-align:1px;color:#BE185D;background:#FDF2F6;border:1px solid #FBD3E2}
+  .ivkind.w{color:#6D28D9;background:#F7F2FF;border-color:#EDE1FE}
+  .ivthumb{flex:none;width:46px;height:58px;border-radius:9px;object-fit:cover;background:#F4F0FB;border:1px solid var(--lilac-line)}
   .ivgo{flex:none;color:var(--lilac);font-size:15px;font-weight:800;line-height:1}
   /* 인터뷰 본문 — 게시글처럼 */
   /* 모바일에서 카드가 뷰포트 높이로 flex-stretch 되면 흰 배경이 첫 화면까지만 칠해져
@@ -3381,9 +3420,8 @@
   .rmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 9px 2px}
   .rmgrid .rmcard{width:auto;max-width:none;aspect-ratio:3/4;border-radius:9px;scroll-snap-align:none}
   @media (min-width:520px){ .rmgrid{gap:7px;padding:0 13px 2px} }
-  /* 🧱 전체보기 — 날짜 대신 컨셉(같은 착장·화보·행사·촬영 세트)별로 사진을 쭉 모아 3열 격자로 (2026-12-15)
-     컨셉이 바뀔 때마다 머리줄(.cghead)을 한 줄 깔고, 그 아래로 그 세트의 사진을 전부 편다. */
-  /* 2026-12-25 — 전체보기·Bio-E 등 묶음 사진 격자도 사진 전체와 같은 직각·2px 틈 풀블리드로 통일 */
+  /* 🧱 전체보기 — 올린 순 3열 직각 풀블리드 격자 (2026-12-27 복구 — 묶음 머리줄 .cghead 없음)
+     2026-12-25 — 전체보기·Bio-E 등 묶음 사진 격자도 사진 전체와 같은 직각·2px 틈 풀블리드로 통일 */
   .cggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin:0 -16px;padding:0;background:#fff}
   @media (min-width:620px){ .cggrid{gap:2px} }
   .cghead{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;
@@ -3727,6 +3765,41 @@
   .appopen .appico img.round{border-radius:50%}
   .appopen .ar{font-size:11px;opacity:.8;margin-left:-1px}
   .appopen:active{transform:scale(.97);background:var(--lilac-soft)}
+  /* ---------- 2026-12-27 게시글 상세: 태그 편집 · 사진 손 스와이프 슬라이드 · 이전/다음 게시글 ---------- */
+  .pmedia .ptrack{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    scrollbar-width:none;-ms-overflow-style:none}
+  .pmedia .ptrack::-webkit-scrollbar{display:none;width:0;height:0}
+  .pmedia .ptrack[hidden]{display:none}
+  .pmedia .pslide{position:relative;flex:0 0 100%;width:100%;height:100%;
+    scroll-snap-align:center;scroll-snap-stop:always;overflow:hidden}
+  .pmedia .pslide .playbig{display:flex}
+  .pmedia .pslide .playbig[hidden]{display:none}
+  .pmedia .ppos{position:absolute;right:9px;top:9px;z-index:2;pointer-events:none;
+    background:rgba(17,12,28,.62);color:#fff;font-size:10.5px;font-weight:800;
+    border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums;line-height:1.5}
+  .pmedia .ppos[hidden]{display:none}
+  .pnav:disabled{opacity:.26;cursor:default}
+  .pnav[hidden]{display:none}
+  #posttags .ptagw{display:inline-flex;align-items:center;font-size:inherit;font-weight:700;
+    color:var(--lilac-dd);background:var(--lilac-soft);border:0;border-radius:999px;padding:0}
+  #posttags .ptagw .ptag{border-radius:999px 0 0 999px;background:transparent;padding:2.5px 4px 2.5px 9px}
+  #posttags .ptagw .ptagdel{border:0;background:transparent;font-family:inherit;color:var(--lilac-dd);
+    font-size:12px;line-height:1;font-weight:800;padding:0 8px 0 1px;cursor:pointer;opacity:.62}
+  #posttags .ptagw .ptagdel:active{opacity:1}
+  #posttags .ptag.bh{border-radius:999px;padding:2.5px 9px}
+  #posttags .ptagadd{border:1px dashed #CDBBF5;background:#fff;color:var(--lilac-dd);font-family:inherit;
+    font-size:10.5px;font-weight:800;border-radius:999px;padding:2.5px 9px;cursor:pointer}
+  #posttags .taginput{font-size:11px;padding:2.5px 7px;width:96px}
+  #posttags .tagadd{font-size:10.5px;padding:2.5px 8px;border-radius:999px}
+  .taginputwrap{display:inline-flex;align-items:center;gap:3px}
+  .lbtags .taginputwrap .taginput{background:#fff;color:#241B35;width:88px}
+  .lbtags .tagadd{font-size:10px;padding:1.5px 6px;border-radius:7px}
+  .ptagnote{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:7px;
+    font-size:10px;color:var(--ink-3);line-height:1.4}
+  .ptagnote[hidden]{display:none}
+  .ptagnote button{border:1px solid var(--lilac-line);background:#fff;color:var(--lilac-dd);
+    font-family:inherit;font-size:10px;font-weight:800;border-radius:8px;padding:3px 7px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -3828,11 +3901,11 @@
       <button class="pclose" type="button" data-pclose="1" aria-label="게시물 닫기">✕</button>
     </div>
     <div class="pmedia" id="postmedia">
-      <img id="postimg" data-pimg="1" alt="">
+      <div class="ptrack" id="posttrack" aria-label="게시물 사진 슬라이드"></div>
       <div class="pph" id="postph" hidden><span class="pphi" id="postphicon"></span><span class="ppht">사진 없음 · 원문에서 확인</span></div>
-      <span class="playbig" id="postplay" hidden aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-      <button class="pnav prev" type="button" id="postprev" data-pnav="-1" aria-label="이전 사진">‹</button>
-      <button class="pnav next" type="button" id="postnext" data-pnav="1" aria-label="다음 사진">›</button>
+      <span class="ppos" id="postpos" hidden aria-hidden="true"></span>
+      <button class="pnav prev" type="button" id="postprev" data-pnav="-1" aria-label="이전 게시글">‹</button>
+      <button class="pnav next" type="button" id="postnext" data-pnav="1" aria-label="다음 게시글">›</button>
     </div>
     <div class="pdots" id="postdots"></div>
     <div class="pbody">
@@ -3841,6 +3914,7 @@
       <div class="capko" id="postcapko" lang="ko" hidden><p class="capkotext" id="postcapkotext"></p></div>
       <div id="postreps" hidden></div>
       <div class="ptags" id="posttags"></div>
+      <div class="ptagnote" id="posttagnote" hidden></div>
       <div class="pmeta" id="postmeta"></div>
       <div class="plinks" id="postlinks"></div>
     </div>
@@ -3883,8 +3957,8 @@
       <span class="lbpos" id="lbpos"></span>
       <button class="lbclose" type="button" id="lbclose" aria-label="닫기">✕</button>
     </div>
-    <button class="lbbtn prev" type="button" id="lbprev" aria-label="이전">‹</button>
-    <button class="lbbtn next" type="button" id="lbnext" aria-label="다음">›</button>
+    <button class="lbbtn prev" type="button" id="lbprev" aria-label="이전 게시글">‹</button>
+    <button class="lbbtn next" type="button" id="lbnext" aria-label="다음 게시글">›</button>
     <div class="lbedge left" id="lbedgeL" aria-hidden="true"></div>
     <div class="lbedge right" id="lbedgeR" aria-hidden="true"></div>
     <div class="lbbar" id="lbbar">
@@ -3989,7 +4063,8 @@
     calSel: null,
     looks: false,          /* 전신샷(착장 비교) 구역 — 켜져 있으면 플랫폼·검색 대신 전신샷만 모아 본다 */
     routeStation: null,    /* 타임라인에서 연 정거장 번호 — null 이면 타임라인 전체 */
-    shots: [], shotIdx: {}, lb: null, lbRange: null,
+    routeTab: null,        /* 정거장 상세의 서브 탭 — "photo" | "video" (null 이면 기본: 사진 → 없으면 동영상) 2026-12-27 */
+    shots: [], shotIdx: {}, lb: null, lbRange: null, lbPostCtx: null,
     post: null,            /* 열린 게시물 { e: entry, i: 사진 번호 } */
     art: null,             /* 열린 기사 페이지 { e: entry, i: 기사 번호 } */
     lbOpen: false,         /* 라이트박스가 떠 있는지 — 영상만 열면 state.lb 가 null 일 수 있어 따로 둔다 */
@@ -4841,14 +4916,17 @@
     });
     return pinnedFirst(out);
   }
-  /* 전체보기 = 시우·소속사·홍보가 올린 사진·영상만 (기사·팬캠 제외)
+  /* 전체보기 = 사진이 있는 모든 기록(타임라인에 올라간 기사·팬캠 저장분·포카 스캔본 포함, 브랜드 묶음 없음)
      플랫폼을 고르면 그 플랫폼 게시물 전부, 기사는 기사 목록, 팬캠은 저장분 그리드 */
   function feedRows(){
     var rows = filtered();
     if (state.platform === "all"){
+      /* 🧱 2026-12-27 복구 — 사용자 지시(2026-12-23) "전체보기 그냥 격자무늬로 올린 순으로 다 보여줬음 좋겠어
+         브랜드별로 묶지 않고", "타임라인에 올린것도 보이게". 타임라인에 올라간 기록(기사·팬캠 저장분,
+         포카 스캔본, feed:false 로 다른 탭에만 있던 기록)도 빠짐없이 넣는다. 빼는 것은 구매품과 사진이 없는
+         텍스트·일정 기록뿐. */
       return rows.filter(function(e){
-        /* feed:false = 기사·팬 저장분에서 잡지·팬미팅 탭으로 옮긴 기록 — 전체보기에는 끼지 않는다 */
-        return e.feed !== false && e.platform !== PRESS && e.platform !== FAN && e.platform !== POCA && thumbsOf(e).length > 0;
+        return e.platform !== "goods" && thumbsOf(e).length > 0;
       });
     }
     if (state.platform === PRESS) return rows.filter(function(e){ return e.platform === PRESS; });
@@ -5196,50 +5274,27 @@
     bolppalmuk: ["말랑콩떡시우에 담긴 영상이 없어요", "X·샤오홍슈에 올라온 시우 짧은 영상·짤을 여기에 모읍니다."],
     douyin: ["도우인 영상이 없어요", "시우 도우인 공식 계정(@38074934648)이 올린 영상이 여기에 모입니다."]
   };
-  /* ---------- render: 🧱 전체보기 — 컨셉별 3열 격자 (2026-12-15) ----------
-     사용자 지시 "전체보기에서만 3번으로 한번 해보고" / "3번 = 아카이브 전체 사진들을 날짜 무시하고 컨셉별로 쭉 모아 줘".
-     게시물 하나가 한 칸이던 예전 격자와 달리, 게시물의 사진을 전부 칸으로 풀고 같은 컨셉(브랜드·잡지 호수·
-     행사·팬미팅 회차 같은 촬영 세트)끼리 이어 붙인다. 컨셉이 바뀔 때마다 한 줄 머리(.cghead)를 깔고,
-     각 게시물의 첫 사진 위에만 날짜를 얹는다. 누르면 크게 보기가 열리고 좌우로 이 격자의 사진을 넘겨 본다. */
-  var CG_RANK = { "ambassador": 0, "magazine": 1, "promo": 2, "fanmeeting": 3, "officecrush": 4, "inuff": 5, "weidian": 6, "live": 7, "instagram": 8, "xiaohongshu": 9, "weibo": 10, "douyin": 11, "youtube": 12, "bolppalmuk": 13 };
-  function conceptOf(e){
-    var p = e.platform, t = String(e.title || "");
-    if (p === "ambassador") return { rank: 0, key: "brand:" + String(e.brand || ""), head: "✨ " + String(e.brand || "브랜드"), sub: "브랜드 화보·광고 세트" };
-    if (p === "magazine") return { rank: 1, key: "mag:" + String(e.magazine || ""), head: "📚 " + String(e.magazine || "잡지"), sub: "잡지 화보 세트" };
-    if (p === "promo") return { rank: 2, key: "promo:" + String(e.bundleTitle || t).slice(0, 44), head: "📢 " + String(e.bundleTitle || t).slice(0, 44), sub: "행사·화보 세트" };
-    if (p === "fanmeeting") return { rank: 3, key: "fm:" + String(e.bundleTitle || t).slice(0, 44), head: "🎤 " + String(e.bundleTitle || t).slice(0, 44), sub: "팬미팅 세트" };
-    return { rank: 4 + (CG_RANK[p] || 0), key: "post:" + e.id, head: "", sub: "" };
-  }
+  /* ---------- render: 🧱 전체보기 — 올린 순 3열 격자 (2026-12-27 복구, 2026-12-23 사용자 지시) ----------
+     사용자 지시 "전체보기 그냥 격자무늬로 올린 순으로 다 보여줬음 좋겠어 브랜드별로 묶지 않고" /
+     "타임라인에 올린것도 보이게" — 브랜드·컨셉(촬영 세트)별 묶음과 머리줄(.cghead)을 없애고,
+     모든 기록의 사진을 올린 순(최신 날짜·시간순, 상단 정렬 토글을 따름) 그대로 3열 격자에 펼친다.
+     기록 하나의 사진은 원래 순서대로 이어 붙이고, 그 기록의 첫 사진 위에만 날짜를 얹는다.
+     누르면 크게 보기가 열리고 좌우로 이 격자의 사진을 넘겨 본다. */
   function allGridHTML(rows){
-    var shots = [], groups = [], map = {};
-    rows.forEach(function(e, idx){
-      var c = conceptOf(e);
-      var g = map[c.key];
-      if (!g){ g = map[c.key] = { key: c.key, rank: c.rank, head: c.head, sub: c.sub, rows: [], first: idx }; groups.push(g); }
-      g.rows.push(e);
-    });
-    groups.sort(function(a, b){ return a.rank !== b.rank ? a.rank - b.rank : a.first - b.first; });
-    var out = [];
-    groups.forEach(function(g){
-      var total = 0;
-      g.rows.forEach(function(e){ total += thumbsOf(e).length; });
-      if (g.head && g.rows.length > 1){
-        out.push('<div class="cghead"><b>' + esc(g.head) + '</b><span>' + esc(g.sub) + ' · 사진 ' + total + '장</span></div>');
-      }
-      g.rows.forEach(function(e){
-        var t = thumbsOf(e);
-        t.forEach(function(src, i){
-          var v = videoOfThumb(e, i), k = shots.length;
-          shots.push({ e: e, src: src, n: t.length, i: i });
-          var ct = shotTitleOf(e, i);
-          out.push('<button type="button" class="cgtile" data-shot="' + k + '"' +
-            ' aria-label="' + esc(ct) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(ct) + '">' +
-            '<img src="' + esc(src) + '" alt="' + esc(ct) + '" loading="lazy" decoding="async">' +
-            (v ? '<span class="cgplay" aria-hidden="true">' + playIcon() + '</span>' : '') +
-            (i === 0 ? '<span class="cgdate">' + esc(shortDate(e.date)) + '</span>' : '') +
-            thumbCountryChip(e, i, "cgcty") +
-          '</button>');
-        });
+    var shots = [], out = [];
+    rows.forEach(function(e){
+      var t = thumbsOf(e);
+      t.forEach(function(src, i){
+        var v = videoOfThumb(e, i), k = shots.length;
+        shots.push({ e: e, src: src, n: t.length, i: i });
+        var ct = shotTitleOf(e, i);
+        out.push('<button type="button" class="cgtile" data-shot="' + k + '"' +
+          ' aria-label="' + esc(ct) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(ct) + '">' +
+          '<img src="' + esc(src) + '" alt="' + esc(ct) + '" loading="lazy" decoding="async">' +
+          (v ? '<span class="cgplay" aria-hidden="true">' + playIcon() + '</span>' : '') +
+          (i === 0 ? '<span class="cgdate">' + esc(shortDate(e.date)) + '</span>' : '') +
+          thumbCountryChip(e, i, "cgcty") +
+        '</button>');
       });
     });
     state.shots = shots;
@@ -6370,39 +6425,74 @@
     if (lone) out.push(lone);
     return out;
   }
-  /* 정거장 안 — 매체별 세로 섹션 + 섹션마다 가로 슬라이드 한 줄.
-     카드 순서대로 state.shots 를 채워 크게 보기에서 옆으로 넘기면 정거장 안을 이어서 본다. */
-  function routeMediaHTML(rows, groupsIn){
-    var groups = arrangeSoloBoxes(groupsIn || routeMediaGroups(rows)), shots = [];
+  /* 정거장 안 — 2026-12-27 개편: 사진 / 동영상 서브 탭으로 나눠, 박스(매체)마다 가로 슬라이드 없이
+     3열 직각 풀블리드 격자로 다 펼친다(사진 1:1 · 동영상 9:16 쇼츠 크기). 박스·매체 머리줄은 그대로.
+     카드 순서대로 state.shots 를 채워 크게 보기·길게 눌러 일괄 숨기기가 지금 탭 안에서 그대로 이어진다. */
+  /* 고른 탭이 있고 그 탭에 볼 것이 있으면 그대로, 없으면 기본 탭으로
+     (사진 0장 → 동영상, 동영상 0편 → 사진, 둘 다 있으면 사진) */
+  function routeActiveTab(photos, videos){
+    if (state.routeTab === "photo" && photos > 0) return "photo";
+    if (state.routeTab === "video" && videos > 0) return "video";
+    if (photos > 0) return "photo";
+    if (videos > 0) return "video";
+    return "photo";
+  }
+  function routeTabBtnHTML(id, label, count, active){
+    return '<button type="button" class="rttab' + (count ? "" : " zero") + '" role="tab" data-routetab="' + id + '"' +
+      ' aria-selected="' + (active ? "true" : "false") + '"' + (count ? "" : ' aria-disabled="true"') + '>' +
+      esc(label) + ' <b>' + count + '</b></button>';
+  }
+  /* 섹션 머리 오른쪽 장수 — 지금 탭에 보이는 것만 센다
+     · 동영상 탭: 칸 수 그대로 "영상 N편"
+     · 사진 탭: 매체 묶음이 미리 센 사진 수(g.photos)를 쓴다 — 기사 10장 초과 묶음은 대표 카드 1장이
+       사진 여러 장을 대표하므로(예: "사진 12장" 카드 1장) 예전에 보이던 장수와 같게 둔다 */
+  function rtCountText(g, list, wantVideo){
+    if (wantVideo) return "영상 " + (list || []).length + "편";
+    var bits = [], pics = (g && typeof g.photos === "number") ? g.photos : 0, fb = 0;
+    (list || []).forEach(function(s){ if (!s.src) fb++; });
+    if (pics) bits.push("사진 " + pics + "장");
+    if (fb) bits.push("기록 " + fb + "건");
+    if (!bits.length) bits.push("사진 " + (list || []).length + "장");
+    return bits.join(" · ");
+  }
+  function routeMediaHTML(rows, groupsIn, tab){
+    var groups = groupsIn || routeMediaGroups(rows);
+    var wantVideo = (tab === "video");
+    var shots = [];
     var body = groups.map(function(g){
-      var label = (g.p && g.p.label) || "";
-      var cards = g.shots.map(function(s){
-        if (s.pressSingle) return routeMediaCardHTML(s, -1);   /* 기사 묶음 대표 사진 — 기사 목록 페이지로 */
-        if (!s.src) return routeMediaCardHTML(s, -1);   /* 사진 없는 기록 — 대체 카드(게시물 상세) */
+      /* 기사 대표 카드(pressSingle)·사진 없는 링크 카드는 사진 탭에만 — 동영상 탭에는 영상 칸만 */
+      var list = g.shots.filter(function(s){
+        if (s.pressSingle || !s.src) return !wantVideo;
+        return wantVideo ? !!videoOfThumb(s.e, s.i) : !videoOfThumb(s.e, s.i);
+      });
+      if (!list.length) return "";
+      var cards = list.map(function(s){
+        if (s.pressSingle || !s.src) return routeMediaCardHTML(s, -1);
         var k = shots.length;
         shots.push(s);
         return routeMediaCardHTML(s, k);
       }).join("");
+      var label = (g.p && g.p.label) || "";
       var short = mediaShortName(g, label);
-      /* 고정 박스("boxes")는 박스 이름만 머리에 적는다 — 매체 배지는 붙이지 않는다 */
+      /* 고정 박스("boxes")는 박스 이름만, 매체 묶음은 플랫폼 배지 + 매체 이름 */
       var head = g.title
         ? '<b class="rmname">' + esc(g.title) + '</b>'
         : '<span class="rmpill" style="background:' + esc((g.p && g.p.soft) || "#EEF2F7") +
           ';color:' + esc((g.p && g.p.c) || "#334155") + '">' + esc(label) + '</span>' +
           (short ? '<b class="rmname">' + esc(short) + '</b>' : "");
       var mkey = g.title || (label + (g.name && g.name !== label ? " · " + g.name : ""));
-      /* 카드가 1장뿐인 박스는 grid 플래그와 관계없이 모두 solo(2열 반칸) 박스로 그린다 */
-      var solo = (g.shots.length === 1);
-      return '<section class="rmsect' + (solo ? ' solo' : '') + '" data-media="' + esc(mkey) +
-        '" data-mcount="' + g.shots.length + '" aria-label="' + esc(mkey) + ' 기록">' +
-        '<div class="rmhead"><div class="rmleft">' + head + '</div>' +
-          '<span class="rmcount">' + esc(mediaCountText(g)) + (g.shots.length > 3 && !g.grid ? ' · 옆으로 →' : '') + '</span>' +
-        '</div>' +
-        '<div class="' + ((g.grid && !solo) ? 'rmgrid' : 'rmrail') + '" role="list">' + cards + '</div></section>';
+      return '<section class="rtbox" data-media="' + esc(mkey) + '" data-mcount="' + list.length +
+        '" aria-label="' + esc(mkey) + ' 기록">' +
+        '<div class="rtbhead"><div class="rmleft">' + head + '</div>' +
+          '<span class="rmcount">' + esc(rtCountText(g, list, wantVideo)) + '</span></div>' +
+        '<div class="rtgrid' + (wantVideo ? " vid" : "") + '" role="list">' + cards + '</div></section>';
     }).join("");
     state.shots = shots;
     state.shotIdx = indexShots(shots);
-    return '<div class="rmedia view-enter">' + body + '</div>';
+    if (!body)
+      body = '<div class="rempty"><b>' + (wantVideo ? "이 탭에는 동영상이 없어요" : "이 탭에는 사진이 없어요") +
+        '</b><p>다른 탭에서 확인해 주세요.</p></div>';
+    return '<div class="rtmedia view-enter">' + body + '</div>';
   }
   function routeStationHTML(st){
     var rows = routeRows(st);
@@ -6424,17 +6514,22 @@
     if (!rows.length){
       body = '<div class="rempty"><b>이 정거장의 기록은 아직 없어요</b>' +
         '<p>아카이브에 이 일정으로 올라온 게시물이 아직 없습니다. 기록이 들어오면 이 자리에 붙습니다.</p></div>';
-    } else {
-      /* 정거장 안에서는 묶음 타일(1/12) 대신 사진을 한 장씩, 매체(올린 곳)별로 묶어 가로로 펼친다.
-         전체보기·인스타 탭의 1장 통합 카드 규칙은 그대로 둔다. */
-      body = byBox ? routeMediaHTML(rows, groups) : routeMediaHTML(rows);
+      return '<div class="rone view-enter">' + head + body + '</div>';
     }
-    return '<div class="rone view-enter">' + head + body + '</div>';
+    /* 2026-12-27 — 인스타처럼 사진 N · 동영상 M 두 탭. 둘 다 있으면 사진, 한쪽만 있으면 그쪽이 기본 선택 */
+    var tab = routeActiveTab(photos, videos);
+    var tabs = '<div class="rttabs" role="tablist" aria-label="사진·동영상 보기">' +
+      routeTabBtnHTML("photo", "사진", photos, tab === "photo") +
+      routeTabBtnHTML("video", "동영상", videos, tab === "video") +
+    '</div>';
+    body = routeMediaHTML(rows, groups, tab);
+    return '<div class="rone view-enter">' + head + tabs + body + '</div>';
   }
   function openStation(n){
     var st = routeStation(n);
     if (!st) return;
     var fresh = !state.routeStation;
+    if (Number(state.routeStation) !== Number(st.n)) state.routeTab = null;   /* 새 정거장은 기본 탭부터 */
     state.routeStation = Number(st.n);
     render();
     if (fresh) navPush();
@@ -6442,6 +6537,7 @@
   }
   function hideStation(){
     state.routeStation = null;
+    state.routeTab = null;
     render();
     if (window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -6504,6 +6600,21 @@
     if (!t.length) return [{ e: e, src: "", n: 0, i: 0 }];
     return t.map(function(src, i){ return { e: e, src: src, n: t.length, i: i }; });
   }
+  /* 현재 보고 있는 탭·필터·정렬 목록의 게시글 순서 — 상세 모달의 이전/다음 게시글(2026-12-27) */
+  function isPostModalEntry(e){
+    return !!e && !(e.platform === PRESS && (linksOf(e).length > 1 || pressListMode(e)));
+  }
+  function currentPostList(){
+    var shots = state.shots || [];
+    var seen = {}, out = [];
+    for (var i = 0; i < shots.length; i++){
+      var s = shots[i];
+      if (!s || !s.e || !s.e.id || seen[s.e.id]) continue;
+      seen[s.e.id] = 1;
+      if (isPostModalEntry(s.e)) out.push(s.e);
+    }
+    return out;
+  }
   function openPost(id){
     var e = null;
     for (var i = 0; i < entries().length; i++) if (entries()[i].id === id) { e = entries()[i]; break; }
@@ -6511,7 +6622,11 @@
     /* 📰 기사 묶음 — 박스 제목을 누르면 기사 목록 페이지(왼쪽 사진 · 오른쪽 기사 제목)가 열린다 */
     if (e.platform === PRESS && (linksOf(e).length > 1 || pressListMode(e))){ openArticlePage(e); return; }
     var fresh = !state.post;
-    state.post = { e: e, i: 0 };
+    var list = (state.post && state.post.list) ? state.post.list.slice() : currentPostList();
+    var idx = -1;
+    for (var li = 0; li < list.length; li++) if (list[li].id === e.id) { idx = li; break; }
+    if (idx < 0){ list = [e]; idx = 0; }
+    state.post = { e: e, i: 0, list: list, idx: idx };
     state.shots = postShotsOf(e);
     state.shotIdx = indexShots(state.shots);
     renderPost();
@@ -6542,34 +6657,42 @@
     st.i = i;
     if ($("postname")) $("postname").textContent = authorOf(e);
     if ($("posthandle")) $("posthandle").textContent = handleOf(e);
-    /* 게시물 상세 날짜도 카드마다 그 게시물 것 (합친 박스는 thumbDates·thumbTimes) */
-    var pd = (e.thumbDates && e.thumbDates[i]) ? e.thumbDates[i] : e.date;
-    var pt = (e.thumbTimes && e.thumbTimes[i] !== undefined) ? String(e.thumbTimes[i] || "") : String(e.time || "");
-    if ($("postdate")) $("postdate").textContent = dotDate(pd) + (pt ? " " + pt : "");
-    var img = $("postimg"), ph = $("postph"), play = $("postplay");
-    var v = t.length ? videoOfThumb(e, i) : null;
-    var isVid = isVideoShot(e, i);   /* 이 칸이 영상인지 — 사진 칸에는 영상 링크를 붙이지 않는다 */
-    if (img){
-      if (t.length){ img.hidden = false; img.src = t[i]; img.alt = e.title; }
-      else { img.hidden = true; img.removeAttribute("src"); }
+    /* 2026-12-27 — 사진은 손으로 밀어 넘기는 가로 슬라이드 트랙(스크롤 스냅). 좌우 화살표는 게시글 이동 */
+    var ph = $("postph"), track = $("posttrack");
+    if ($("postmedia")) $("postmedia").className = "pmedia" + (t.length ? "" : " noimg");
+    if (track){
+      var tsig = e.id + "|" + t.join("\u0001");
+      if (track.getAttribute("data-sig") !== tsig){
+        track.setAttribute("data-sig", tsig);
+        var slides = [];
+        for (var si = 0; si < t.length; si++){
+          var sv = videoOfThumb(e, si);
+          slides.push('<div class="pslide" data-psi="' + si + '">' +
+            '<img data-pimg="' + si + '" src="' + esc(t[si]) + '" alt="' + esc(e.title) + '"' +
+              (si === 0 ? "" : ' loading="lazy"') + ' decoding="async">' +
+            (sv ? '<span class="playbig" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>' : "") +
+          '</div>');
+        }
+        track.innerHTML = slides.join("");
+        track.scrollLeft = 0;
+      }
+      track.hidden = !t.length;
+      if (t.length && i > 0){
+        var tw = track.clientWidth || 0;
+        if (tw && Math.abs(track.scrollLeft - i * tw) > 2) track.scrollLeft = i * tw;
+      }
     }
     if (ph) ph.hidden = t.length > 0;
-    if ($("postmedia")) $("postmedia").className = "pmedia" + (t.length ? "" : " noimg");
     if (t.length === 0 && $("postphicon")) $("postphicon").innerHTML = platIcon(p.id);
-    if (play) play.hidden = !v;
-    var nav = t.length > 1;
-    if ($("postprev")) $("postprev").hidden = !nav;
-    if ($("postnext")) $("postnext").hidden = !nav;
-    if ($("postdots")){
-      if (!nav) $("postdots").innerHTML = "";
-      else if (t.length <= 12){
-        var dots = [];
-        for (var d = 0; d < t.length; d++)
-          dots.push('<i class="pdot' + (d === i ? " on" : "") + '"></i>');
-        $("postdots").innerHTML = dots.join("");
-      } else {
-        $("postdots").innerHTML = '<span class="pcount">' + (i + 1) + ' / ' + t.length + '</span>';
-      }
+    var plist = st.list || [e];
+    var atFirst = st.idx <= 0, atLast = st.idx >= plist.length - 1;
+    if ($("postprev")){
+      $("postprev").disabled = atFirst;
+      $("postprev").setAttribute("aria-disabled", atFirst ? "true" : "false");
+    }
+    if ($("postnext")){
+      $("postnext").disabled = atLast;
+      $("postnext").setAttribute("aria-disabled", atLast ? "true" : "false");
     }
     var cap = String(e.caption || "");
     var longCap = cap.length > 120;
@@ -6590,17 +6713,8 @@
       $("postreps").innerHTML = rpH ? rpH.replace('class="wdreps"', 'class="wdreps pd"') : "";
       $("postreps").hidden = !rpH;
     }
-    if ($("posttags")){
-      var tags = tagsOf(e);
-      $("posttags").innerHTML = (e.behind ? '<span class="ptag bh">#비하인드</span>' : '') + tags.slice(0, 8).map(function(x){
-        return '<button type="button" class="ptag" data-kw="' + esc(x) + '">#' + esc(x) + '</button>';
-      }).join("");
-    }
-    if ($("postmeta")){
-      var pmLabs = [p.label];
-      alsoPlats(e).forEach(function(pid){ var q = platformOf(pid); if (q && pmLabs.indexOf(q.label) === -1) pmLabs.push(q.label); });
-      $("postmeta").textContent = pmLabs.join(" · ") + (e.badge ? " · " + e.badge : "") + (isVid && isVideo(e) ? " · 영상" : "");
-    }
+    renderPostTags(e);
+    renderPostSlideMeta();
     if ($("postlinks")){
       var btns = "";
       if (isPinnable(e)){
@@ -6632,6 +6746,72 @@
         });
         $("postlinks").innerHTML = btns;
       }
+    }
+  }
+  /* 게시글 상세 태그 편집(2026-12-27) — 칩 옆 × 삭제, 끝에 + 태그 */
+  function postTagsHTML(e){
+    var tags = tagsOf(e);
+    var out = e.behind ? '<span class="ptag bh">#비하인드</span>' : "";
+    tags.forEach(function(t){
+      out += '<span class="ptagw">' +
+        '<button type="button" class="ptag" data-kw="' + esc(t) + '" aria-label="#' + esc(t) + ' 검색">#' + esc(t) + '</button>' +
+        '<button type="button" class="ptagdel" data-tagdel="' + esc(e.id) + '|' + esc(t) + '" aria-label="' + esc(t) + ' 태그 삭제">×</button>' +
+      '</span>';
+    });
+    out += '<button type="button" class="ptagadd" data-tagadd="' + esc(e.id) + '">+ 태그</button>';
+    return out;
+  }
+  function renderPostTags(e){
+    e = e || (state.post && state.post.e);
+    if (!e) return;
+    var box = $("posttags");
+    if (box) box.innerHTML = postTagsHTML(e);
+    var note = $("posttagnote");
+    if (note){
+      var any = 0, mine = 0;
+      for (var k in tagStore) if (tagStore[k]){ any++; if (k === e.id) mine = tagStore[k].length; }
+      if (any > 0){
+        note.hidden = false;
+        note.innerHTML = '<span>' + (mine ? '이 게시물 태그 ' + mine + '개 수정됨 · ' : '') +
+          '이 브라우저에 저장됨 · 상단 바에서 복사</span>' +
+          '<button type="button" data-tagcopy="1">복사</button>';
+      } else {
+        note.hidden = true;
+        note.innerHTML = "";
+      }
+    }
+  }
+  function renderPostSlideMeta(){
+    var st = state.post;
+    if (!st) return;
+    var e = st.e, t = thumbsOf(e);
+    var i = Math.max(0, Math.min(st.i, Math.max(0, t.length - 1)));
+    st.i = i;
+    var pd = (e.thumbDates && e.thumbDates[i]) ? e.thumbDates[i] : e.date;
+    var pt = (e.thumbTimes && e.thumbTimes[i] !== undefined) ? String(e.thumbTimes[i] || "") : String(e.time || "");
+    if ($("postdate")) $("postdate").textContent = dotDate(pd) + (pt ? " " + pt : "");
+    if ($("postpos")){
+      var multi = t.length > 1;
+      $("postpos").hidden = !multi;
+      if (multi) $("postpos").textContent = (i + 1) + " / " + t.length;
+    }
+    if ($("postdots")){
+      if (t.length < 2) $("postdots").innerHTML = "";
+      else if (t.length <= 12){
+        var dots = [];
+        for (var d = 0; d < t.length; d++)
+          dots.push('<i class="pdot' + (d === i ? " on" : "") + '"></i>');
+        $("postdots").innerHTML = dots.join("");
+      } else {
+        $("postdots").innerHTML = '<span class="pcount">' + (i + 1) + ' / ' + t.length + '</span>';
+      }
+    }
+    if ($("postmeta")){
+      var p = platformOf(e.platform);
+      var pmLabs = [p.label];
+      alsoPlats(e).forEach(function(pid){ var q = platformOf(pid); if (q && pmLabs.indexOf(q.label) === -1) pmLabs.push(q.label); });
+      var isVid = isVideoShot(e, i);
+      $("postmeta").textContent = pmLabs.join(" · ") + (e.badge ? " · " + e.badge : "") + (isVid && isVideo(e) ? " · 영상" : "");
     }
   }
   /* ---------- 🗞 기사 페이지 (왼쪽 사진 · 오른쪽 기사 제목 목록) ---------- */
@@ -6842,16 +7022,25 @@
     state.shotIdx = indexShots(shots);
   }
 
+  /* 상세 모달 좌우 화살표 — 지금 보고 있는 탭·필터·정렬 목록의 이전/다음 게시글 (2026-12-27) */
   function stepPost(d){
     var st = state.post;
-    if (!st) return;
-    var t = thumbsOf(st.e);
-    if (t.length < 2) return;
-    var n = st.i + d;
-    if (n < 0) n = t.length - 1;
-    if (n > t.length - 1) n = 0;
-    st.i = n;
+    if (!st || !st.list || st.list.length < 2) return;
+    var ni = st.idx + d;
+    if (ni < 0 || ni >= st.list.length) return;
+    var ne = st.list[ni];
+    if (!ne) return;
+    st.e = ne;
+    st.idx = ni;
+    st.i = 0;
+    st.open = false;
+    state.shots = postShotsOf(ne);
+    state.shotIdx = indexShots(state.shots);
     renderPost();
+    var card = $("postcard");
+    if (card){
+      try { if (card.scrollTo) card.scrollTo(0, 0); else card.scrollTop = 0; } catch (err) { card.scrollTop = 0; }
+    }
   }
   function shortLabel(s){
     var t = String(s || "");
@@ -6862,7 +7051,8 @@
     if (!state.post) return;
     state.shots = postShotsOf(state.post.e);
     state.shotIdx = indexShots(state.shots);
-    openShot(Number(i) || 0);
+    state.lbPostCtx = { list: state.post.list || [state.post.e], idx: state.post.idx || 0 };
+    openShot(Number(i) || 0, true);
   }
 
   /* ---------- 라이트박스 ---------- */
@@ -6912,11 +7102,10 @@
       $("lbsumko").hidden = !e.captionKo;
     }
     var tags = tagsOf(e);
-    if ($("lbtags")) $("lbtags").innerHTML = (e.behind ? '<span class="bhtag">#비하인드</span>' : '') + tags.slice(0, 6).map(function(t){
+    if ($("lbtags")) $("lbtags").innerHTML = (e.behind ? '<span class="bhtag">#비하인드</span>' : '') + tags.map(function(t){
       return '<span>#' + esc(t) + '<button type="button" class="tagdel" data-tagdel="' + esc(e.id) + '|' + esc(t) +
         '" aria-label="태그 삭제">×</button></span>';
     }).join("") +
-      (tags.length > 6 ? '<span>+' + (tags.length - 6) + '</span>' : '') +
       '<button type="button" class="tagadd" data-tagadd="' + esc(e.id) + '">+ 태그</button>';
     var btns = "";
     /* 재생 버튼은 이 칸의 영상에만 — 앱 안에서 재생할 주소(Drive·유튜브)가 있는 영상만 버튼을 둔다.
@@ -6942,6 +7131,7 @@
       if (fu !== "#") { openA.href = fu; openA.hidden = false; }
       else { openA.hidden = true; openA.removeAttribute("href"); }
     }
+    lbArrowsSync();
   }
   function refreshLB(){
     if (typeof state.lb !== "number") return;
@@ -7053,7 +7243,8 @@
     if (fresh) navPush();
     lbMemoSync();
   }
-  function openShot(k){
+  function openShot(k, fromPost){
+    if (!fromPost) state.lbPostCtx = null;
     var s = (state.shots || [])[Number(k)];
     if (!s) return;
     var v = s.still ? null : videoOfThumb(s.e, s.i);
@@ -7171,6 +7362,7 @@
     if (mem) mem.hidden = true;
     state.lb = null;
     state.lbRange = null;
+    state.lbPostCtx = null;
     state.lbmKey = null;
     state.lbmLabel = "";
     if (document.body) document.body.className = String(document.body.className || "").replace(/\s*lb-open/g, "");
@@ -7181,6 +7373,57 @@
     var n = state.lb + d;
     if (n < r[0] || n > r[1]) return;
     openLB(n);
+  }
+  /* 라이트박스 좌우 화살표 — 지금 목록의 이전/다음 게시글(그 게시글의 첫 사진)로 (2026-12-27).
+     게시글 안 사진 넘기기는 손가락 스와이프(stepLB)만 쓴다. */
+  function lbPostNavInfo(){
+    var shots = state.shots || [];
+    var cur = (typeof state.lb === "number") ? shots[state.lb] : null;
+    if (!cur) return null;
+    if (state.lbPostCtx && state.lbPostCtx.list && state.lbPostCtx.list.length){
+      return { list: state.lbPostCtx.list, idx: Number(state.lbPostCtx.idx) || 0, fromPost: true };
+    }
+    var seen = {}, list = [], firstK = [];
+    for (var k = 0; k < shots.length; k++){
+      var s = shots[k];
+      if (!s || !s.e || !s.e.id || seen[s.e.id]) continue;
+      seen[s.e.id] = list.length;
+      list.push(s.e);
+      firstK.push(k);
+    }
+    var idx = seen[cur.e.id];
+    if (idx === undefined) idx = -1;
+    return { list: list, idx: idx, fromPost: false, firstK: firstK };
+  }
+  function stepLBPost(d){
+    if (typeof state.lb !== "number") return;
+    var info = lbPostNavInfo();
+    if (!info || !info.list.length) return;
+    var ni = info.idx + d;
+    if (ni < 0 || ni >= info.list.length) return;
+    var ne = info.list[ni];
+    if (!ne) return;
+    if (info.fromPost){
+      state.lbPostCtx.idx = ni;
+      if (state.post){
+        state.post.e = ne; state.post.idx = ni; state.post.i = 0; state.post.open = false;
+        renderPost();   /* 뒤에 깔린 상세 모달도 같은 게시글로 맞춘다 */
+      }
+      state.shots = postShotsOf(ne);
+      state.shotIdx = indexShots(state.shots);
+      openLB(0);
+      return;
+    }
+    var fk = info.firstK[ni];
+    if (fk === undefined) return;
+    openLB(fk);
+  }
+  function lbArrowsSync(){
+    var info = lbPostNavInfo();
+    var atFirst = !info || info.idx <= 0;
+    var atLast = !info || !info.list.length || info.idx >= info.list.length - 1;
+    if ($("lbprev")){ $("lbprev").disabled = atFirst; $("lbprev").setAttribute("aria-disabled", atFirst ? "true" : "false"); }
+    if ($("lbnext")){ $("lbnext").disabled = atLast; $("lbnext").setAttribute("aria-disabled", atLast ? "true" : "false"); }
   }
 
   /* ---------- 🎙 인터뷰 — 게시판 목록과 게시글형 본문 (2026-12-09) ---------- */
@@ -7232,21 +7475,23 @@
   function ivBoardHTML(list){
     var rows = list.map(function(it){
       var kind = ivKind(it);
-      var qn = kind === "video" ? (it.dur || (it.embed ? "영상" : "릴스")) : "Q&amp;A " + (it.qa || []).length;
-      return '<li class="ivrow" data-iv="' + esc(it.id) + '" role="button" tabindex="0" aria-label="' +
-        esc(it.outlet + " " + (it.issue || "") + " 인터뷰 열기") + '">' +
+      var isVid = kind === "video";
+      var qn = isVid ? (it.dur || (it.embed ? "영상" : "릴스")) : "Q&amp;A " + (it.qa || []).length;
+      return '<li class="ivrow' + (isVid ? ' vid' : '') + '" data-iv="' + esc(it.id) + '" role="button" tabindex="0" aria-label="' +
+        esc(it.outlet + " " + (it.issue || "") + (isVid ? " 인터뷰 영상 열기" : " 인터뷰 열기")) + '">' +
         '<span class="ivdate">' + esc(dotDate(it.date)) + '</span>' +
+        (it.thumb ? '<img class="ivthumb" src="' + esc(it.thumb) + '" alt="">' : '') +
         '<span class="ivt"><span class="ivmedia">' + esc(it.outlet) +
+          '<span class="ivkind' + (isVid ? '' : ' w') + '">' + (isVid ? '영상' : '서면') + '</span>' +
           (it.issue ? '<span class="ivissue">' + esc(it.issue) + '</span>' : '') + '</span>' +
           (it.headline ? '<span class="ivline">' + esc(it.headline) + '</span>' : '') +
         '</span>' +
-        (kind === "video" ? '<span class="ivkind" aria-hidden="true">▶ 영상</span>' : '') +
-        '<span class="ivqn" aria-hidden="true">' + qn + '</span>' +
+        (isVid ? '<span class="ivqn vid" aria-hidden="true">▶ 영상</span>' : '<span class="ivqn" aria-hidden="true">' + qn + '</span>') +
         '<span class="ivgo" aria-hidden="true">›</span></li>';
     }).join("");
     return '<section class="ivboard">' +
       '<div class="ivbhead"><h2>인터뷰<span class="n">' + list.length + '</span></h2>' +
-      '<p>서면 인터뷰만 모읍니다 · 영상 인터뷰는 유튜브·인스타그램 매체 탭에</p></div>' +
+      '<p>잡지 화보 사진과 질문·답변으로 열립니다</p></div>' +
       '<ul class="ivlist">' + rows + '</ul></section>';
   }
   function renderInterview(){
@@ -7541,6 +7786,23 @@
     });
     $("view").addEventListener("click", function(ev){
       var el = ev.target;
+      /* 정거장 상세 사진·동영상 서브 탭 (2026-12-27) — 0장/0편인 탭은 눌러도 넘어가지 않는다 */
+      var rtab = el && el.closest ? el.closest("[data-routetab]") : null;
+      if (rtab){
+        if (rtab.getAttribute("aria-disabled") === "true") return;
+        var rt = rtab.getAttribute("data-routetab");
+        if (state.routeTab !== rt){
+          state.routeTab = rt;
+          render();
+          /* 탭 줄을 화면 맨 위에 붙여 새 탭의 첫 줄이 바로 보이게 — 스크롤한 위치와 관계없이 같은 자리로 */
+          var hd = document.querySelector ? document.querySelector(".rone .ronehead") : null;
+          if (hd && window.scrollTo){
+            var ty = Math.round(hd.getBoundingClientRect().bottom + (window.pageYOffset || window.scrollY || 0)) + 14;
+            window.scrollTo({ top: Math.max(0, ty), behavior: "smooth" });
+          } else if (window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
       var bsort = el && el.closest ? el.closest("[data-boxsort]") : null;
       if (bsort) { setSort(bsort.getAttribute("data-boxsort")); return; }
       var brchip = el && el.closest ? el.closest("[data-brand]") : null;
@@ -7595,6 +7857,18 @@
       if (zm) { zoomPost(zm.getAttribute("data-zoom")); return; }
       var md = el && el.closest ? el.closest("[data-pmore]") : null;
       if (md) { if (state.post) { state.post.open = !state.post.open; renderPost(); } return; }
+      var ptd = el && el.closest ? el.closest("[data-tagdel]") : null;
+      if (ptd) { deleteTagOf(ptd.getAttribute("data-tagdel")); return; }
+      var pta = el && el.closest ? el.closest("[data-tagadd]") : null;
+      if (pta) { startTagInput(pta.getAttribute("data-tagadd"), pta); return; }
+      var ptc = el && el.closest ? el.closest("[data-tagcopy]") : null;
+      if (ptc) {
+        copyTags();
+        var ptn = $("posttagnote");
+        var ptnS = ptn && ptn.querySelector ? ptn.querySelector("span") : null;
+        if (ptnS) ptnS.textContent = "복사했어요 · 클립보드에 담겼어요";
+        return;
+      }
       var kw = el && el.closest ? el.closest("[data-kw]") : null;
       if (kw) {
         state.q = kw.getAttribute("data-kw");
@@ -7607,21 +7881,41 @@
       }
       var mb = el && el.closest ? el.closest("[data-memo]") : null;
       if (mb) { openMemoModal(mb.getAttribute("data-memo")); return; }
+      var pb = el && el.closest ? el.closest("[data-play]") : null;
+      if (pb) {
+        var pe = entries().filter(function(x){ return x.id === pb.getAttribute("data-play"); })[0];
+        if (pe){
+          if (state.post) state.lbPostCtx = { list: state.post.list || [state.post.e], idx: state.post.idx || 0 };
+          openVideo(pe);
+        }
+        return;
+      }
       var img = el && el.closest ? el.closest("[data-pimg]") : null;
-      if (img) { if (state.post) zoomPost(state.post.i); return; }
+      if (img) {
+        if (state.post) { state.post.i = Number(img.getAttribute("data-pimg")) || 0; zoomPost(state.post.i); }
+        return;
+      }
       if (ev.target === postBox) closePost();
     });
-    var tX = 0, tY = 0, tOn = false;
-    if (postBox) postBox.addEventListener("touchstart", function(ev){
-      if (!ev.touches || !ev.touches.length) return;
-      tOn = true; tX = ev.touches[0].clientX; tY = ev.touches[0].clientY;
-    }, { passive: true });
-    if (postBox) postBox.addEventListener("touchmove", function(ev){
-      if (!tOn || !ev.touches || !ev.touches.length) return;
-      var dx = ev.touches[0].clientX - tX, dy = ev.touches[0].clientY - tY;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 42) { tOn = false; stepPost(dx < 0 ? 1 : -1); }
-    }, { passive: true });
-    if (postBox) postBox.addEventListener("touchend", function(){ tOn = false; }, { passive: true });
+    /* 2026-12-27 — 사진 넘기기는 손가락 스와이프(#posttrack 가로 스크롤 스냅)만.
+       모달 전체 터치 스와이프로 게시글이 넘어가던 동작은 뺐다(좌우 화살표만 이전/다음 게시글). */
+    var pTrack = $("posttrack");
+    if (pTrack){
+      var pScrollT = null;
+      pTrack.addEventListener("scroll", function(){
+        if (pScrollT) clearTimeout(pScrollT);
+        pScrollT = setTimeout(function(){
+          var st = state.post;
+          if (!st) return;
+          var w = pTrack.clientWidth || 1;
+          var tt = thumbsOf(st.e);
+          var si = Math.round(pTrack.scrollLeft / w);
+          if (si < 0) si = 0;
+          if (si > tt.length - 1) si = Math.max(0, tt.length - 1);
+          if (si !== st.i){ st.i = si; renderPostSlideMeta(); }
+        }, 70);
+      }, { passive: true });
+    }
 
     var calEl = $("cal");
     if (calEl) calEl.addEventListener("click", function(ev){
@@ -7704,8 +7998,8 @@
     if ($("hidecopy")) $("hidecopy").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); copyHidden(); });
     if ($("hideundo")) $("hideundo").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); unhideAll(); });
     if ($("hidedone")) $("hidedone").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); markHiddenDone(); });
-    if ($("lbprev")) $("lbprev").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(-1); });
-    if ($("lbnext")) $("lbnext").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLB(1); });
+    if ($("lbprev")) $("lbprev").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLBPost(-1); });
+    if ($("lbnext")) $("lbnext").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLBPost(1); });
     if (typeof window !== "undefined" && window && typeof window.addEventListener === "function")
       window.addEventListener("resize", function(){ if (state.lbOpen) syncLBVideoBox(); if (state.platform === BOL) bolPack(); });
     document.addEventListener("keydown", function(ev){
@@ -7721,10 +8015,12 @@
         if (state.routeStation) { closeStation(); return; }
         return;
       }
-      var el = $("lb");
-      if (!el || el.hidden) return;
-      if (ev.key === "ArrowLeft") stepLB(-1);
-      else if (ev.key === "ArrowRight") stepLB(1);
+      if (ev.key === "ArrowLeft" || ev.key === "ArrowRight"){
+        var adir = ev.key === "ArrowRight" ? 1 : -1;
+        var el = $("lb");
+        if (el && !el.hidden) { stepLBPost(adir); return; }
+        if (state.post) { stepPost(adir); return; }
+      }
     });
     /* 인터뷰 목록은 li[role=button] 이라 Enter·Space 로도 열린다 */
     $("view").addEventListener("keydown", function(ev){
@@ -7782,53 +8078,99 @@
   }
   function saveTags(){
     try {
-      if (typeof localStorage !== "undefined" && localStorage)
-        localStorage.setItem(TAGKEY, JSON.stringify(tagStore));
+      if (typeof localStorage !== "undefined" && localStorage){
+        var anyK = false;
+        for (var k in tagStore) if (tagStore[k]) { anyK = true; break; }
+        if (!anyK) localStorage.removeItem(TAGKEY);
+        else localStorage.setItem(TAGKEY, JSON.stringify(tagStore));
+      }
     } catch (e) {}
   }
   function tagsOf(e){
     var o = tagStore[e.id];
-    return o && o.length ? o.slice() : (e.tags || []).slice();
+    return Array.isArray(o) ? o.slice() : (e.tags || []).slice();   /* 빈 배열도 '태그 전부 지움'으로 존중 */
   }
   function setTagOverride(eid, list){
     if (!eid) return;
-    tagStore[eid] = list;
+    /* 원래 태그 목록과 같아지면 수정분 키를 지운다(원상 복구) */
+    var ent0 = entries().filter(function(x){ return x.id === eid; })[0];
+    var orig = ent0 ? (ent0.tags || []) : [];
+    var same = list.length === orig.length;
+    if (same){ for (var oi = 0; oi < orig.length; oi++) if (list[oi] !== orig[oi]) { same = false; break; } }
+    if (same) delete tagStore[eid];
+    else tagStore[eid] = list;
     saveTags();
     renderTagbar();
+    /* render() 가 화면 뒤 목록을 다시 그리며 state.shots 를 비우므로,
+       열린 상세 모달·라이트박스가 보던 shots 를 잡아 두었다가 되돌린다(2026-12-27) */
+    var keepShots = state.shots, keepIdx = state.shotIdx, keepRange = state.lbRange;
     render();
+    if (state.post || state.lbOpen){
+      state.shots = keepShots; state.shotIdx = keepIdx; state.lbRange = keepRange;
+    }
     refreshLB();
+    if (state.post) renderPostTags(state.post.e);   /* 열려 있는 게시글 상세의 태그도 즉시 갱신 */
   }
   function deleteTagOf(spec){
     var parts = String(spec || "").split("|");
     if (!parts[0] || !parts[1]) return;
-    var base = tagStore[parts[0]] ? tagStore[parts[0]].slice() : null;
+    var base = Array.isArray(tagStore[parts[0]]) ? tagStore[parts[0]].slice() : null;
     if (!base){
       var ent = entries().filter(function(x){ return x.id === parts[0]; })[0];
       base = ent ? (ent.tags || []).slice() : [];
     }
     setTagOverride(parts[0], base.filter(function(x){ return x !== parts[1]; }));
   }
+  /* 태그 입력 — Enter · '추가' 버튼 · blur(값이 있으면 저장, 비면 취소) 모두 저장(2026-12-27) */
   function startTagInput(eid, btn){
     if (!btn || !btn.parentNode || typeof document.createElement !== "function") return;
+    var wrap = document.createElement("span");
+    wrap.className = "taginputwrap";
     var inp = document.createElement("input");
     inp.className = "taginput";
-    inp.setAttribute("placeholder", "태그 입력 후 Enter");
+    inp.type = "text";
+    inp.setAttribute("placeholder", "태그 입력");
+    inp.setAttribute("aria-label", "새 태그 입력");
     inp.setAttribute("data-taginput", eid);
-    btn.parentNode.replaceChild(inp, btn);
-    if (inp.focus) inp.focus();
+    inp.setAttribute("autocomplete", "off");
+    inp.setAttribute("enterkeyhint", "done");
+    var addB = document.createElement("button");
+    addB.type = "button";
+    addB.className = "tagadd";
+    addB.textContent = "추가";
+    addB.setAttribute("data-tagcommit", "1");
+    wrap.appendChild(inp);
+    wrap.appendChild(addB);
+    btn.parentNode.replaceChild(wrap, btn);
+    var done = false;
+    function restore(){
+      if (state.post) renderPostTags(state.post.e);
+      refreshLB();
+      if (!state.post && !state.lbOpen) render();
+    }
     function commit(){
-      var v = String(inp.value || "").replace(/^#/, "").trim();
-      if (!v) { render(); return; }
+      if (done) return;
+      done = true;
+      var v = String(inp.value || "").replace(/^#+/, "").trim();
+      if (!v) { restore(); return; }
       var ent = entries().filter(function(x){ return x.id === eid; })[0];
-      var base = tagStore[eid] ? tagStore[eid].slice() : (ent ? (ent.tags || []).slice() : []);
+      var base = Array.isArray(tagStore[eid]) ? tagStore[eid].slice() : (ent ? (ent.tags || []).slice() : []);
       if (base.indexOf(v) === -1) base.push(v);
       setTagOverride(eid, base);
     }
+    function cancel(){
+      if (done) return;
+      done = true;
+      restore();
+    }
     inp.addEventListener("keydown", function(ev){
       if (ev.key === "Enter") { if (ev.preventDefault) ev.preventDefault(); commit(); }
-      else if (ev.key === "Escape") render();
+      else if (ev.key === "Escape") { if (ev.preventDefault) ev.preventDefault(); if (ev.stopPropagation) ev.stopPropagation(); cancel(); }
     });
-    inp.addEventListener("blur", function(){ render(); });
+    addB.addEventListener("mousedown", function(ev){ if (ev.preventDefault) ev.preventDefault(); });
+    addB.addEventListener("click", function(ev){ if (ev.preventDefault) ev.preventDefault(); if (ev.stopPropagation) ev.stopPropagation(); commit(); });
+    inp.addEventListener("blur", function(){ if (!done) commit(); });
+    if (inp.focus) inp.focus();
   }
   function renderTagbar(){
     var bar = $("tagbar");

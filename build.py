@@ -45,6 +45,8 @@ def fail(msg):
 KIND_VALUES = ("photo", "video")
 # 2026-12-26: 정거장 46 홍콩 팬미팅 박스를 1부·2부·춤·현장 사진·공항 영상·출국 사진·투어 안내 7칸으로 나누면서
 #   박스 7칸까지 허용, 박스 규칙에 ids(기록 id 목록) 추가 (사용자 지시: 같은 장면끼리 묶어 나열).
+# 2026-12-27: 정거장 46 맨 위에 '풀버전' 박스(87분 10초 통파일)를 더해 8칸까지 허용.
+#   박스에 wide:true 를 적으면 카드 1장이어도 반칸(solo)으로 줄이지 않고 전폭 16:9 카드로 둔다.
 RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl", "ids")
 
 
@@ -112,8 +114,8 @@ def check_station_boxes(data, fail):
                 continue
             if not isinstance(boxes, list) or not boxes:
                 fail("정거장 %s(%s)의 boxes 는 비어 있지 않은 배열이어야 합니다" % (st.get("n"), st.get("name")))
-            if len(boxes) > 7:
-                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 7칸까지만 둡니다"
+            if len(boxes) > 8:
+                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 8칸까지만 둡니다"
                      % (st.get("n"), st.get("name"), len(boxes)))
             titles = []
             for b in boxes:
@@ -136,6 +138,10 @@ def check_station_boxes(data, fail):
                 if "grid" in b and not isinstance(b.get("grid"), bool):
                     fail("정거장 %s(%s)의 박스 %r grid 는 true/false 만: %r"
                          % (st.get("n"), st.get("name"), title, b.get("grid")))
+                # wide:true = 카드가 1장이어도 solo(반칸)로 줄이지 않고 전폭 카드로 둔다 (2026-12-27 홍콩 '풀버전')
+                if "wide" in b and not isinstance(b.get("wide"), bool):
+                    fail("정거장 %s(%s)의 박스 %r wide 는 true/false 만: %r"
+                         % (st.get("n"), st.get("name"), title, b.get("wide")))
                 if "order" in b:
                     od = b.get("order")
                     if (not isinstance(od, list) or not od

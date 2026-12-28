@@ -47,6 +47,10 @@ KIND_VALUES = ("photo", "video")
 #   박스 7칸까지 허용, 박스 규칙에 ids(기록 id 목록) 추가 (사용자 지시: 같은 장면끼리 묶어 나열).
 # 2026-12-27: 정거장 46 맨 위에 '풀버전' 박스(87분 10초 통파일)를 더해 8칸까지 허용.
 #   박스에 wide:true 를 적으면 카드 1장이어도 반칸(solo)으로 줄이지 않고 전폭 16:9 카드로 둔다.
+# 2026-12-28: 박스 규칙에 pick:[사진 번호...] — 그 규칙에 걸린 기록(thumbs) 가운데 그 박스에 볼 사진만
+#   골라 순서대로 보여 준다 (팬미팅 정거장 '착장샷' 박스가 20장 착장샷 기록에서 그 회차 사진만 고를 때).
+#   정거장에 restMedia:true 를 적으면 어느 박스에도 들어가지 않은 기록은 '그 밖의 기록' 한 칸 대신
+#   기존처럼 매체(올린 곳)별 묶음으로 그 아래에 그대로 이어 보여 준다 (팬미팅 정거장 '착장샷' 박스 아래).
 RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl", "ids")
 
 
@@ -109,6 +113,9 @@ def check_station_boxes(data, fail):
     labels = {p.get("id"): p.get("label", "") for p in data.get("platforms") or []}
     for per in (data.get("route") or {}).get("periods", []):
         for st in per.get("stations", []):
+            if "restMedia" in st and not isinstance(st.get("restMedia"), bool):
+                fail("정거장 %s(%s)의 restMedia 는 true/false 만: %r"
+                     % (st.get("n"), st.get("name"), st.get("restMedia")))
             boxes = st.get("boxes")
             if boxes is None:
                 continue
@@ -159,18 +166,42 @@ def check_station_boxes(data, fail):
                             if v not in KIND_VALUES:
                                 fail("정거장 %s(%s)의 %s 값은 photo·video 만: %r"
                                      % (st.get("n"), st.get("name"), k, v))
+                    # pick — 그 규칙에 걸린 기록의 thumbs 가운데 이 박스에 볼 사진만 골라 순서대로
+                    if "pick" in r:
+                        pk = r.get("pick")
+                        if (not isinstance(pk, list) or not pk
+                                or not all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in pk)):
+                            fail("정거장 %s(%s)의 박스 %r pick 은 0 이상 정수 배열이어야 합니다: %r"
+                                 % (st.get("n"), st.get("name"), title, pk))
+                        if len(set(pk)) != len(pk):
+                            fail("정거장 %s(%s)의 박스 %r pick 에 같은 번호가 겹칩니다: %r"
+                                 % (st.get("n"), st.get("name"), title, pk))
             rows = [e for e in data.get("entries") or []
                     if st.get("n") in (e.get("stations") or [])
                     or any(_bx_hit(r, e, labels) for r in st.get("rules") or [])]
+            for b in boxes:
+                for r in b.get("rules") or []:
+                    if not r.get("pick"):
+                        continue
+                    hit_es = [e for e in rows if _bx_hit(r, e, labels)]
+                    if not hit_es:
+                        fail("정거장 %s(%s)의 박스 %r pick 규칙에 걸리는 기록이 없습니다"
+                             % (st.get("n"), st.get("name"), b.get("title")))
+                    for e in hit_es:
+                        th = e.get("thumbs") or ([e["thumb"]] if e.get("thumb") else [])
+                        if max(r["pick"]) >= len(th):
+                            fail("정거장 %s(%s)의 박스 %r pick 번호 %d 가 기록 %s 사진 수 %d 를 넘습니다"
+                                 % (st.get("n"), st.get("name"), b.get("title"), max(r["pick"]), e.get("id"), len(th)))
             loose = [e.get("id") for e in rows
                      if not any(_bx_hit(r, e, labels) for b in boxes for r in b.get("rules") or [])]
-            if loose:
+            if loose and not st.get("restMedia"):
                 fail("정거장 %s(%s)에서 어느 박스에도 들어가지 않은 기록 %d건: %r — 박스 규칙을 넓히거나 기록을 빼세요"
                      % (st.get("n"), st.get("name"), len(loose), loose[:6]))
             if not rows:
                 fail("정거장 %s(%s)에 붙는 기록이 없습니다" % (st.get("n"), st.get("name")))
-            print("  정거장 %s(%s) — 박스 %d칸 · 기록 %d건"
-                  % (st.get("n"), st.get("name"), len(boxes), len(rows)))
+            print("  정거장 %s(%s) — 박스 %d칸 · 기록 %d건%s"
+                  % (st.get("n"), st.get("name"), len(boxes), len(rows),
+                     (" (박스 밖 %d건은 매체 묶음으로 아래에)" % len(loose)) if loose else ""))
 
 
 def load():

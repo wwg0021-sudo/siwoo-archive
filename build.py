@@ -247,9 +247,12 @@ def load():
         fail("entries id 중복: %r" % dup)
 
     for e in data["entries"]:
-        for k in ("id", "date", "platform", "title", "summary"):
+        for k in ("id", "date", "platform", "title"):
             if not e.get(k):
                 fail("entries 항목에 %s 없음: %r" % (k, e.get("id")))
+        # 2026-12-29: 음성녹음(voice) 카드는 대본·오디오만 보여 주고 회색 설명(summary)을 두지 않는다
+        if e["platform"] != "voice" and not e.get("summary"):
+            fail("entries 항목에 summary 없음: %r" % (e.get("id"),))
         if not DATE.match(e["date"]):
             fail("날짜 형식 오류(%s): %r" % (e["id"], e["date"]))
         if "bundleTitle" in e and (not isinstance(e["bundleTitle"], str) or not e["bundleTitle"].strip()):

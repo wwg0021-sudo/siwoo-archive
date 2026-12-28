@@ -54,6 +54,8 @@ KIND_VALUES = ("photo", "video")
 #   정거장에 restMedia:true 를 적으면 어느 박스에도 들어가지 않은 기록은 '그 밖의 기록' 한 칸 대신
 #   기존처럼 매체(올린 곳)별 묶음으로 그 아래에 그대로 이어 보여 준다 (팬미팅 정거장 '착장샷' 박스 아래).
 RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl", "ids")
+# 2026-12-29 타임라인 상단 카테고리 필터 칩 — 정거장 cat 값
+ROUTE_CATS = ("팬미팅", "앰배서더", "잡지", "패션·행사", "시상식", "드라마")
 
 
 def _bx_norm(s):
@@ -468,6 +470,10 @@ def load():
                         fail("타임라인 정거장 기간이 거꾸로입니다(%s): %s~%s" % (st["n"], st["date"], st["endDate"]))
                 if not isinstance(st.get("item"), str) or not st["item"].strip():
                     fail("타임라인 정거장 %s 에 item(한 줄 요약·품목)이 없습니다" % st["n"])
+                # 2026-12-29 타임라인 상단 카테고리 필터 칩 — 정거장마다 cat(팬미팅·앰배서더·잡지·패션·행사·시상식·드라마)
+                if "cat" in st and st["cat"] not in ROUTE_CATS:
+                    fail("타임라인 정거장 %s 의 cat 은 %s 가운데 하나여야 합니다: %r"
+                         % (st["n"], "·".join(ROUTE_CATS), st["cat"]))
                 if "thumb" not in st or not isinstance(st.get("thumb"), str):
                     fail("타임라인 정거장 %s 에 thumb(사진 경로, 비어 있으면 빈 자리)가 없습니다" % st["n"])
                 thumb = (st.get("thumb") or "").strip()
@@ -489,8 +495,10 @@ def load():
                         if not DATE.match(d):
                             fail("노선도 rule 날짜 형식 오류(%s): %r" % (st["n"], d))
                 ns.append(st["n"])
-        if ns != list(range(1, len(ns) + 1)):
-            fail("타임라인 정거장 번호가 1부터 이어지지 않습니다: %r" % (ns[:5],))
+        # 2026-12-29 새 정거장 48~50을 기존 1~47 번호를 밀지 않고 기간에 맞는 자리(10월·11~12월)에 넣느라
+        #   기간 순서와 번호 순서가 달라질 수 있다 — 번호는 1부터 빈 번호 없이 한 번씩만 쓰이면 통과.
+        if sorted(ns) != list(range(1, len(ns) + 1)):
+            fail("타임라인 정거장 번호가 1부터 빈 번호 없이 이어지지 않습니다: %r" % (sorted(ns)[:5],))
         # 합친 기록의 stations 핀이 실제 정거장 번호를 가리키는지
         for e in data["entries"]:
             for pin in e.get("stations") or []:
@@ -542,6 +550,14 @@ def load():
                     fail("인터뷰 링크 오류(%s): %r" % (it["id"], l))
             if it.get("entryId") and it["entryId"] not in entry_ids:
                 fail("인터뷰가 가리키는 기록이 없습니다(%s): %s" % (it["id"], it["entryId"]))
+            # 2026-12-29 인터뷰 → 타임라인 정거장 연결 (정거장 상세에 '인터뷰 보기' 카드로 Q&A 전문을 연다)
+            if "station" in it:
+                if not isinstance(it["station"], int) or isinstance(it["station"], bool):
+                    fail("인터뷰 station 은 정거장 번호 정수여야 합니다(%s): %r" % (it["id"], it["station"]))
+                if "route" in data:
+                    rns = [st["n"] for p in data["route"]["periods"] for st in p["stations"]]
+                    if it["station"] not in rns:
+                        fail("인터뷰 station 정거장 번호가 없습니다(%s): %s" % (it["id"], it["station"]))
 
     for s in data["schedule"]:
         for k in ("date", "title"):

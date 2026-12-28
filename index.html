@@ -3483,6 +3483,7 @@
      누르면 그 영상의 원본(X)·Drive 백업이 붙은 크게 보기가 열린다. */
   .bolwrap{padding:2px 0 10px}
   .bolhero{background:linear-gradient(160deg,#FFF7F1,#FDE7D8 92%)}
+  .bolhero .lcount{display:block}   /* 2026-12-28: 제목 글(h2)을 뺐으니 개수는 배지 아래 줄에 */
   /* 2026-12-27 사용자 지시: 같은 비율끼리 붙이고 짝 없는 외톨이는 아래로 — 테트리스처럼 빈칸 없이 바짝 채운다.
      .bolgrid.packed 는 JS(bolPack)가 1px 행에 칸 높이만큼 span 을 주고 auto-flow:dense 로 촘촘히 채운 상태. */
   .bolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
@@ -5177,9 +5178,9 @@
   }
   function bolHeroHTML(n, np){
     /* 2026-12-27 사용자 지시: 설명글은 빼고 제목·장수만 — 제목과 격자만 남긴다 */
+    /* 2026-12-28 사용자 지시: "누르지 않아도 움직이는 짤 이거 없애" — 제목 글 삭제, 배지·개수만 남긴다 */
     return '<section class="lhero bolhero" aria-label="말랑콩떡시우 모음">' +
       '<span class="leye"><span aria-hidden="true">🍑</span>말랑콩떡시우</span>' +
-      '<h2>누르지 않아도 움직이는 짤</h2>' +
       '<span class="lcount">영상 ' + n + '편' + (np ? ' · 사진 ' + np + '장' : '') + '</span>' +
     '</section>';
   }

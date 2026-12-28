@@ -4118,6 +4118,11 @@
   function onNavPop(ev){
     if (navSelfBack > 0) { navSelfBack--; cleanDeepLinkIfClosed(); return; }   /* 화면에서 닫으며 부른 back — 이미 닫혔다 */
     var d = navStateDepth(ev);
+    /* 주소창·링크로 들어온 #post=… 조각 이동은 popstate(state 없음) 뒤 hashchange 가 이어진다 —
+       뒤로가기로 오인해 해시를 지우거나 창을 닫지 말고 hashchange 핸들러에 맡긴다 (2026-12-28).
+       이미 같은 게시글이 열려 있을 때의 뒤로가기는 그대로 창을 닫는다. */
+    var dlid = deepLinkPostId();
+    if (d === null && dlid && (!state.post || !state.post.e || state.post.e.id !== dlid)) return;
     if (d !== null && d > navDepth) {   /* 앞으로가기로 우리 칸에 다시 들어옴 — 창은 되살리지 않고 다시 밀어낸다 */
       navDepth = d;
       navPop();

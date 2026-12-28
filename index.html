@@ -484,6 +484,12 @@
     box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:none}
   .gtile .gmemo{position:absolute;right:5px;top:5px;z-index:3;font-size:9px;line-height:1.1;
     background:rgba(109,40,217,.92);color:#fff;border-radius:6px;padding:2px 4px;pointer-events:none}
+  /* 💬 메모 있는 사진·게시물 타일 배지 (2026-12-29 사용자 요청 #34066) */
+  #view .has-memo{position:relative}
+  .memobadge{position:absolute;right:4px;bottom:4px;z-index:6;display:inline-flex;align-items:center;
+    justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;
+    background:rgba(109,40,217,.92);color:#fff;font-size:10px;line-height:1;pointer-events:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.32)}
   .memobtn{border:1px dashed #CDBBF5;background:#fff;color:var(--lilac-dd);font-size:10px;
     font-weight:700;border-radius:8px;padding:2.5px 7px;font-family:inherit;cursor:pointer;
     display:inline-flex;align-items:center;gap:2px;line-height:1.3}
@@ -525,6 +531,9 @@
   .selbar .selhide{border:0;border-radius:999px;background:#E11D48;color:#fff;font-size:11.5px;
     font-weight:800;padding:8px 12px;font-family:inherit;cursor:pointer}
   .selbar .selhide:disabled{opacity:.45;cursor:default}
+  .selbar .selmemo{border:0;border-radius:999px;background:#6D28D9;color:#fff;font-size:11.5px;
+    font-weight:800;padding:8px 12px;font-family:inherit;cursor:pointer}
+  .selbar .selmemo:disabled{opacity:.45;cursor:default}
   .selbar .selcancel{border:1px solid rgba(255,255,255,.35);border-radius:999px;background:transparent;
     color:#fff;font-size:11.5px;font-weight:800;padding:7px 11px;font-family:inherit;cursor:pointer}
   body.sel-open .memobar{display:none}
@@ -3994,8 +4003,9 @@
     <button type="button" class="hideundo hidedone" id="hidedone">처리됨</button>
   </div>
   <div class="hidetoast" id="hidetoast" role="status" aria-live="polite" hidden></div>
-  <div class="selbar" id="selbar" role="toolbar" aria-label="여러 항목 숨기기" hidden>
+  <div class="selbar" id="selbar" role="toolbar" aria-label="여러 항목 숨기기·메모" hidden>
     <span class="selcount" id="selcount">선택 0건</span>
+    <button type="button" class="selmemo" id="selmemo" disabled>💬 메모</button>
     <button type="button" class="selhide" id="selhide" disabled>🗑️ 0건 숨기기</button>
     <button type="button" class="selcancel" id="selcancel">취소</button>
   </div>
@@ -4207,7 +4217,7 @@
     post: null,            /* 열린 게시물 { e: entry, i: 사진 번호 } */
     art: null,             /* 열린 기사 페이지 { e: entry, i: 기사 번호 } */
     lbOpen: false,         /* 라이트박스가 떠 있는지 — 영상만 열면 state.lb 가 null 일 수 있어 따로 둔다 */
-    memoEdit: null, lbmKey: null, lbmLabel: ""
+    memoEdit: null, memoPhoto: null, lbmKey: null, lbmLabel: ""
   };
 
   /* ---------- 보던 탭·뷰 상태 저장(새로고침해도 유지, 2026-12-24) ----------
@@ -4321,7 +4331,7 @@
   /* 지금 열려 있는 창 수 — navDepth 가 어긋났을 때 되맞추는 기준 */
   function overlayCount(){
     var n = 0;
-    if (state.memoEdit) n++;
+    if (state.memoEdit || state.memoPhoto) n++;
     if (state.lbOpen) n++;
     if (state.post) n++;
     if (state.art) n++;
@@ -4331,7 +4341,7 @@
   }
   /* 열려 있는 창 중 가장 위 — 메모 시트(90) → 라이트박스(80) → 상세(75) */
   function closeTopOverlay(){
-    if (state.memoEdit) { hideMemoModal(); return true; }
+    if (state.memoEdit || state.memoPhoto) { hideMemoModal(); return true; }
     if (state.lbOpen) { hideLB(); return true; }
     if (state.post) { hidePost(); return true; }
     if (state.art) { hideArticle(); return true; }
@@ -8059,6 +8069,7 @@
       state.shotIdx = indexShots(state.shots);
       view.innerHTML = dateBannerHTML(fr) + feedHTML(fr);
     }
+    applyMemoBadges();
 
     var count = $("count");
     if (count) count.innerHTML = '<b>' + total + '</b><span>기록 · 사진 ' + fmtNum(thumbCount(posts())) + '</span>';
@@ -8434,7 +8445,7 @@
       if (ev.key === "Escape"){
         /* 맨 위 창부터 — 선택 모드 → 메모 시트 → 라이트박스 → 상세 → 타임라인 정거장 */
         if (selMode) { selExit(); return; }
-        if (state.memoEdit) { closeMemoModal(); return; }
+        if (state.memoEdit || state.memoPhoto) { closeMemoModal(); return; }
         if (state.lbOpen) { closeLB(); return; }
         if (state.post) { closePost(); return; }
         if (state.iv) { closeInterview(); return; }
@@ -8702,6 +8713,47 @@
     }
     return lines.join("\n");
   }
+  /* 💬 메모가 있는 사진·게시물 타일 모서리에 작은 배지(💬)를 붙인다 (2026-12-29 #34066).
+     render() 가 view.innerHTML 를 새로 그린 뒤 한 번 돌린다 — data-shot 타일은 state.shots[k] 의 사진 번호,
+     data-post 타일은 기록 메모 또는 그 기록 사진 중 메모가 있는지만 본다. */
+  function applyMemoBadges(){
+    var v = $("view");
+    if (!v || typeof v.querySelectorAll !== "function") return;
+    var tiles = v.querySelectorAll("[data-shot],[data-post]");
+    if (!tiles || !tiles.length) return;
+    for (var j = 0; j < tiles.length; j++){
+      var t = tiles[j];
+      if (!t || !t.getAttribute || t.getAttribute("data-memo-mark")) continue;
+      var has = false, ks = t.getAttribute("data-shot");
+      if (ks !== null && ks !== undefined && ks !== ""){
+        var s = (state.shots || [])[Number(ks)];
+        if (s && s.e) has = !!memoText(photoKey(s.e, (typeof s.i === "number") ? s.i : 0));
+      } else {
+        var pid = t.getAttribute("data-post");
+        if (pid){
+          var e = selEntryOf(pid);
+          if (e){
+            if (memoText(cardKey(e.id))) has = true;
+            else {
+              var tt = thumbsOf(e);
+              if (tt.length <= 1) has = !!memoText(photoKey(e, 0));
+              else for (var q = 0; q < tt.length; q++) if (memoText(photoKey(e, q))) { has = true; break; }
+            }
+          }
+        }
+      }
+      if (!has) continue;
+      t.setAttribute("data-memo-mark", "1");
+      if (t.classList) t.classList.add("has-memo");
+      if (typeof document !== "undefined" && document.createElement && t.appendChild){
+        var b = document.createElement("span");
+        b.className = "memobadge";
+        b.setAttribute("aria-hidden", "true");
+        b.textContent = "💬";
+        t.appendChild(b);
+      }
+    }
+  }
   function memoToast(msg){
     var c = $("memocount");
     if (!c) return;
@@ -8767,9 +8819,11 @@
   function openMemoModal(id){
     var e = entries().filter(function(x){ return x.id === id; })[0];
     if (!e) return;
-    var fresh = !state.memoEdit;
+    var fresh = !(state.memoEdit || state.memoPhoto);
+    state.memoPhoto = null;
     state.memoEdit = id;
     if ($("memotitle")) $("memotitle").textContent = dotDate(e.date) + " · " + e.title;
+    if ($("memotext")) $("memotext").placeholder = "이 기록에 대한 수정 메모 (예: 날짜 2026-09-24)";
     var t = memoText(cardKey(id));
     if ($("memotext")) $("memotext").value = t;
     if ($("memodel")) $("memodel").hidden = !t;
@@ -8778,8 +8832,32 @@
     if (box) box.hidden = false;
     if (fresh) navPush();
   }
+  /* 📷 사진 하나에 대한 메모 시트 — 꾹 눌러 선택 모드의 「💬 메모」와 같은 저장소(siwoo:memos)를 쓴다.
+     키는 라이트박스 💬 메모와 같은 photoKey(e, i) = "p:<entryId>:<사진 번호>" 라서
+     한곳에서 쓰면 다른 곳에서도 같은 메모가 보이고, 📋 수정 메모 복사에 함께 포함된다. (2026-12-29 #34066) */
+  function openPhotoMemoModal(e, i){
+    if (!e) return;
+    var t = thumbsOf(e);
+    i = (typeof i === "number" && i >= 0 && i < t.length) ? i : 0;
+    var key = photoKey(e, i);
+    var fresh = !(state.memoEdit || state.memoPhoto);
+    state.memoEdit = null;
+    state.memoPhoto = { key: key, entryId: String(e.id || ""), i: i };
+    var f = fileNameOf(t[i] || "");
+    if ($("memotitle")) $("memotitle").textContent = "📷 " + dotDate(e.date) + " · " + e.title +
+      (t.length > 1 ? " · " + (i + 1) + "/" + t.length : "") + (f ? " · " + f : "");
+    if ($("memotext")) $("memotext").placeholder = "이 사진에 대한 메모 (예: 10/19 MLB로 이동)";
+    var m = memoText(key);
+    if ($("memotext")) $("memotext").value = m;
+    if ($("memodel")) $("memodel").hidden = !m;
+    if ($("memonote")) $("memonote").textContent = m ? "저장된 메모를 고치거나 지울 수 있어요."
+      : "이 사진에 메모를 남길 수 있어요 — 이 브라우저에만 저장되고, 검색창 아래 📋 수정 메모에서 한 번에 복사됩니다.";
+    var box = $("memobox");
+    if (box) box.hidden = false;
+    if (fresh) navPush();
+  }
   function closeMemoModal(){
-    if (!state.memoEdit) { hideMemoModal(); return; }
+    if (!state.memoEdit && !state.memoPhoto) { hideMemoModal(); return; }
     hideMemoModal();
     navPop();
   }
@@ -8787,20 +8865,27 @@
     var b = $("memobox");
     if (b) b.hidden = true;
     state.memoEdit = null;
+    state.memoPhoto = null;
   }
   function saveMemoModal(){
-    if (!state.memoEdit) return;
-    memoPut(cardKey(state.memoEdit), $("memotext") ? $("memotext").value : "");
+    if (!state.memoEdit && !state.memoPhoto) return;
+    var photo = !!state.memoPhoto;
+    var key = photo ? state.memoPhoto.key : cardKey(state.memoEdit);
+    var txt = $("memotext") ? $("memotext").value : "";
+    memoPut(key, txt);
     closeMemoModal();
     render();
     renderMemoBar();
+    hideToast(String(txt || "").trim() ? (photo ? "💬 메모를 저장했어요 — 검색창 아래 📋 수정 메모에서 복사할 수 있어요"
+                                                 : "💬 메모를 저장했어요") : "메모를 지웠어요");
   }
   function deleteMemoModal(){
-    if (!state.memoEdit) return;
-    memoPut(cardKey(state.memoEdit), "");
+    if (!state.memoEdit && !state.memoPhoto) return;
+    memoPut(state.memoPhoto ? state.memoPhoto.key : cardKey(state.memoEdit), "");
     closeMemoModal();
     render();
     renderMemoBar();
+    hideToast("메모를 지웠어요");
   }
   function showCopyBox(text){
     var box = $("copybox");
@@ -9072,10 +9157,44 @@
     return { entryId: String(e.id || ""), asset: "*",
              title: String(e.title || ""), date: String(e.date || "") };
   }
+  /* 선택 모드에서 고른 타일 하나 → 그 사진의 번호·기존 메모 (2026-12-29 #34066: 꾹 눌러 메모) */
+  function selPhotoIndexOf(it){
+    if (!it) return -1;
+    var e = selEntryOf(it.entryId);
+    if (!e) return -1;
+    var t = thumbsOf(e);
+    if (!t.length) return -1;
+    if (it.asset && it.asset !== "*"){
+      var i = t.indexOf(it.asset);
+      return i >= 0 ? i : 0;
+    }
+    return 0;
+  }
+  function selPhotoMemoOf(it){
+    var e = it ? selEntryOf(it.entryId) : null;
+    var i = selPhotoIndexOf(it);
+    if (!e || i < 0) return "";
+    return memoText(photoKey(e, i));
+  }
+  function selMemoPicked(){
+    if (!selMode || selOrder.length !== 1) return;
+    var it = selOn[selOrder[0]];
+    if (!it) return;
+    var e = selEntryOf(it.entryId);
+    var i = selPhotoIndexOf(it);
+    if (!e || i < 0) return;
+    openPhotoMemoModal(e, i);
+  }
   function selBarSync(){
     var bar = $("selbar");
     if (bar) bar.hidden = !selMode;
     if ($("selcount")) $("selcount").textContent = "선택 " + selOrder.length + "건";
+    var mb = $("selmemo");
+    if (mb){
+      var one = selOrder.length === 1 ? selOn[selOrder[0]] : null;
+      mb.disabled = selOrder.length !== 1;
+      mb.textContent = (one && selPhotoMemoOf(one)) ? "💬 메모 수정" : "💬 메모";
+    }
     var hb = $("selhide");
     if (hb){
       hb.textContent = "🗑️ " + selOrder.length + "건 숨기기";
@@ -9188,6 +9307,10 @@
       if (tile && tile === selGuardTile && now < selGuardUntil){ selGuardTile = null; return; }
       if (tile) selToggleTile(tile);
     }, true);
+    if ($("selmemo")) $("selmemo").addEventListener("click", function(ev){
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      selMemoPicked();
+    });
     if ($("selhide")) $("selhide").addEventListener("click", function(ev){
       if (ev && ev.stopPropagation) ev.stopPropagation();
       selHidePicked();

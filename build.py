@@ -46,6 +46,8 @@ KIND_VALUES = ("photo", "video")
 # 2026-12-26: 정거장 46 홍콩 팬미팅 박스를 1부·2부·춤·현장 사진·공항 영상·출국 사진·투어 안내 7칸으로 나누면서
 #   박스 7칸까지 허용, 박스 규칙에 ids(기록 id 목록) 추가 (사용자 지시: 같은 장면끼리 묶어 나열).
 # 2026-12-27: 정거장 46 맨 위에 '풀버전' 박스(87분 10초 통파일)를 더해 8칸까지 허용.
+# 2026-12-29: 정거장 47(홍콩 팬미팅) '현장 사진' 아래에 '비하인드' 박스(이너프컴퍼니 릴스
+#   'HONG KONG, You Made Our Day' Dhes7hYyNka)를 더해 9칸까지 허용.
 #   박스에 wide:true 를 적으면 카드 1장이어도 반칸(solo)으로 줄이지 않고 전폭 16:9 카드로 둔다.
 # 2026-12-28: 박스 규칙에 pick:[사진 번호...] — 그 규칙에 걸린 기록(thumbs) 가운데 그 박스에 볼 사진만
 #   골라 순서대로 보여 준다 (팬미팅 정거장 '착장샷' 박스가 20장 착장샷 기록에서 그 회차 사진만 고를 때).
@@ -121,8 +123,8 @@ def check_station_boxes(data, fail):
                 continue
             if not isinstance(boxes, list) or not boxes:
                 fail("정거장 %s(%s)의 boxes 는 비어 있지 않은 배열이어야 합니다" % (st.get("n"), st.get("name")))
-            if len(boxes) > 8:
-                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 8칸까지만 둡니다"
+            if len(boxes) > 9:
+                fail("정거장 %s(%s)의 박스가 %d칸입니다 — 9칸까지만 둡니다"
                      % (st.get("n"), st.get("name"), len(boxes)))
             titles = []
             for b in boxes:

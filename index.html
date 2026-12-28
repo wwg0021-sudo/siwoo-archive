@@ -4088,6 +4088,7 @@
   }
   function navPop(){
     if (!navSupported() || navDepth <= 0) return;
+    cleanDeepLinkIfClosed();
     navDepth--;
     navSelfBack++;
     try { history.back(); }
@@ -4115,7 +4116,7 @@
     return false;
   }
   function onNavPop(ev){
-    if (navSelfBack > 0) { navSelfBack--; return; }   /* 화면에서 닫으며 부른 back — 이미 닫혔다 */
+    if (navSelfBack > 0) { navSelfBack--; cleanDeepLinkIfClosed(); return; }   /* 화면에서 닫으며 부른 back — 이미 닫혔다 */
     var d = navStateDepth(ev);
     if (d !== null && d > navDepth) {   /* 앞으로가기로 우리 칸에 다시 들어옴 — 창은 되살리지 않고 다시 밀어낸다 */
       navDepth = d;
@@ -4130,11 +4131,13 @@
          보정하지 않으면 다음 뒤로가기가 사이트 창 자체를 닫아 버린다. */
       if (navDepth > 0){ try { history.pushState({ siwoo: navDepth }, ""); } catch (e) {} }
     }
+    cleanDeepLinkIfClosed();
   }
   function navBind(){
     if (navBound) return;
     if (typeof window !== "undefined" && window && typeof window.addEventListener === "function"){
       window.addEventListener("popstate", onNavPop);
+      window.addEventListener("hashchange", onDeepLinkHash);
       navBound = true;
       /* 지금 칸에 0(열린 창 없음) 표시를 심어 둔다 — 표시가 없으면 첫 뒤로가기의 state 가
          null 이라 열린 창을 한꺼번에 닫았다. 기존 state 는 지우지 않고 합친다. */
@@ -4149,6 +4152,78 @@
         } catch (e) {}
       }
     }
+  }
+
+  /* ---------- 🔗 게시글 바로 열기 딥링크 (2026-12-28) ----------
+     https://wwg0021-sudo.github.io/siwoo-archive/#post=<id> 또는 ?post=<id> 로 들어오면
+     데이터 로드·렌더 직후와 hashchange 때 그 게시글 상세 모달을 바로 연다.
+     모달을 닫으면 주소에서 post 파라미터만 history.replaceState 로 조용히 걷어 낸다. */
+  function deepLinkPostId(){
+    try {
+      if (typeof location === "undefined" || !location) return "";
+      var raw = "";
+      var h = typeof location.hash === "string" ? location.hash : "";
+      if (h){
+        var hs = h.charAt(0) === "#" ? h.slice(1) : h;
+        var hm = /(?:^|[&?])post=([^&]*)/.exec(hs);
+        if (hm) raw = hm[1];
+      }
+      if (!raw){
+        var s = typeof location.search === "string" ? location.search : "";
+        var sm = /(?:^|[?&])post=([^&]*)/.exec(s);
+        if (sm) raw = sm[1];
+      }
+      if (!raw) return "";
+      var id = raw;
+      try { id = decodeURIComponent(raw); } catch (e) {}
+      return String(id || "").trim();
+    } catch (e) { return ""; }
+  }
+  function deepLinkOpenPost(id){
+    if (!id) return false;
+    var list = entries();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) { openPost(id); return true; }
+    return false;
+  }
+  function deepLinkStripParam(q){
+    if (!q) return "";
+    var pre = (q.charAt(0) === "?" || q.charAt(0) === "#") ? q.charAt(0) : "";
+    var body = pre ? q.slice(1) : q;
+    if (!body || !/(?:^|&)post(?:=|&|$)/.test(body)) return q;
+    var keep = body.split("&").filter(function(p){ return p !== "post" && !/^post=/.test(p); });
+    return keep.length ? (pre + keep.join("&")) : "";
+  }
+  function deepLinkCleanURL(){
+    try {
+      if (typeof location === "undefined" || !location) return "";
+      return String(location.pathname || "") +
+        deepLinkStripParam(String(location.search || "")) +
+        deepLinkStripParam(String(location.hash || ""));
+    } catch (e) { return ""; }
+  }
+  function deepLinkCleanNow(){
+    try {
+      if (!deepLinkPostId()) return;
+      if (typeof history === "undefined" || !history || typeof history.replaceState !== "function") return;
+      var url = deepLinkCleanURL();
+      if (url) history.replaceState(history.state, "", url);
+    } catch (e) {}
+  }
+  function cleanDeepLinkIfClosed(){
+    if (overlayCount() > 0) return;
+    if (!deepLinkPostId()) return;
+    deepLinkCleanNow();
+  }
+  function onDeepLinkHash(){
+    var id = deepLinkPostId();
+    if (!id) return;
+    if (state.post && state.post.e && state.post.e.id === id) return;
+    deepLinkOpenPost(id);
+  }
+  function applyDeepLink(){
+    var id = deepLinkPostId();
+    if (!id) return;
+    deepLinkOpenPost(id);
   }
 
   var PRESS = "press";
@@ -8600,6 +8675,8 @@
     syncTabs();
     if (state.view === "route" && state.routeStation) navPush();
     render();
+    /* 🔗 #post=<id> · ?post=<id> 로 들어오면 그 게시글을 바로 연다 (2026-12-28) */
+    applyDeepLink();
   }
   function start(){
     var fb = fallbackData();

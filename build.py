@@ -277,6 +277,16 @@ def load():
             fail("merged 는 true/false 여야 합니다: %s" % e["id"])
         if "grid" in e and not isinstance(e["grid"], bool):
             fail("grid 는 true/false 여야 합니다: %s" % e["id"])
+        # panorama: inuffcompany 피드 맨 위 3분할 파노라마 배너 (2026-12-28) — thumbs 안의 사진 3장을 좌→우 순서로 적는다.
+        #   2026-10-14-inuffcompany 는 파일 번호 역순(3→2→1)으로 이어질 때 한 그림이 된다.
+        if "panorama" in e:
+            pn = e["panorama"]
+            th0 = e.get("thumbs") or []
+            if (not isinstance(pn, list) or len(pn) != 3
+                    or not all(isinstance(x, str) and x.strip() for x in pn)
+                    or len(set(pn)) != 3
+                    or any(x not in th0 for x in pn)):
+                fail("panorama 는 thumbs 안의 서로 다른 사진 3장(좌→우 순서)이어야 합니다: %s" % e["id"])
         # 여러 게시물을 한 박스로 합친 기록 — 카드마다 매체(thumbMedia)와 그 원문 링크(shotLinks)를 적어 둔다
         if "thumbMedia" in e or "shotLinks" in e:
             th = e.get("thumbs") or ([e["thumb"]] if e.get("thumb") else [])

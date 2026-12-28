@@ -7157,6 +7157,8 @@
     var frame = document.createElement("iframe");
     frame.className = "lbvidframe";
     frame.title = "영상";
+    /* 2026-12-28: X(video.twimg.com) 등 영상 CDN 이 다른 사이트 Referer 를 막아(403) 검은 화면이 되던 것 — iframe 요청에 Referer 를 보내지 않는다 */
+    frame.setAttribute("referrerpolicy", "no-referrer");
     frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
     frame.setAttribute("allowfullscreen", "");
     frame.setAttribute("src", withAutoplay(url));

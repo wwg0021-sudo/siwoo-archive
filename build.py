@@ -219,7 +219,7 @@ def load():
     pids = [p.get("id") for p in data["platforms"]]
     if len(pids) != len(set(pids)):
         fail("platforms id 중복: %r" % pids)
-    for need in ("instagram", "xiaohongshu", "weibo", "douyin", "inuff", "ambassador", "live", "youtube", "magazine", "fanmeeting", "poca", "fan", "bolppalmuk", "press"):
+    for need in ("instagram", "xiaohongshu", "weibo", "douyin", "inuff", "ambassador", "live", "youtube", "magazine", "fanmeeting", "poca", "fan", "bolppalmuk", "press", "voice"):
         if need not in pids:
             fail("platforms 에 %s 가 없습니다: %r" % (need, pids))
     if "official" in pids:
@@ -235,8 +235,9 @@ def load():
     # 2026-12-25: 행사(promo) 탭을 없앴다 — 남은 24건을 인스타·유튜브 → 매체, 팬캠, 앰배서더로 옮기고 중복 2건 삭제.
     if [p["id"] for p in data["platforms"][:9]] != ["instagram", "inuff", "officecrush", "youtube", "xiaohongshu", "weibo", "douyin", "weidian", "bolppalmuk"]:
         fail("platforms 순서: 공식계정 박스(인스타·inuffcompany·OFFICE CRUSH·유튜브·샤오홍슈·웨이보·도우인·웨이디안) 다음 말랑콩떡시우 순서로 두세요")
+    # 2026-12-28: 🎙️ 음성녹음(voice) 탭을 맨 끝에 추가(인터뷰 탭은 interviews 배열이라 platforms 에 없음).
     ORDER = ["instagram", "inuff", "officecrush", "youtube", "xiaohongshu", "weibo", "douyin", "weidian", "bolppalmuk",
-             "live", "fan", "ambassador", "fanmeeting", "poca", "press", "magazine"]
+             "live", "fan", "ambassador", "fanmeeting", "poca", "press", "magazine", "voice"]
     if pids != ORDER:
         fail("platforms 순서: %r — 공식 8탭 다음 말랑콩떡시우·라이브·팬캠·앰배서더·팬미팅·포카·스캔본·기사·잡지 순서로 두세요" % (pids,))
 

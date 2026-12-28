@@ -316,6 +316,12 @@ def load():
             fail("인스타·샤오홍슈·웨이보는 시우 본인 계정만 — author 를 두지 않습니다(매체 인스타 게시물은 mediaTab:true, 게스트 화보는 guest:true 로 표시): %s" % e["id"])
         if "behind" in e and not isinstance(e["behind"], bool):
             fail("behind 는 true/false 여야 합니다: %s" % e["id"])
+        # hideInYt: 유튜브 탭 목록에서만 감춘다 — 데이터·타임라인 정거장 연결은 그대로 둔다 (2026-12-29 사용자 지시 #34022: SnackPaper 8편)
+        if "hideInYt" in e:
+            if not isinstance(e["hideInYt"], bool):
+                fail("hideInYt 는 true/false 여야 합니다: %s" % e["id"])
+            if e.get("hideInYt") and e["platform"] != "youtube":
+                fail("hideInYt 는 youtube 기록에만 씁니다: %s" % e["id"])
         if "merged" in e and not isinstance(e["merged"], bool):
             fail("merged 는 true/false 여야 합니다: %s" % e["id"])
         if "grid" in e and not isinstance(e["grid"], bool):

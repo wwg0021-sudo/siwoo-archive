@@ -7386,8 +7386,10 @@
     var frame = document.createElement("iframe");
     frame.className = "lbvidframe";
     frame.title = "영상";
-    /* 2026-12-28: X(video.twimg.com) 등 영상 CDN 이 다른 사이트 Referer 를 막아(403) 검은 화면이 되던 것 — iframe 요청에 Referer 를 보내지 않는다 */
-    frame.setAttribute("referrerpolicy", "no-referrer");
+    /* 2026-12-28: X(video.twimg.com) 등 영상 CDN 이 다른 사이트 Referer 를 막아(403) 검은 화면이 되던 것 — iframe 요청에 Referer 를 보내지 않는다
+       2026-12-29: YouTube(youtube.com·youtube-nocookie.com·youtu.be)는 Referer 가 없으면 '오류 153(동영상 플레이어 구성 오류)'이 나므로 YouTube만 Referer 를 보낸다 */
+    var isYT = /youtube(?:-nocookie)?\.com|youtu\.be/i.test(String(url || ""));
+    frame.setAttribute("referrerpolicy", isYT ? "strict-origin-when-cross-origin" : "no-referrer");
     frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
     frame.setAttribute("allowfullscreen", "");
     frame.setAttribute("src", withAutoplay(url));

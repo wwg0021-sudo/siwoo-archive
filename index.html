@@ -569,6 +569,7 @@
   .linkbtn.danger{color:#B42318;border-color:#F2C7C7;background:#FFF5F5}
   .linkbtn.pin{color:#92400E;border-color:#FDE68A;background:#FFFBEB}
   .linkbtn.pin.on{background:#FEF3C7;border-color:#F59E0B;color:#78350F}
+  .linkbtn.pin svg{flex:none;width:13px;height:13px;display:block;overflow:visible}
   #lbhide{color:#FFD5D5}
   .lb .lbmemo{position:static;margin:10px 0 0;background:rgba(28,20,46,.93);
     border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:7px 8px}
@@ -3668,10 +3669,11 @@
   /* 📌 2026-12-25 인스타·inuffcompany 게시물 고정(Pin) — 타일 우측 상단에 작은 📌 배지만.
      기존 캐러셀·재생 아이콘이 있으면 그 아이콘을 왼쪽으로 밀어 겹치지 않게 한다. */
   .igptile .igpin{
-    position:absolute;right:6px;top:5px;z-index:3;display:block;font-size:14px;line-height:1;
-    pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6));
+    position:absolute;right:6px;top:5px;z-index:3;display:flex;width:15px;height:15px;color:#fff;
+    pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.55));
   }
-  .igptile.has-pin .igticon{right:30px}
+  .igptile .igpin svg{width:100%;height:100%;display:block;overflow:visible}
+  .igptile.has-pin .igticon{right:26px}
   .igptile.fallback{display:flex;align-items:center;justify-content:center;color:#5B21B6}
   .igptile.fallback .fbi{display:flex;width:30px;height:30px;opacity:.85}
   .igptile.fallback .fbi svg{width:100%;height:100%}
@@ -3842,7 +3844,8 @@
   .igptile .igtdate{position:absolute;left:5px;bottom:5px;z-index:2;padding:2px 6px;border-radius:6px;
     background:rgba(17,17,20,.72);color:#fff;font-size:10px;font-weight:800;letter-spacing:-.1px;
     font-variant-numeric:tabular-nums;pointer-events:none}
-  .pboxpin{flex:none;font-size:12px;line-height:1;margin-right:1px}
+  .pboxpin{flex:none;display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;margin-right:2px;color:inherit}
+  .pboxpin svg{width:100%;height:100%;display:block;overflow:visible}
   .ytall{background:#fff}
   .ytsection + .ytsection{margin-top:12px}
   .ytshead{display:flex;align-items:baseline;gap:6px;padding:10px 16px 6px;background:#fff}
@@ -4703,6 +4706,10 @@
   }
   function multiIcon(){
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="7.5" y="3.5" width="13" height="13" rx="2.4"/><path d="M16.5 20.5h-9a4 4 0 0 1-4-4v-9" stroke-linecap="round"/></svg>';
+  }
+  /* 📌 2026-12-29 상단 고정 핀 아이콘 — 📌 이모지 대신 인스타 스타일의 45° 기울인 흰색 pushpin SVG. currentColor 라 놓인 자리의 글자색을 따른다. */
+  function pinIcon(){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" focusable="false"><g transform="rotate(45 12 12)"><path d="M15 4h-6c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3V6h1c.55 0 1-.45 1-1s-.45-1-1-1z"/><path d="M8.5 14h7"/></g></svg>';
   }
 
   function $(id){ return document.getElementById(id); }
@@ -5760,7 +5767,7 @@
     var t = thumbsOf(e);
     var cells = list.map(function(src, k){
       var si = t.indexOf(src);
-      var pin = k === 0 ? '<span class="igpin" aria-hidden="true">📌</span>' : "";
+      var pin = k === 0 ? '<span class="igpin" aria-hidden="true">' + pinIcon() + '</span>' : "";
       return '<button type="button" class="igptile igpanotile' + (pin ? ' has-pin' : '') + '" data-post="' + esc(e.id) +
         '" data-slide="' + si + '" aria-label="' + esc(e.title) + ' · 사진 ' + t.length + '장 · 상단 고정 · 3분할 배너 ' + (k + 1) + '/3 — ' + (si + 1) + '번째 사진으로 열기"' +
         ' title="' + esc(e.title) + '">' +
@@ -5841,7 +5848,7 @@
       var t = thumbsOf(e);
       if (!t.length) return igFallbackTile(e);
       var badge = reels ? "" : igTileBadge(igPostTileIcon(e, t));
-      var pin = isPinned(e) ? '<span class="igpin" aria-hidden="true">📌</span>' : "";
+      var pin = isPinned(e) ? '<span class="igpin" aria-hidden="true">' + pinIcon() + '</span>' : "";
       return '<button type="button" class="igptile' + (pin ? ' has-pin' : '') + '" data-post="' + esc(e.id) + '"' +
         ' aria-label="' + esc(e.title) + (t.length > 1 ? ' · 사진 ' + t.length + '장' : '') + (isIgReelEntry(e) ? ' · 릴스' : '') + (pin ? ' · 상단 고정' : '') + ' 열기" title="' + esc(e.title) + '">' +
         '<img src="' + esc(t[0]) + '" alt="' + esc(e.title) + '" loading="lazy" decoding="async">' +
@@ -5858,7 +5865,7 @@
     var t = thumbsOf(e);
     if (!t.length) return igFallbackTile(e);
     var badge = (opt.badge !== undefined) ? opt.badge : (t.length > 1 ? "multi" : igPostTileIcon(e, t));
-    var pin = isPinned(e) ? '<span class="igpin" aria-hidden="true">📌</span>' : "";
+    var pin = isPinned(e) ? '<span class="igpin" aria-hidden="true">' + pinIcon() + '</span>' : "";
     var dateBadge = opt.date ? '<span class="igtdate">' + esc(shortDate(e.date)) + '</span>' : "";
     var label = e.title + (t.length > 1 ? ' · 사진 ' + t.length + '장' : '') + (pin ? ' · 상단 고정' : '') + ' 열기';
     return '<button type="button" class="igptile' + (pin ? ' has-pin' : '') + '" data-post="' + esc(e.id) + '"' +
@@ -6197,7 +6204,7 @@
     var p = platformOf(e.platform), t = thumbsOf(e);
     var wdRow = wdIsRow(e);
     var head = '<div class="rmhead"><div class="rmleft">' +
-      (isPinned(e) ? '<span class="pboxpin" title="상단 고정" aria-label="상단 고정">📌</span>' : '') +
+      (isPinned(e) ? '<span class="pboxpin" title="상단 고정" aria-label="상단 고정">' + pinIcon() + '</span>' : '') +
       '<span class="rmpill" style="background:' + esc(p.soft || "#EEF2F7") + ';color:' + esc(p.c || "#334155") + '">' +
         esc(p.label) + '</span>' +
       '<button type="button" class="pboxname' + (e.titleLines === 3 ? " clamp3" : "") + '" data-post="' + esc(e.id) + '" title="' + esc(e.title) + '">' +
@@ -7338,7 +7345,7 @@
       if (isPinnable(e)){
         var pinnedNow = isPinned(e);
         btns += '<button type="button" class="linkbtn pin' + (pinnedNow ? " on" : "") + '" data-pin="' + esc(e.id) + '" aria-pressed="' + (pinnedNow ? "true" : "false") + '">' +
-          (pinnedNow ? "📌 고정 해제" : "📌 상단 고정") + '</button>';
+          (pinIcon() + (pinnedNow ? " 고정 해제" : " 상단 고정")) + '</button>';
       }
       btns += '<button type="button" class="linkbtn danger" data-hide="' + esc(e.id) + '|' + i + '">' +
         (t.length > 1 ? "🗑️ 이 사진 숨기기" : "🗑️ 이 게시물 숨기기") + '</button>' +
@@ -8607,7 +8614,7 @@
         if (pne){
           var pnon = pinToggled(pne);
           renderPost();   /* 버튼 문구 즉시 변경 — 뒤쪽 격자는 상세를 닫을 때 render() 로 다시 정렬된다 */
-          hideToast(pnon ? "📌 상단 고정했어요" : "고정을 해제했어요");
+          hideToast(pnon ? "상단 고정했어요" : "고정을 해제했어요");
         }
         return;
       }

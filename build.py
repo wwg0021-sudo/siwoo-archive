@@ -379,6 +379,19 @@ def load():
                     fail("thumbTimes 시각 형식 오류(%s): %r" % (e["id"], t))
             if "thumbTitles" not in e:
                 fail("thumbDates 가 있으면 thumbTitles 도 있어야 합니다: %s" % e["id"])
+        # 여러 게시물을 한 박스로 합친 기록 — 카드(슬라이드)마다 그 게시물의 원문 캡션(thumbCaptions) (2026-12-29)
+        if "thumbCaptions" in e:
+            th3 = e.get("thumbs") or ([e["thumb"]] if e.get("thumb") else [])
+            if not isinstance(e["thumbCaptions"], list) or len(e["thumbCaptions"]) != len(th3):
+                fail("thumbCaptions 길이가 카드 수(%d)와 다릅니다: %s" % (len(th3), e["id"]))
+            for v in e["thumbCaptions"]:
+                if not isinstance(v, str):
+                    fail("thumbCaptions 항목은 문자열이어야 합니다: %s" % e["id"])
+        # profileTab:true = 📸 프로필 탭에 모아 보여 줄 기록 (2026-12-29) — tags 에 '프로필' 이 있어야 한다
+        if "profileTab" in e and not isinstance(e["profileTab"], bool):
+            fail("profileTab 은 true/false 여야 합니다: %s" % e["id"])
+        if e.get("profileTab") and not any(str(t).lstrip("#").strip() == "프로필" for t in (e.get("tags") or [])):
+            fail("profileTab 기록에는 '프로필' 태그가 있어야 합니다: %s" % e["id"])
         # 기간이 여러 날인 합친 기록 — 박스 머리 기간(dateFrom)·타임라인 정거장 핀(stations)
         if "dateFrom" in e:
             if not isinstance(e["dateFrom"], str) or not DATE.match(e["dateFrom"]) or e["dateFrom"] > e["date"]:

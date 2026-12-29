@@ -550,6 +550,22 @@ def load():
                     fail("인터뷰 링크 오류(%s): %r" % (it["id"], l))
             if it.get("entryId") and it["entryId"] not in entry_ids:
                 fail("인터뷰가 가리키는 기록이 없습니다(%s): %s" % (it["id"], it["entryId"]))
+            # 2026-12-29 인터뷰 본문 슬라이드의 첫 칸이 되는 영상 인터뷰(video 객체) — 썸네일·재생 주소·연결 기록
+            vid = it.get("video")
+            if vid is not None:
+                if not isinstance(vid, dict):
+                    fail("인터뷰 video 는 객체여야 합니다(%s)" % it["id"])
+                for k in ("videoUrl", "embed", "sourceUrl"):
+                    if k in vid and (not isinstance(vid[k], str) or not URL.match(vid[k])):
+                        fail("인터뷰 video %s 주소 오류(%s): %r" % (k, it["id"], vid.get(k)))
+                vt = vid.get("thumb")
+                if vt and not (isinstance(vt, str) and (URL.match(vt) or
+                        (vt.startswith("assets/") and vt.lower().endswith((".jpg", ".jpeg", ".png", ".webp"))))):
+                    fail("인터뷰 video 썸네일 경로 오류(%s): %r" % (it["id"], vt))
+                if vid.get("entryId") and vid["entryId"] not in entry_ids:
+                    fail("인터뷰 video 가 가리키는 기록이 없습니다(%s): %s" % (it["id"], vid["entryId"]))
+                if "dur" in vid and (not isinstance(vid["dur"], (int, float)) or isinstance(vid["dur"], bool)):
+                    fail("인터뷰 video dur 는 숫자여야 합니다(%s): %r" % (it["id"], vid["dur"]))
             # 2026-12-29 인터뷰 → 타임라인 정거장 연결 (정거장 상세에 '인터뷰 보기' 카드로 Q&A 전문을 연다)
             if "station" in it:
                 if not isinstance(it["station"], int) or isinstance(it["station"], bool):

@@ -8385,6 +8385,7 @@
   function setPlatform(id){
     if (REMOVED_TABS[id]) id = "all";   /* 2026-12-29 숨긴 5개 탭은 전체보기로 폴백 */
     state.looks = false;
+    var prevPlatform = state.platform;
     state.platform = id;
     state.sub = "all";
     state.brand = "";
@@ -8394,6 +8395,7 @@
     if (id === INTERVIEW) state.view = "feed";
     if (id === BEHIND) state.view = "feed";
     if (id === PROFILETAB){ state.view = "feed"; state.sort = "asc"; }   /* 프로필 탭은 오래된순(2023→2026)부터 */
+    else if (prevPlatform === PROFILETAB) state.sort = "desc";   /* 프로필 탭을 떠나면 기본 최신순으로 돌아간다 */
     /* 기사(press)·말랑콩떡시우(BOL)는 전용 1열 박스 뷰가 있다 — 다른 화면을 보던 중에 눌러도
        feed 로 돌아오게 한다 (2026-12-24) */
     if (id === PRESS) state.view = "feed";

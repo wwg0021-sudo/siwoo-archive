@@ -5238,7 +5238,7 @@
         if (state.sub === "video" ? !isVid : isVid) return false;
       }
       if (!q) return true;
-      var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsOf(e).join(" "), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
+      var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsHay(e), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
       return norm(hay).indexOf(q) !== -1;
     });
     out.sort(function(a, b){
@@ -5270,7 +5270,7 @@
     var base = posts().filter(function(e){
       if (!state.q.trim()) return true;
       var q = norm(state.q).trim();
-      var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsOf(e).join(" "), platformOf(e.platform).label].join(" ");
+      var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsHay(e), platformOf(e.platform).label].join(" ");
       return norm(hay).indexOf(q) !== -1;
     });
     var map = { all: base.length };
@@ -5300,7 +5300,7 @@
       entries().forEach(function(e){
         if (state.date && e.date !== state.date) return;
         if (qi){
-          var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsOf(e).join(" "), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
+          var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsHay(e), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
           if (norm(hay).indexOf(qi) === -1) return;
         }
         if (onlyInuff){
@@ -5332,7 +5332,7 @@
         if (e.platform !== "youtube" || e.hideInYt) return;
         if (state.date && e.date !== state.date) return;
         if (qy){
-          var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsOf(e).join(" "), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
+          var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsHay(e), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
           if (norm(hay).indexOf(qy) === -1) return;
         }
         cy.all++;
@@ -5345,7 +5345,7 @@
       if (e.platform !== "xiaohongshu") return;
       if (state.date && e.date !== state.date) return;
       if (q){
-        var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsOf(e).join(" "), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
+        var hay = [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsHay(e), platformOf(e.platform).label, KIND_LABEL[e.kind] || ""].join(" ");
         if (norm(hay).indexOf(q) === -1) return;
       }
       c2.all++;
@@ -6613,7 +6613,7 @@
     }).join("") + '</div>';
   }
   function routeHay(e){
-    return [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsOf(e).join(" "),
+    return [e.title, e.summary, e.caption, e.thumbCaptions, e.captionKo, e.date, tagsHay(e),
       platformOf(e.platform).label, e.author, e.handle, e.bundleTitle].join(" ");
   }
   function routeRuleHit(r, e){
@@ -8840,6 +8840,11 @@
   function tagsOf(e){
     var o = tagStore[e.id];
     return Array.isArray(o) ? o.slice() : (e.tags || []).slice();   /* 빈 배열도 '태그 전부 지움'으로 존중 */
+  }
+  /* 검색용 태그 문자열 — '프로필' 과 '#프로필' 둘 다 걸리게 # 붙인 형태도 함께 넣는다 (2026-12-29) */
+  function tagsHay(e){
+    var ts = tagsOf(e) || [];
+    return ts.join(" ") + " " + ts.map(function(t){ return "#" + String(t == null ? "" : t).replace(/^#/, ""); }).join(" ");
   }
   function setTagOverride(eid, list){
     if (!eid) return;

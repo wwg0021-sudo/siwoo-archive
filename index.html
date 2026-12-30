@@ -6762,6 +6762,18 @@
     if (!end || end === st.date) return d;
     return d + " ~ " + shortDate(end);
   }
+  /* 정거장 sub 에서 맨 끝(또는 맨 앞)에 붙은 날짜 조각(" · 09.23~24", "26.12.11~13 · ")을 덜어 낸다 —
+     날짜는 이미 meta 첫머리(routeDateText)에 있으므로, 2026-12-31 상단 카드의 수 표기 자리에
+     브랜드·상세 이름(sub)이 깔끔하게 들어가게 하려는 것. */
+  function routeSubText(st){
+    var sub = String((st && st.sub) || "").trim();
+    if (!sub) return "";
+    var DATE_BIT = /^\d{2,4}\.\d{1,2}(\.\d{1,2})?(\s*[~–-]\s*\d{1,2}(\.\d{1,2})?)?$/;
+    var parts = sub.split(" · ");
+    while (parts.length > 1 && DATE_BIT.test(parts[parts.length - 1].trim())) parts.pop();
+    while (parts.length > 1 && DATE_BIT.test(parts[0].trim())) parts.shift();
+    return parts.join(" · ").trim();
+  }
   /* 왼쪽 사진 자리 — thumb 가 있으면 사진, 비어 있으면 깔끔한 빈 자리(숫자 없음) */
   function routeShotHTML(st){
     var src = String((st && st.thumb) || "").trim();
@@ -7187,15 +7199,12 @@
     var byBox = !!(st && st.boxes && st.boxes.length);
     var groups = byBox ? routeBoxGroups(st, rows) : routeMediaGroups(rows), photos = 0, videos = 0;
     groups.forEach(function(g){ photos += g.photos; videos += g.videos; });
-    /* 고정 박스와 매체 묶음이 함께 있는 정거장(restMedia) — 박스·매체 칸 수를 따로 센다 */
-    var nBox = 0;
-    groups.forEach(function(g){ if (g.box) nBox++; });
-    var nMedia = groups.length - nBox;
+    /* 2026-12-31 상단 카드 meta — 매체·사진·영상 수(매체 N곳 · 사진 M장 · 영상 K편)는 뺀다
+       (바로 아래 사진/동영상 탭에 이미 수가 있다). 그 자리에 정거장 sub(참석 브랜드·회차·호수 등)를 적는다.
+       사용자 지시: "표시한 곳에 참석한 브랜드 이름 적어줘 밀라노랑 파리패션쇼 둘 다"
+       "매체 사진 영상 수는 필요없으니 삭제하고 그 자리에 브랜드 이름 넣어줘" */
     var meta = routeDateText(st) + (routeItem(st) ? " · " + routeItem(st) : "") +
-      (byBox
-        ? (nBox ? " · 박스 " + nBox + "칸" : "") + (nMedia ? " · 매체 " + nMedia + "곳" : "") +
-          (photos ? " · 사진 " + photos + "장" : "") + (videos ? " · 영상 " + videos + "편" : "")
-        : " · 매체 " + groups.length + "곳 · 사진 " + photos + "장" + (videos ? " · 영상 " + videos + "편" : ""));
+      (routeSubText(st) ? " · " + routeSubText(st) : "");
     var head = '<button type="button" class="rback" data-routback="1" aria-label="타임라인으로 돌아가기">← 타임라인으로</button>' +
       '<section class="ronehead" aria-label="' + esc(st.name) + '">' +
         '<div class="rheadrow">' + (String((st && st.thumb) || "").trim() ? routeShotHTML(st) : "") +

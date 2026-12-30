@@ -3208,7 +3208,14 @@
   .rone .rtgrid .rmcard{
     width:100%;max-width:none;aspect-ratio:1/1;border-radius:0;scroll-snap-align:none;
   }
-  .rone .rtgrid.vid .rmcard{aspect-ratio:9/16}
+  /* 2026-12-31 가로 영상(16:9 등 landscape) 규칙 — 유튜브만이 아니라 모든 플랫폼 공통(기준: 썸네일 픽셀 가로>세로)
+     · 동영상 탭의 박스(섹션)마다 가로 영상을 맨 위로 모으고, 세로 영상은 그 아래 기존 순서 그대로
+     · 가로 영상이 1개면 한 줄 가득 16:9, 2개 이상이면 2열 16:9, 홀수로 남는 마지막 1개도 한 줄 가득(w1)
+     · 6열 격자: 세로 카드 2칸(3열) · 가로 카드 3칸(2열) · 한 줄 가득 6칸 */
+  .rone .rtgrid.vid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .rone .rtgrid.vid .rmcard{grid-column:span 2;aspect-ratio:9/16}
+  .rone .rtgrid.vid .rmcard.land{grid-column:span 3;aspect-ratio:16/9}
+  .rone .rtgrid.vid .rmcard.land.w1{grid-column:1 / -1}
   .rone .rtgrid .rmcard .vtag{width:30px;height:30px}
   .rone .rtgrid .rmcard .vtag svg{width:11px;height:11px}
   .rempty{border:1px dashed #D9C7FA;border-radius:14px;padding:22px 16px;text-align:center;background:#FCFAFF}
@@ -6989,7 +6996,32 @@
     d = Math.round(d);
     return Math.floor(d / 60) + ":" + ("0" + (d % 60)).slice(-2);
   }
-  function routeMediaCardHTML(s, k){
+  /* ---------- 2026-12-31 가로 영상(landscape) 규칙 — 유튜브만이 아니라 모든 플랫폼 공통 ----------
+     사용자 지시: "타임라인에 영상탭에 유튜브는 한줄 가득 크게 썸네일 보이게 해 하나만 있으면 그렇게 하구
+     유튜브 가로 영상을 얘기하는거야 유튜브가 아니고 다른 플랫폼인데 가로 영상이면 그렇게하고 여러개면 2열로 합쳐"
+     + "맨위로 올려야해 중간에 갑자기 넣지말규"
+     · 기준 = 썸네일 이미지의 실제 픽셀 비율(가로>세로). 아래 LANDSCAPE_THUMBS 는 2026-12-31 썸네일 파일 픽셀을
+       재서 적어 둔 가로 영상 목록(assets/ 를 뺀 경로). 표에 없는 새 썸네일은 이미지 로드 뒤
+       naturalWidth>naturalHeight 로 routeLandscapeGrid 가 보강한다.
+     · 유튜브 쇼츠는 썸네일 껍데기가 16:9(800×450)라도 세로 영상이므로 가로로 보지 않는다(제목 '쇼츠'·원문 /shorts/).
+     · 동영상 탭의 박스마다 가로 영상을 맨 위로 모으고(routeMediaHTML), 세로 영상은 원래 순서 그대로 아래에 둔다. */
+  var LANDSCAPE_THUMBS = {"2023-10-13-bitboot-jeewon-reel-CyVprJ1h7A-.jpg":1,"2026-07-13-xhs-6a53b9bf-01.jpg":1,"2026-07-15-loadingu-teaser-cover.jpg":1,"2026-07-18-loadingu-longdays-cover.jpg":1,"2026-07-29-loadingu-cover.jpg":1,"2026-08-09-x-salmonent-macau1-wrap.jpg":1,"2026-08-11-weidian-384738914.jpg":1,"2026-08-22-inuff-02.jpg":1,"2026-08-22-inuff-05.jpg":1,"2026-08-22-inuff-07.jpg":1,"2026-08-22-inuff-12.jpg":1,"2026-08-22-x-conceptk-seoul-greeting.jpg":1,"2026-08-23-weibo-5335016026674823-cover.jpg":1,"2026-08-29-x-salmonent-bangkok1-wrap.jpg":1,"2026-09-05-x-salmonent-hongkong-wrap-1.jpg":1,"2026-09-05-x-salmonent-hongkong-wrap-2.jpg":1,"2026-09-12-inuff-03.jpg":1,"2026-09-14-inuff-08.jpg":1,"2026-09-14-inuff-09.jpg":1,"2026-09-14-inuff-12.jpg":1,"2026-09-14-inuff-15.jpg":1,"2026-09-15-weibo-5343343567700467-cover.jpg":1,"2026-09-15-xhs-6aa82a07-01.jpg":1,"2026-09-25-weibo-5346959911289537-cover.jpg":1,"2026-09-30-paris-departure-dispatch.jpg":1,"2026-09-30-paris-departure-mtn.jpg":1,"2026-09-30-paris-departure-tvdaily.jpg":1,"2026-10-01-weidian-388171270.jpg":1,"2026-10-02-lanvin-parisvideostars.jpg":1,"2026-10-03-weibo-5350009826448300-cover.jpg":1,"2026-10-04-valentino-peopleinpfw.jpg":1,"2026-10-05-fan-video-020.jpg":1,"2026-10-08-xhs-6ac44e1b-01.jpg":1,"2026-10-11-fan-video-021.jpg":1,"2026-10-11-fan-video-022.jpg":1,"2026-10-11-fan-video-023.jpg":1,"2026-10-11-fan-video-024.jpg":1,"2026-10-11-fan-video-025.jpg":1,"2026-10-11-xhs-6ac59fc8-01.jpg":1,"2026-10-18-x-salmonent-macau2-greeting.jpg":1,"2026-10-18-x-salmonent-macau2-wrap.jpg":1,"2026-10-21-weibo-5356397046793315-cover.jpg":1,"2026-10-23-xhs-6adaaeaf-01.jpg":1,"2026-10-25-fan-video-038.jpg":1,"2026-10-25-weibo-5357868306137722-cover.jpg":1,"2026-10-25-xhs-bioe-6adccb6d-01.jpg":1,"2026-10-26-xhs-bioe-6adb5bce-01.jpg":1,"2026-10-28-xhs-bioe-6adb7f61-01.jpg":1,"2026-10-31-x-salmonent-bangkok2-greeting.jpg":1,"2026-10-31-x-salmonent-bangkok2-wrap.jpg":1,"2026-11-02-weibo-5360760857298184-cover.jpg":1,"2026-11-02-xhs-6ae045af-01.jpg":1,"2026-11-07-inuffcompany-12.jpg":1,"2026-11-07-inuffcompany-16.jpg":1,"2026-11-07-inuffcompany-17.jpg":1,"2026-11-07-inuffcompany-18.jpg":1,"2026-11-07-inuffcompany-20.jpg":1,"2026-11-07-inuffcompany-6.jpg":1,"2026-11-07-inuffcompany-7.jpg":1,"2026-11-07-inuffcompany-8.jpg":1,"2026-11-07-inuffcompany-9.jpg":1,"2026-11-16-fan-video-068.jpg":1,"2026-11-18-xhs-6afd4a9e-01.jpg":1,"2026-11-20-mtn-airport-1.jpg":1,"2026-11-20-mtn-airport-2.jpg":1,"2026-11-23-valentino-beijing-1.jpg":1,"2026-11-28-x-salmonent-macau-finale-teaser.jpg":1,"2026-12-02-fan-video-001.jpg":1,"2026-12-02-fan-video-006.jpg":1,"2026-12-02-fan-video-064.jpg":1,"2026-12-02-fan-video-065.jpg":1,"2026-12-02-imbc-shorts-jp3xlxzlcgc-1.jpg":1,"2026-12-02-mtn-shorts-ngccvevipg0-1.jpg":1,"2026-12-02-youtube-imbc-4k-rebirth-1.jpg":1,"2026-12-03-mtn-review-1_hmiulw1ki-1.jpg":1,"2026-12-06-mc-sson-fansign-04.jpg":1,"2026-12-06-mc-sson-fansign-05.jpg":1,"2026-12-06-mc-sson-fansign-06.jpg":1,"2026-12-06-x-2129569357936329149.jpg":1,"2026-12-12-xhs-6b1d0e70.jpg":1,"2026-12-19-officecrush-reel-hk.jpg":1,"2026-12-26-hk-full-bv1h6s7zkecz.jpg":1,"douyin/7700490620679574690.jpg":1,"fan-20261127-04.jpg":1,"fan-20261127-05.jpg":1,"fan-20261127-06.jpg":1,"fan-20261127-10.jpg":1,"fan-20261127-15.jpg":1,"fan-20261127-16.jpg":1,"fan-20261127-17.jpg":1,"fan-20261127-18.jpg":1,"fan-20261127-19.jpg":1,"fan-20261127-20.jpg":1,"fan-20261127-21.jpg":1,"fan-20261127-22.jpg":1,"fan-20261127-24.jpg":1,"fan-20261127-25.jpg":1,"fan-20261127-27.jpg":1,"fan-20261127-31.jpg":1,"fan-20261127-40.jpg":1,"youtube/-DzNcDdkZ-E.jpg":1,"youtube/-Y8vIaFrdtA.jpg":1,"youtube/-mpj3jgi5Q0.jpg":1,"youtube/-rMnbyidD1o.jpg":1,"youtube/0pLLSKZxGHM.jpg":1,"youtube/0qhNi9xblk0.jpg":1,"youtube/0s1n27ZbrKA.jpg":1,"youtube/1NGytYLnx4M.jpg":1,"youtube/1ua2PqmtZVs.jpg":1,"youtube/2EXfzpJQlRw.jpg":1,"youtube/3HrHa4MDO1Y.jpg":1,"youtube/3lYagIUfN4w.jpg":1,"youtube/5Sy3Qn74npc.jpg":1,"youtube/63NXhNj1dT0.jpg":1,"youtube/6M6B8V3k5l4.jpg":1,"youtube/75oeunN7eo4.jpg":1,"youtube/AmkEGwuEZWw.jpg":1,"youtube/ArhXuaxcSRs.jpg":1,"youtube/AubxvwsV4q4.jpg":1,"youtube/C7sOs-8vQ8o.jpg":1,"youtube/CFRD1cM8E2k.jpg":1,"youtube/CeRwUqGYvhc.jpg":1,"youtube/Dkke2x33ksE.jpg":1,"youtube/Dso32YxiidU.jpg":1,"youtube/En7-nZ50E9o.jpg":1,"youtube/G8C1Wt7cL0o.jpg":1,"youtube/GpoT7VPcZ3U.jpg":1,"youtube/HrMpLDRHobg.jpg":1,"youtube/I87uCqFHBR8.jpg":1,"youtube/IMbdWzDoXvk.jpg":1,"youtube/ISsKmmuORgM.jpg":1,"youtube/Jwh6ra6SkxQ.jpg":1,"youtube/KlvLX6a4S7M.jpg":1,"youtube/KrJ1WmjVxoo.jpg":1,"youtube/LuL2fQ-coB8.jpg":1,"youtube/Ma39laSbI54.jpg":1,"youtube/MsOlSxFFv7E.jpg":1,"youtube/NH2aDOe04pA.jpg":1,"youtube/O0aoNinliP4.jpg":1,"youtube/OHuj1ytXY1k.jpg":1,"youtube/OWG8wO_hr1w.jpg":1,"youtube/OrgTvKDyKN8.jpg":1,"youtube/P_euNR2f8GE.jpg":1,"youtube/Q4FbkLHckgY.jpg":1,"youtube/Q6eQiHE05Tg.jpg":1,"youtube/QGFIbyebhso.jpg":1,"youtube/SFVPr9owwhs.jpg":1,"youtube/TL0Bfnlo2eg.jpg":1,"youtube/TrkM5alozIU.jpg":1,"youtube/TurhCOMeWM8.jpg":1,"youtube/U2TupnjK8d4.jpg":1,"youtube/USCSer8wcPU.jpg":1,"youtube/Vc1O2RzQ4b8.jpg":1,"youtube/WstnI7Pqq5I.jpg":1,"youtube/Y1KDajrZZMo.jpg":1,"youtube/YEr4EbJof0A.jpg":1,"youtube/YFNXnWy0-EE.jpg":1,"youtube/YSWI-s7iKmY.jpg":1,"youtube/YZuuc-EmcVE.jpg":1,"youtube/Zw2lwsqe_HI.jpg":1,"youtube/_0FGmF8Nnrs.jpg":1,"youtube/_3nv3177Ops.jpg":1,"youtube/_99802FIqsA.jpg":1,"youtube/atuPmUgwYbE.jpg":1,"youtube/b32S6-Awqm8.jpg":1,"youtube/bL51V9kd-6U.jpg":1,"youtube/cdPkx-J9Du0.jpg":1,"youtube/dYG2N1wRT14.jpg":1,"youtube/dswHxcbqD2U.jpg":1,"youtube/enQC7vJz08k.jpg":1,"youtube/fEdc-QobKe4.jpg":1,"youtube/fQ1u7sCXVaI.jpg":1,"youtube/fS9UKEW8iJM.jpg":1,"youtube/g4L4jNXWheE.jpg":1,"youtube/gzk38xcRKQA.jpg":1,"youtube/hQ8nmGRwqZk.jpg":1,"youtube/hS5SCd9nvA8.jpg":1,"youtube/i0ZoPpu55Mo.jpg":1,"youtube/iQOdQJS9rBg.jpg":1,"youtube/kJmenmO-aCw.jpg":1,"youtube/kfaJRxGHc_0.jpg":1,"youtube/lbEq4dPoeDc.jpg":1,"youtube/ljQfGKgktTE.jpg":1,"youtube/nwyE8IED6zM.jpg":1,"youtube/oUz1ILRBbO4.jpg":1,"youtube/p2iqcO_R2HY.jpg":1,"youtube/pMdKq5XrR7I.jpg":1,"youtube/pzIjzCjZhRE.jpg":1,"youtube/qGp6Kq39p30.jpg":1,"youtube/qHdremNwxA8.jpg":1,"youtube/qamBXeG2KDg.jpg":1,"youtube/rj6Zjke5Wj0.jpg":1,"youtube/sN1Thrw-xBQ.jpg":1,"youtube/sdUuxKI9aiE.jpg":1,"youtube/sltqzovsmy4.jpg":1,"youtube/t3T6OvX0sVs.jpg":1,"youtube/teERReOLQBE.jpg":1,"youtube/tgzGrEH1vZ0.jpg":1,"youtube/uPcL7DGh9Eg.jpg":1,"youtube/uX3aC-3Zltg.jpg":1,"youtube/yvFxA8KEbnM.jpg":1,"youtube/zp-ESYeNI3c.jpg":1,"youtube/zzUYinSCSYM.jpg":1};
+  function ytShortVideo(e, v){
+    var u = String((v && v.sourceUrl) || "") + " " + String((v && v.videoUrl) || "") + " " + String((v && v.embed) || "");
+    if (/youtube\.com\/shorts\/|youtu\.be\/shorts\//i.test(u)) return true;
+    var t = String((e && e.title) || "") + " " + String((e && e.summary) || "").slice(0, 90);
+    return /(쇼츠|shorts)/i.test(t);
+  }
+  function routeShotIsLandscape(s){
+    if (!s || !s.e || !s.src) return false;
+    var v = videoOfThumb(s.e, s.i);
+    if (!v) return false;
+    if (v.landscape === true) return true;
+    if (v.landscape === false) return false;
+    if (ytShortVideo(s.e, v)) return false;
+    return !!(LANDSCAPE_THUMBS[String(s.src).replace(/^assets\//, "")]);
+  }
+  function routeMediaCardHTML(s, k, opt){
     var e = s.e, p = platformOf(e.platform);
     /* 📰 pressSingleCard 기사 묶음 대표 사진 — 누르면 사진 크게 보기가 아니라 기사 목록 페이지가 열린다 */
     if (s.pressSingle){
@@ -7012,7 +7044,9 @@
     }
     var v = videoOfThumb(e, s.i);
     var ct = shotTitleOf(e, s.i);
-    return '<button class="rmcard' + (v ? " vid" : "") + '" type="button" data-shot="' + k + '"' +
+    /* opt.land = 가로 영상 · opt.wide = 한 줄 가득(w1) · 유튜브 쇼츠는 실측 비율로도 가로가 되지 않게 data-noland */
+    return '<button class="rmcard' + (v ? " vid" : "") + ((opt && opt.land) ? " land" : "") + ((opt && opt.wide) ? " w1" : "") +
+      '" type="button" data-shot="' + k + '"' + ((v && ytShortVideo(e, v)) ? ' data-noland="1"' : '') +
       ' aria-label="' + esc(ct) + (v ? ' 영상 재생' : ' 크게 보기') + '" title="' + esc(ct) + '">' +
       '<img src="' + esc(s.src) + '" alt="' + esc(ct) + '" loading="lazy" decoding="async">' +
       (v ? '<span class="vtag" aria-hidden="true">' + playIcon() + '</span>' : '') +
@@ -7081,11 +7115,19 @@
         return wantVideo ? !!videoOfThumb(s.e, s.i) : !videoOfThumb(s.e, s.i);
       });
       if (!list.length) return "";
-      var cards = list.map(function(s){
+      /* 2026-12-31 동영상 탭 — 가로 영상은 박스 맨 위로 모으고, 세로 영상은 원래 순서 그대로 아래에.
+         가로 영상이 1개면 한 줄 가득, 2개 이상이면 2열(span 3/6), 홀수로 남는 마지막 1개도 한 줄 가득(w1) */
+      var lands = [], ports = [];
+      if (wantVideo){
+        list.forEach(function(s){ (routeShotIsLandscape(s) ? lands : ports).push(s); });
+      }
+      var ordered = wantVideo ? lands.concat(ports) : list;
+      var fullAt = (wantVideo && lands.length && (lands.length % 2 === 1)) ? lands.length - 1 : -1;
+      var cards = ordered.map(function(s, oi){
         if (s.pressSingle || !s.src) return routeMediaCardHTML(s, -1);
         var k = shots.length;
         shots.push(s);
-        return routeMediaCardHTML(s, k);
+        return routeMediaCardHTML(s, k, wantVideo ? { land: oi < lands.length, wide: oi === fullAt } : null);
       }).join("");
       var label = (g.p && g.p.label) || "";
       var short = mediaShortName(g, label);
@@ -7108,6 +7150,37 @@
       body = '<div class="rempty"><b>' + (wantVideo ? "이 탭에는 동영상이 없어요" : "이 탭에는 사진이 없어요") +
         '</b><p>다른 탭에서 확인해 주세요.</p></div>';
     return '<div class="rtmedia view-enter">' + body + '</div>';
+  }
+  /* 동영상 탭 실측 보강 — 표(LANDSCAPE_THUMBS)에 없는 새 썸네일도 이미지가 로드되면
+     naturalWidth>naturalHeight 일 때만 가로 영상(.land)이 되어 박스 맨 위로 올라간다.
+     가로 영상 1개 → 한 줄 가득(w1), 2개 이상 2열, 홀수 마지막 1개 → 한 줄 가득. */
+  function routeLandscapeGrid(grid){
+    if (!grid) return;
+    var cards = [], i;
+    for (i = 0; i < grid.children.length; i++){
+      if (grid.children[i].classList && grid.children[i].classList.contains("rmcard")) cards.push(grid.children[i]);
+    }
+    if (!cards.length) return;
+    for (i = 0; i < cards.length; i++){
+      var c = cards[i];
+      if (c.getAttribute("data-noland") === "1" || c.classList.contains("land")) continue;
+      var img = c.querySelector ? c.querySelector("img") : null;
+      if (!img || !img.complete || !img.naturalWidth || !img.naturalHeight) continue;
+      if (img.naturalWidth > img.naturalHeight) c.classList.add("land");
+    }
+    var lands = cards.filter(function(x){ return x.classList.contains("land"); });
+    var ports = cards.filter(function(x){ return !x.classList.contains("land"); });
+    var fullAt = lands.length ? ((lands.length % 2 === 1) ? lands.length - 1 : -1) : -1;
+    lands.forEach(function(x, j){ if (j === fullAt) x.classList.add("w1"); else x.classList.remove("w1"); });
+    ports.forEach(function(x){ x.classList.remove("w1"); });
+    var inPlace = true;
+    for (i = 0; i < lands.length; i++) if (cards[i] !== lands[i]){ inPlace = false; break; }
+    if (!inPlace) lands.concat(ports).forEach(function(x){ grid.appendChild(x); });
+  }
+  function routeLandscapePass(root){
+    if (!root || !root.querySelectorAll) return;
+    var grids = root.querySelectorAll(".rtgrid.vid");
+    Array.prototype.forEach.call(grids, routeLandscapeGrid);
   }
   function routeStationHTML(st){
     var rows = routeRows(st);
@@ -8377,6 +8450,7 @@
       var cur = state.routeStation ? routeStation(state.routeStation) : null;
       if (state.routeStation && !cur) state.routeStation = null;
       view.innerHTML = cur ? routeStationHTML(cur) : routeListHTML();
+      routeLandscapePass(view);   /* 2026-12-31 동영상 탭 가로 영상 실측 보강 */
     } else if (state.looks){
       var lk = looksOf();
       state.shots = lk;
@@ -8810,6 +8884,14 @@
     if ($("lbnext")) $("lbnext").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); stepLBPost(1); });
     if (typeof window !== "undefined" && window && typeof window.addEventListener === "function")
       window.addEventListener("resize", function(){ if (state.lbOpen) syncLBVideoBox(); if (state.platform === BOL) bolPack(); });
+    /* 2026-12-31 동영상 탭 가로 영상 실측 보강 — 썸네일이 실제로 로드되면 픽셀 비율로 한 번 더 확인한다 */
+    document.addEventListener("load", function(ev){
+      var t = ev.target;
+      if (!t || t.tagName !== "IMG") return;
+      if (state.view !== "route" || !state.routeStation) return;
+      var g = t.closest ? t.closest(".rtgrid.vid") : null;
+      if (g) routeLandscapeGrid(g);
+    }, true);
     document.addEventListener("keydown", function(ev){
       var tg = ev.target;
       if (tg && (tg.tagName === "INPUT" || tg.tagName === "TEXTAREA")) return;

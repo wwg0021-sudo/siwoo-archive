@@ -55,7 +55,7 @@ KIND_VALUES = ("photo", "video")
 #   기존처럼 매체(올린 곳)별 묶음으로 그 아래에 그대로 이어 보여 준다 (팬미팅 정거장 '착장샷' 박스 아래).
 RULE_KEYS = ("dates", "from", "to", "tags", "kw", "kinds", "notKinds", "platforms", "excl", "ids")
 # 2026-12-29 타임라인 상단 카테고리 필터 칩 — 정거장 cat 값
-ROUTE_CATS = ("팬미팅", "앰배서더", "잡지", "패션·행사", "시상식", "드라마")
+ROUTE_CATS = ("팬미팅", "앰배서더", "잡지", "패션·행사", "시상식", "드라마", "팬캠")
 
 
 def _bx_norm(s):
@@ -113,10 +113,45 @@ def _bx_hit(r, e, labels):
     return True
 
 
+def _route_station_rows(st, data, labels):
+    """정거장에 붙는 기록 — index.html 의 routeRows 와 같은 규칙.
+    2026-12-31 팬캠 분리: 팬캠(platform fan)은 일반 정거장(규칙·핀)에 붙이지 않고
+    팬캠 모음 정거장(fanVault)에만 모은다. keepFan(APAN) 정거장은 예전 그대로 팬캠도 포함한다."""
+    entries = data.get("entries") or []
+    if st.get("fanVault"):
+        keep_sts = [s for per in (data.get("route") or {}).get("periods", [])
+                    for s in per.get("stations", []) if s.get("keepFan")]
+        out = []
+        for e in entries:
+            if e.get("platform") != "fan":
+                continue
+            kept = False
+            for ks in keep_sts:
+                if ks.get("n") in (e.get("stations") or []) or any(
+                        _bx_hit(r, e, labels) for r in ks.get("rules") or []):
+                    kept = True
+                    break
+            if not kept:
+                out.append(e)
+        return out
+    out = []
+    for e in entries:
+        if e.get("platform") == "fan" and not st.get("keepFan"):
+            continue
+        if st.get("n") in (e.get("stations") or []) or any(
+                _bx_hit(r, e, labels) for r in st.get("rules") or []):
+            out.append(e)
+    return out
+
+
 def check_station_boxes(data, fail):
     labels = {p.get("id"): p.get("label", "") for p in data.get("platforms") or []}
     for per in (data.get("route") or {}).get("periods", []):
         for st in per.get("stations", []):
+            for flag in ("fanVault", "keepFan"):
+                if flag in st and not isinstance(st.get(flag), bool):
+                    fail("정거장 %s(%s)의 %s 는 true/false 만: %r"
+                         % (st.get("n"), st.get("name"), flag, st.get(flag)))
             if "restMedia" in st and not isinstance(st.get("restMedia"), bool):
                 fail("정거장 %s(%s)의 restMedia 는 true/false 만: %r"
                      % (st.get("n"), st.get("name"), st.get("restMedia")))
@@ -180,9 +215,7 @@ def check_station_boxes(data, fail):
                         if len(set(pk)) != len(pk):
                             fail("정거장 %s(%s)의 박스 %r pick 에 같은 번호가 겹칩니다: %r"
                                  % (st.get("n"), st.get("name"), title, pk))
-            rows = [e for e in data.get("entries") or []
-                    if st.get("n") in (e.get("stations") or [])
-                    or any(_bx_hit(r, e, labels) for r in st.get("rules") or [])]
+            rows = _route_station_rows(st, data, labels)
             for b in boxes:
                 for r in b.get("rules") or []:
                     if not r.get("pick"):

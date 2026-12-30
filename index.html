@@ -599,6 +599,21 @@
     font-family:inherit;cursor:pointer}
   #memosave{background:var(--lilac);color:#fff}
   #memodel{background:#fff;border:1px solid #F3D6DC;color:#B4233B}
+  /* 💬 일괄 메모 시트 (2026-12-31) — 꾹 눌러 여러 개 고른 뒤 선택한 항목 전부에 같은 메모 */
+  .sheet .bsub{font-size:11px;font-weight:800;color:var(--lilac-d);margin:0 0 6px;line-height:1.35}
+  .sheet .bsel{max-height:92px;overflow:auto;border:1px solid var(--lilac-line);border-radius:8px;
+    padding:5px 7px;margin:0 0 7px;background:var(--lilac-soft)}
+  .sheet .bsel[hidden]{display:none}
+  .sheet .bsel span{display:block;font-size:10px;color:var(--ink-2);line-height:1.5;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet .bsel span i{font-style:normal;font-weight:800;color:var(--lilac-d)}
+  .sheet .bchk{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:10.5px;
+    font-weight:700;color:var(--ink-2);line-height:1.35}
+  .sheet .bchk[hidden]{display:none}
+  .sheet .bchk input{width:16px;height:16px;margin:0;accent-color:var(--lilac-d);flex:none}
+  #bmemosave{background:var(--lilac);color:#fff}
+  #bmemodel{background:#fff;border:1px solid #F3D6DC;color:#B4233B}
+  #bmemocancel{background:#fff;border:1px solid var(--lilac-line)!important;color:var(--lilac-dd)}
   #copyselect,#copydone{background:#fff;border:1px solid var(--lilac-line)!important;color:var(--lilac-dd)}
   .sheet .snote{font-size:10px;color:var(--ink-3);margin:6px 0 0;line-height:1.4}
   .lb .lbclose{
@@ -4252,6 +4267,19 @@
   </div>
 </div>
 
+<!-- 💬 일괄 메모 — 꾹 눌러 여러 개 고른 뒤 선택한 항목 전부에 같은 메모 (2026-12-31 사용자 지시) -->
+<div class="sheet" id="bmemobox" role="dialog" aria-modal="true" aria-label="일괄 메모" hidden>
+  <div class="sheetpanel">
+    <div class="sheethead"><b id="bmemotitle">💬 일괄 메모</b><button type="button" id="bmemoclose" aria-label="닫기">✕</button></div>
+    <p class="bsub" id="bmemosub">선택한 0건에 메모 적용</p>
+    <div class="bsel" id="bmemolist" hidden></div>
+    <textarea id="bmemotext" rows="3" placeholder="선택한 항목 전부에 넣을 메모 (예: 스낵페이퍼 1.0 아님, 2.0으로 이동)"></textarea>
+    <label class="bchk" id="bmemoovrow" hidden><input type="checkbox" id="bmemooverwrite" checked><span id="bmemoovlabel">이미 메모가 있는 0건도 덮어쓰기</span></label>
+    <div class="srow"><button type="button" id="bmemosave">저장</button><button type="button" id="bmemodel" hidden>메모 지우기</button><button type="button" id="bmemocancel">취소</button></div>
+    <p class="snote" id="bmemonote">같은 메모가 선택한 항목 전부에 저장됩니다 — 이 브라우저에만 저장되고, 숨긴 목록·📋 수정 메모 복사에 함께 나옵니다.</p>
+  </div>
+</div>
+
 <div class="sheet" id="copybox" role="dialog" aria-modal="true" aria-label="목록 복사" hidden>
   <div class="sheetpanel">
     <div class="sheethead"><b id="copytitle">📋 수정 메모 복사</b><button type="button" id="copyclose" aria-label="닫기">✕</button></div>
@@ -4320,7 +4348,7 @@
     post: null,            /* 열린 게시물 { e: entry, i: 사진 번호 } */
     art: null,             /* 열린 기사 페이지 { e: entry, i: 기사 번호 } */
     lbOpen: false,         /* 라이트박스가 떠 있는지 — 영상만 열면 state.lb 가 null 일 수 있어 따로 둔다 */
-    memoEdit: null, memoPhoto: null, lbmKey: null, lbmLabel: ""
+    memoEdit: null, memoPhoto: null, lbmKey: null, lbmLabel: "", bmemo: null
   };
 
   /* ---------- 보던 탭·뷰 상태 저장(새로고침해도 유지, 2026-12-24) ----------
@@ -4442,6 +4470,7 @@
   function overlayCount(){
     var n = 0;
     if (state.memoEdit || state.memoPhoto) n++;
+    if (state.bmemo) n++;
     if (state.lbOpen) n++;
     if (state.post) n++;
     if (state.art) n++;
@@ -4451,6 +4480,7 @@
   }
   /* 열려 있는 창 중 가장 위 — 메모 시트(90) → 라이트박스(80) → 상세(75) */
   function closeTopOverlay(){
+    if (state.bmemo) { hideBatchMemoModal(); return true; }
     if (state.memoEdit || state.memoPhoto) { hideMemoModal(); return true; }
     if (state.lbOpen) { hideLB(); return true; }
     if (state.post) { hidePost(); return true; }
@@ -8707,6 +8737,7 @@
     var tc = $("tagcopy");
     if (tc) tc.addEventListener("click", copyTags);
     if ($("memobox")) $("memobox").hidden = true;
+    if ($("bmemobox")) $("bmemobox").hidden = true;
     if ($("copybox")) $("copybox").hidden = true;
     if ($("lbmemo")) $("lbmemo").hidden = true;
     if ($("lbmsave")) $("lbmsave").addEventListener("click", function(ev){ if (ev && ev.stopPropagation) ev.stopPropagation(); lbMemoSave(); });
@@ -8720,6 +8751,12 @@
     if ($("memosave")) $("memosave").addEventListener("click", saveMemoModal);
     if ($("memodel")) $("memodel").addEventListener("click", deleteMemoModal);
     if ($("memoclose")) $("memoclose").addEventListener("click", closeMemoModal);
+    if ($("bmemobox")) $("bmemobox").addEventListener("click", function(ev){ if (ev.target === $("bmemobox")) closeBatchMemoModal(); });
+    if ($("bmemosave")) $("bmemosave").addEventListener("click", saveBatchMemo);
+    if ($("bmemodel")) $("bmemodel").addEventListener("click", deleteBatchMemo);
+    if ($("bmemoclose")) $("bmemoclose").addEventListener("click", closeBatchMemoModal);
+    if ($("bmemocancel")) $("bmemocancel").addEventListener("click", closeBatchMemoModal);
+    if ($("bmemooverwrite")) $("bmemooverwrite").addEventListener("change", batchMemoNote);
     if ($("copybox")) $("copybox").addEventListener("click", function(ev){ if (ev.target === $("copybox")) $("copybox").hidden = true; });
     if ($("copyclose")) $("copyclose").addEventListener("click", function(){ $("copybox").hidden = true; });
     if ($("copydone")) $("copydone").addEventListener("click", function(){ $("copybox").hidden = true; });
@@ -8779,6 +8816,7 @@
       if (ev.key === "Escape"){
         /* 맨 위 창부터 — 선택 모드 → 메모 시트 → 라이트박스 → 상세 → 타임라인 정거장 */
         if (orderMode) { orderExit(true); return; }
+        if (state.bmemo) { closeBatchMemoModal(); return; }
         if (selMode) { selExit(); return; }
         if (state.memoEdit || state.memoPhoto) { closeMemoModal(); return; }
         if (state.lbOpen) { closeLB(); return; }
@@ -9038,28 +9076,58 @@
     for (var k in memoStore) if (memoText(k)) n++;
     return n;
   }
+  function oneLineMemo(t){ return String(t == null ? "" : t).replace(/\r?\n+/g, " / ").trim(); }
+  /* 목록 복사에 ID·날짜·제목·[메모] 를 함께 — 2026-12-31 일괄 메모부터 제목과 [메모] 표시를 붙인다 */
   function memoExportText(){
     var lines = [], seen = {};
     entries().forEach(function(e){
       var c = memoText(cardKey(e.id));
       if (c){
-        lines.push("- [" + e.id + " | " + e.date + "] " + c);
+        lines.push("- [" + e.id + " | " + e.date + "] " + (e.title || "-") + " — [메모] " + oneLineMemo(c));
         seen[cardKey(e.id)] = 1;
       }
       thumbsOf(e).forEach(function(src, i){
         var k = photoKey(e, i), t = memoText(k);
         if (!t) return;
         var f = fileNameOf(src);
-        lines.push("- [" + e.id + " | " + e.date + (f ? " | " + f : "") + "] " + t);
+        lines.push("- [" + e.id + " | " + e.date + (f ? " | " + f : "") + "] " + (e.title || "-") + " — [메모] " + oneLineMemo(t));
         seen[k] = 1;
       });
     });
     for (var k in memoStore){
       if (seen[k] || !memoText(k)) continue;
       var p = k.split(":");
-      lines.push("- [" + (p[1] || k) + " | -] " + memoText(k));
+      var po = rawEntryOf(p[1] || k);
+      lines.push("- [" + (p[1] || k) + (po ? " | " + po.date : " | -") + "] " + (po ? (po.title || "-") : "-") + " — [메모] " + oneLineMemo(memoText(k)));
     }
     return lines.join("\n");
+  }
+  /* 숨겨서 entries() 에서 빠진 기록도 찾도록 DATA.entries 원본에서 바로 찾는다 */
+  function rawEntryOf(id){
+    var all = (DATA && DATA.entries) || [];
+    for (var i = 0; i < all.length; i++) if (String(all[i].id) === String(id)) return all[i];
+    return null;
+  }
+  /* 숨긴 항목 하나에 붙은 메모 — 숨김 목록 복사에 함께 넣는다 (2026-12-31).
+     숨긴 사진은 e.thumbs 가 줄어들 수 있어 ORIGSNAP(원래 사진 순서)에서 사진 번호를 찾는다.
+     게시물 전체("*")를 숨긴 기록은 entries() 에서 빠지므로 rawEntryOf 로 찾는다. */
+  function memoForHiddenItem(it){
+    if (!it || !it.entryId) return "";
+    var e = rawEntryOf(it.entryId);
+    if (!e) return "";
+    var out = [], seen = {};
+    function add(t){ t = oneLineMemo(t); if (t && !seen[t]) { seen[t] = 1; out.push(t); } }
+    var snap = ORIGSNAP[e.id];
+    var base = (snap && snap.thumbs && snap.thumbs.length) ? snap.thumbs : (e.thumbs || []);
+    if (it.asset === "*"){
+      add(memoText(cardKey(e.id)));
+      for (var i = 0; i < base.length; i++) add(memoText(photoKey(e, i)));
+    } else {
+      var idx = base.indexOf(it.asset);
+      if (idx >= 0) add(memoText(photoKey(e, idx)));
+      add(memoText(cardKey(e.id)));
+    }
+    return out.join(" / ");
   }
   /* 💬 메모가 있는 사진·게시물 타일 모서리에 작은 배지(💬)를 붙인다 (2026-12-29 #34066).
      render() 가 view.innerHTML 를 새로 그린 뒤 한 번 돌린다 — data-shot 타일은 state.shots[k] 의 사진 번호,
@@ -9275,6 +9343,132 @@
     renderMemoBar();
   }
 
+  /* ---------- 💬 일괄 메모 (2026-12-31 사용자 지시) ----------
+     타일을 꾹 눌러 여러 개 고른 뒤 선택 바의 「💬 일괄 메모」를 누르면 고른 항목 전부에 같은 메모를 한 번에 넣는다.
+     저장 키는 하나씩 넣는 메모와 똑같이 photoKey(e, i) = "p:<entryId>:<사진 번호>" 라 기존 메모(siwoo:memos)와
+     100% 호환되고, 배지(💬)·📋 수정 메모 개수·목록 복사에 그대로 반영된다. 저장 뒤에도 선택은 그대로 남는다. */
+  function batchMemoTargets(){
+    var out = [], seen = {};
+    (selOrder || []).forEach(function(k){
+      var it = selOn[k];
+      if (!it) return;
+      var e = selEntryOf(it.entryId);
+      var i = selPhotoIndexOf(it);
+      if (!e || i < 0) return;
+      var key = photoKey(e, i);
+      if (seen[key]) return;
+      seen[key] = 1;
+      var tt = thumbsOf(e);
+      out.push({ key: key, entryId: String(e.id || ""), date: String(e.date || ""),
+                 title: String(e.title || ""), file: fileNameOf(tt[i] || ""), i: i });
+    });
+    return out;
+  }
+  function batchMemoNote(){
+    var note = $("bmemonote");
+    if (!note) return;
+    var st = state.bmemo || {};
+    var have = st.have || 0, total = (st.targets || []).length;
+    var ow = $("bmemooverwrite") ? !!$("bmemooverwrite").checked : true;
+    if (!have) note.textContent = "같은 메모가 선택한 " + total + "건 전부에 저장됩니다 — 이 브라우저에만 저장되고, 숨긴 목록·📋 수정 메모 복사에 함께 나옵니다.";
+    else if (ow) note.textContent = "이미 메모가 있는 " + have + "건은 새 메모로 덮어씁니다 (체크를 끄면 빈 " + (total - have) + "건만 채워요).";
+    else note.textContent = "이미 메모가 있는 " + have + "건은 그대로 두고, 빈 " + (total - have) + "건에만 저장합니다.";
+  }
+  function openBatchMemoModal(){
+    if (!selMode || !selOrder.length) return;
+    var targets = batchMemoTargets();
+    if (!targets.length) return;
+    var have = 0, common = "", same = true;
+    targets.forEach(function(t){
+      var prev = memoText(t.key);
+      if (prev){ have++; if (common === "") common = prev; else if (common !== prev) same = false; }
+      else same = false;
+    });
+    var fresh = !(state.memoEdit || state.memoPhoto || state.bmemo);
+    state.memoEdit = null; state.memoPhoto = null;
+    state.bmemo = { targets: targets, have: have };
+    if ($("bmemotitle")) $("bmemotitle").textContent = "💬 일괄 메모";
+    if ($("bmemosub")) $("bmemosub").textContent = "선택한 " + targets.length + "건에 메모 적용" + (have ? " · 기존 메모 " + have + "건" : "");
+    var list = $("bmemolist");
+    if (list){
+      var h = "";
+      targets.forEach(function(t){
+        var prev = memoText(t.key);
+        h += "<span><i>" + esc(dotDate(t.date)) + "</i> " + esc(t.title || "(제목 없음)") +
+             (t.file ? " · " + esc(t.file) : "") + (prev ? " · 💬 " + esc(oneLineMemo(prev)) : "") + "</span>";
+      });
+      list.innerHTML = h;
+      list.hidden = targets.length < 2;
+    }
+    var row = $("bmemoovrow");
+    if (row) row.hidden = !have;
+    if ($("bmemoovlabel")) $("bmemoovlabel").textContent = "이미 메모가 있는 " + have + "건도 덮어쓰기";
+    if ($("bmemooverwrite")) $("bmemooverwrite").checked = true;
+    if ($("bmemotext")) $("bmemotext").value = (have && same && common) ? common : "";
+    if ($("bmemodel")) $("bmemodel").hidden = !have;
+    if ($("bmemosave")) $("bmemosave").textContent = "저장";
+    batchMemoNote();
+    var box = $("bmemobox");
+    if (box) box.hidden = false;
+    if (fresh) navPush();
+  }
+  function closeBatchMemoModal(){
+    if (!state.bmemo) { hideBatchMemoModal(); return; }
+    hideBatchMemoModal();
+    navPop();
+  }
+  function hideBatchMemoModal(){
+    var b = $("bmemobox");
+    if (b) b.hidden = true;
+    state.bmemo = null;
+  }
+  /* 화면을 다시 그리지 않고(선택 유지) 타일의 💬 배지만 새로 고친다 */
+  function refreshMemoBadges(){
+    var v = $("view");
+    if (v && v.querySelectorAll){
+      var marked = v.querySelectorAll("[data-memo-mark]");
+      for (var i = 0; i < marked.length; i++){
+        var t = marked[i];
+        if (t.removeAttribute) t.removeAttribute("data-memo-mark");
+        if (t.classList) t.classList.remove("has-memo");
+        var bs = t.querySelectorAll ? t.querySelectorAll(".memobadge") : [];
+        for (var j = 0; j < bs.length; j++) if (bs[j] && bs[j].parentNode) bs[j].parentNode.removeChild(bs[j]);
+      }
+    }
+    applyMemoBadges();
+  }
+  function saveBatchMemo(){
+    if (!state.bmemo) return;
+    var txt = $("bmemotext") ? String($("bmemotext").value || "").trim() : "";
+    if (!txt){
+      if ($("bmemonote")) $("bmemonote").textContent = "메모를 입력해 주세요 — 선택한 항목의 메모를 지우려면 「메모 지우기」를 누르세요.";
+      if ($("bmemotext") && $("bmemotext").focus) $("bmemotext").focus();
+      return;
+    }
+    var ow = $("bmemooverwrite") ? !!$("bmemooverwrite").checked : true;
+    var targets = (state.bmemo.targets || []).slice();
+    var saved = 0, skipped = 0;
+    targets.forEach(function(t){
+      if (!ow && memoText(t.key)) { skipped++; return; }
+      memoPut(t.key, txt); saved++;
+    });
+    closeBatchMemoModal();
+    refreshMemoBadges();
+    renderMemoBar();
+    hideToast(saved ? ("💬 " + saved + "건에 메모를 저장했어요" + (skipped ? " (빈 항목만 · 기존 메모 " + skipped + "건은 그대로)" : ""))
+                    : ("이미 메모가 있는 " + skipped + "건은 그대로 뒀어요 — 덮어쓰려면 다시 메모를 눌러 주세요"));
+  }
+  function deleteBatchMemo(){
+    if (!state.bmemo) return;
+    var targets = (state.bmemo.targets || []).slice();
+    var n = 0;
+    targets.forEach(function(t){ if (memoText(t.key)) { memoPut(t.key, ""); n++; } });
+    closeBatchMemoModal();
+    refreshMemoBadges();
+    renderMemoBar();
+    hideToast(n ? ("🧹 " + n + "건의 메모를 지웠어요") : "지울 메모가 없어요");
+  }
+
   /* ---------- 🗑️ 숨기기(localStorage) ----------
      상세·크게 보기의 🗑️ 버튼을 누르면 그 사진(한 장짜리 기록이면 게시물 카드)을 이 브라우저에서만
      바로 감춘다. 감춘 목록을 복사해 슈에게 보내면 저장소(archive.json)에서도 지운다.
@@ -9418,8 +9612,11 @@
   function hiddenListText(){
     var lines = [HIDDEN_HEAD];
     hiddenStore.forEach(function(it){
-      lines.push("- [" + (it.date || "-") + "] " + it.entryId + " / " +
-        (it.asset === "*" ? "게시물 전체" : it.asset) + (it.title ? " (" + it.title + ")" : ""));
+      var line = "- [" + (it.date || "-") + "] " + it.entryId + " / " +
+        (it.asset === "*" ? "게시물 전체" : it.asset) + (it.title ? " (" + it.title + ")" : "");
+      var m = memoForHiddenItem(it);
+      if (m) line += "  [메모] " + m;
+      lines.push(line);
     });
     return lines.join("\n");
   }
@@ -9627,7 +9824,8 @@
     return memoText(photoKey(e, i));
   }
   function selMemoPicked(){
-    if (!selMode || selOrder.length !== 1) return;
+    if (!selMode || !selOrder.length) return;
+    if (selOrder.length > 1){ openBatchMemoModal(); return; }
     var it = selOn[selOrder[0]];
     if (!it) return;
     var e = selEntryOf(it.entryId);
@@ -9642,8 +9840,12 @@
     var mb = $("selmemo");
     if (mb){
       var one = selOrder.length === 1 ? selOn[selOrder[0]] : null;
-      mb.disabled = selOrder.length !== 1;
-      mb.textContent = (one && selPhotoMemoOf(one)) ? "💬 메모 수정" : "💬 메모";
+      mb.disabled = selOrder.length === 0;
+      if (selOrder.length > 1){
+        var haveN = 0;
+        selOrder.forEach(function(k){ if (selOn[k] && selPhotoMemoOf(selOn[k])) haveN++; });
+        mb.textContent = (haveN === selOrder.length) ? ("💬 메모 수정 " + selOrder.length + "건") : ("💬 일괄 메모 " + selOrder.length + "건");
+      } else mb.textContent = (one && selPhotoMemoOf(one)) ? "💬 메모 수정" : "💬 메모";
     }
     var hb = $("selhide");
     if (hb){

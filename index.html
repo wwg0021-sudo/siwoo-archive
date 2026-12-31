@@ -704,7 +704,7 @@
     border-top:1px solid var(--lilac-line);
     padding-bottom:env(safe-area-inset-bottom);
   }
-  .tabinner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--tabh)}
+  .tabinner{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tabh)}
   .tab{
     border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
     color:#9A92AE;font-size:11px;font-weight:700;cursor:pointer;padding:0;position:relative;
@@ -4157,7 +4157,6 @@
         <button type="button" id="sort-asc" aria-pressed="false">과거순</button>
       </div>
       <button class="chip-corner cal" type="button" id="chipcal" aria-pressed="false" aria-label="달력 펼치기"><span class="em" aria-hidden="true">🗓</span>달력</button>
-      <button class="chip-corner cal" type="button" id="chiplook" aria-pressed="false" aria-label="전신샷만 모아 보기"><span class="em" aria-hidden="true">🧍</span>전신샷</button>
     </div>
   </div>
 
@@ -4173,6 +4172,7 @@
     <button class="tab" type="button" role="tab" data-view="all" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4.5 17.5 10 12l4 4 2.5-2.5 3 3"/></svg></span>전체보기</button>
     <button class="tab" type="button" role="tab" data-view="route" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.96 10.85A7.2 7.2 0 1 0 12 5.15"/><path d="M14.58 6.47 12 5.15 14.58 3.83"/><path d="M12 8.55V12.35L14.65 14.1"/></svg></span>타임라인</button>
     <button class="tab" type="button" role="tab" data-view="profile" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s6.5-6.1 6.5-11a6.5 6.5 0 0 0-13 0c0 4.9 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>프로필</button>
+    <button class="tab" type="button" role="tab" id="chiplook" aria-selected="false"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 6.7v6.1"/><path d="M8.4 9.6h7.2"/><path d="M12 12.8 9.4 19.8"/><path d="M12 12.8l2.6 7"/></svg></span>전신샷</button>
   </div>
 </nav>
 
@@ -5542,11 +5542,7 @@
       cb.setAttribute("aria-pressed", state.calOpen ? "true" : "false");
       cb.innerHTML = '<span class="em" aria-hidden="true">🗓</span>달력';
     }
-    var lb2 = $("chiplook");
-    if (lb2){
-      lb2.setAttribute("aria-pressed", state.looks ? "true" : "false");
-      lb2.innerHTML = '<span class="em" aria-hidden="true">🧍</span>전신샷<span class="n">' + ((DATA && DATA.looks) || []).length + '</span>';
-    }
+    /* 2027-01-01 전신샷은 하단 탭바(프로필 옆)로 이동 — 선택 표시는 syncTabs 가 맡는다 */
   }
 
   function looksOf(){
@@ -8552,6 +8548,7 @@
     /* 2026-12-25 '사진 전체'(gallery)는 없어졌다 — 남은 경로가 gallery 를 가리키면 전체보기로 폴백 */
     if (state.view === "gallery"){ state.view = "feed"; state.platform = "all"; state.sub = "all"; state.brand = ""; state.looks = false; }
     markView();
+    syncTabs();
     renderChips();
     renderSubtabs();
     placeInstaTools();
@@ -8744,7 +8741,11 @@
     Array.prototype.forEach.call(list, function(b){
       var dv = b.getAttribute("data-view");
       /* 하단 '전체보기' 탭(data-view="all")은 상단 💜 전체보기 칩과 같은 상태일 때만 선택 */
-      var on = (dv === "all") ? (state.view === "feed" && state.platform === "all") : (dv === state.view);
+      /* 🧍 전신샷(id=chiplook)은 2027-01-01 하단 탭바로 옮긴 4번째 탭 — state.looks 가 켜져 있을 때만 선택 */
+      var on;
+      if (b.id === "chiplook") on = !!state.looks;
+      else if (dv === "all") on = (state.view === "feed" && state.platform === "all" && !state.looks);
+      else on = (dv === state.view) && !state.looks;
       b.setAttribute("aria-selected", on ? "true" : "false");
     });
   }
@@ -8789,7 +8790,7 @@
     });
     var lbtn = $("chiplook");
     if (lbtn) lbtn.addEventListener("click", function(){
-      if (state.looks){ state.looks = false; render(); return; }
+      if (state.looks){ state.looks = false; syncTabs(); render(); return; }
       state.looks = true;
       state.platform = "all";
       state.view = "feed";
@@ -9107,7 +9108,7 @@
     });
     $("sort-desc").addEventListener("click", function(){ setSort("desc"); });
     $("sort-asc").addEventListener("click", function(){ setSort("asc"); });
-    Array.prototype.forEach.call(document.querySelectorAll(".tab"), function(b){
+    Array.prototype.forEach.call(document.querySelectorAll(".tab[data-view]"), function(b){
       b.addEventListener("click", function(){ setView(b.getAttribute("data-view")); });
     });
     var q = $("q");

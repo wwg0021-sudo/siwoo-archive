@@ -480,6 +480,13 @@ def load():
                 fail("looks 날짜가 기록과 다릅니다(%s): %s vs %s" % (it["id"], it["date"], e["date"]))
             if not DATE.match(it["date"]):
                 fail("looks 날짜 형식 오류: %r" % it["date"])
+            # 2027-01-01 전신샷 확대(원거리 컷 살리기) — 타일 안에서만 쓰는 배율 z 와 초점 ox·oy(%)
+            if "z" in it:
+                if isinstance(it["z"], bool) or not isinstance(it["z"], (int, float)) or not (1 < it["z"] <= 3):
+                    fail("looks z(확대 배율)는 1 초과 3 이하 숫자여야 합니다: %r" % it)
+            for fk in ("ox", "oy"):
+                if fk in it and (isinstance(it[fk], bool) or not isinstance(it[fk], (int, float))):
+                    fail("looks %s(초점 %%)는 숫자여야 합니다: %r" % (fk, it))
             seen_shots.append(it["shot"])
         dup = sorted({s for s in seen_shots if seen_shots.count(s) > 1})
         if dup:

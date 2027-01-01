@@ -616,6 +616,28 @@
   #bmemocancel{background:#fff;border:1px solid var(--lilac-line)!important;color:var(--lilac-dd)}
   #copyselect,#copydone{background:#fff;border:1px solid var(--lilac-line)!important;color:var(--lilac-dd)}
   .sheet .snote{font-size:10px;color:var(--ink-3);margin:6px 0 0;line-height:1.4}
+  /* 🗑️ 숨기기 범위 선택 시트 (2027-01-01) — 라이트박스 숨기기 버튼 → ‘이 탭에서만 빼기’ / ‘아카이브 전체 삭제’ */
+  .hscope .hscopepanel{max-height:calc(100dvh - 28px);overflow:auto}
+  .hscope .hsinfo{margin:0 0 8px;font-size:11px;font-weight:800;color:var(--ink-3);line-height:1.4;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hscope .hsopt{display:flex;flex-direction:row;align-items:flex-start;gap:9px;width:100%;box-sizing:border-box;
+    margin:0 0 7px;padding:10px 11px;border-radius:12px;border:1px solid var(--lilac-line);
+    background:#fff;color:var(--ink);text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hscope .hsopt:active{transform:scale(.99)}
+  .hscope .hsopt.hsopt-tab{border-color:#BFDBFE;background:#F5FAFF}
+  .hscope .hsopt.hsopt-all{border-color:#F2C7C7;background:#FFF5F5}
+  .hscope .hsopt:disabled{opacity:.55;cursor:default;background:#F8FAFC;border-color:#E2E8F0}
+  .hscope .hsopt .hsem{flex:none;width:26px;height:26px;border-radius:9px;display:flex;align-items:center;
+    justify-content:center;font-size:13px;background:#fff;border:1px solid var(--lilac-line)}
+  .hscope .hsopt.hsopt-tab .hsem{background:#E0F2FE;border-color:#BAE6FD}
+  .hscope .hsopt.hsopt-all .hsem{background:#FFE4E6;border-color:#FECDD3}
+  .hscope .hsopt:disabled .hsem{background:#F1F5F9;border-color:#E2E8F0}
+  .hscope .hsopt .hstx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .hscope .hsopt .hstx b{font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.3;letter-spacing:-.2px}
+  .hscope .hsopt .hstx small{font-size:10.5px;font-weight:600;color:var(--ink-3);line-height:1.42;word-break:keep-all}
+  .hscope .hsnote{margin:2px 0 0;font-size:10px;line-height:1.45;color:var(--ink-3);word-break:keep-all}
+  .hscope .srow{justify-content:flex-end}
+  #hscancel{background:#fff;border:1px solid var(--lilac-line)!important;color:var(--lilac-dd)}
   .lb .lbclose{
     position:static;margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;border:0;
     background:rgba(255,255,255,.16);color:#fff;font-size:14px;cursor:pointer;
@@ -4271,6 +4293,24 @@
         <p class="lbmnote" id="lbmnote"></p>
       </div>
     </div>
+  </div>
+</div>
+
+<!-- 🗑️ 숨기기 범위 선택 — 라이트박스 숨기기 버튼 → ‘이 탭에서만 빼기’ / ‘아카이브 전체 삭제’ (2027-01-01) -->
+<div class="sheet hscope" id="hidescope" role="dialog" aria-modal="true" aria-label="숨기기 범위 선택" hidden>
+  <div class="sheetpanel hscopepanel">
+    <div class="sheethead"><b id="hstitle">🗑️ 숨기기 — 범위를 골라 주세요</b><button type="button" id="hsclose" aria-label="닫기">✕</button></div>
+    <p class="hsinfo" id="hsinfo"></p>
+    <button type="button" class="hsopt hsopt-tab" id="hstab">
+      <span class="hsem" aria-hidden="true">📌</span>
+      <span class="hstx"><b id="hstabtitle">이 탭에서만 빼기</b><small id="hstabnote"></small></span>
+    </button>
+    <button type="button" class="hsopt hsopt-all" id="hsall">
+      <span class="hsem" aria-hidden="true">🗑️</span>
+      <span class="hstx"><b>아카이브 전체 삭제</b><small>모든 탭과 아카이브 원본에서 지워 달라고 요청해요 — 전체 삭제</small></span>
+    </button>
+    <p class="hsnote" id="hsnote"></p>
+    <div class="srow"><button type="button" id="hscancel">취소</button></div>
   </div>
 </div>
 
@@ -7993,7 +8033,7 @@
     if ($("lblinks")) $("lblinks").innerHTML = btns;
     if ($("lbdetail")) $("lbdetail").setAttribute("data-entry", e.id);
     if ($("lbbarcap")) $("lbbarcap").textContent = e.title || "";
-    if ($("lbhide")) $("lbhide").textContent = (s && s.n > 1) ? "🗑️ 숨기기" : "🗑️ 게시물 숨기기";
+    if ($("lbhide")) $("lbhide").textContent = (s && s.n > 1) ? "🗑️ 숨기기 ▾" : "🗑️ 게시물 숨기기 ▾";
     var first = visibleLinksOf(e, s && s.i)[0];
     var openA = $("lbopenlink");
     if (openA){
@@ -8238,6 +8278,7 @@
   }
   function hideLB(){
     state.lbOpen = false;
+    closeHideScope();
     var lb = $("lb");
     if (lb) { lb.hidden = true; lb.className = "lb"; }
     lbVideoClear();
@@ -8551,6 +8592,8 @@
     if (!DATA) return;
     if (selMode) selExit();
     if (orderMode) orderExit(false, true);
+    /* 🗑️ 숨기기 — ‘탭에서만 빼기’ 항목은 지금 보고 있는 탭에서만 적용되도록 매 화면마다 다시 맞춘다 (2027-01-01) */
+    applyHidden();
     /* 2026-12-25 '사진 전체'(gallery)는 없어졌다 — 남은 경로가 gallery 를 가리키면 전체보기로 폴백 */
     if (state.view === "gallery"){ state.view = "feed"; state.platform = "all"; state.sub = "all"; state.brand = ""; state.looks = false; }
     markView();
@@ -9044,6 +9087,11 @@
       if ($("lbmtext") && $("lbmtext").focus) $("lbmtext").focus();
     });
     if ($("lbhide")) $("lbhide").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); hideLBShot(); });
+    if ($("hstab")) $("hstab").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); chooseHideScope("tab"); });
+    if ($("hsall")) $("hsall").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); chooseHideScope("all"); });
+    if ($("hsclose")) $("hsclose").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); closeHideScope(); });
+    if ($("hscancel")) $("hscancel").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); closeHideScope(); });
+    if ($("hidescope")) $("hidescope").addEventListener("click", function(ev){ if (ev.target === $("hidescope")) closeHideScope(); });
     if ($("hidecopy")) $("hidecopy").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); copyHidden(); });
     if ($("hideundo")) $("hideundo").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); unhideAll(); });
     if ($("hidedone")) $("hidedone").addEventListener("click", function(ev){ if (ev.stopPropagation) ev.stopPropagation(); markHiddenDone(); });
@@ -9067,6 +9115,8 @@
         if (orderMode) { orderExit(true); return; }
         if (state.bmemo) { closeBatchMemoModal(); return; }
         if (selMode) { selExit(); return; }
+        var hsEl = $("hidescope");
+        if (hsEl && !hsEl.hidden) { closeHideScope(); return; }
         if (state.memoEdit || state.memoPhoto) { closeMemoModal(); return; }
         if (state.lbOpen) { closeLB(); return; }
         if (state.post) { closePost(); return; }
@@ -9745,6 +9795,36 @@
      저장 모양: [{ entryId, asset, title, date, ts }] — asset 이 "*" 면 그 게시물 전체. */
   var HIDDENKEY = "siwoo_hidden_v1";
   var HIDDEN_HEAD = "시우 아카이브 삭제 요청:";
+  /* 🗑️ 지금 보고 있는 탭 — 숨기기 범위 선택과 ‘탭에서만 빼기’가 기준으로 삼는 이름·키 (2027-01-01).
+     key 는 숨김 항목에 저장해 그 탭에서만 적용하고, name 은 시트 안내와 복사 문구에 쓴다.
+     scoped=false 인 화면(전체보기·프로필)에서는 ‘이 탭에서만 빼기’를 쓸 수 없다. */
+  function currentTabInfo(){
+    if (state.looks) return { key: "looks", name: "전신샷", scoped: true };
+    if (state.view === "route") return { key: "route", name: "타임라인", scoped: true };
+    if (state.view === "profile") return { key: "profile", name: "프로필", scoped: false };
+    if (state.view !== "feed") return { key: "all", name: "전체보기", scoped: false };
+    var pid = state.platform || "all";
+    if (pid === "all") return { key: "all", name: "전체보기", scoped: false };
+    var name = catLabel(pid), key = pid;
+    var defs = SUBTABS[pid] || [];
+    var sub = state.sub || "all";
+    if (pid === "youtube"){
+      sub = ytSub();
+      var yc = ytCat();
+      name += sub === "short" ? " SHORTS" : " LONG";
+      key += ":" + sub;
+      if (sub === "long" && yc !== "all"){
+        for (var i = 0; i < YT_CATS.length; i++) if (YT_CATS[i].id === yc){ name += " · " + YT_CATS[i].label; break; }
+        key += ":" + yc;
+      }
+      return { key: key, name: name, scoped: true };
+    }
+    if (sub && sub !== "all"){
+      for (var j = 0; j < defs.length; j++) if (defs[j].id === sub){ name += " " + defs[j].label; key += ":" + sub; break; }
+    }
+    return { key: key, name: name, scoped: true };
+  }
+  function hiddenScopeOf(it){ return (it && it.scope === "tab") ? "tab" : "all"; }
   var hiddenStore = loadHidden();
   var hiddenMap = buildHiddenMap();
   var ORIGSNAP = {};
@@ -9770,8 +9850,14 @@
   function hiddenKey(eid, asset){ return String(eid) + "\n" + String(asset); }
   function buildHiddenMap(){
     var m = {};
+    var curKey = currentTabInfo().key;
     (hiddenStore || []).forEach(function(it){
-      if (it && it.entryId && it.asset) m[hiddenKey(it.entryId, it.asset)] = it;
+      if (!it || !it.entryId || !it.asset) return;
+      /* 탭에서만 빼기 항목은 그 탭을 보고 있을 때만 적용한다 */
+      if (it.scope === "tab" && it.tabKey !== curKey) return;
+      var k = hiddenKey(it.entryId, it.asset);
+      /* 같은 사진에 아카이브 전체 삭제가 있으면 탭 전용보다 전체가 우선한다 */
+      if (!m[k] || (m[k].scope === "tab" && it.scope !== "tab")) m[k] = it;
     });
     return m;
   }
@@ -9836,7 +9922,17 @@
     bar.hidden = n === 0;
     if ($("hidecount")) $("hidecount").textContent = "숨긴 " + n + "건";
   }
-  function storeHidden(e, i){
+  function hasHiddenScopeItem(entryId, asset, scope, tabKey){
+    for (var i = 0; i < hiddenStore.length; i++){
+      var it = hiddenStore[i];
+      if (!it || String(it.entryId) !== String(entryId) || it.asset !== asset) continue;
+      if (hiddenScopeOf(it) !== scope) continue;
+      if (scope === "tab" && it.tabKey !== tabKey) continue;
+      return true;
+    }
+    return false;
+  }
+  function storeHidden(e, i, opts){
     if (!e) return false;
     var t = thumbsOf(e);
     var idx = (i === undefined || i === null || i === "" || isNaN(Number(i))) ? -1 : Number(i);
@@ -9844,26 +9940,80 @@
     var whole = t.length <= 1;
     var asset = whole ? "*" : src;
     if (!asset) return false;
-    if (hiddenMap[hiddenKey(e.id, asset)]) return false;
-    hiddenStore.push({ entryId: String(e.id || ""), asset: asset, title: String(e.title || ""),
-      date: String(e.date || ""), ts: (typeof Date !== "undefined" ? Date.now() : 0) });
+    var scope = (opts && opts.scope === "tab") ? "tab" : "all";
+    var info = scope === "tab" ? currentTabInfo() : null;
+    var tk = scope === "tab" ? String((opts && opts.tabKey) || (info && info.key) || "") : "";
+    var tn = scope === "tab" ? String((opts && opts.tabName) || (info && info.name) || "이 탭") : "";
+    if (scope === "tab"){
+      if (!tk) return false;
+      if (hasHiddenScopeItem(e.id, asset, "all", "") || hasHiddenScopeItem(e.id, asset, "tab", tk)) return false;
+      hiddenStore.push({ entryId: String(e.id || ""), asset: asset, title: String(e.title || ""),
+        date: String(e.date || ""), ts: (typeof Date !== "undefined" ? Date.now() : 0),
+        scope: "tab", tabKey: tk, tabName: tn });
+    } else {
+      if (hasHiddenScopeItem(e.id, asset, "all", "")) return false;
+      /* 같은 사진에 탭 전용 항목이 이미 있으면 전체 삭제가 덮으므로 탭 전용은 정리한다 */
+      hiddenStore = hiddenStore.filter(function(it){
+        if (!it || String(it.entryId) !== String(e.id) || it.asset !== asset) return true;
+        return hiddenScopeOf(it) !== "tab";
+      });
+      hiddenStore.push({ entryId: String(e.id || ""), asset: asset, title: String(e.title || ""),
+        date: String(e.date || ""), ts: (typeof Date !== "undefined" ? Date.now() : 0), scope: "all" });
+    }
     saveHidden();
     applyHidden();
     return true;
   }
-  function hideShotAction(e, i){
-    if (!storeHidden(e, i)) return;
+  function hideShotAction(e, i, opts){
+    if (!storeHidden(e, i, opts)) return false;
     if (state.lbOpen) closeLB();
     if (state.post) closePost();
     render();
     renderHideBar();
-    hideToast("숨겼어요 — 검색창 아래 배지에서 목록을 복사해 슈에게 보내 주세요");
+    if (opts && opts.scope === "tab")
+      hideToast((opts.tabName || "이 탭") + "에서만 뺐어요 — 다른 탭에서는 그대로 보여요. 검색창 아래 배지에서 목록을 복사해 슈에게 보내 주세요");
+    else
+      hideToast("아카이브 전체에서 숨겼어요 — 검색창 아래 배지에서 목록을 복사해 슈에게 보내 주세요");
+    return true;
   }
-  function hideLBShot(){
+  /* 라이트박스의 ‘숨기기’ 버튼 → 범위 선택 시트 (이 탭에서만 빼기 / 아카이브 전체 삭제) */
+  var hideScopeTarget = null;
+  function openHideScope(){
     var s = (state.shots || [])[state.lb];
     if (!s || !s.e) return;
-    hideShotAction(s.e, s.src ? s.i : -1);
+    var tab = currentTabInfo();
+    var e = s.e;
+    hideScopeTarget = { e: e, i: s.src ? s.i : -1, tabKey: tab.key, tabName: tab.name, scoped: !!tab.scoped };
+    var title = shotTitleOf(e, s.src ? s.i : undefined) || e.title || "";
+    if ($("hsinfo")) $("hsinfo").textContent = tab.name + " · " + dotDate(e.date) + (title ? " · " + title : "");
+    var tb = $("hstab");
+    if (tb){ tb.disabled = !tab.scoped; tb.setAttribute("aria-disabled", tab.scoped ? "false" : "true"); }
+    if ($("hstabtitle")) $("hstabtitle").textContent = tab.scoped ? (tab.name + "에서만 빼기") : "이 탭에서만 빼기";
+    if ($("hstabnote")) $("hstabnote").textContent = tab.scoped
+      ? ("‘" + tab.name + "’ 탭에서만 안 보이고 다른 탭에서는 그대로 보여요 · 복사 문구는 [탭에서만 빼기 요청 · " + tab.name + "]")
+      : ("‘" + tab.name + "’에서는 이 탭에서만 빼기를 쓸 수 없어요 — 아래 ‘아카이브 전체 삭제’만 고를 수 있어요");
+    if ($("hsnote")) $("hsnote").textContent = tab.scoped
+      ? "‘아카이브 전체 삭제’는 모든 탭과 아카이브 원본에서 지워 달라는 요청이에요. 고르면 이 브라우저에서 바로 숨겨져요."
+      : "전체보기는 모든 탭을 한데 모은 화면이라 ‘이 탭에서만 빼기’가 없어요. 전체에서 지우려면 ‘아카이브 전체 삭제’를 눌러 주세요.";
+    var sh = $("hidescope");
+    if (sh) sh.hidden = false;
   }
+  function closeHideScope(){
+    hideScopeTarget = null;
+    var sh = $("hidescope");
+    if (sh) sh.hidden = true;
+  }
+  function chooseHideScope(scope){
+    var t = hideScopeTarget;
+    if (!t) return;
+    if (scope === "tab" && !t.scoped) return;
+    closeHideScope();
+    if (scope === "tab")
+      hideShotAction(t.e, t.i, { scope: "tab", tabKey: t.tabKey, tabName: t.tabName });
+    else
+      hideShotAction(t.e, t.i, { scope: "all" });
+  }
+  function hideLBShot(){ openHideScope(); }
   function hideById(spec){
     var parts = String(spec || "").split("|");
     var list = entries();
@@ -9882,8 +10032,23 @@
   function hiddenListText(){
     var lines = [HIDDEN_HEAD];
     hiddenStore.forEach(function(it){
-      var line = "- [" + (it.date || "-") + "] " + it.entryId + " / " +
-        (it.asset === "*" ? "게시물 전체" : it.asset) + (it.title ? " (" + it.title + ")" : "");
+      var scopeTag = (hiddenScopeOf(it) === "tab")
+        ? "[탭에서만 빼기 요청 · " + (it.tabName || it.tabKey || "현재 탭") + "]"
+        : "[아카이브 전체 삭제 요청]";
+      var assetTxt = (it.asset === "*") ? "게시물 전체" : it.asset;
+      if (it.asset === "*"){
+        var re = rawEntryOf(it.entryId);
+        var fp = "";
+        if (re){
+          var snap = ORIGSNAP[re.id];
+          var bt = (snap && snap.thumbs && snap.thumbs.length) ? snap.thumbs : (re.thumbs || []);
+          if (bt.length) fp = String(bt[0]);
+          else if (re.thumb) fp = String(re.thumb);
+        }
+        if (fp) assetTxt += " · " + fp;
+      }
+      var line = "- " + scopeTag + " [" + (it.date || "-") + "] " + it.entryId + " / " +
+        assetTxt + (it.title ? " (" + it.title + ")" : "");
       var m = memoForHiddenItem(it);
       if (m) line += "  [메모] " + m;
       lines.push(line);
@@ -10266,7 +10431,11 @@
       var it = selOn[k];
       if (!it) return;
       if (it.asset !== "*" && whole[it.entryId]) return;   /* 같은 게시물 전체를 이미 고르면 낱장은 건너뜀 */
-      if (hiddenMap[hiddenKey(it.entryId, it.asset)]) return;
+      if (hiddenMap[hiddenKey(it.entryId, it.asset)] || hasHiddenScopeItem(it.entryId, it.asset, "all", "")) return;
+      hiddenStore = hiddenStore.filter(function(x){
+        if (!x || String(x.entryId) !== String(it.entryId) || x.asset !== it.asset) return true;
+        return hiddenScopeOf(x) !== "tab";
+      });
       hiddenStore.push({ entryId: it.entryId, asset: it.asset, title: it.title, date: it.date,
         ts: (typeof Date !== "undefined" ? Date.now() : 0) });
       added++;

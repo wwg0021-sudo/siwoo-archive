@@ -7645,7 +7645,7 @@
           (pinIcon() + (pinnedNow ? " 고정 해제" : " 상단 고정")) + '</button>';
       }
       btns += '<button type="button" class="linkbtn danger" data-hide="' + esc(e.id) + '|' + i + '">' +
-        (t.length > 1 ? "🗑️ 이 사진 숨기기" : "🗑️ 이 게시물 숨기기") + '</button>' +
+        (t.length > 1 ? "🗑️ 이 사진 숨기기 ▾" : "🗑️ 이 게시물 숨기기 ▾") + '</button>' +
         '<button type="button" class="linkbtn" data-memo="' + esc(e.id) + '">💬 메모</button>';
       if (t.length) btns += '<button type="button" class="linkbtn" data-zoom="' + i + '">🔍 크게 보기</button>';
       var allLk = visibleLinksOf(e, i);
@@ -8989,7 +8989,7 @@
         return;
       }
       var hd = el && el.closest ? el.closest("[data-hide]") : null;
-      if (hd) { hideById(hd.getAttribute("data-hide")); return; }
+      if (hd) { openHideScopeById(hd.getAttribute("data-hide")); return; }
       var cl = el && el.closest ? el.closest("[data-pclose]") : null;
       if (cl) { closePost(); return; }
       var pv = el && el.closest ? el.closest("[data-pnav]") : null;
@@ -10032,15 +10032,23 @@
       hideToast("아카이브 전체에서 숨겼어요 — 검색창 아래 배지에서 목록을 복사해 슈에게 보내 주세요");
     return true;
   }
-  /* 라이트박스의 ‘숨기기’ 버튼 → 범위 선택 시트 (이 탭에서만 빼기 / 아카이브 전체 삭제) */
+  /* 라이트박스·게시글 상세의 ‘숨기기’ 버튼 → 범위 선택 시트 (이 탭에서만 빼기 / 아카이브 전체 삭제).
+     target 을 주면(게시글 상세의 [data-hide] = { e, i }) 그 항목을 시트 대상으로 삼는다. */
   var hideScopeTarget = null;
-  function openHideScope(){
-    var s = (state.shots || [])[state.lb];
-    if (!s || !s.e) return;
+  function openHideScope(target){
     var tab = currentTabInfo();
-    var e = s.e;
-    hideScopeTarget = { e: e, i: s.src ? s.i : -1, tabKey: tab.key, tabName: tab.name, scoped: !!tab.scoped };
-    var title = shotTitleOf(e, s.src ? s.i : undefined) || e.title || "";
+    var e = null, hi = -1;
+    if (target && target.e){
+      e = target.e;
+      hi = (target.i === undefined || target.i === null || target.i === "" || isNaN(Number(target.i))) ? -1 : Number(target.i);
+    } else {
+      var s = (state.shots || [])[state.lb];
+      if (!s || !s.e) return;
+      e = s.e;
+      hi = s.src ? s.i : -1;
+    }
+    hideScopeTarget = { e: e, i: hi, tabKey: tab.key, tabName: tab.name, scoped: !!tab.scoped };
+    var title = shotTitleOf(e, hi >= 0 ? hi : undefined) || e.title || "";
     if ($("hsinfo")) $("hsinfo").textContent = tab.name + " · " + dotDate(e.date) + (title ? " · " + title : "");
     var tb = $("hstab");
     if (tb){ tb.disabled = !tab.scoped; tb.setAttribute("aria-disabled", tab.scoped ? "false" : "true"); }
@@ -10070,11 +10078,13 @@
       hideShotAction(t.e, t.i, { scope: "all" });
   }
   function hideLBShot(){ openHideScope(); }
-  function hideById(spec){
+  /* 게시글 상세의 [data-hide="entryId|사진번호"] 버튼 → 라이트박스와 같은 범위 선택 시트 (2027-01-01) */
+  function openHideScopeById(spec){
     var parts = String(spec || "").split("|");
+    var si = (parts.length > 1 && parts[1] !== "" && !isNaN(Number(parts[1]))) ? Number(parts[1]) : -1;
     var list = entries();
     for (var i = 0; i < list.length; i++)
-      if (list[i].id === parts[0]) { hideShotAction(list[i], parts[1]); return; }
+      if (list[i].id === parts[0]) { openHideScope({ e: list[i], i: si }); return; }
   }
   function unhideAll(){
     if (!hiddenStore.length) return;
